@@ -1,0 +1,237 @@
+# Đặc tả kỹ thuật: Harness nghiên cứu và viết bài báo Xác suất – Thống kê
+
+Tài liệu này là bản đặc tả kiến trúc (Specification) cho workspace [Math](file:///home/tmt/data/Harness/Math), được thiết kế dựa trên cấu trúc tùy biến của Antigravity (`AGENTS.md`, `.agents/skills/`, `.agents/hooks.json`, `run-workflow`) và các quyết định thiết kế đã thống nhất.
+
+---
+
+## 1. Mục tiêu và nguyên tắc thiết kế
+
+### 1.1. Mục tiêu
+
+Xây dựng một **harness dùng chung cho nhiều bài báo**, phục vụ trọn vẹn vòng đời nghiên cứu trong lĩnh vực **Lý thuyết xác suất thuần túy** (và sẵn sàng mở rộng sang Thống kê toán / Thống kê ứng dụng):
+
+- Từ tổng quan tài liệu, hình thành giả thuyết, kiểm chứng đại số/số học (Python & R), kiểm chứng hình thức bằng Lean 4 + Mathlib (3 cấp độ), đến soạn thảo bản thảo LaTeX hoàn chỉnh và phản biện nội bộ.
+
+### 1.2. Năm nguyên tắc bất biến
+
+1. **Một nguồn sự thật duy nhất (SSOT) bằng LaTeX tiếng Anh:** Mọi bản thảo chính được soạn bằng LaTeX (`.tex`) tiếng Anh chuẩn tạp chí/arXiv. Việc dịch sang tiếng Việt được thực hiện như một tác vụ dẫn xuất khi cần sau khi bản tiếng Anh đã ổn định.
+2. **Cách ly từng bài báo (Multi-paper isolation):** Bộ máy harness (`.agents/`, `AGENTS.md` gốc, `shared/`, `lean_workspace/`) nằm ở tầng gốc; mỗi bài báo nằm trong một thư mục độc lập `papers/<yyyy-slug>/` với `notation.md`, `references.bib`, mã nguồn riêng để tránh nhiễu ngữ cảnh.
+3. **Không khẳng định khi chưa kiểm chứng (Verify before claim):** Không chốt biểu thức giải tích nếu chưa kiểm tra qua SymPy/số học; không trích dẫn nếu chưa tra cứu qua API thật (`literature-search-arxiv` / `literature-search-openalex`); không bỏ qua giả thiết đo được/khả tích.
+4. **Kiểm chứng Lean 4 theo 3 cấp độ:** Linh hoạt cân bằng giữa tốc độ nghiên cứu và độ chặt chẽ toán học tuyệt đối, dùng chung một kho `Mathlib` để tiết kiệm dung lượng và thời gian biên dịch.
+5. **Tối ưu ngân sách ngữ cảnh (Context efficiency):** Giữ `AGENTS.md` ngắn gọn (dưới giới hạn 24 KB/tệp và ngân sách chung 20.000 tokens), dùng cơ chế Progressive Disclosure cho skills và tách ngữ cảnh phản biện bằng subagent/workflow.
+
+---
+
+## 2. Cấu trúc Antigravity và chuẩn hóa môi trường
+
+### 2.1. Các ràng buộc từ kiến trúc Antigravity đã xác minh
+
+- **Thứ tự ưu tiên nạp cấu hình:** Workspace (`.agents/` và `AGENTS.md` phân cấp từ thư mục làm việc đi ngược lên gốc) ghi đè cấu hình toàn cục tại `~/.gemini/config/`.
+- **Dung hòa với Rules toàn cục hiện có:** Máy đang bật sẵn 3 quy tắc trong `~/.gemini/config/rules/` (`vietnamese-typography-style.md`, `quarto-render-pdf.md`, `cross-platform-compatibility.md`). Do đó, `Math/AGENTS.md` cần **khai báo phân tách phạm vi rõ ràng**: chuẩn tiếng Việt áp dụng cho nhật ký (`00_nhật ký làm việc/`) và trao đổi tiếng Việt, còn mọi tệp `.tex` trong `papers/*/manuscript/` tuân theo chuẩn tiếng Anh học thuật (AMS).
+- **Contract thực tế của `hooks.json`:**
+  - `PreToolUse`: Có thể trả về `{"decision": "allow" | "deny" | "ask"}` để chặn hoặc cảnh báo trước khi chạy lệnh/ghi tệp.
+  - `PostToolUse`: Chỉ nhận `{}` trên `stdout`, phù hợp để **chạy kiểm tra nhanh và ghi trạng thái vào tệp log/JSON cục bộ** (`.agents/.last_check.json`).
+  - `Stop`: Kiểm tra `.agents/.last_check.json` và trả `{"decision": "continue", "reason": "..."}` nếu còn lỗi biên dịch hoặc lỗi trích dẫn chưa xử lý (bắt buộc kiểm tra `continuationActive` để tránh lặp vô hạn).
+- **Tái sử dụng kỹ năng sẵn có:** Hệ thống đã có sẵn `literature-search-arxiv`, `literature-search-openalex`, `run-workflow`, và `session-worklog-manager` (dùng thư mục `00_nhật ký làm việc/`).
+
+### 2.2. Chuẩn hóa công cụ và môi trường thực thi
+
+| Thành phần | Quy chuẩn áp dụng trong `Math/` | Ghi chú kỹ thuật |
+| :--- | :--- | :--- |
+| **Lean 4 & Mathlib** | `leanprover/lean4:v4.36.0` + `mathlib4` tag `v4.36.0` | Ghim `lean-toolchain` ở `leanprover/lean4:v4.36.0` (khớp tag `v4.36.0` của `mathlib4`). Dùng chung một `lean_workspace/` đặt trên phân vùng `ext4` (ví dụ `~/lean_workspace/`, còn 25 GB trống) vì `/mnt/data` là `exfat` (không hỗ trợ symlink và chỉ còn ~11 GB trống). |
+| **Python (`uv` + `~/.venv`)** | Python `3.14.4` tại `~/.venv` quản lý bởi `uv` | Cài sẵn `sympy`, `mpmath`, `numpy`, `scipy`, `matplotlib` trong `~/.venv` (nằm trên `ext4`, tránh lỗi tạo symlink `.venv` trên `exfat`). `uv` cũng đáp ứng điều kiện tiên quyết của built-in skills `literature-search-arxiv` và `literature-search-openalex`. |
+| **R** | `R` / `Rscript 4.6.1` (`ggplot2`, `data.table`, `MASS`) | Dùng cho đồ thị chất lượng xuất bản (xuất PDF/EPS vào `manuscript/figures/`) và các mở rộng thống kê sau này. |
+| **LaTeX** | `pdflatex`, `xelatex`, `lualatex` (TeX Live 2025/Debian), `bibtex 0.99d` | Máy chưa có `latexmk`, `biber`, `chktex`, `lacheck`. Harness cung cấp `shared/scripts/build_latex.py` chạy `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` và phân tích log (undefined citations/references, overfull boxes, lỗi cú pháp). |
+| **Git & Nhật ký** | `git 2.53.0` + `00_nhật ký làm việc/` | Khởi tạo `git` tại `Math/` để bật cơ chế phân giải gốc repository của Antigravity; dùng `.gitignore` loại trừ `.lake/`, `.venv/`, auxiliary LaTeX files. |
+
+---
+
+## 3. Kiến trúc thư mục chuẩn của workspace
+
+```text
+~/lean_workspace/                     # Workspace Lean 4 + Mathlib dùng chung (trên ext4, 25 GB trống)
+├── lean-toolchain                    # leanprover/lean4:v4.36.0
+├── lakefile.toml                     # Khai báo mathlib4 tag v4.36.0 + thư viện SharedProb
+├── SharedProb/                       # Các bổ đề xác suất tái sử dụng giữa nhiều bài báo
+└── Papers/                           # Các module Lean theo từng bài báo
+
+Math/                                 # Workspace nghiên cứu (/home/tmt/data/Harness/Math)
+├── SPEC.md                           # Tài liệu đặc tả kiến trúc này
+├── AGENTS.md                         # Luật cốt lõi toàn harness (giữ gọn < 6 KB)
+├── 00_nhật ký làm việc/              # Nhật ký xuyên phiên (tương thích session-worklog-manager)
+├── .gitignore                        # Bỏ qua auxiliary LaTeX files, __pycache__, .last_check.json
+├── pyproject.toml                    # Khai báo phụ thuộc Python tham chiếu cho ~/.venv
+├── .agents/
+│   ├── hooks.json                    # PreToolUse, PostToolUse, Stop hooks
+│   ├── hooks/
+│   │   ├── pre_tool_guard.py         # Bảo vệ shared/templates/ khi đang soạn bài báo
+│   │   ├── post_edit_verify.py       # Kiểm tra nhanh .tex/.bib/.lean sau khi sửa, ghi .last_check.json
+│   │   └── stop_gate.py              # Nhắc hoàn tất nếu còn lỗi build/citation (kiểm tra continuationActive)
+│   └── skills/
+│       ├── paper-bootstrap/          # Khởi tạo bài báo mới từ template
+│       ├── lit-radar-bibtex/         # Tổng quan tài liệu thật + quản lý references.bib
+│       ├── proof-discovery-audit/    # Khám phá chứng minh, kiểm tra SymPy & săn phản ví dụ (Python/R)
+│       ├── lean-3tier-verifier/      # Quy trình kiểm chứng Lean 4 theo 3 cấp độ trên ~/lean_workspace/
+│       ├── latex-paper-authoring/    # Soạn thảo & biên dịch LaTeX tiếng Anh chuẩn tạp chí
+│       └── adversarial-referee/      # Phản biện độc lập đa góc nhìn qua subagent/workflow
+├── shared/
+│   ├── scripts/
+│   │   ├── new_paper.py              # CLI tạo thư mục bài báo mới + đăng ký module trong ~/lean_workspace/
+│   │   ├── build_latex.py            # Trình biên dịch & phân tích log pdflatex/bibtex đa nền tảng
+│   │   ├── check_citations.py        # Đối chiếu \cite{} trong .tex với entries trong .bib
+│   │   └── lean_audit.py             # Đếm sorry, kiểm tra #print axioms và tổng hợp trạng thái Lean 3 cấp
+│   └── templates/
+│       └── paper_template/
+│           ├── AGENTS.md             # Quy ước riêng + ánh xạ module Lean (không dùng symlink vì exfat)
+│           ├── docs/
+│           │   ├── notation.md       # Từ điển ký hiệu của bài báo
+│           │   ├── proof_map.md      # Sơ đồ phụ thuộc Định lý / Bổ đề và cấp độ Lean mục tiêu
+│           │   └── research_log.md   # Nhật ký thử nghiệm giả thuyết (nhánh đúng & ngõ cụt)
+│           ├── literature/
+│           │   └── references.bib    # Kho trích dẫn đã xác thực
+│           ├── code/
+│           │   ├── python/           # SymPy, kiểm tra bất đẳng thức, săn phản ví dụ
+│           │   └── r/                # Trực quan hóa ggplot2 và thử nghiệm xác suất/thống kê
+│           └── manuscript/
+│               ├── main.tex
+│               ├── preamble.tex
+│               ├── sections/
+│               └── figures/
+└── papers/                           # Chứa từng bài báo độc lập, ví dụ: 2026-concentration-martingales/
+```
+
+---
+
+## 4. Đặc tả hệ thống Rules phân tầng (`AGENTS.md`)
+
+### 4.1. `Math/AGENTS.md` (Tầng gốc — dùng chung cho mọi bài báo)
+
+1. **Phân tách ngôn ngữ:**
+   - Thảo luận với người dùng và tệp trong `00_nhật ký làm việc/`: Tiếng Việt chuẩn quy tắc chính tả toàn cục.
+   - Bản thảo trong `papers/*/manuscript/**/*.tex` và `docs/notation.md`: **Tiếng Anh học thuật chuẩn xác suất** (văn phong súc tích kiểu *Annals of Probability* / *Bernoulli*, tránh từ ngữ mơ hồ).
+2. **Quy tắc trích dẫn trung thực:**
+   - Mọi mục trong `references.bib` phải lấy từ kết quả tra cứu thật (`literature-search-arxiv`, `literature-search-openalex`, Crossref/DOI). Tuyệt đối không tự bịa BibTeX, năm xuất bản hay DOI.
+3. **Kỷ luật chứng minh xác suất:**
+   - Mọi phát biểu định lý/bổ đề phải tường minh: không gian xác suất $(\Omega, \mathcal{F}, \mathbb{P})$, lọc $(\mathcal{F}_t)$ (nếu có), tính đo được, điều kiện khả tích ($\mathbb{E}|X| < \infty$, $L^p$), tính $\sigma$-hữu hạn, và chế độ hội tụ ($\xrightarrow{a.s.}$, $\xrightarrow{p}$, $\xrightarrow{d}$, $L^p$).
+   - Khi chuyển đổi giữa tích phân và kỳ vọng/giới hạn, phải nêu rõ định lý sử dụng (MCT, Fatou, DCT, Fubini–Tonelli).
+4. **Phân vai Python và R:**
+   - Dùng **Python** (`~/.venv/bin/python`) cho biến đổi biểu tượng (`sympy`), độ chính xác cao (`mpmath`), và săn phản ví dụ trên không gian rời rạc/hữu hạn (`numpy`, `scipy`).
+   - Dùng **R** (`Rscript`) cho đồ thị xuất bản (`ggplot2` xuất PDF/EPS vào `manuscript/figures/`) và phân tích/mô phỏng thống kê khi mở rộng.
+5. **Quy tắc Lean 4 ba cấp độ & Shared Mathlib:**
+   - Toàn bộ mã Lean của các bài báo biên dịch trong `~/lean_workspace/` dùng chung `Mathlib` (tag `v4.36.0`).
+   - Trước khi viết mã Lean cho một bài báo, phải đối chiếu `docs/proof_map.md` để xác định từng Định lý/Bổ đề đang ở Cấp 1, Cấp 2 hay Cấp 3.
+
+### 4.2. `papers/<slug>/AGENTS.md` (Tầng bài báo)
+
+Khai báo ngắn gọn ngữ cảnh cục bộ:
+- Tên đề tài, tạp chí mục tiêu, `documentclass` (`amsart` / `imsart` / `article`).
+- Danh sách giả thiết nền cố định (ví dụ: `(A1)-(A3)`).
+- Cấp độ Lean mặc định của bài báo, tên module Lean trong `~/lean_workspace/Papers/`, và đường dẫn tới `docs/notation.md`.
+
+---
+
+## 5. Đặc tả 6 Skills cốt lõi
+
+### Skill 1: `paper-bootstrap`
+
+- **Kích hoạt:** Khi người dùng muốn mở đề tài bài báo mới trong `papers/`.
+- **Quy trình:**
+  1. Xác nhận tên slug bài báo, tạp chí mục tiêu (chọn template preamble), và cấp độ Lean dự kiến (Cấp 1, 2 hay 3).
+  2. Chạy `~/.venv/bin/python shared/scripts/new_paper.py --slug <slug> --lean-tier <1|2|3>` để sao chép `shared/templates/paper_template/` sang `papers/<yyyy-slug>/` và tạo module tương ứng tại `~/lean_workspace/Papers/<CamelSlug>/`.
+  3. Cập nhật `papers/<yyyy-slug>/AGENTS.md` và tạo mục khởi đầu trong `docs/research_log.md`.
+- **Kiểm tra thành công:** Cấu trúc thư mục đầy đủ và `build_latex.py` biên dịch thành công bản `main.tex` khởi tạo.
+
+### Skill 2: `lit-radar-bibtex`
+
+- **Kích hoạt:** Khi tổng quan tài liệu, tìm định lý tham chiếu, hoặc kiểm tra trích dẫn.
+- **Quy trình:**
+  1. Dùng `literature-search-arxiv` và `literature-search-openalex` truy vấn các bài báo liên quan.
+  2. Lập bảng tổng hợp tại `docs/lit_matrix.md` với các cột: *Paper / Key | Setting & Assumptions | Main Bound/Theorem | Proof Technique | Gap / Relevance*.
+  3. Sinh BibTeX chuẩn xác vào `literature/references.bib` với quy ước citation key thống nhất (ví dụ: `AuthorYearKeyword`).
+  4. Chạy `check_citations.py` để bảo đảm không có key trùng lặp hoặc thiếu trường bắt buộc (`author`, `title`, `year`).
+
+### Skill 3: `proof-discovery-audit`
+
+- **Kích hoạt:** Khi xây dựng ý tưởng chứng minh mới, kiểm tra một bất đẳng thức, hoặc nghi ngờ một bước suy luận.
+- **Quy trình 4 bước:**
+  1. **Phân rã (Lemma Decomposition):** Tách định lý lớn thành cây bổ đề trong `docs/proof_map.md`.
+  2. **Kiểm tra giải tích/đại số (Python SymPy):** Kiểm chứng mọi bước rút gọn, đạo hàm, khai triển Taylor, biến đổi Laplace/Fourier, hằng số trong bất đẳng thức.
+  3. **Săn phản ví dụ (Counterexample Hunting):** Viết script Python trong `code/python/` sinh ngẫu nhiên cấu hình biên (phân phối suy biến, đuôi nặng Pareto/Cauchy, biến phụ thuộc mạnh, ma trận suy biến) để thử xem kết luận có bị vi phạm khi bỏ bớt một giả thiết hay không.
+  4. **Kiểm tra điều kiện biên xác suất:** Rà soát checklist đổi thứ tự giới hạn, đo được tích (`Measurable` trên tích không gian), và ghi nhận nhánh thất bại vào `docs/research_log.md` để không lặp lại ngõ cụt.
+
+### Skill 4: `lean-3tier-verifier` (Trọng tâm lý thuyết xác suất)
+
+- **Kích hoạt:** Khi formal hóa hoặc kiểm chứng định lý/bổ đề bằng Lean 4.
+- **Hạ tầng dùng chung (`~/lean_workspace/`):**
+  - Duy trì một bản `Mathlib` (`v4.36.0`) duy nhất tại `~/lean_workspace/` (trên phân vùng `ext4` hỗ trợ đầy đủ symlink/chmod và còn ~25 GB trống), sử dụng `lake exe cache get` để tải prebuilt `.olean` thay vì biên dịch lại từ nguồn.
+  - Các bổ đề xác suất tổng quát đã chứng minh sạch có thể đưa vào `SharedProb/` để tái sử dụng cho các bài báo sau.
+- **Quy trình 3 cấp độ:**
+
+| Cấp độ | Phạm vi thực hiện | Tiêu chí đạt (Acceptance Gate) | Khi nào áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Cấp 1: Statement Check** | Định nghĩa đối tượng, giả thiết, và phát biểu `theorem`/`lemma` trong `Statements.lean`; phần chứng minh đặt `by sorry`. | `lake build Papers.<Slug>.Statements` thành công không có lỗi kiểu dữ liệu hay thiếu giả thiết ngầm (`Measurable`, `Integrable`, `SigmaFinite`). | Mặc định cho **mọi** bài báo ngay từ khi chốt phát biểu định lý. |
+| **Cấp 2: Selective Core Proof** | Chọn lọc các bổ đề xương sống, bất đẳng thức kỹ thuật dễ sai hệ số/dấu, hoặc kết quả rời rạc/martingale thời gian rời rạc để chứng minh đầy đủ. | Các bổ đề được chọn trong `CoreLemmas.lean` không còn `sorry`; chạy `#print axioms` chỉ chứa các tiên đề chuẩn (`propext`, `Classical.choice`, `Quot.sound`). | Khi chứng minh LaTeX có tính toán tổ hợp/đại số phức tạp hoặc các bổ đề dễ sai ngầm. |
+| **Cấp 3: Full Formalization** | Formal hóa toàn bộ chuỗi từ `Definitions` $\to$ `Lemmas` $\to$ `MainTheorem`. | `lean_audit.py` xác nhận **0 `sorry`** trên toàn bộ module mục tiêu và `#print axioms` sạch. | Khi đề tài nằm tốt trong phạm vi Mathlib hoặc cần công bố kèm artifact Lean hoàn chỉnh. |
+
+- **Quy tắc chống kẹt vòng lặp (Circuit Breaker):** Nếu một bổ đề trong Lean bị kẹt quá **5 vòng sửa lỗi liên tiếp** do thiếu API trong Mathlib (gap thư viện nền), agent phải dừng lại, ghi rõ phần còn thiếu vào `docs/proof_map.md`, giữ nguyên phát biểu ở Cấp 1 (`sorry` có chú thích lý do), và báo người dùng quyết định có tự xây bổ đề nền hay chuyển sang kiểm chứng bằng Python/phản biện.
+
+### Skill 5: `latex-paper-authoring`
+
+- **Kích hoạt:** Khi soạn thảo, chỉnh sửa, đồng bộ ký hiệu hoặc biên dịch bản thảo trong `manuscript/`.
+- **Quy trình:**
+  1. Đọc `docs/notation.md` trước khi viết bất kỳ section mới nào để giữ nhất quán ký hiệu (`\mathbb{E}`, `\mathbb{P}`, `\mathrm{Var}`, `\xrightarrow{d}`, `\xrightarrow{p}`, quy ước vector/tập hợp).
+  2. Tổ chức bản thảo theo các tệp con trong `manuscript/sections/` (`01_intro.tex`, `02_setup.tex`, `03_main_results.tex`, `04_examples.tex`, `05_proofs.tex` hoặc Appendix).
+  3. Mọi hình vẽ từ R/Python được xuất ra `manuscript/figures/` và nhúng bằng đường dẫn tương đối (`figures/...`).
+  4. Biên dịch bằng `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (chạy `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` với `-interaction=nonstopmode -halt-on-error`), kiểm tra log để chắc chắn **0 error, 0 undefined citations, 0 undefined references**.
+
+### Skill 6: `adversarial-referee`
+
+- **Kích hoạt:** Khi hoàn thành một chứng minh lớn hoặc trước khi coi bản thảo là hoàn chỉnh.
+- **Kiến trúc thực thi (Context Isolation):**
+  - Không tự phản biện trong cùng luồng hội thoại đã viết chứng minh (để tránh thiên kiến xác nhận).
+  - Dùng `run_workflow` (hoặc `invoke_subagent`) khởi tạo **3 phản biện viên độc lập song song**:
+    1. **Rigorous Proof Referee:** Đọc từng dòng `manuscript/` và `docs/proof_map.md` để tìm bước nhảy logic, lỗ hổng hội tụ, thiếu giả thiết.
+    2. **Assumptions & Counterexample Referee:** Thử phá giả thiết định lý bằng script Python tìm phản ví dụ ở biên, kiểm tra xem giả thiết có bị dư thừa hoặc mâu thuẫn không.
+    3. **Notation & Presentation Referee:** Đối chiếu chéo giữa `docs/notation.md`, `main.tex`, `references.bib`, và trạng thái `lean_audit.py`.
+  - Tổng hợp thành `docs/referee_report.md` phân loại `Major / Minor / Typo` và chỉ coi là qua vòng khi mọi lỗi `Major` đã được xử lý và kiểm chứng lại.
+
+---
+
+## 6. Đặc tả Hooks tự động (`.agents/hooks.json`)
+
+Thiết kế tuân thủ chính xác các event được Antigravity hỗ trợ:
+
+1. **`PreToolUse` (`pre_tool_guard.py`):**
+   - Matcher: `write_file|edit_file`.
+   - Mục đích: Cảnh báo/yêu cầu xác nhận (`"decision": "ask"`) nếu agent sửa vào `shared/templates/` khi đang làm việc trong `papers/*`, tránh làm hỏng khuôn mẫu chung khi đang viết một bài báo cụ thể.
+2. **`PostToolUse` (`post_edit_verify.py`):**
+   - Matcher: `write_file|edit_file`.
+   - Mục đích: Khi tệp vừa sửa là `.tex` hoặc `.bib` trong `papers/*/`, tự động chạy `check_citations.py` (kiểm tra nhanh `\cite{}` với `.bib` và cân bằng `\begin{...}`/`\end{...}`); khi sửa `.lean`, ghi nhận module cần chạy `lake build`. Ghi kết quả vào `.agents/.last_check.json` và xuất `{}` ra `stdout`.
+3. **`Stop` (`stop_gate.py`):**
+   - Mục đích: Đọc `.agents/.last_check.json`. Nếu phát hiện bản thảo `.tex` vừa chỉnh sửa vẫn còn lỗi citation chưa khớp hoặc chưa biên dịch lại lần cuối (và `continuationActive == false`), trả về `{"decision": "continue", "reason": "..."}` để nhắc agent chạy `build_latex.py` và vá lỗi trước khi bàn giao.
+
+---
+
+## 7. Lộ trình mở rộng sang Thống kê & Thực nghiệm (Giai đoạn sau)
+
+Nhờ tách `Core` khỏi `Domain Skills`, khi bạn mở rộng sang Thống kê toán hoặc Thống kê ứng dụng, chỉ cần bổ sung thêm 2 skills vào `.agents/skills/` mà không thay đổi cấu trúc gốc:
+
+1. `mc-simulation-rigor`: Thiết kế mô phỏng Monte Carlo chuẩn xuất bản (seed cố định, tính MCSE, coverage probability, kiểm chứng tỷ lệ hội tụ khớp lý thuyết tiệm cận bằng Python/R).
+2. `real-data-reproducibility`: Quản lý dữ liệu thực, đường ống sinh bảng `.tex` tự động từ `Rscript`/Python.
+
+---
+
+## 8. Kế hoạch triển khai
+
+1. **Pha 1 — Chuẩn bị môi trường:**
+   - Cài `uv` và các thư viện Python (`sympy`, `mpmath`, `numpy`, `scipy`, `matplotlib`) vào `~/.venv`.
+   - Cài đặt Lean `stable` (`v4.36.0`) và gỡ bỏ 2 phiên bản Lean cũ (`v4.29.1`, `v4.30.0-rc2`).
+   - Đặt `SPEC.md` trực tiếp tại gốc workspace `Math/`.
+2. **Pha 2 — Dựng khung Harness cốt lõi & Shared Mathlib:**
+   - Khởi tạo `git`, tạo `.gitignore`, `pyproject.toml`, `AGENTS.md`, `00_nhật ký làm việc/`.
+   - Khởi tạo `~/lean_workspace/` với `leanprover/lean4:v4.36.0` và `mathlib4` tag `v4.36.0` (`lake exe cache get`).
+   - Tạo `shared/scripts/` (`new_paper.py`, `build_latex.py`, `check_citations.py`, `lean_audit.py`) và `shared/templates/paper_template/`.
+3. **Pha 3 — Cài đặt 6 Skills & Hooks:**
+   - Tạo `.agents/skills/*/SKILL.md` (cùng scripts/references đi kèm) và `.agents/hooks.json`.
+4. **Pha 4 — Kiểm thử đầu cuối (End-to-end Smoke Test):**
+   - Khởi tạo 1 bài báo thử nghiệm (`papers/2026-smoke-test/`), chạy kiểm chứng đủ chu trình: Python `sympy` + R `ggplot2` $\to$ Lean Cấp 1 & Cấp 2 (`lake build`) $\to$ LaTeX `build_latex.py` $\to$ `check_citations.py` $\to$ kiểm tra hooks.

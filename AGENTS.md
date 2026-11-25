@@ -1,0 +1,36 @@
+# Math Research Harness — Core Rules
+
+This workspace (`Math/`) is a shared research harness for **pure probability theory** (with modular support for future expansion into mathematical statistics).
+
+## 1. Language & Scope Separation
+
+- **Manuscripts & formal docs (`papers/*/manuscript/**/*.tex`, `papers/*/docs/notation.md`, `papers/*/docs/proof_map.md`):** Write in concise, publication-grade **English** (AMS / *Annals of Probability* / *Bernoulli* style). Global Vietnamese typography rules do **not** apply inside English `.tex` or technical English docs.
+- **User communication & worklogs (`00_nhật ký làm việc/`):** Follow the user's Vietnamese language and typography rules.
+- **Single Source of Truth (SSOT):** `.tex` is the sole manuscript source. Never maintain parallel `.qmd` manuscript duplicates; Vietnamese translations are derived only on explicit request after the English draft stabilizes.
+
+## 2. Anti-Fabrication & Verification Discipline
+
+- **Zero fabricated citations:** Every entry in `literature/references.bib` must come from verified API lookups (`literature-search-arxiv`, `literature-search-openalex`, or official DOI/publisher metadata). Never invent authors, years, venues, or DOIs.
+- **Verify symbolic and numeric claims:** Never assert non-trivial algebraic simplifications, asymptotic expansions, derivatives, integrals, or concentration constants without checking them via `~/.venv/bin/python` (`sympy`, `mpmath`, `numpy`, `scipy`).
+- **Rigor in probability proofs:** Every theorem/lemma must explicitly state the probability space $(\Omega, \mathcal{F}, \mathbb{P})$, filtration $(\mathcal{F}_t)$ if applicable, measurability, integrability ($\mathbb{E}|X| < \infty$, $L^p$), $\sigma$-finiteness, and mode of convergence ($\xrightarrow{a.s.}$, $\xrightarrow{p}$, $\xrightarrow{d}$, $L^p$). Explicitly name convergence/interchange theorems (MCT, Fatou, DCT, Fubini–Tonelli) whenever used.
+
+## 3. Multi-Paper Isolation & Shared Infrastructure
+
+- Keep each paper isolated under `papers/<yyyy-slug>/` with its own `AGENTS.md`, `docs/`, `literature/references.bib`, `code/`, and `manuscript/`.
+- **Do not create symlinks inside `Math/`** (`/mnt/data` is `exfat`). Reference each paper's Lean module via its local `AGENTS.md` and `docs/proof_map.md`.
+- **Python vs. R division of labor:**
+  - Use **Python** (`~/.venv/bin/python`) for symbolic checks (`sympy`, `mpmath`), counterexample search, and edge-case numerical tests (`numpy`, `scipy`).
+  - Use **R** (`Rscript`) for publication-quality figures (`ggplot2` -> `manuscript/figures/*.pdf`) and statistical experiments.
+
+## 4. Lean 4 Three-Tier Verification (`~/lean_workspace/`)
+
+- All Lean modules share one `Mathlib` checkout at `~/lean_workspace/` (`leanprover/lean4:v4.36.0`, `mathlib4` tag `v4.36.0`). Always run `lake` commands inside `~/lean_workspace/`.
+- Check `papers/<slug>/docs/proof_map.md` for each result's target tier:
+  - **Tier 1 (Statement Check — default):** Definitions + theorem/lemma signatures with `by sorry` must type-check via `lake build Papers.<Module>.Statements`.
+  - **Tier 2 (Selective Core Proof):** Key lemmas, tricky algebraic bounds, or discrete/martingale cores proved without `sorry`, checked with `#print axioms`.
+  - **Tier 3 (Full Formalization):** Complete zero-`sorry` formalization across `Definitions`, `CoreLemmas`, and `MainTheorem`.
+- **Circuit breaker:** If blocked > 5 consecutive fix attempts on a missing Mathlib API, stop, document the gap in `docs/proof_map.md`, keep Tier 1 `sorry` annotated, and report to the user.
+
+## 5. LaTeX Build Standard
+
+- Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.

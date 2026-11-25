@@ -1,0 +1,21 @@
+---
+name: adversarial-referee
+description: >-
+  Runs an independent, multi-perspective adversarial peer review of a paper
+  draft using isolated subagents or run_workflow (proof rigor, counterexample
+  hunting, and notation/citation audit). Use after completing a major proof or
+  before finalizing a manuscript.
+---
+
+# Adversarial Peer Review
+
+Evaluate the manuscript with strict journal-referee standards using isolated context so the reviewer does not inherit author confirmation bias.
+
+## Execution
+
+1. Run `run_workflow` (or three parallel `invoke_subagent` calls with `TypeName: "research"` or `"self"`) using the rubric in [references/referee_rubric.md](./references/referee_rubric.md):
+   - **Referee A (Proof Rigor):** Audits `manuscript/` and `docs/proof_map.md` line-by-line for logical leaps, missing convergence conditions, and quantifier errors.
+   - **Referee B (Assumptions & Counterexamples):** Attempts to break theorem claims using Python scripts in `code/python/` on edge-case distributions and checks for redundant assumptions.
+   - **Referee C (Notation, Citations & Lean Sync):** Cross-checks `docs/notation.md`, `literature/references.bib` (`check_citations.py`), and `lean_audit.py` status.
+2. Aggregate all findings into `papers/<slug>/docs/referee_report.md` categorized as `Major`, `Minor`, or `Typo`.
+3. Address every `Major` issue, re-run `build_latex.py` and `lean_audit.py`, and re-verify before closing the review.

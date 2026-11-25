@@ -1,0 +1,39 @@
+{
+  "math-template-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.venv/bin/python ./hooks/pre_tool_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "math-edit-verifier": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.venv/bin/python ./hooks/post_edit_verify.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "math-stop-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "~/.venv/bin/python ./hooks/stop_gate.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

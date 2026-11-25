@@ -1,0 +1,14 @@
+# Paper Local Rules — {{PAPER_SLUG}}
+
+- **Title:** {{PAPER_TITLE}}
+- **Created:** {{DATE}}
+- **Target Documentclass:** `{{DOCUMENTCLASS}}`
+- **Default Lean Tier:** Tier {{LEAN_TIER}}
+- **Lean Module:** `{{LEAN_MODULE}}` (path: `{{LEAN_MODULE_PATH}}`, built from `~/lean_workspace/`)
+
+## Local Standing Conventions
+
+1. Consult [docs/notation.md](docs/notation.md) before editing proofs or manuscript sections.
+2. Track lemma dependencies and Lean verification tiers in [docs/proof_map.md](docs/proof_map.md).
+3. Record both successful ideas and failed attempts/counterexamples in [docs/research_log.md](docs/research_log.md).
+4. Keep all citations verified in [literature/references.bib](literature/references.bib).
