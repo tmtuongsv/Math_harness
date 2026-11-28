@@ -1,0 +1,98 @@
+---
+title: "Phân tích khoảng trống nghiên cứu về phương pháp toán tử Trotter"
+subtitle: "Tổng hợp từ 9 bài báo truy cập mở của PGS.TS. Trần Lộc Hùng và cộng sự"
+lang: vi
+format:
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    mainfont: "Noto Serif"
+    sansfont: "DejaVu Sans"
+    fontsize: 11pt
+    linestretch: 1.25
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+Tài liệu này tổng hợp các **khoảng trống nghiên cứu (research gaps)** và **lưu ý kỹ thuật** rút ra từ việc đọc trực tiếp **9 bài báo truy cập mở** của cố PGS.TS. Trần Lộc Hùng và cộng sự lưu tại thư mục `Trotter/ref_papers/`.
+
+## Danh mục 9 bài báo đã rà soát
+
+1. `Hung_2009_Trotter_Distance_Weighted_Random_Sums_dDim.pdf` — *International Mathematical Forum*, 4(22), 1079–1089 (2009).
+2. `Hung_2013_Poisson_Binomial_Approximation.pdf` — *Journal of Inequalities and Applications*, 2013:30 (2013).
+3. `Hung_2013_Rate_Convergence_Random_Sums_Trotter_Distance.pdf` — *Journal of Inequalities and Applications*, 2013:404 (2013).
+4. `Hung_2014_Poisson_Approximation_Integer_RV.pdf` — *Journal of Inequalities and Applications*, 2014:291 (2014).
+5. `Hung_2016_Poisson_Approximation_Negative_Binomial.pdf` — *SpringerPlus*, 5:1710 (2016).
+6. `Hung_2018_Negative_Binomial_Gamma_Kybernetika.pdf` — *Kybernetika*, 54(5), 921–936 (2018).
+7. `Hung_2020_Geometric_Random_Sums_Kybernetika.pdf` — *Kybernetika*, 55(6), 961–975 (2019/2020).
+8. `Hung_2023_Classical_NonClassical_CLT_Random_Sums_arXiv2307_16570.pdf` — `arXiv:2307.16570` (2023).
+9. `Hung_2023_Rotar_CLT_Random_Sums_arXiv2309_13988.pdf` — `arXiv:2309.13988` (2023).
+
+## Năm khoảng trống nghiên cứu nổi bật
+
+### Bỏ giả thiết độc lập: thời điểm dừng và các số hạng phụ thuộc
+
+- **Thực trạng trong 9 bài:** Toàn bộ các định lý trong chuỗi bài (`Hung_2009`, `Hung_2013_404`, `Hung_2014`, `Hung_2018`, `Hung_2023_2307`, `Hung_2023_2309`) đều giả thiết các số hạng $\{X_j\}$ độc lập và biến chỉ số ngẫu nhiên $N_n$ (hay $\nu_n$) **độc lập hoàn toàn** với $\{X_j\}$. Trong phần *Conclusions* của `Hung_2016` (*SpringerPlus*, 2016), các tác giả cũng tự ghi nhận hướng mở rộng sang biến phụ thuộc là bài toán cần làm tiếp theo.
+
+- **Khoảng trống cần giải quyết:**
+
+  - **Khi $N_n$ là thời điểm dừng (stopping time)** phụ thuộc vào $\{X_j\}$ (ví dụ $\tau_a = \inf\{k : S_k > a\}$ trong lý thuyết tái sinh hoặc bài toán phá sản bảo hiểm): phép phân rã điều kiện hóa
+
+    $$d_T\!\left(\sum_{j=1}^{N_n} X_j, \sum_{j=1}^{N_n} Y_j; f\right) \le \sum_{k=1}^\infty \mathbb{P}(N_n = k)\, d_T\!\left(\sum_{j=1}^k X_j, \sum_{j=1}^k Y_j; f\right)$$
+
+    bị phá vỡ vì phân phối có điều kiện của $(X_1, \dots, X_k)$ biết $\{N_n = k\}$ không còn giữ nguyên như phân phối biên ban đầu.
+
+  - **Cấu trúc phụ thuộc tổng quát hơn $m$-dependent:** Các bài tải về chưa xử lý **hiệu martingale (martingale difference arrays)** hay các dãy trộn yếu ($\alpha$-mixing, $\phi$-mixing) bằng khoảng cách Trotter — nơi tính giao hoán $T_{X_i} T_{X_j} = T_{X_j} T_{X_i}$ không còn đúng và buộc phải điều kiện hóa từng bước theo lọc thông tin $(\mathcal{F}_j)$.
+
+### Chứng minh thuần bằng toán tử Trotter và tốc độ hội tụ cho Random Rotar CLT
+
+- **Thực trạng:** Trong `Hung_2023_2307` (Theorem 5.4) và `Hung_2023_2309` (Theorem 3.1), **Random Rotar CLT** vẫn phải quay lại dùng **hàm đặc trưng** và định lý liên tục Lévy, chứ chưa chứng minh được thuần túy bằng toán tử hay khoảng cách Trotter. Đồng thời, ước lượng tốc độ hội tụ ở Theorems 3.2–3.3 của `arXiv:2309.13988` mới chỉ xét trên $C_B^1(\mathbb{R})$ tại điểm $0$ và dựa trên một giả thiết bị chặn tổng phương sai chưa hợp lý.
+
+- **Khoảng trống cần giải quyết:** Xây dựng ước lượng tốc độ hội tụ đúng nghĩa (theo $d_T$ và mở rộng sang khoảng cách đều $\Delta_{\nu_n}$) cho **Random Rotar CLT** dưới điều kiện chuẩn hóa thực tế (không ràng buộc $\sum_{j=1}^n \sigma_j^2 \le M_1$), đặc biệt khi các số hạng không thỏa điều kiện vô cùng bé tiệm cận.
+
+### Cầu nối định lượng từ $d_T$ sang khoảng cách Kolmogorov và Wasserstein
+
+- **Thực trạng:** Trong phần *Introduction* và *Conclusions* của `Hung_2013_404` (*J. Inequal. Appl.*, 2013), chính tác giả thừa nhận nhiều hệ quả suy ra từ $d_T$ còn yếu hơn các kết quả chuẩn của Gut (2005). Nguyên nhân là $d_T(X, Y; f)$ đo sai lệch trên hàm trơn $f \in C_B^r(\mathbb{R})$ cố định. Ngoại trừ miền rời rạc $\mathbb{Z}_+$ trong `Hung_2014` (nơi hàm chỉ thị $\mathbf{1}_{[0, t]}$ nằm ngay trong không gian $K$ nên $d_{TR}$ cho thẳng cận Le Cam / tổng biến thiên), các bài liên tục chưa thiết lập bất đẳng thức làm trơn để đổi cận từ $d_T$ sang $\sup_x |F_{S_{N_n}}(x) - \Phi(x)|$.
+
+- **Điểm khuyết bổ sung:** Theorem 3.3 của `Hung_2013_404` mới chứng minh hội tụ theo $d_T$ cho tổng ngẫu nhiên của các biến *đã chuẩn tắc sẵn* $X_n \sim \mathcal{N}(0, 1)$, chưa phát biểu và chứng minh tốc độ hội tụ theo $d_T$ cho $X_n$ i.i.d. tổng quát có $\operatorname{Var}(X_n) = \sigma^2 < \infty$.
+
+- **Khoảng trống cần giải quyết:** Thiết lập bất đẳng thức chuyển đổi định lượng (kiểu làm trơn Esseen hoặc tích chập Gaussian) từ $d_T(S_{N_n}, X^*; f)$ sang khoảng cách Kolmogorov / Wasserstein cho tổng ngẫu nhiên của dãy tổng quát.
+
+### Tổng quát hóa lên không gian vô hạn chiều và chuẩn hóa ma trận trong $\mathbb{R}^d$
+
+- **Thực trạng:** Dù mã phân loại `60B12` và phần mở đầu của `Hung_2009`, `Hung_2013_404`, `Hung_2014` đều nhắc tới không gian Banach, toàn bộ chứng minh mới dừng ở $\mathbb{R}$ hoặc $\mathbb{R}^d$ hữu hạn chiều. Riêng trong `Hung_2009` ($\mathbb{R}^d$), trọng số chuẩn hóa chỉ là vô hướng $\phi(N_n)$ và đòi hỏi triệt tiêu toàn bộ momen hỗn hợp đến bậc $r-1$ ($\vartheta_i(j) = 0$).
+
+- **Khoảng trống cần giải quyết:**
+
+  - Mở rộng toán tử và khoảng cách Trotter cho tổng ngẫu nhiên trên **không gian Hilbert tách được** hoặc **Banach loại 2** (dùng đạo hàm Fréchet cấp $r$).
+  - Trong $\mathbb{R}^d$, xét chuẩn hóa bằng **ma trận hiệp phương sai không đẳng hướng** $\Sigma_{N_n}^{-1/2}$ khi chỉ khớp momen bậc 1 và bậc 2.
+
+### Chế độ tiệm cận đồng thời và phân phối đuôi cực nặng ($\alpha \in (0, 1]$)
+
+- **Thực trạng:**
+
+  - Trong `Hung_2018` (*Kybernetika*, 2018), xấp xỉ tổng nhị thức âm về $\mathrm{Gam}(r, r/m)$ chỉ xét $r$ cố định khi $p \to 0^+$; còn Theorem 3.5 (xấp xỉ $\chi^2$) chỉ xét biến $X_i \sim \mathcal{N}(0, 1)$ chứ chưa xét biến phi chuẩn có momen bậc 4.
+  - Trong `Hung_2020` (*Kybernetika*, 2019/2020), Corollary 3.5 xét giới hạn $\mathrm{Linnik}(\alpha, \sigma)$ với $\alpha \in (0, 2]$, nhưng đánh giá tốc độ hội tụ (Theorem 3.12) chỉ mới làm được cho $\alpha \in (1, 2)$ (do dùng $\mathbb{E}|X_1| < \infty$), bỏ ngỏ miền $\alpha \in (0, 1]$.
+
+- **Khoảng trống cần giải quyết:** Phân tích tiệm cận đồng thời $(r \to \infty, p \to 0^+)$ cho tổng nhị thức âm, tổng bình phương của biến phi chuẩn và tốc độ hội tụ về luật Linnik / $\alpha$-ổn định trong miền $\alpha \in (0, 1]$ bằng khoảng cách Trotter hoặc Zolotarev bậc phân số $s \in (0, \alpha)$.
+
+## Ba lỗi kỹ thuật cần lưu ý trong các bản thảo đã tải
+
+Nếu sử dụng các bài báo này làm tài liệu tham khảo trực tiếp cho chứng minh mới, cần kiểm tra và hiệu chỉnh các điểm sau:
+
+1. **Giả thiết mâu thuẫn trong `arXiv:2309.13988` (Theorems 3.2 và 3.3):**
+
+   - Điều kiện (19) yêu cầu $\sum_{j=1}^n (\mathbb{E}|X_j| + \mathbb{E}|X_j^*| + 2\sigma_j^2) \le M_1 < +\infty$ với $M_1$ độc lập với $n$, và điều kiện (26) yêu cầu $\sum_{j=1}^n (\mathbb{E}|X_j| + \mathbb{E}|X_j^*|) \le M_2 < +\infty$. Điều này **mâu thuẫn** với giả thiết cơ bản ở đầu bài là $B_n^2 = \sum_{j=1}^n \sigma_j^2 \to \infty$ khi $n \to \infty$.
+   - Ngoài ra, bước chứng minh ở công thức (28)–(29) viết *"we can choose the function $f$ such that $\|f'\| \ge 1$"* rồi khử $\|f'\| M_2$ đi là chưa chặt chẽ về mặt định lượng khi $f \in C_B^1(\mathbb{R})$ được cố định từ trước.
+
+2. **Hằng số vô hạn trong `Hung_2020` (*Kybernetika*, Theorem 3.12):**
+
+   - Cận trên của $d_2$ trong Theorem 3.12 chứa thừa số $\sup_{f \in \mathcal{D}_2} \|f'\|$, với $\mathcal{D}_2 = \{f \in C^1(\mathbb{R}) : |f'(x) - f'(y)| \le |x - y|\}$.
+   - Tuy nhiên, trên $\mathcal{D}_2$ ta có $\sup_{f \in \mathcal{D}_2} \|f'\| = +\infty$ (chẳng hạn xét họ hàm $f_L(x) = L^2 e^{-x^2/(2L^2)} \in \mathcal{D}_2$, có $|f_L''(x)| \le 1$ nhưng $\|f_L'\|_\infty = L e^{-1/2} \to +\infty$ khi $L \to +\infty$). Do đó cận này phân kỳ nếu giữ nguyên lớp $\mathcal{D}_2$; cần thay bằng đánh giá trên $d_s$ với $s \in (1, \alpha)$ hoặc giới hạn thêm điều kiện $\|f'\|_\infty \le 1$.
+
+3. **Lỗi in nhầm chỉ số chuẩn hóa trong `Hung_2018` (*Kybernetika*, Theorem 3.4):**
+
+   - Trong phát biểu công thức (11) và (12) của Theorem 3.4, mô-đun liên tục được in là $\omega(f'; p^{r-1})$ (sẽ không tiến về $0$ khi $r = 1$ và $p \to 0^+$), trong khi phần chứng minh phía dưới dùng đúng đại lượng là $\omega(f'; p/r)$.

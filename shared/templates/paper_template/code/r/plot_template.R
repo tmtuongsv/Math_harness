@@ -8,6 +8,10 @@ df$y <- dnorm(df$x)
 p <- ggplot(df, aes(x = x, y = y)) +
   geom_line(linewidth = 0.8) +
   theme_bw(base_size = 11) +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    plot.subtitle = element_text(hjust = 0.5)
+  ) +
   labs(x = "x", y = "Density", title = "Standard Normal Density")
 
 ggsave(out_pdf, plot = p, width = 5.5, height = 3.5)

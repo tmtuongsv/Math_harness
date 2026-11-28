@@ -1,0 +1,421 @@
+---
+title: "Chứng minh chi tiết từng bước cho định lý giới hạn trung tâm Rotar ngẫu nhiên qua toán tử Trotter"
+subtitle: "Tài liệu học tập chi tiết ở mức độ sinh viên năm 4 chuyên ngành Toán và Xác suất – Thống kê"
+lang: vi
+format:
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    mainfont: "Noto Serif"
+    sansfont: "DejaVu Sans"
+    fontsize: 11pt
+    linestretch: 1.25
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+Tài liệu này trình bày lại **toàn bộ các bước tính toán và lập luận chứng minh** của bài báo *Trotter-Operator Proof and Convergence Rates for the Random Rotar Central Limit Theorem* (`papers/2026-random-rotar-trotter`). Mọi phép biến đổi đại số, phép đổi thứ tự tích phân, điều kiện khả tích và bước tối ưu hóa hằng số đều được viết tường minh để sinh viên năm 4 ngành Toán hoặc Xác suất – Thống kê có thể tự đọc và kiểm tra từng dòng.
+
+## Công cụ giải tích thực và xác suất cần dùng
+
+Trước khi đi vào các bổ đề chính, ta nhắc lại ngắn gọn năm công cụ nền tảng sẽ được dùng xuyên suốt tài liệu:
+
+1. **Định lý Tonelli:** Nếu $(E_1, \mathcal{E}_1, \mu_1)$ và $(E_2, \mathcal{E}_2, \mu_2)$ là hai không gian độ đo $\sigma$-hữu hạn và $h : E_1 \times E_2 \to [0, \infty]$ là hàm đo được không âm, thì có thể đổi thứ tự lấy tích phân một cách vô điều kiện:
+
+   $$\int_{E_1}\left(\int_{E_2} h(x, y)\,d\mu_2(y)\right)d\mu_1(x) = \int_{E_2}\left(\int_{E_1} h(x, y)\,d\mu_1(x)\right)d\mu_2(y).$$
+
+2. **Định lý hội tụ bị chặn (DCT):** Nếu $f_n \to f$ hầu khắp nơi và $|f_n| \le g$ với $\int g < \infty$, thì $\lim_{n\to\infty}\int f_n = \int f$. Một hệ quả rất hay dùng là **định lý hội tụ bị chặn theo xác suất**: nếu $Y_n \xrightarrow{p} Y$ và $|Y_n| \le M < \infty$ với mọi $n$, thì $\mathbb{E}[Y_n] \to \mathbb{E}[Y]$. (Chứng minh nhanh: $|Y_n - Y| \le 2M$, nên với mọi $\eta > 0$, $\mathbb{E}|Y_n - Y| \le \eta + 2M\,\mathbb{P}(|Y_n - Y| > \eta) \to \eta$; cho $\eta \to 0^+$ là xong.)
+
+3. **Tích phân từng phần Lebesgue–Stieltjes trên đoạn hữu hạn:** Nếu $H \in C^1(\mathbb{R})$ và $\Delta(x)$ liên tục phải, có biến phân bị chặn trên $[-R, R]$ (ví dụ $\Delta(x) = F_Y(x) - F_{Y^*}(x)$ là hiệu hai hàm phân phối), thì:
+
+   $$\int_{(-R, R]} H(x)\,d\Delta(x) = H(R)\Delta(R) - H(-R)\Delta(-R) - \int_{-R}^{R} H'(x)\,\Delta(x)\,dx.$$
+
+   Lưu ý ký hiệu $(-R, R]$: ta lấy nửa khoảng mở bên trái để phần biên tại $-R$ khớp đúng với $\Delta(-R) = \lim_{x \to -R^+} \Delta(x)$ mà không đếm trùng bước nhảy tại $-R$.
+
+4. **Bất đẳng thức Markov cho đuôi momen bậc hai:** Với mọi biến ngẫu nhiên $Y$ có $\mathbb{E}[Y^2] < \infty$ và $R > 0$:
+
+   $$R^2\,\mathbb{P}(|Y| \ge R) = \mathbb{E}\!\left[R^2 \mathbf{1}_{\{|Y| \ge R\}}\right] \le \mathbb{E}\!\left[Y^2 \mathbf{1}_{\{|Y| \ge R\}}\right] \xrightarrow{R \to \infty} 0,$$
+
+   vì $Y^2 \mathbf{1}_{\{|Y| \ge R\}} \le Y^2 \in L^1$ và tiến về $0$ từng điểm (hầu chắc chắn) khi $R \to \infty$, nên DCT cho tích phân tiến về $0$.
+
+5. **Khai triển Taylor có số dư dạng tích phân hoặc Lagrange:** Nếu $g \in C^2(\mathbb{R})$, theo công thức Lagrange tồn tại $\theta \in (0, 1)$ sao cho $g'(t + x) - g'(t) = g''(t + \theta x)x$. Nếu $g \in C^3(\mathbb{R})$, theo định lý cơ bản của giải tích:
+
+   $$g'(t + x) - g'(t) - g''(t)x = \int_0^x \big(g''(t + s) - g''(t)\big)\,ds,$$
+
+   và vì $|g''(t + s) - g''(t)| \le \|g'''\|_\infty |s|$, lấy trị tuyệt đối và tích phân từ $0$ đến $|x|$ cho ngay cận $\frac{1}{2}\|g'''\|_\infty x^2$.
+
+## Thiết lập bài toán, ký hiệu và trực giác
+
+### Các giả thiết cơ bản
+
+Trên không gian xác suất $(\Omega, \mathcal{F}, \mathbb{P})$, ta xét:
+
+- **Giả thiết 1 (Dãy các số hạng độc lập):** $(X_j)_{j \ge 1}$ là dãy biến ngẫu nhiên thực độc lập từng nhóm (không nhất thiết cùng phân phối) thỏa mãn với mọi $j \ge 1$:
+
+  $$\mathbb{E}[X_j] = 0, \qquad \sigma_j^2 := \mathrm{Var}(X_j) = \mathbb{E}[X_j^2] \in (0, \infty).$$
+
+  Ký hiệu $F_j(x) := \mathbb{P}(X_j \le x)$ là hàm phân phối tích lũy (CDF) của $X_j$. Với mỗi $m \in \mathbb{N} = \{1, 2, \dots\}$, đặt tổng riêng và tổng phương sai:
+
+  $$S_m := \sum_{j=1}^m X_j, \qquad B_m^2 := \sum_{j=1}^m \sigma_j^2 > 0, \qquad B_m := \sqrt{B_m^2},$$
+
+  và giả sử $\lim_{m \to \infty} B_m = \infty$.
+
+- **Giả thiết 2 (Dãy chuẩn so sánh và chỉ số ngẫu nhiên):** $(X_j^*)_{j \ge 1}$ là dãy biến ngẫu nhiên độc lập có phân phối chuẩn $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$, với CDF là $\Phi_j(x) := \Phi(x/\sigma_j)$, trong đó $\Phi$ là CDF của phân phối chuẩn tắc $X^* \sim \mathcal{N}(0, 1)$. Dãy chỉ số ngẫu nhiên $(\nu_n)_{n \ge 1}$ nhận giá trị trong $\mathbb{N}$, với mỗi $n \ge 1$ thì $\nu_n$ độc lập với toàn bộ $(X_j)_{j \ge 1}$ và $(X_j^*)_{j \ge 1}$, và $\nu_n \xrightarrow{p} \infty$ khi $n \to \infty$.
+
+**Kiểm tra tính đo được và $B_{\nu_n} \xrightarrow{p} \infty$:** Vì tập $\mathbb{N}$ đếm được, ta có phân hoạch rời nhau $\Omega = \bigsqcup_{m=1}^\infty \{\nu_n = m\}$. Trên mỗi biến cố $\{\nu_n = m\}$, ta có $S_{\nu_n} = S_m$ và $B_{\nu_n}^2 = B_m^2$. Do đó:
+
+$$S_{\nu_n}(\omega) = \sum_{m=1}^{\infty} \mathbf{1}_{\{\nu_n = m\}}(\omega)\, S_m(\omega), \qquad B_{\nu_n}^2(\omega) = \sum_{m=1}^{\infty} \mathbf{1}_{\{\nu_n = m\}}(\omega)\, B_m^2.$$
+
+Đây là tổng đếm được của các hàm $\mathcal{F}$-đo được, nên $S_{\nu_n}$ và $B_{\nu_n}$ đều $\mathcal{F}$-đo được và $B_{\nu_n} > 0$ tại mọi $\omega \in \Omega$. Hơn nữa, với mọi $M > 0$, vì $B_m \to \infty$ nên tồn tại $m_0$ sao cho $B_m > M$ với mọi $m \ge m_0$. Khi đó $\{B_{\nu_n} \le M\} \subseteq \{\nu_n < m_0\}$, suy ra $\mathbb{P}(B_{\nu_n} \le M) \le \mathbb{P}(\nu_n < m_0) \to 0$, tức là $B_{\nu_n} \xrightarrow{p} \infty$.
+
+### Toán tử Trotter, khoảng cách Trotter và các đặc trưng Rotar
+
+Ký hiệu $C_B(\mathbb{R})$ là không gian Banach gồm các hàm thực bị chặn và liên tục đều trên $\mathbb{R}$, với chuẩn $\|f\|_\infty := \sup_{y \in \mathbb{R}} |f(y)|$. Với $r \in \mathbb{N}$, đặt:
+
+$$C_B^r(\mathbb{R}) := \big\{ f \in C_B(\mathbb{R}) : f^{(k)} \in C_B(\mathbb{R}) \text{ với mọi } 1 \le k \le r \big\}.$$
+
+Mô-đun liên tục của $g \in C_B(\mathbb{R})$ tại bước $\delta > 0$ là $\omega(g; \delta) := \sup_{|u - v| \le \delta} |g(u) - g(v)|$. Vì $g$ liên tục đều và bị chặn nên $\omega(g; \delta) \le 2\|g\|_\infty$, đồng biến theo $\delta$, và $\lim_{\delta \to 0^+} \omega(g; \delta) = 0$.
+
+- **Toán tử Trotter:** Với biến ngẫu nhiên thực $X$, toán tử $T_X : C_B(\mathbb{R}) \to C_B(\mathbb{R})$ được định nghĩa bởi:
+
+  $$(T_X f)(y) := \mathbb{E}[f(y + X)] = \int_{\mathbb{R}} f(y + x)\,dF_X(x), \qquad y \in \mathbb{R}.$$
+
+- **Khoảng cách Trotter:** Với hai biến ngẫu nhiên $X, Y$ và hàm kiểm tra $f \in C_B(\mathbb{R})$:
+
+  $$d_T(X, Y; f) := \|T_X f - T_Y f\|_\infty = \sup_{t \in \mathbb{R}} \big| \mathbb{E}[f(X + t)] - \mathbb{E}[f(Y + t)] \big|.$$
+
+- **Các đặc trưng Rotar:** Với mỗi $m \in \mathbb{N}$ và $\varepsilon > 0$, ta định nghĩa đặc trưng Rotar cắt ngưỡng $\mathcal{R}_m(\varepsilon)$ và đặc trưng Rotar không tham số $\kappa_m$:
+
+  $$\mathcal{R}_m(\varepsilon) := \frac{1}{B_m^2}\sum_{j=1}^m \int_{|u| > \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du,$$
+
+  $$\kappa_m := \frac{1}{B_m^2}\sum_{j=1}^m \int_{-\infty}^{\infty} |u|\min\!\left(\frac{|u|}{B_m},\, 1\right)\big|F_j(u) - \Phi_j(u)\big|\,du.$$
+
+  Kỳ vọng theo biến chỉ số ngẫu nhiên tương ứng là $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) := \mathbb{E}[\mathcal{R}_{\nu_n}(\varepsilon)]$ và $\kappa_{\nu_n}^{\mathrm{rand}} := \mathbb{E}[\kappa_{\nu_n}]$.
+
+*Lưu ý về thứ nguyên (kiểm tra nhanh bằng mắt):* Nếu $X_j$ có đơn vị là mét ($\mathrm{m}$), thì $u$ và $du$ đều có đơn vị $\mathrm{m}$, nên tích phân $\int |u|\,|F_j(u) - \Phi_j(u)|\,du$ có đơn vị $\mathrm{m}^2$. Chia cho $B_m^2$ (đơn vị $\mathrm{m}^2$) làm cho $\mathcal{R}_m(\varepsilon)$ và $\kappa_m$ là đại lượng **không thứ nguyên** (bất biến khi đổi thang đo $X_j \mapsto c X_j$).
+
+## Chứng minh chi tiết Bổ đề 1: cận phương sai toàn cục
+
+**Phát biểu cần chứng minh:** Nếu $\mathbb{E}[X] = 0$ và $\sigma^2 = \mathrm{Var}(X) \in (0, \infty)$, thì:
+
+$$\int_{-\infty}^{\infty} |u|\,\big|F_X(u) - \Phi_\sigma(u)\big|\,du \le \sigma^2.$$
+
+Suy ra $0 \le \mathcal{R}_m(\varepsilon), \kappa_m, \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon), \kappa_{\nu_n}^{\mathrm{rand}} \le 1$.
+
+### Bước 1: Tính tích phân phần dương bằng định lý Tonelli
+
+Đặt $X_+ := \max(X, 0)$. Với $u > 0$, ta có $1 - F_X(u) = \mathbb{P}(X > u) = \int_{(u, \infty)} dF_X(x) = \int_{(0, \infty)} \mathbf{1}_{\{u < x\}}\,dF_X(x)$. Nhân thêm $u > 0$ và tích phân từ $0$ đến $\infty$:
+
+$$\int_0^\infty u\,\big(1 - F_X(u)\big)\,du = \int_0^\infty \left(\int_{(0, \infty)} u\,\mathbf{1}_{\{u < x\}}\,dF_X(x)\right)du.$$
+
+Hàm dưới dấu tích phân $h(u, x) = u\,\mathbf{1}_{\{u < x\}}$ không âm và đo được Borel trên $(0, \infty) \times (0, \infty)$. Theo định lý Tonelli, ta đổi thứ tự hai tích phân (miền lấy tích phân là tam giác vô hạn $\{0 < u < x < \infty\}$):
+
+$$\int_0^\infty u\,\big(1 - F_X(u)\big)\,du = \int_{(0, \infty)} \left(\int_0^x u\,du\right) dF_X(x) = \int_{(0, \infty)} \frac{x^2}{2}\,dF_X(x) = \frac{1}{2}\,\mathbb{E}[X_+^2].$$
+
+### Bước 2: Tính tích phân phần âm bằng phép đổi biến $v = -u$
+
+Đặt $X_- := \max(-X, 0) \ge 0$. Khi $u < 0$, viết $v = -u > 0$ (nên $|u| = v$ và $du = -dv$). Để ý rằng $F_X(-v) = \mathbb{P}(X \le -v) = \mathbb{P}(-X \ge v) = \mathbb{P}(X_- \ge v) = \int_{(0, \infty)} \mathbf{1}_{\{v \le x\}}\,d\mathbb{P}_{X_-}(x)$ vì $v > 0$. Áp dụng định lý Tonelli một lần nữa:
+
+$$\int_{-\infty}^0 |u|\,F_X(u)\,du = \int_0^\infty v\,\mathbb{P}(X_- \ge v)\,dv = \int_{(0, \infty)} \left(\int_0^x v\,dv\right) d\mathbb{P}_{X_-}(x) = \frac{1}{2}\,\mathbb{E}[X_-^2].$$
+
+### Bước 3: Áp dụng bất đẳng thức tam giác và cộng hai vế
+
+Hai công thức ở Bước 1 và Bước 2 hoàn toàn đúng cho biến chuẩn $X^* \sim \mathcal{N}(0, \sigma^2)$ (với $\Phi_\sigma$ thay cho $F_X$), tức là $\int_0^\infty u(1 - \Phi_\sigma(u))\,du = \frac{1}{2}\mathbb{E}[(X_+^*)^2]$ và $\int_{-\infty}^0 |u|\Phi_\sigma(u)\,du = \frac{1}{2}\mathbb{E}[(X_-^*)^2]$.
+
+- Với $u > 0$: vì $F_X(u) - \Phi_\sigma(u) = \big(1 - \Phi_\sigma(u)\big) - \big(1 - F_X(u)\big)$, nên theo bất đẳng thức tam giác:
+
+  $$\big|F_X(u) - \Phi_\sigma(u)\big| \le \big(1 - F_X(u)\big) + \big(1 - \Phi_\sigma(u)\big).$$
+
+- Với $u < 0$: do cả $F_X(u)$ và $\Phi_\sigma(u)$ đều không âm, hiển nhiên:
+
+  $$\big|F_X(u) - \Phi_\sigma(u)\big| \le F_X(u) + \Phi_\sigma(u).$$
+
+Lưu ý rằng $X_+^2 + X_-^2 = X^2$, nên $\mathbb{E}[X_+^2] + \mathbb{E}[X_-^2] = \mathbb{E}[X^2] = \sigma^2$, và tương tự cho $X^*$. Cộng tích phân trên $(-\infty, 0)$ và $(0, \infty)$:
+
+$$\int_{-\infty}^{\infty} |u|\,\big|F_X(u) - \Phi_\sigma(u)\big|\,du \le \frac{1}{2}\big(\mathbb{E}[X_+^2] + \mathbb{E}[X_-^2]\big) + \frac{1}{2}\big(\mathbb{E}[(X_+^*)^2] + \mathbb{E}[(X_-^*)^2]\big) = \frac{\sigma^2}{2} + \frac{\sigma^2}{2} = \sigma^2.$$
+
+### Bước 4: Suy ra cận $\le 1$ cho các đặc trưng Rotar
+
+Vì $\min(|u|/B_m, 1) \le 1$ và $\mathbf{1}_{\{|u| > \varepsilon B_m\}} \le 1$, thay kết quả vừa chứng minh vào từng số hạng $j = 1, \dots, m$:
+
+$$0 \le \mathcal{R}_m(\varepsilon),\; \kappa_m \le \frac{1}{B_m^2}\sum_{j=1}^m \int_{-\infty}^{\infty} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du \le \frac{1}{B_m^2}\sum_{j=1}^m \sigma_j^2 = 1.$$
+
+Do kỳ vọng của một biến ngẫu nhiên nằm trong $[0, 1]$ cũng nằm trong $[0, 1]$, ta có ngay $0 \le \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon), \kappa_{\nu_n}^{\mathrm{rand}} \le 1$.
+
+## Chứng minh chi tiết Bổ đề 2: tương đương đặc trưng Rotar và quan hệ với Lindeberg
+
+### Phần 1: Chứng minh bất đẳng thức hai chiều $\varepsilon\,\mathcal{R}_m(\varepsilon) \le \kappa_m \le \varepsilon + \mathcal{R}_m(\varepsilon)$
+
+Cố định $m \in \mathbb{N}$ và $\varepsilon \in (0, 1]$. Ta tách tích phân định nghĩa $\kappa_m$ thành hai miền $\{|u| \le \varepsilon B_m\}$ và $\{|u| > \varepsilon B_m\}$:
+
+- Trên miền trong $\{|u| \le \varepsilon B_m\}$: ta có $|u|/B_m \le \varepsilon$, suy ra $\min(|u|/B_m, 1) \le \varepsilon$. Theo Bổ đề 1, tích phân trên miền trong không vượt quá:
+
+  $$\frac{\varepsilon}{B_m^2}\sum_{j=1}^m \int_{|u| \le \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du \le \frac{\varepsilon}{B_m^2}\sum_{j=1}^m \sigma_j^2 = \varepsilon.$$
+
+- Trên miền ngoài $\{|u| > \varepsilon B_m\}$: do $\min(|u|/B_m, 1) \le 1$, phần đóng góp trên miền ngoài không vượt quá $\mathcal{R}_m(\varepsilon)$.
+
+Cộng hai miền lại được $\kappa_m \le \varepsilon + \mathcal{R}_m(\varepsilon)$.
+
+Ngược lại, cũng trên miền ngoài $\{|u| > \varepsilon B_m\}$, vì $|u|/B_m > \varepsilon$ và $\varepsilon \le 1$, ta có $\min(|u|/B_m, 1) \ge \varepsilon$. Bỏ bớt phần tích phân không âm trên $\{|u| \le \varepsilon B_m\}$, ta thu được:
+
+$$\kappa_m \ge \frac{1}{B_m^2}\sum_{j=1}^m \int_{|u| > \varepsilon B_m} |u|\,\varepsilon\,\big|F_j(u) - \Phi_j(u)\big|\,du = \varepsilon\,\mathcal{R}_m(\varepsilon).$$
+
+Thay $m$ bởi $\nu_n$ và lấy kỳ vọng theo $\nu_n$, ta được $\varepsilon\,\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le \kappa_{\nu_n}^{\mathrm{rand}} \le \varepsilon + \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon)$.
+
+**Kiểm tra sự tương đương khi $n \to \infty$:**
+
+- ($\Rightarrow$) Nếu $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, với mọi $\varepsilon \in (0, 1]$, $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le \varepsilon^{-1}\kappa_{\nu_n}^{\mathrm{rand}} \to 0$. Với $\varepsilon > 1$, vì miền tích phân $\{|u| > \varepsilon B_m\} \subset \{|u| > B_m\}$ nên $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le \mathcal{R}_{\nu_n}^{\mathrm{rand}}(1) \to 0$.
+- ($\Leftarrow$) Nếu $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$ với mọi $\varepsilon > 0$, lấy giới hạn trên khi $n \to \infty$ ở vế phải ta có $\limsup_{n\to\infty} \kappa_{\nu_n}^{\mathrm{rand}} \le \varepsilon + 0 = \varepsilon$. Vì $\varepsilon \in (0, 1]$ nhỏ tùy ý và $\kappa_{\nu_n}^{\mathrm{rand}} \ge 0$, suy ra $\lim_{n\to\infty}\kappa_{\nu_n}^{\mathrm{rand}} = 0$.
+
+### Phần 2: Chứng minh điều kiện Random Lindeberg suy ra điều kiện Random Rotar
+
+**Cảnh báo kỹ thuật quan trọng:** Nếu ở bước này ta đánh giá quá mạnh bằng $\mathbb{P}(|X_j| \ge |u|)$ trên cả miền đối xứng $\{|u| > \varepsilon B_m\}$, tích phân $2\int_{\varepsilon B_m}^\infty u\,\mathbb{P}(|X_j| \ge u)\,du$ sẽ **mất hệ số $1/2$**. Cách làm chuẩn xác là tách riêng hai nửa đường thẳng:
+
+- Trên $u > \varepsilon B_m$: $|F_j(u) - \Phi_j(u)| \le \mathbb{P}(X_j > u) + \mathbb{P}(X_j^* > u)$. Áp dụng định lý Tonelli trên $\{0 < \varepsilon B_m < u < x\}$:
+
+  $$\int_{\varepsilon B_m}^{\infty} u\,\mathbb{P}(X_j > u)\,du = \int_{(\varepsilon B_m, \infty)} \left(\int_{\varepsilon B_m}^x u\,du\right) dF_j(x) \le \frac{1}{2}\,\mathbb{E}\!\left[X_j^2 \mathbf{1}_{\{X_j > \varepsilon B_m\}}\right].$$
+
+- Trên $u < -\varepsilon B_m$: $|F_j(u) - \Phi_j(u)| \le \mathbb{P}(X_j \le u) + \mathbb{P}(X_j^* \le u)$. Đổi biến $v = -u > \varepsilon B_m$ và áp dụng Tonelli trên $\{\varepsilon B_m < v \le -x\}$:
+
+  $$\int_{-\infty}^{-\varepsilon B_m} (-u)\,\mathbb{P}(X_j \le u)\,du = \int_{\varepsilon B_m}^{\infty} v\,\mathbb{P}(-X_j \ge v)\,dv \le \frac{1}{2}\,\mathbb{E}\!\left[X_j^2 \mathbf{1}_{\{X_j < -\varepsilon B_m\}}\right].$$
+
+Cộng hai nửa lại (do $\{X_j > \varepsilon B_m\}$ và $\{X_j < -\varepsilon B_m\}$ rời nhau) và làm tương tự cho $X_j^*$, ta giữ nguyên được hệ số $\frac{1}{2}$:
+
+$$\int_{|u| > \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du \le \frac{1}{2}\,\mathbb{E}\!\left[X_j^2\mathbf{1}_{\{|X_j| > \varepsilon B_m\}}\right] + \frac{1}{2}\,\mathbb{E}\!\left[(X_j^*)^2\mathbf{1}_{\{|X_j^*| > \varepsilon B_m\}}\right].$$
+
+Chia cho $B_m^2$, cộng $j = 1, \dots, m$, rồi lấy kỳ vọng theo $\nu_n$:
+
+$$\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le \frac{1}{2}\,\mathbb{E}\!\left[\frac{1}{B_{\nu_n}^2}\sum_{j=1}^{\nu_n} \int_{|u| > \varepsilon B_{\nu_n}} u^2\,dF_j(u)\right] + \frac{1}{2}\,\mathbb{E}\!\left[\frac{1}{B_{\nu_n}^2}\sum_{j=1}^{\nu_n} \int_{|u| > \varepsilon B_{\nu_n}} u^2\,d\Phi_j(u)\right].$$
+
+Số hạng thứ nhất tiến về $0$ chính là giả thiết Random Lindeberg. Với số hạng thứ hai (đuôi Gaussian), đặt tỷ số Random Feller $r_m := B_m^{-2} \max_{1 \le j \le m} \sigma_j^2 \in (0, 1]$. Vì mọi phương sai $\sigma_j^2 = \int_{|u|\le \varepsilon B_m} u^2\,dF_j(u) + \int_{|u| > \varepsilon B_m} u^2\,dF_j(u) \le \varepsilon^2 B_m^2 + \sum_{k=1}^m \int_{|u|>\varepsilon B_m} u^2\,dF_k(u)$, nên:
+
+$$r_m \le \varepsilon^2 + \frac{1}{B_m^2}\sum_{k=1}^m \int_{|u| > \varepsilon B_m} u^2\,dF_k(u).$$
+
+Thay $m$ bởi $\nu_n$, lấy kỳ vọng và cho $n \to \infty$ với $\varepsilon > 0$ nhỏ tùy ý, ta được $\mathbb{E}[r_{\nu_n}] \to 0$. Theo bất đẳng thức Markov, $r_{\nu_n} \xrightarrow{p} 0$. Bây giờ trong tích phân Gaussian, đổi biến $z = u / \sigma_j$ (nên $u^2\,d\Phi_j(u) = \sigma_j^2 z^2\,d\Phi(z)$) và dùng $B_m / \sigma_j \ge 1/\sqrt{r_m}$:
+
+$$\frac{1}{B_m^2}\sum_{j=1}^m \int_{|u| > \varepsilon B_m} u^2\,d\Phi_j(u) = \frac{1}{B_m^2}\sum_{j=1}^m \sigma_j^2 \int_{|z| > \varepsilon B_m / \sigma_j} z^2\,d\Phi(z) \le \psi_\varepsilon(r_m),$$
+
+trong đó $\psi_\varepsilon(r) := \int_{|z| > \varepsilon/\sqrt{r}} z^2\,d\Phi(z) \in [0, 1]$. Khi $r \to 0^+$, $\varepsilon/\sqrt{r} \to \infty$, nên $\psi_\varepsilon(r) \to 0$ theo DCT. Từ $r_{\nu_n} \xrightarrow{p} 0$ suy ra $\psi_\varepsilon(r_{\nu_n}) \xrightarrow{p} 0$, và vì $0 \le \psi_\varepsilon(r_{\nu_n}) \le 1$, định lý hội tụ bị chặn theo xác suất cho $\mathbb{E}[\psi_\varepsilon(r_{\nu_n})] \to 0$. Vậy $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$.
+
+## Chứng minh chi tiết Bổ đề 3: tích phân từng phần trên toán tử Trotter
+
+**Ý tưởng trực quan:** Toán tử $T_Y g(t) - T_{Y^*} g(t)$ là tích phân của $g(t + x)$ theo độ đo có dấu $d\Delta_Y(x) = d(F_Y - F_{Y^*})(x)$. Nếu tích phân từng phần trực tiếp $g(t + x)\,d\Delta_Y(x)$, đạo hàm sẽ rơi xuống thành $g'(t + x)\,\Delta_Y(x)$, tức là chỉ có nhân tử $1$ chứ chưa có $|x|$ như trong tích phân Rotar! Bí quyết nằm ở việc **trừ đi đa thức Taylor bậc 2** trước khi tích phân từng phần: vì $Y$ và $Y^*$ có cùng kỳ vọng $0$ và cùng phương sai $\sigma^2/a^2$, đa thức bậc 2 không làm thay đổi giá trị tích phân theo $d\Delta_Y(x)$, nhưng khi lấy đạo hàm của phần dư $H_t(x)$, đạo hàm $H_t'(x) = g'(t + x) - g'(t) - g''(t)x$ triệt tiêu tại $x = 0$ và tỷ lệ với $|x|$, làm xuất hiện đúng $|x|\,|\Delta_Y(x)|$!
+
+### Bước 1: Kiểm tra tính khả tích của $H_t(x)$ và qua giới hạn trên $[-R, R]$
+
+Cho $g \in C_B^2(\mathbb{R})$, $t \in \mathbb{R}$, $a > 0$, $Y = X/a$, $Y^* = X^*/a$ và $\Delta_Y(x) := F_Y(x) - F_{Y^*}(x)$. Đặt:
+
+$$H_t(x) := g(t + x) - g(t) - g'(t)x - \frac{1}{2}g''(t)x^2.$$
+
+Do $\int_{\mathbb{R}} 1\,d\Delta_Y(x) = 1 - 1 = 0$, $\int_{\mathbb{R}} x\,d\Delta_Y(x) = \mathbb{E}[Y] - \mathbb{E}[Y^*] = 0$, và $\int_{\mathbb{R}} x^2\,d\Delta_Y(x) = \mathbb{E}[Y^2] - \mathbb{E}[(Y^*)^2] = 0$, ta có:
+
+$$(T_Y g)(t) - (T_{Y^*} g)(t) = \int_{\mathbb{R}} g(t + x)\,d\Delta_Y(x) = \int_{\mathbb{R}} H_t(x)\,d\Delta_Y(x).$$
+
+Hàm $H_t(x)$ thỏa $|H_t(x)| \le 2\|g\|_\infty + \|g'\|_\infty |x| + \frac{1}{2}\|g''\|_\infty x^2$, hàm này khả tích theo độ đo biến phân toàn phần $|d\Delta_Y| \le dF_Y + dF_{Y^*}$ vì $\mathbb{E}[Y^2] = \mathbb{E}[(Y^*)^2] = \sigma^2/a^2 < \infty$. Do $\mathbf{1}_{(-R, R]}(x) H_t(x) \to H_t(x)$ khi $R \to \infty$ và bị chặn bởi $|H_t(x)|$, theo DCT:
+
+$$\int_{\mathbb{R}} H_t(x)\,d\Delta_Y(x) = \lim_{R \to \infty} \int_{(-R, R]} H_t(x)\,d\Delta_Y(x).$$
+
+### Bước 2: Tích phân từng phần trên $(-R, R]$ và kiểm tra số hạng biên
+
+Vì $H_t \in C^1(\mathbb{R})$ và $\Delta_Y$ liên tục phải, có biến phân bị chặn trên $[-R, R]$, công thức tích phân từng phần Lebesgue–Stieltjes cho:
+
+$$\int_{(-R, R]} H_t(x)\,d\Delta_Y(x) = H_t(R)\Delta_Y(R) - H_t(-R)\Delta_Y(-R) - \int_{-R}^{R} H_t'(x)\,\Delta_Y(x)\,dx,$$
+
+trong đó $H_t'(x) = g'(t + x) - g'(t) - g''(t)x$.
+
+**Kiểm tra số hạng biên tiến về $0$:** Ta có $|\Delta_Y(R)| = |(1 - F_{Y^*}(R)) - (1 - F_Y(R))| \le \mathbb{P}(Y > R) + \mathbb{P}(Y^* > R)$ và $|\Delta_Y(-R)| \le \mathbb{P}(Y \le -R) + \mathbb{P}(Y^* \le -R)$. Bằng bất đẳng thức Markov bậc hai đã nêu ở Mục 1:
+
+$$R^2\big(|\Delta_Y(R)| + |\Delta_Y(-R)|\big) \le \mathbb{E}\!\left[Y^2 \mathbf{1}_{\{|Y| \ge R\}}\right] + \mathbb{E}\!\left[(Y^*)^2 \mathbf{1}_{\{|Y^*| \ge R\}}\right] \xrightarrow{R \to \infty} 0.$$
+
+Trong khi đó, $|H_t(\pm R)| \le 2\|g\|_\infty + \|g'\|_\infty R + \frac{1}{2}\|g''\|_\infty R^2 = O(R^2)$ (tức là $|H_t(\pm R)| / R^2$ bị chặn khi $R \ge 1$). Nhân lại với nhau, ta được $H_t(R)\Delta_Y(R) - H_t(-R)\Delta_Y(-R) \to 0$ khi $R \to \infty$.
+
+**Kiểm tra $H_t' \Delta_Y \in L^1(\mathbb{R})$ để lấy giới hạn tích phân:**
+
+- Nếu $|x| \le 1$: theo định lý giá trị trung bình, $|g'(t + x) - g'(t)| \le \|g''\|_\infty |x|$, suy ra $|H_t'(x)| \le \|g''\|_\infty |x| + \|g''\|_\infty |x| = 2\|g''\|_\infty |x|$.
+- Nếu $|x| > 1$: $|H_t'(x)| \le 2\|g'\|_\infty + \|g''\|_\infty |x| \le (2\|g'\|_\infty + \|g''\|_\infty)|x|$.
+
+Do đó $|H_t'(x)\Delta_Y(x)| \le C_g |x|\,|\Delta_Y(x)|$ trên toàn $\mathbb{R}$, và theo Bổ đề 1 (áp dụng cho $Y$ có phương sai $\sigma^2/a^2$), $\int_{\mathbb{R}} |x|\,|\Delta_Y(x)|\,dx \le \sigma^2/a^2 < \infty$. Vậy $H_t' \Delta_Y \in L^1(\mathbb{R})$, và theo DCT khi $R \to \infty$:
+
+$$(T_Y g)(t) - (T_{Y^*} g)(t) = -\int_{-\infty}^{\infty} \big(g'(t + x) - g'(t) - g''(t)x\big)\big(F_Y(x) - F_{Y^*}(x)\big)\,dx.$$
+
+### Bước 3: Suy ra 3 bất đẳng thức (a), (b), (c) bằng phép đổi biến $u = ax$
+
+Trong tích phân vừa thu được, đặt $u = ax$, khi đó $x = u/a$, $dx = du/a$, và $\Delta_Y(x) = F_X(u) - \Phi_\sigma(u)$. Nhớ rằng $|x|\,dx = \frac{|u|}{a}\frac{du}{a} = \frac{1}{a^2}|u|\,du$, và $x^2\,dx = \frac{1}{a^3}u^2\,du$.
+
+- **Trường hợp (a) ($g \in C_B^2(\mathbb{R})$, cắt tại $\varepsilon > 0$):**
+  - Với $|x| \le \varepsilon$: theo định lý giá trị trung bình tồn tại $\theta \in (0, 1)$ sao cho $g'(t + x) - g'(t) = g''(t + \theta x)x$, nên $|H_t'(x)| = |x|\,|g''(t + \theta x) - g''(t)| \le |x|\,\omega(g''; \varepsilon)$. Đổi biến $u = ax$ (ứng với $|u| \le \varepsilon a$) và dùng $\int_{\mathbb{R}} |u|\,|F_X(u) - \Phi_\sigma(u)|\,du \le \sigma^2$ từ Bổ đề 1, phần miền trong cho cận $\omega(g''; \varepsilon)\frac{\sigma^2}{a^2}$.
+  - Với $|x| > \varepsilon$: vì $1 < |x|/\varepsilon$, ta có $|H_t'(x)| \le 2\|g'\|_\infty + \|g''\|_\infty |x| \le \left(\frac{2\|g'\|_\infty}{\varepsilon} + \|g''\|_\infty\right)|x|$. Đổi biến $u = ax$ (ứng với $|u| > \varepsilon a$) cho ra cận $\left(\frac{2\|g'\|_\infty}{\varepsilon} + \|g''\|_\infty\right)\frac{1}{a^2}\int_{|u|>\varepsilon a} |u|\,|F_X(u) - \Phi_\sigma(u)|\,du$.
+
+- **Trường hợp (b) ($g \in C_B^3(\mathbb{R})$, không chứa $\varepsilon$):**
+  - Với $|x| \le 1$: dùng công thức tích phân cho $g''$, ta có $|H_t'(x)| = \big|\int_0^x (g''(t+s) - g''(t))\,ds\big| \le \frac{1}{2}\|g'''\|_\infty x^2 = \frac{1}{2}\|g'''\|_\infty |x|\min(|x|, 1)$.
+  - Với $|x| > 1$: do $\min(|x|, 1) = 1$, ta có $|H_t'(x)| \le (2\|g'\|_\infty + \|g''\|_\infty)|x|\min(|x|, 1)$.
+  - Gộp cả hai miền: $|H_t'(x)| \le \max\!\left(2\|g'\|_\infty + \|g''\|_\infty,\, \frac{1}{2}\|g'''\|_\infty\right)|x|\min(|x|, 1)$ trên toàn $\mathbb{R}$. Đổi biến $u = ax$ suy ra $|x|\min(|x|,1)\,dx = \frac{1}{a^2}|u|\min(|u|/a, 1)\,du$.
+
+- **Trường hợp (c) ($\rho^*(X) := \int_{\mathbb{R}} u^2 |F_X(u) - \Phi_\sigma(u)|\,du < \infty$):**
+  - Khi $g \in C_B^3(\mathbb{R})$, cận $|H_t'(x)| \le \frac{1}{2}\|g'''\|_\infty x^2$ đúng với mọi $x \in \mathbb{R}$. Đổi biến $u = ax$ tạo ra hệ số $a^{-3}$ nhân với $\rho^*(X)$.
+
+## Chứng minh chi tiết Định lý 1: chứng minh thuần bằng toán tử Trotter
+
+### Bước 1: Tính chất bảo toàn đạo hàm và mô-đun liên tục của $T_W$
+
+Cho $W$ là biến ngẫu nhiên bất kỳ và $f \in C_B^r(\mathbb{R})$. Ta chứng minh bằng quy nạp rằng $T_W f \in C_B^r(\mathbb{R})$ và $(T_W f)^{(k)} = T_W(f^{(k)})$ với $1 \le k \le r$. Xét sai phân thương tại $y \in \mathbb{R}$ ($h \neq 0$):
+
+$$\frac{(T_W f)^{(k-1)}(y + h) - (T_W f)^{(k-1)}(y)}{h} = \mathbb{E}\!\left[\frac{f^{(k-1)}(y + h + W) - f^{(k-1)}(y + W)}{h}\right].$$
+
+Theo định lý giá trị trung bình, biểu thức trong kỳ vọng có trị tuyệt đối không vượt quá $\|f^{(k)}\|_\infty < \infty$ (hằng số khả tích), và hội tụ từng điểm về $f^{(k)}(y + W)$ khi $h \to 0$. Theo DCT, được phép chuyển giới hạn qua dấu $\mathbb{E}$, thu được $(T_W f)^{(k)}(y) = \mathbb{E}[f^{(k)}(y + W)] = (T_W f^{(k)})(y)$. Từ đó:
+
+- $\|(T_W f)^{(k)}\|_\infty = \sup_{y} |\mathbb{E}[f^{(k)}(y+W)]| \le \|f^{(k)}\|_\infty$.
+- Với mọi $|u - v| \le \delta$, $\big|(T_W f)^{(k)}(u) - (T_W f)^{(k)}(v)\big| \le \mathbb{E}\big|f^{(k)}(u + W) - f^{(k)}(v + W)\big| \le \omega(f^{(k)}; \delta)$, suy ra $\omega((T_W f)^{(k)}; \delta) \le \omega(f^{(k)}; \delta)$.
+
+### Bước 2: Phân tích tổng lồng nhau (telescoping) cho $m$ cố định
+
+Cố định $m \in \mathbb{N}$. Vì $X_1^*, \dots, X_m^*$ độc lập với $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ và $\sum_{j=1}^m \sigma_j^2 = B_m^2$, tổng $\sum_{j=1}^m X_j^* / B_m$ có phân phối chuẩn $\mathcal{N}(0, 1)$, tức là cùng phân phối với $X^*$.
+
+Đặt $A_{m,j} := T_{X_j/B_m}$ và $Q_{m,j} := T_{X_j^*/B_m}$. Bằng tính độc lập và định lý Fubini (do $f$ bị chặn), toán tử của tổng bằng hợp thành các toán tử thành phần: $T_{S_m/B_m} = A_{m,1}\cdots A_{m,m}$ và $T_{X^*} = Q_{m,1}\cdots Q_{m,m}$. Ta dùng đồng nhất thức đại số lồng nhau (dễ kiểm tra trực tiếp cho $m = 2$: $A_1 A_2 - Q_1 Q_2 = (A_1 - Q_1)Q_2 + A_1(A_2 - Q_2)$):
+
+$$A_{m,1}\cdots A_{m,m} - Q_{m,1}\cdots Q_{m,m} = \sum_{j=1}^m A_{m,1}\cdots A_{m,j-1}(A_{m,j} - Q_{m,j}) Q_{m,j+1}\cdots Q_{m,m}.$$
+
+Đặt $g_{m,j} := Q_{m,j+1}\cdots Q_{m,m} f$ (quy ước $g_{m,m} = f$). Theo Bước 1, $g_{m,j}$ có các chuẩn đạo hàm và mô-đun liên tục bị chặn bởi chính các đại lượng tương ứng của $f$. Hơn nữa, vì mỗi $A_{m,i}$ là toán tử co ($\|A_{m,i} h\|_\infty \le \|h\|_\infty$), áp dụng bất đẳng thức tam giác cho tổng thu được:
+
+$$d_T\!\left(\frac{S_m}{B_m}, X^*; f\right) \le \sum_{j=1}^m \big\|A_{m,1}\cdots A_{m,j-1}(A_{m,j} - Q_{m,j}) g_{m,j}\big\|_\infty \le \sum_{j=1}^m \big\|(A_{m,j} - Q_{m,j}) g_{m,j}\big\|_\infty.$$
+
+Áp dụng Bổ đề 3(a), (b), (c) với $a = B_m$ cho từng số hạng $j = 1, \dots, m$ và dùng $\sum_{j=1}^m \sigma_j^2 / B_m^2 = 1$, ta thu được ngay ba cận tất định cho $d_T(S_m/B_m, X^*; f)$.
+
+### Bước 3: Lấy kỳ vọng theo chỉ số ngẫu nhiên $\nu_n$
+
+Do $f$ bị chặn ($\|f\|_\infty < \infty$), với mỗi $t \in \mathbb{R}$, ta tách không gian mẫu $\Omega = \bigsqcup_{m=1}^\infty \{\nu_n = m\}$. Vì $\nu_n$ độc lập với $(X_j)_{j \ge 1}$, sự kiện $\{\nu_n = m\}$ độc lập với $S_m/B_m$, nên $\mathbb{E}[\mathbf{1}_{\{\nu_n = m\}} f(S_m/B_m + t)] = \mathbb{P}(\nu_n = m)\,\mathbb{E}[f(S_m/B_m + t)]$. Kết hợp với DCT cho tổng đếm được (vì $\sum_{m=1}^M \mathbf{1}_{\{\nu_n = m\}} |f(S_m/B_m + t)| \le \|f\|_\infty$):
+
+$$\mathbb{E}\!\left[f\!\left(\frac{S_{\nu_n}}{B_{\nu_n}} + t\right)\right] - \mathbb{E}[f(X^* + t)] = \sum_{m=1}^{\infty} \mathbb{P}(\nu_n = m)\left(\mathbb{E}\!\left[f\!\left(\frac{S_m}{B_m} + t\right)\right] - \mathbb{E}[f(X^* + t)]\right).$$
+
+Lấy trị tuyệt đối rồi lấy $\sup_{t \in \mathbb{R}}$ hai vế (đưa $\sup_t$ vào trong tổng không âm), ta có:
+
+$$d_T\!\left(\frac{S_{\nu_n}}{B_{\nu_n}}, X^*; f\right) \le \sum_{m=1}^{\infty} \mathbb{P}(\nu_n = m)\, d_T\!\left(\frac{S_m}{B_m}, X^*; f\right).$$
+
+Thay các cận tất định ở Bước 2 vào vế phải sẽ cho ngay ba bất đẳng thức (a), (b), (c) của Định lý 1.
+
+### Bước 4: Nâng từ hội tụ trên $C_B^3(\mathbb{R})$ lên hội tụ theo phân phối (không dùng Fourier)
+
+Khi $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, bất đẳng thức (b) cho thấy $\mathbb{E}[f(S_{\nu_n}/B_{\nu_n})] \to \mathbb{E}[f(X^*)]$ với mọi $f \in C_B^3(\mathbb{R})$ (chọn $t = 0$). Để suy ra hội tụ yếu $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} X^*$ mà không cần bất kỳ kỹ thuật hàm đặc trưng nào, ta chứng minh dãy $(S_{\nu_n}/B_{\nu_n})_{n\ge 1}$ là **chặt (tight)**:
+
+- Cho $\eta > 0$ bất kỳ. Vì $X^* \sim \mathcal{N}(0, 1)$, chọn $R > 0$ đủ lớn sao cho $\mathbb{P}(|X^*| \le R) > 1 - \eta$.
+- Chọn một hàm cắt trơn $\chi_R \in C_c^\infty(\mathbb{R}) \subset C_B^3(\mathbb{R})$ thỏa $\mathbf{1}_{[-R, R]} \le \chi_R \le \mathbf{1}_{[-2R, 2R]}$ (chẳng hạn xây dựng từ $\psi_7$ ở Bổ đề 4). Khi đó $\mathbf{1}_{[-2R, 2R]} \ge \chi_R$, nên:
+
+  $$\liminf_{n \to \infty} \mathbb{P}\!\left(\left|\frac{S_{\nu_n}}{B_{\nu_n}}\right| \le 2R\right) \ge \lim_{n \to \infty} \mathbb{E}\!\left[\chi_R\!\left(\frac{S_{\nu_n}}{B_{\nu_n}}\right)\right] = \mathbb{E}[\chi_R(X^*)] \ge \mathbb{P}(|X^*| \le R) > 1 - \eta.$$
+
+Do dãy chặt (mất mát xác suất ngoài $[-2R, 2R]$ nhỏ hơn $\eta$) và mọi hàm $h \in C_b(\mathbb{R})$ đều xấp xỉ đều được trên $[-2R, 2R]$ bởi hàm trơn $C_c^\infty(\mathbb{R}) \subset C_B^3(\mathbb{R})$, ta kết luận $\mathbb{E}[h(S_{\nu_n}/B_{\nu_n})] \to \mathbb{E}[h(X^*)]$ với mọi $h \in C_b(\mathbb{R})$, tức là $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} X^*$.
+
+## Chứng minh chi tiết Bổ đề 4 và Định lý 2: làm trơn và các hằng số tốc độ hội tụ
+
+### Bước 1: Tính tường minh các chuẩn đạo hàm của hàm cắt $\psi_7$
+
+Hàm $\psi_7$ trên $[0, 1]$ được thiết kế sao cho $\psi_7(0) = 1$, $\psi_7(1) = 0$, và các đạo hàm cấp $1, 2, 3$ đều triệt tiêu tại hai đầu mút $u = 0$ và $u = 1$ (nhằm ghép trơn với hằng số $1$ trên $(-\infty, 0]$ và hằng số $0$ trên $[1, \infty)$ để thuộc $C_B^3(\mathbb{R})$). Khai triển $\psi_7(u) = 1 - 35u^4 + 84u^5 - 70u^6 + 20u^7$ trên $(0, 1)$ và lấy đạo hàm lần lượt:
+
+1. **Đạo hàm cấp 1:**
+
+   $$\psi_7'(u) = -140u^3 + 420u^4 - 420u^5 + 140u^6 = -140\,u^3(1 - u)^3.$$
+
+   Vì $u(1 - u) \ge 0$ trên $[0, 1]$ và đạt cực đại bằng $1/4$ tại $u = 1/2$, ta có $\psi_7' \le 0$ (hàm giảm) và:
+
+   $$\|\psi_7'\|_\infty = |\psi_7'(1/2)| = 140 \cdot \left(\frac{1}{4}\right)^3 = \frac{140}{64} = \frac{35}{16} = 2.1875.$$
+
+2. **Đạo hàm cấp 2 và cấp 3:**
+
+   $$\psi_7''(u) = -420\,u^2(1 - u)^2(1 - 2u),$$
+
+   $$\psi_7'''(u) = -840\,u(1 - u)(5u^2 - 5u + 1).$$
+
+   Để tìm giá trị lớn nhất của $|\psi_7''(u)|$ trên $[0, 1]$, giải $\psi_7'''(u) = 0$. Ngoài $u = 0, 1$ (nơi $\psi_7'' = 0$), ta giải phương trình bậc hai $5u^2 - 5u + 1 = 0$, thu được $u = \frac{5 \pm \sqrt{5}}{10} = \frac{1}{2} \pm \frac{\sqrt{5}}{10}$. Thay vào $\psi_7''$:
+
+   $$u(1-u) = \frac{1}{4} - \frac{5}{100} = \frac{1}{5}, \qquad |1 - 2u| = \frac{\sqrt{5}}{5} \implies \|\psi_7''\|_\infty = 420 \cdot \frac{1}{25} \cdot \frac{\sqrt{5}}{5} = \frac{84\sqrt{5}}{25} \approx 7.51319 < 7.514.$$
+
+3. **Đạo hàm cấp 4 để tìm cực trị của $|\psi_7'''|$:**
+
+   $$\psi_7^{(4)}(u) = -840\,(1 - 2u)(10u^2 - 10u + 1).$$
+
+   Nghiệm của $\psi_7^{(4)}(u) = 0$ trong $(0, 1)$ gồm $u = 1/2$ và hai nghiệm của $10u^2 - 10u + 1 = 0$ là $u = \frac{1}{2} \pm \frac{\sqrt{15}}{10}$. Tính giá trị:
+
+   - Tại $u = 1/2$: $|\psi_7'''(1/2)| = 840 \cdot \frac{1}{4} \cdot \left|5\cdot\frac{1}{4} - \frac{5}{2} + 1\right| = 210 \cdot \frac{1}{4} = \frac{105}{2} = 52.5$.
+   - Tại $u = \frac{1}{2} \pm \frac{\sqrt{15}}{10}$: $u(1-u) = \frac{1}{4} - \frac{15}{100} = \frac{1}{10}$ và $|5u^2 - 5u + 1| = \frac{1}{2}$, cho $|\psi_7'''| = 840 \cdot \frac{1}{10} \cdot \frac{1}{2} = 42$.
+
+   Do đó $\|\psi_7'''\|_\infty = 52.5$.
+
+### Bước 2: Bất đẳng thức làm trơn Kolmogorov qua $f_{0,h}$
+
+Với mọi $x \in \mathbb{R}$ và $h > 0$, đặt $f_{x,h}(y) := \psi_7((y - x)/h) = f_{0,h}(y - x)$ và $\tilde{f}_{x,h}(y) := f_{x-h, h}(y)$. Vì $\psi_7 \equiv 1$ trên $(-\infty, 0]$, $\psi_7 \equiv 0$ trên $[1, \infty)$ và $0 \le \psi_7 \le 1$, ta kiểm tra trực tiếp trên 3 miền:
+
+- Nếu $y \le x$: $f_{x,h}(y) = 1 = \mathbf{1}_{(-\infty, x]}(y)$, còn $\tilde{f}_{x,h}(y) \le 1$.
+- Nếu $x < y < x + h$: $0 \le f_{x,h}(y) \le 1$ và $\mathbf{1}_{(-\infty, x]}(y) = 0 = \tilde{f}_{x,h}(y)$.
+- Nếu $y \ge x + h$: cả ba đều bằng $0$.
+
+Vậy $\tilde{f}_{x,h}(y) \le \mathbf{1}_{(-\infty, x]}(y) \le f_{x,h}(y)$ với mọi $y \in \mathbb{R}$. Lấy kỳ vọng với $W$ và trừ đi $\Phi(x) = \mathbb{E}[\mathbf{1}_{(-\infty, x]}(X^*)]$:
+
+$$\mathbb{P}(W \le x) - \Phi(x) \le \mathbb{E}[f_{x,h}(W)] - \mathbb{E}[f_{x,h}(X^*)] + \big(\mathbb{E}[f_{x,h}(X^*)] - \Phi(x)\big).$$
+
+Chú ý rằng $f_{x,h} - \mathbf{1}_{(-\infty, x]}$ chỉ khác $0$ trên $(x, x + h)$ và bị chặn bởi $1$, nên $\mathbb{E}[f_{x,h}(X^*)] - \Phi(x) \le \mathbb{P}(x < X^* \le x + h) = \int_x^{x+h} \frac{e^{-u^2/2}}{\sqrt{2\pi}}\,du \le \frac{h}{\sqrt{2\pi}}$. Mặt khác, vì $\sup_{t\in\mathbb{R}} |\mathbb{E}[f_{0,h}(W - x + t)] - \mathbb{E}[f_{0,h}(X^* - x + t)]|$ không đổi khi đặt $t' = t - x$, ta có $d_T(W, X^*; f_{x,h}) = d_T(W, X^*; f_{0,h})$. Đánh giá tương tự theo chiều dưới với $\tilde{f}_{x,h}$ cho ngay:
+
+$$\Delta(W, X^*) \le d_T(W, X^*; f_{0,h}) + \frac{h}{\sqrt{2\pi}}.$$
+
+### Bước 3: Bất đẳng thức làm trơn $1$-Wasserstein qua tích chập Gaussian $g_h$
+
+Với hàm $g \in \mathrm{Lip}(1)$ bất kỳ, thay $g$ bởi $g - g(0)$ không làm thay đổi $|\mathbb{E}[g(W)] - \mathbb{E}[g(X^*)]|$, nên có thể giả sử $g(0) = 0$, tức $|g(y)| \le |y|$ với mọi $y \in \mathbb{R}$. Xét hàm làm trơn $g_h(y) := \mathbb{E}[g(y + h X^*)]$. Vì $|g(y) - g(y + h X^*)| \le h |X^*|$, nên $|g(y) - g_h(y)| \le h\,\mathbb{E}|X^*| = h\sqrt{2/\pi}$ (vì $\mathbb{E}|X^*| = 2\int_0^\infty z \frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz = \sqrt{2/\pi}$). Do đó:
+
+$$|\mathbb{E}[g(W)] - \mathbb{E}[g(X^*)]| \le |\mathbb{E}[g_h(W)] - \mathbb{E}[g_h(X^*)]| + 2h\sqrt{\frac{2}{\pi}}.$$
+
+**Cách tính các đạo hàm của $g_h$:** Theo định lý Rademacher, hàm $1$-Lipschitz $g$ khả vi Lebesgue-hầu khắp nơi với $|g'| \le 1$ hầu khắp nơi. Với $y \in \mathbb{R}$ cố định, vì $h X^*$ có hàm mật độ liên tục tuyệt đối theo độ đo Lebesgue, $g$ khả vi tại $y + h X^*$ hầu chắc chắn. Xét sai phân thương $\frac{g(y + \delta + h X^*) - g(y + h X^*)}{\delta}$: trị tuyệt đối luôn $\le 1$ và hội tụ hầu chắc chắn về $g'(y + h X^*)$ khi $\delta \to 0$. Theo DCT, $g_h'(y) = \mathbb{E}[g'(y + h X^*)]$, nên $\|g_h'\|_\infty \le 1$.
+
+Viết lại $g_h'(y) = \int_{-\infty}^{\infty} g'(u)\,\frac{1}{h}\phi\!\left(\frac{u - y}{h}\right)du$ và đạo hàm theo $y$ dưới dấu tích phân (hợp lệ theo DCT vì $|g'| \le 1$ và các đạo hàm của nhân Gaussian $\phi', \phi''$ khả tích tuyệt đối trên $\mathbb{R}$), rồi đặt $u = y + hz$:
+
+$$g_h''(y) = \frac{1}{h}\int_{\mathbb{R}} g'(y + hz)\,z\phi(z)\,dz \implies \|g_h''\|_\infty \le \frac{1}{h}\mathbb{E}|X^*| = \frac{\sqrt{2/\pi}}{h},$$
+
+$$g_h'''(y) = \frac{1}{h^2}\int_{\mathbb{R}} g'(y + hz)\,(z^2 - 1)\phi(z)\,dz \implies \|g_h'''\|_\infty \le \frac{1}{h^2}\mathbb{E}|(X^*)^2 - 1|.$$
+
+Để tính chính xác $\mathbb{E}|(X^*)^2 - 1|$, tách theo dấu của $z^2 - 1$ (đổi dấu tại $z = \pm 1$) và lưu ý $\int (1 - z^2)\phi(z)\,dz = \Phi(z) + z\phi(z)$ (kiểm tra bằng đạo hàm: $(\Phi(z) + z\phi(z))' = \phi(z) + \phi(z) - z^2\phi(z)$? Khoan: dùng $\int (z^2 - 1)\phi(z)\,dz = -z\phi(z)$, kiểm tra lại: $(-z\phi(z))' = -\phi(z) + z^2\phi(z) = (z^2 - 1)\phi(z)$, chính xác tuyệt đối!):
+
+$$\mathbb{E}|(X^*)^2 - 1| = 2\left(\int_0^1 (1 - z^2)\phi(z)\,dz + \int_1^\infty (z^2 - 1)\phi(z)\,dz\right) = 2\Big(\big[z\phi(z)\big]_0^1 + \big[-z\phi(z)\big]_1^\infty\Big) = 4\phi(1) = \frac{4e^{-1/2}}{\sqrt{2\pi}}.$$
+
+### Bước 4: Tối ưu hóa theo $h > 0$ để thu được các hằng số trong Định lý 2
+
+Với $f_{0,h}(y) = \psi_7(y/h)$, theo quy tắc hàm hợp $\|f_{0,h}^{(k)}\|_\infty = h^{-k}\|\psi_7^{(k)}\|_\infty$ ($k = 1, 2, 3$).
+
+1. **Cận Kolmogorov theo $\kappa := \kappa_{\nu_n}^{\mathrm{rand}}$ (Định lý 2(a)):** Với $h \in (0, 1]$, vì $h^{-1} \le h^{-2} \le h^{-3}$, thay vào Định lý 1(b) và Bổ đề 4:
+
+   $$\Delta_{\nu_n} \le \left(\frac{2\|\psi_7'\|_\infty}{h} + \frac{\|\psi_7''\|_\infty}{h^2} + \frac{\frac{1}{2}\|\psi_7'''\|_\infty}{h^3}\right)\kappa + \frac{h}{\sqrt{2\pi}} \le \frac{A_1 \kappa}{h^3} + \frac{h}{\sqrt{2\pi}},$$
+
+   với $A_1 = 38.145 > 2(2.1875) + 7.514 + 26.25 = 38.139$.
+   - Nếu $\kappa = 0$, cho $h \to 0^+$ cho ngay $\Delta_{\nu_n} = 0$.
+   - Nếu $\kappa > 0$, đạo hàm vế phải theo $h$ và cho bằng $0$: $-\frac{3A_1 \kappa}{h^4} + \frac{1}{\sqrt{2\pi}} = 0 \implies h_* = \big(3A_1\sqrt{2\pi}\,\kappa\big)^{1/4}$. Điều kiện $h_* \le 1$ tương đương với $\kappa \le \kappa_0 := (3A_1\sqrt{2\pi})^{-1} \approx 3.486 \times 10^{-3}$. Khi $\kappa \le 3.4 \times 10^{-3} < \kappa_0$, thay $h_*$ vào cho:
+
+     $$\Delta_{\nu_n} \le \left(A_1(3A_1\sqrt{2\pi})^{-3/4} + \frac{(3A_1\sqrt{2\pi})^{1/4}}{\sqrt{2\pi}}\right)\kappa^{1/4} \approx 2.1891\,\kappa^{1/4} < 2.19\,\kappa^{1/4}.$$
+
+   - Khi $\kappa > \kappa_0$, vì mọi khoảng cách xác suất $\Delta_{\nu_n} \le 1$, ta luôn có $\Delta_{\nu_n} \le 1 \le \kappa_0^{-1/4}\kappa^{1/4} \approx 4.1154\,\kappa^{1/4} < 4.12\,\kappa^{1/4}$.
+
+2. **Cận Kolmogorov theo $\Lambda_{\nu_n}$ (Định lý 2(b)):** Với $\Lambda_{\nu_n} < \infty$, Định lý 1(c) chỉ dùng đạo hàm bậc 3 ($\frac{1}{2}\|\psi_7'''\|_\infty = 26.25$) nên không cần ràng buộc $h \le 1$:
+
+   $$\Delta_{\nu_n} \le \frac{26.25\,\Lambda_{\nu_n}}{h^3} + \frac{h}{\sqrt{2\pi}}.$$
+
+   Thay $h = (3 \cdot 26.25\sqrt{2\pi}\,\Lambda_{\nu_n})^{1/4}$ cho hệ số $\approx 1.9938 \le 2.00$, tức là $\Delta_{\nu_n} \le 2.00\,\Lambda_{\nu_n}^{1/4}$.
+
+3. **Cận $1$-Wasserstein theo $\Lambda_{\nu_n}$ (Định lý 2(b)):** Đầu tiên kiểm tra tính khả tích: $\mathbb{E}[(S_m/B_m)^2] = 1$ với mọi $m$, nên $\mathbb{E}[(S_{\nu_n}/B_{\nu_n})^2] = \sum_{m=1}^\infty \mathbb{P}(\nu_n = m) \cdot 1 = 1$, kéo theo $\mathbb{E}|S_{\nu_n}/B_{\nu_n}| \le 1 < \infty$. Dù $g_h$ có thể không bị chặn, do $|g_h(y)| \le |y| + h\sqrt{2/\pi}$ và các đạo hàm $g_h', g_h'', g_h'''$ đều thuộc $C_B(\mathbb{R})$, mọi kỳ vọng $\mathbb{E}|g_h(y + W)|$ và biến số $H_t(x) = O(x^2)$ đều thỏa mãn định lý Fubini và tích phân từng phần như trong Bổ đề 3(c) và Định lý 1(c). Thu được:
+
+   $$W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}}, X^*\right) \le \frac{2e^{-1/2}}{\sqrt{2\pi}\,h^2}\,\Lambda_{\nu_n} + 2h\sqrt{\frac{2}{\pi}}.$$
+
+   Lấy đạo hàm theo $h$ cho bằng $0$: $-\frac{4e^{-1/2}}{\sqrt{2\pi}\,h^3}\Lambda_{\nu_n} + 2\sqrt{\frac{2}{\pi}} = 0 \implies h^3 = \frac{2e^{-1/2}}{\sqrt{2\pi}\sqrt{2/\pi}}\Lambda_{\nu_n} = e^{-1/2}\Lambda_{\nu_n}$, tức $h = e^{-1/6}\Lambda_{\nu_n}^{1/3}$. Thay vào vế phải:
+
+   $$W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}}, X^*\right) \le \left(\frac{2e^{-1/2}}{\sqrt{2\pi}}\,e^{1/3} + 2\sqrt{\frac{2}{\pi}}\,e^{-1/6}\right)\Lambda_{\nu_n}^{1/3} = 3e^{-1/6}\sqrt{\frac{2}{\pi}}\,\Lambda_{\nu_n}^{1/3} \approx 2.026\,\Lambda_{\nu_n}^{1/3} \le 2.03\,\Lambda_{\nu_n}^{1/3}.$$
+
+## Phân tích chi tiết Ví dụ 1: tách biệt phi Feller – phi Lindeberg
+
+Ta xét dãy $X_j = \sigma_j(\sqrt{1 - \delta_j^2}\,Z_j + \delta_j R_j)$ với $\sigma_1^2 = 1$, $\sigma_j^2 = 2^{j-2}$ ($j \ge 2$), $\delta_j = \frac{1}{2j}$, và $\nu_n = n + P_n$ ($P_n \sim \mathrm{Poisson}(n)$).
+
+1. **Kỳ vọng, phương sai và tổng phương sai:** Do $Z_j$ và $R_j$ độc lập, $\mathbb{E}[Z_j] = \mathbb{E}[R_j] = 0$, $\mathbb{E}[Z_j^2] = \mathbb{E}[R_j^2] = 1$, nên $\mathbb{E}[X_j] = 0$ và $\mathrm{Var}(X_j) = \sigma_j^2\big((1-\delta_j^2)\cdot 1 + \delta_j^2 \cdot 1\big) = \sigma_j^2$. Bằng quy nạp, $B_1^2 = 1 = 2^0$, và giả sử $B_{m-1}^2 = 2^{m-2}$ ($m \ge 2$), thì $B_m^2 = B_{m-1}^2 + 2^{m-2} = 2 \cdot 2^{m-2} = 2^{m-1}$.
+2. **Vi phạm Random Feller và Random Lindeberg:** Với mọi $m \ge 2$, $\max_{1\le j \le m}\sigma_j^2 / B_m^2 = 2^{m-2}/2^{m-1} = 1/2$. Với mọi $n \ge 2$, vì $P_n \ge 0$ nên $\nu_n \ge n \ge 2$ tại mọi điểm, suy ra tỷ số Random Feller $\mathbb{E}[B_{\nu_n}^{-2}\max_{1\le j\le \nu_n}\sigma_j^2] = 1/2 \not\to 0$. Vì Random Lindeberg luôn kéo theo Random Feller, cả hai điều kiện cổ điển đều thất bại.
+3. **Thỏa mãn Random Rotar ($\kappa_{\nu_n}^{\mathrm{rand}} \to 0$):** Đặt $\tilde{X}_j = X_j/\sigma_j$ với CDF $\tilde{F}_j(v) = \frac{1}{2}\Phi\!\left(\frac{v-\delta_j}{\sqrt{1-\delta_j^2}}\right) + \frac{1}{2}\Phi\!\left(\frac{v+\delta_j}{\sqrt{1-\delta_j^2}}\right)$ và $I_j = \int_{\mathbb{R}} |v|\,|\tilde{F}_j(v) - \Phi(v)|\,dv$. Khi $j \to \infty$, $\delta_j \to 0$ nên $\tilde{F}_j(v) \to \Phi(v)$ từng điểm. Để dùng DCT cho $I_j \to 0$, chú ý rằng $|\tilde{X}_j| \le |Z_j| + |R_j| = |Z_j| + 1$, nên $\mathbb{P}(|\tilde{X}_j| \ge |v|) \le \mathbb{P}(|Z_1| + 1 \ge |v|)$, và hàm trội $|v|(\mathbb{P}(|Z_1| + 1 \ge |v|) + \mathbb{P}(|X^*| \ge |v|))$ có tích phân $\le \mathbb{E}[(|Z_1|+1)^2] + 1 < \infty$. Do đó $I_j \to 0$.
+
+   Đổi biến $u = \sigma_j v$ (tương tự Bổ đề 3) cho $\int_{\mathbb{R}} |u|\,|F_j(u) - \Phi_j(u)|\,du = \sigma_j^2 I_j$, suy ra:
+
+   $$\kappa_m \le \sum_{j=1}^m \frac{\sigma_j^2}{B_m^2}\,I_j.$$
+
+   Đặt trọng số $w_{m,j} := \frac{\sigma_j^2}{B_m^2} \ge 0$ ($1 \le j \le m$). Ta có $\sum_{j=1}^m w_{m,j} = 1$, và với mỗi $j$ cố định thì $w_{m,j} = \sigma_j^2 / 2^{m-1} \to 0$ khi $m \to \infty$. Theo **định lý Toeplitz** về trung bình có trọng số (với mọi $\varepsilon > 0$, chọn $j_0$ sao cho $I_j < \varepsilon/2$ với $j > j_0$, rồi chọn $m$ đủ lớn để $\sum_{j=1}^{j_0} w_{m,j} I_j < \varepsilon/2$), ta suy ra $\kappa_m \to 0$. Cuối cùng, vì $0 \le \kappa_m \le 1$ và $\nu_n \ge n \to \infty$ tại mọi $\omega$, $\kappa_{\nu_n}^{\mathrm{rand}} = \mathbb{E}[\kappa_{\nu_n}] \to 0$, hoàn tất chứng minh hội tụ $\frac{S_{\nu_n}}{B_{\nu_n}} \xrightarrow{d} \mathcal{N}(0, 1)$.

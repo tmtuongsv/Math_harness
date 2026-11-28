@@ -1,0 +1,99 @@
+\section{Problem Setup and Assumptions}
+\label{sec:setup}
+
+Throughout this paper, all random variables are defined on a common probability space $(\Omega, \mathcal{F}, \PP)$, with expectation $\EE[\cdot]$ and variance $\Var(\cdot)$. Let $\NN := \{1, 2, \dots\}$.
+
+\begin{assumption}[Independent summands]
+\label{assump:summands}
+Let $(X_j)_{j \ge 1}$ be a sequence of mutually independent real-valued random variables on $(\Omega, \mathcal{F}, \PP)$ such that for every $j \ge 1$,
+\[
+\EE[X_j] = 0 \qquad \text{and} \qquad \sigma_j^2 := \Var(X_j) = \EE[X_j^2] \in (0, \infty).
+\]
+Denote $F_j(x) := \PP(X_j \le x)$ for $x \in \RR$. For each $m \in \NN$, set
+\[
+S_m := \sum_{j=1}^m X_j, \qquad B_m^2 := \sum_{j=1}^m \sigma_j^2 > 0, \qquad B_m := \sqrt{B_m^2},
+\]
+and assume that $\lim_{m \to \infty} B_m = \infty$.
+\end{assumption}
+
+\begin{assumption}[Gaussian comparison sequence and random indices]
+\label{assump:random_index}
+Let $(X_j^*)_{j \ge 1}$ be a sequence of mutually independent Gaussian random variables with $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ and cumulative distribution function $\Phi_j(x) := \Phi(x/\sigma_j)$, where $\Phi$ denotes the cumulative distribution function of a standard normal random variable $X^* \sim \mathcal{N}(0, 1)$. Let $(\nu_n)_{n \ge 1}$ be a sequence of $\NN$-valued random variables such that, for each $n \ge 1$, $\nu_n$ is independent of both $(X_j)_{j \ge 1}$ and $(X_j^*)_{j \ge 1}$, and assume that
+\[
+\nu_n \xrightarrow{p} \infty \qquad \text{as } n \to \infty.
+\]
+\end{assumption}
+
+Because $B_m \to \infty$ deterministically as $m \to \infty$, the condition $\nu_n \xrightarrow{p} \infty$ immediately implies $B_{\nu_n} \xrightarrow{p} \infty$: indeed, for any $M > 0$, choosing $m_0 \in \NN$ such that $B_m > M$ for all $m \ge m_0$ yields $\PP(B_{\nu_n} \le M) \le \PP(\nu_n < m_0) \to 0$. Moreover, the random sum and random variance sum
+\begin{align*}
+S_{\nu_n}(\omega) &:= \sum_{j=1}^{\nu_n(\omega)} X_j(\omega) = \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}}(\omega) S_m(\omega), \\
+B_{\nu_n}^2(\omega) &:= \sum_{j=1}^{\nu_n(\omega)} \sigma_j^2 = \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}}(\omega) B_m^2
+\end{align*}
+are $\mathcal{F}$-measurable as countable sums of $\mathcal{F}$-measurable functions, and $B_{\nu_n} > 0$ everywhere on $\Omega$. Notice that Theorems~\ref{thm:trotter_rate} and~\ref{thm:kolmogorov_wasserstein_rates} only require $\nu_n$ to be $\NN$-valued and independent of $(X_j)_{j\ge 1}$ (the condition $\nu_n \xrightarrow{p} \infty$ is used to deduce $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ from $\kappa_m \to 0$, as in Example~\ref{ex:nonfeller}).
+
+\subsection{Function spaces, Trotter operator, and Trotter distance}
+
+Let $C_B(\RR)$ denote the Banach space of all real-valued, bounded, uniformly continuous functions on $\RR$ equipped with the supremum norm $\|f\|_\infty := \sup_{y \in \RR} |f(y)|$. For $r \in \NN$, define
+\[
+C_B^r(\RR) := \big\{ f \in C_B(\RR) : f^{(k)} \in C_B(\RR) \text{ for all } 1 \le k \le r \big\}.
+\]
+For any $g \in C_B(\RR)$ and $\delta > 0$, the modulus of continuity of $g$ is
+\[
+\omega(g; \delta) := \sup_{|u - v| \le \delta} |g(u) - g(v)|.
+\]
+Since $g$ is uniformly continuous and bounded, $\omega(g; \delta)$ is non-decreasing in $\delta$, bounded by $2\|g\|_\infty$, and satisfies $\lim_{\delta \to 0^+} \omega(g; \delta) = 0$.
+
+\begin{definition}[Trotter operator and Trotter distance~\cite{trotter1959elementary,hung2007probability}]
+\label{def:trotter}
+For any real-valued random variable $X$, the \emph{Trotter operator} $T_X : C_B(\RR) \to C_B(\RR)$ is defined by
+\[
+(T_X f)(y) := \EE[f(y + X)] = \int_{\RR} f(y + x)\,dF_X(x), \qquad y \in \RR,\ f \in C_B(\RR).
+\]
+For two real-valued random variables $X, Y$ and $f \in C_B(\RR)$, the \emph{Trotter distance} between $X$ and $Y$ with respect to $f$ is
+\[
+d_T(X, Y; f) := \|T_X f - T_Y f\|_\infty = \sup_{t \in \RR} \big| \EE[f(X + t)] - \EE[f(Y + t)] \big|.
+\]
+\end{definition}
+
+We collect the standard algebraic and analytical properties of $T_X$ and $d_T$ (see~\cite{trotter1959elementary,hung2013trotter}); for completeness we verify the derivative preservation and telescoping properties explicitly in Section~\ref{sec:proofs}:
+\begin{enumerate}[label=(\alph*)]
+    \item $T_X$ is a positive linear contraction on $C_B(\RR)$: $\|T_X f\|_\infty \le \|f\|_\infty$.
+    \item If $X_1, \dots, X_m$ are independent, then $T_{X_1 + \dots + X_m} = T_{X_1} \circ \dots \circ T_{X_m}$, and the operators commute.
+    \item If $f \in C_B^r(\RR)$, then $T_X f \in C_B^r(\RR)$ with $(T_X f)^{(k)} = T_X (f^{(k)})$, hence $\|(T_X f)^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$ and $\omega((T_X f)^{(k)}; \delta) \le \omega(f^{(k)}; \delta)$ for all $1 \le k \le r$ and $\delta > 0$.
+    \item $d_T(\cdot, \cdot; f)$ is a probability pseudometric for each $f \in C_B(\RR)$, and $\lim_{n \to \infty} d_T(W_n, X^*; f) = 0$ for all $f \in C_B^3(\RR)$ implies $W_n \xrightarrow{d} X^*$.
+\end{enumerate}
+
+\subsection{Random Rotar characteristics}
+
+Notice that for each $j \ge 1$, the distribution function $F_j$ has at most countably many discontinuities, so $|F_j(u) - \Phi_j(u)|$ agrees Lebesgue-a.e.\ with $|\PP(X_j < u) - \Phi_j(u)|$.
+
+\begin{definition}[Truncated and parameter-free Rotar characteristics]
+\label{def:rotar_chars}
+Under Assumptions~\ref{assump:summands} and~\ref{assump:random_index}, for $m \in \NN$ and $\varepsilon > 0$, define the non-random truncated Rotar characteristic
+\begin{equation}
+\label{eq:rotar_m}
+\mathcal{R}_m(\varepsilon) := \frac{1}{B_m^2} \sum_{j=1}^m \int_{|u| > \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du,
+\end{equation}
+and the parameter-free Rotar characteristic
+\begin{equation}
+\label{eq:kappa_m}
+\kappa_m := \frac{1}{B_m^2} \sum_{j=1}^m \int_{-\infty}^{\infty} |u| \min\!\left(\frac{|u|}{B_m},\, 1\right) \big|F_j(u) - \Phi_j(u)\big|\,du.
+\end{equation}
+Their random-index expectations are defined by
+\begin{align*}
+\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) &:= \EE[\mathcal{R}_{\nu_n}(\varepsilon)] = \sum_{m=1}^{\infty} \PP(\nu_n = m)\,\mathcal{R}_m(\varepsilon), \\
+\kappa_{\nu_n}^{\mathrm{rand}} &:= \EE[\kappa_{\nu_n}] = \sum_{m=1}^{\infty} \PP(\nu_n = m)\,\kappa_m.
+\end{align*}
+We say that $(X_j)_{j \ge 1}$ satisfies the \emph{random Rotar condition} with respect to $(\nu_n)_{n \ge 1}$ if
+\begin{equation}
+\label{eq:random_rotar_cond}
+\lim_{n \to \infty} \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) = 0 \qquad \text{for every } \varepsilon > 0.
+\end{equation}
+\end{definition}
+
+Observe that~\eqref{eq:rotar_m} uses the dimensionless variance-sum normalization $B_m^{-2}$ (matching the units of $\int |u|\,du$) rather than $B_m^{-1}$. Finally, we denote the Kolmogorov uniform distance and the $1$-Wasserstein distance between a random variable $W$ and $X^* \sim \mathcal{N}(0, 1)$ by
+\begin{align*}
+\Delta(W, X^*) &:= \sup_{x \in \RR} \big|\PP(W \le x) - \Phi(x)\big|, \\
+W_1(W, X^*) &:= \sup_{g \in \mathrm{Lip}(1)} \big|\EE[g(W)] - \EE[g(X^*)]\big|,
+\end{align*}
+where $\mathrm{Lip}(1) := \{g : \RR \to \RR : |g(u) - g(v)| \le |u - v| \text{ for all } u, v \in \RR\}$ (defined whenever $\EE|W| < \infty$), and we abbreviate $\Delta_{\nu_n} := \Delta(S_{\nu_n}/B_{\nu_n}, X^*)$.

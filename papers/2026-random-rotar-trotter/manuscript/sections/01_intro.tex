@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:intro}
+
+Since the foundational work of Robbins~\cite{robbins1948asymptotic}, limit theorems for sums of a random number of independent random variables have played a central role in probability theory, insurance risk modeling, queueing theory, and sequential statistics. When the summands $(X_j)_{j \ge 1}$ are independent with zero means and finite variances $\sigma_j^2 := \Var(X_j) \in (0,\infty)$, the classical central limit theorem (CLT) of Lindeberg~\cite{lindeberg1922neue} and Feller relies on the condition of asymptotic infinitesimality of individual normalized summands.
+
+In the non-classical setting, Rotar~\cite{rotar1975generalization,rotar1997probability} (see also Shiryaev~\cite{shiryaev1996probability}) introduced a strictly weaker condition based on the weighted $L^1$-distance between each summand's distribution function $F_j$ and the matching normal distribution function $\Phi_j(x) := \Phi(x/\sigma_j)$:
+\begin{equation}
+\label{eq:rotar_nonrandom_intro}
+\lim_{m \to \infty} \frac{1}{B_m^2} \sum_{j=1}^m \int_{|u| > \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du = 0 \qquad \text{for every } \varepsilon > 0,
+\end{equation}
+where $B_m^2 := \sum_{j=1}^m \sigma_j^2$. Remarkably, Rotar's condition~\eqref{eq:rotar_nonrandom_intro} does not require asymptotic infinitesimality, yet remains sufficient (and necessary under Feller's condition) for the CLT. Further generalizations and parameter-free formulations of Rotar's condition for non-random sums have been developed by Formanov, Sirozhitdinov, and Khusainova~\cite{formanov2022rotar}.
+
+Parallel to Fourier-analytic methods, Trotter~\cite{trotter1959elementary} introduced an elementary operator-theoretic proof of the classical CLT by associating to each random variable $X$ the convolution contraction $(T_X f)(y) = \EE[f(y+X)]$ on bounded uniformly continuous functions. This framework was subsequently developed into a quantitative probability metric---the Trotter distance $d_T(X,Y;f) = \|T_X f - T_Y f\|_\infty$---and applied to classical convergence rates without moments~\cite{cioczek1987convergence} as well as random-sum limit theorems in one and $d$ dimensions~\cite{hung2007probability,hung2009estimations,hung2013trotter}.
+
+Recently, Hung~\cite{hung2023classical,hung2023rotar} initiated the study of the \emph{random Rotar CLT}, extending~\eqref{eq:rotar_nonrandom_intro} to randomly indexed sums $S_{\nu_n} = \sum_{j=1}^{\nu_n} X_j$. However, those preprints establish convergence in distribution via characteristic functions (and Zolotarev metrics for the Lindeberg subcase), while the rate estimates in~\cite{hung2023rotar} rely on an unfeasible uniform bound $\sum_{j=1}^n \sigma_j^2 \le M_1 < \infty$ (contradicting $B_n \to \infty$), use a $B_n^{-1}$ normalization instead of $B_n^{-2}$ in the Rotar integral, and do not provide quantitative Kolmogorov rates.
+
+\subsection*{Main contributions}
+The purpose of this paper is to close these gaps with a self-contained, non-Fourier proof of the random Rotar CLT and sharp quantitative bounds:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Pure Trotter-operator proof without characteristic functions:} By applying Lebesgue--Stieltjes integration by parts once to the second-order Taylor remainder of $T_{X_j/B_m} g - T_{X_j^*/B_m} g$ (Lemma~\ref{lem:ibp_trotter}) and combining it with the global variance bound $\int_{\RR} |u|\,|F_j(u)-\Phi_j(u)|\,du \le \sigma_j^2$ (Lemma~\ref{lem:rotar_global_bound}), the normalization factors sum to $\sum_{j=1}^m \sigma_j^2 / B_m^2 = 1$, completely eliminating any uniform bound on $\sum \sigma_j^2$.
+    \item \textbf{Parameter-free Rotar characteristic:} We introduce the dimensionless characteristic $\kappa_{\nu_n}^{\mathrm{rand}} \in [0,1]$, prove its equivalence to the $\varepsilon$-family $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$ (Lemma~\ref{lem:equiv_char}), and obtain a parameter-free Trotter-distance bound on $C_B^3(\RR)$ (Theorem~\ref{thm:trotter_rate}).
+    \item \textbf{Kolmogorov and Wasserstein rates:} Using an explicit degree-$7$ $C_B^3(\RR)$ cutoff and Gaussian convolution smoothing (Lemma~\ref{lem:smoothing}), we translate the Trotter-distance bounds into explicit convergence rates in the Kolmogorov uniform metric $\Delta_{\nu_n}$ and the $1$-Wasserstein metric $W_1$ (Theorem~\ref{thm:kolmogorov_wasserstein_rates}).
+    \item \textbf{Non-classical separation example:} We construct an explicit non-Gaussian mixture sequence (Example~\ref{ex:nonfeller}) whose random Feller ratio equals $1/2$ almost surely for all $n \ge 2$ (violating both the random Feller and random Lindeberg conditions), while $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ and $\Delta_{\nu_n} \to 0$.
+\end{enumerate}

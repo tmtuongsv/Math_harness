@@ -1,0 +1,25 @@
+\documentclass[11pt]{amsart}
+
+\input{preamble}
+
+\title[Trotter-Operator Proof for the Random Rotar CLT]{Trotter-Operator Proof and Convergence Rates for the Random Rotar Central Limit Theorem}
+\author{Research Draft}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We establish a purely operator-theoretic proof and quantitative convergence rates for the non-classical Rotar central limit theorem (CLT) for sums of a random number of independent, not necessarily identically distributed random variables, completely avoiding characteristic functions and asymptotic infinitesimality assumptions. Using the Trotter convolution operator and Lebesgue--Stieltjes integration by parts, we obtain an exact single-summand representation whose truncated tail matches the dimensionally normalized Rotar integral, while the bulk term is uniformly bounded via the global variance bound $\int_{\RR} |u|\,|F_j(u)-\Phi_j(u)|\,du \le \sigma_j^2$. This removes an unfeasible uniform variance-sum restriction present in earlier preprints and yields explicit Trotter-distance bounds both in terms of the truncated Rotar characteristic $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon)$ and an equivalent parameter-free Rotar characteristic $\kappa_{\nu_n}^{\mathrm{rand}}$. Combining these bounds with smooth cutoff and Gaussian smoothing inequalities, we derive explicit convergence rates in the Kolmogorov uniform metric and the $1$-Wasserstein metric. A concrete non-Gaussian mixture example demonstrates that our theorem applies even when the random Feller and random Lindeberg conditions fail simultaneously.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_setup}
+\input{sections/03_main_results}
+\input{sections/04_proofs}
+
+\bibliographystyle{plain}
+\bibliography{../literature/references}
+
+\end{document}

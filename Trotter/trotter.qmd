@@ -1,0 +1,194 @@
+---
+title: "Phương pháp toán tử Trotter và khoảng cách Trotter trong lý thuyết xác suất"
+subtitle: "Chứng minh định lý giới hạn trung tâm, đánh giá tốc độ hội tụ cho tổng ngẫu nhiên và đóng góp của PGS.TS. Trần Lộc Hùng"
+lang: vi
+format:
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    mainfont: "Noto Serif"
+    sansfont: "DejaVu Sans"
+    fontsize: 11pt
+    linestretch: 1.25
+    toc: true
+    number-sections: true
+    colorlinks: true
+---
+
+Trong lý thuyết xác suất, **phương pháp toán tử Trotter** (do Hale F. Trotter giới thiệu năm 1959 trong bài báo *"An elementary proof of the central limit theorem"*, *Archiv der Mathematik*) là một cách chứng minh định lý giới hạn trung tâm (CLT) mang tính giải tích hàm rất thanh lịch và sơ cấp. Phương pháp này không cần dùng đến hàm đặc trưng (biến đổi Fourier), số phức hay định lý liên tục Lévy.
+
+Thực chất, Trotter đã "toán tử hóa" kỹ thuật thay thế từng bước của J. W. Lindeberg (1922), nên trong nhiều giáo trình (đặc biệt là *An Introduction to Probability Theory and Its Applications*, Tập II của W. Feller), phương pháp này thường được gọi là **phương pháp toán tử Lindeberg–Trotter**.
+
+## Ý tưởng cốt lõi
+
+Thay vì nghiên cứu trực tiếp phân phối xác suất của tổng các biến ngẫu nhiên hay hàm đặc trưng $\mathbb{E}[e^{itX}]$, ta gắn cho mỗi biến ngẫu nhiên $X$ một **toán tử tích chập (convolution operator)** $T_X$ tác động lên không gian các hàm kiểm tra (test functions) đủ đẹp, chẳng hạn không gian Banach $C_0(\mathbb{R})$ gồm các hàm liên tục trên $\mathbb{R}$ triệt tiêu ở vô cực với chuẩn $\|f\|_\infty = \sup_{y \in \mathbb{R}} |f(y)|$, hoặc không gian $C_B(\mathbb{R})$ gồm các hàm liên tục đều và bị chặn trên $\mathbb{R}$.
+
+Với mỗi $f \in C_0(\mathbb{R})$ (hoặc $C_B(\mathbb{R})$), toán tử $T_X$ được định nghĩa bởi:
+
+$$(T_X f)(y) = \mathbb{E}[f(y + X)] = \int_{\mathbb{R}} f(y + x)\, d\mu_X(x), \qquad y \in \mathbb{R},$$
+
+trong đó $\mu_X$ là phân phối xác suất của $X$.
+
+Nhờ phép gắn này, bài toán cộng các biến ngẫu nhiên độc lập được chuyển thành bài toán **nhân (hợp thành) các toán tử tuyến tính**, còn việc chứng minh hội tụ theo phân phối được chuyển thành việc chứng minh sự hội tụ của dãy toán tử trên một lớp hàm trơn trù mật.
+
+## Các tính chất nền tảng của toán tử $T_X$
+
+Toán tử $T_X$ sở hữu bốn tính chất quan trọng giúp chứng minh CLT trở nên rất gọn:
+
+1. **Tính tuyến tính và tính co (contraction):** $T_X$ là toán tử tuyến tính bị chặn từ $C_0(\mathbb{R})$ (hoặc $C_B(\mathbb{R})$) vào chính nó và thỏa mãn
+
+   $$\|T_X f\|_\infty \le \|f\|_\infty, \quad \text{tức là } \|T_X\| \le 1.$$
+
+2. **Biến tổng độc lập thành tích toán tử (tính giao hoán):** Nếu $X$ và $Y$ là hai biến ngẫu nhiên độc lập, theo định lý Fubini ta có
+
+   $$(T_{X+Y} f)(y) = \mathbb{E}[f(y + X + Y)] = \mathbb{E}_X\big[\mathbb{E}_Y[f(y + X + Y) \mid X]\big] = (T_X T_Y f)(y).$$
+
+   Do đó $T_{X+Y} = T_X T_Y = T_Y T_X$. Với $X_1, \dots, X_n$ độc lập, ta có $T_{X_1 + \dots + X_n} = T_{X_1} T_{X_2} \cdots T_{X_n}$.
+
+3. **Bảo toàn độ trơn và mô-đun liên tục:** Ký hiệu $C_B^r(\mathbb{R}) = \{f \in C_B(\mathbb{R}) : f^{(j)} \in C_B(\mathbb{R}),\; 1 \le j \le r\}$ (tương tự cho $C_0^r(\mathbb{R})$). Nếu $f \in C_B^m(\mathbb{R})$, ta có thể hoán đổi đạo hàm và kỳ vọng (nhờ định lý hội tụ bị chặn):
+
+   $$(T_X f)^{(m)}(y) = \mathbb{E}[f^{(m)}(y + X)] = (T_X f^{(m)})(y).$$
+
+   Từ đây suy ra $\|(T_X f)^{(m)}\|_\infty \le \|f^{(m)}\|_\infty$, và mô-đun liên tục $\omega((T_X f)^{(m)}; \delta) \le \omega(f^{(m)}; \delta)$. Nghĩa là tác động liên tiếp các toán tử $T_X$ **không làm phình đạo hàm** của hàm kiểm tra.
+
+4. **Liên hệ với hội tụ theo phân phối:** Để chứng minh $S_n \xrightarrow{d} Z$, ta chỉ cần chỉ ra rằng $\mathbb{E}[f(S_n)] = (T_{S_n} f)(0) \to (T_Z f)(0) = \mathbb{E}[f(Z)]$ với mọi $f \in C_0(\mathbb{R})$ (vì $\|T_{S_n}\|, \|T_Z\| \le 1$, chỉ cần chứng minh $\|T_{S_n} f - T_Z f\|_\infty \to 0$ trên một tập con trù mật như $C_c^\infty(\mathbb{R})$ hoặc $C_0^2(\mathbb{R})$).
+
+## Sơ đồ chứng minh CLT bằng toán tử Trotter
+
+Xét dãy biến ngẫu nhiên độc lập cùng phân phối (i.i.d.) $X_1, X_2, \dots$ với $\mathbb{E}[X_1] = 0$ và $\operatorname{Var}(X_1) = \sigma^2 \in (0, \infty)$. Đặt tổng chuẩn hóa:
+
+$$S_n = \sum_{k=1}^n \frac{X_k}{\sigma\sqrt{n}}.$$
+
+Gọi $Z_1, Z_2, \dots$ là các biến ngẫu nhiên i.i.d. chuẩn tắc $\mathcal{N}(0, 1)$. Khi đó biến tổng
+
+$$Z = \sum_{k=1}^n \frac{Z_k}{\sqrt{n}}$$
+
+cũng có phân phối $\mathcal{N}(0, 1)$ với mọi $n$. Đặt $A_k = T_{X_k / (\sigma\sqrt{n})}$ và $B_k = T_{Z_k / \sqrt{n}}$. Ta có $T_{S_n} = A_1 \cdots A_n$ và $T_Z = B_1 \cdots B_n$.
+
+### Bước 1: Đồng nhất thức lồng nhau (telescoping)
+
+Áp dụng khai triển hiệu hai tích toán tử giao hoán:
+
+$$T_{S_n} - T_Z = A_1 \cdots A_n - B_1 \cdots B_n = \sum_{k=1}^n A_1 \cdots A_{k-1} (A_k - B_k) B_{k+1} \cdots B_n.$$
+
+Lấy chuẩn với một hàm kiểm tra $f \in C_0^2(\mathbb{R})$ và dùng $\|A_i\| \le 1$:
+
+$$\|(T_{S_n} - T_Z) f\|_\infty \le \sum_{k=1}^n \|(A_k - B_k) g_k\|_\infty, \qquad \text{với } g_k = B_{k+1}\cdots B_n f.$$
+
+Nhờ tính chất bảo toàn độ trơn, mọi $g_k$ đều thuộc $C_0^2(\mathbb{R})$ và thỏa mãn $\|g_k''\|_\infty \le \|f''\|_\infty$, đồng thời $\omega(g_k''; \delta) \le \omega(f''; \delta)$, trong đó mô-đun liên tục của hàm $h$ được định nghĩa là $\omega(h; \delta) = \sup_{|u-v|\le\delta} |h(u) - h(v)|$.
+
+### Bước 2: Khai triển Taylor bậc hai để so sánh $A_k$ và $B_k$
+
+Với bất kỳ hàm $g \in C_0^2(\mathbb{R})$ và bước nhảy ngẫu nhiên $h$ có $\mathbb{E}[h] = 0$, $\mathbb{E}[h^2] = \frac{1}{n}$ (áp dụng cho cả $h = \frac{X_k}{\sigma\sqrt{n}}$ và $h' = \frac{Z_k}{\sqrt{n}}$), ta viết khai triển Taylor với số dư Lagrange:
+
+$$g(y + h) = g(y) + g'(y)h + \frac{1}{2}g''(y)h^2 + R_g(y, h),$$
+
+trong đó $R_g(y, h) = \frac{1}{2}\big(g''(y + \theta h) - g''(y)\big)h^2$ với $\theta \in (0, 1)$.
+
+Khi lấy kỳ vọng theo $h$, hai số hạng đầu của $A_k g_k$ và $B_k g_k$ đều cho kết quả giống hệt nhau là $g_k(y) + \frac{1}{2n}g_k''(y)$, nên **triệt tiêu hoàn toàn** khi lấy hiệu $(A_k - B_k)g_k$:
+
+$$\|(A_k - B_k) g_k\|_\infty \le \sup_{y \in \mathbb{R}} \mathbb{E}\big|R_{g_k}(y, h)\big| + \sup_{y \in \mathbb{R}} \mathbb{E}\big|R_{g_k}(y, h')\big|.$$
+
+### Bước 3: Đánh giá phần dư chỉ với momen bậc hai
+
+Với mọi $\delta > 0$, ta tách kỳ vọng phần dư thành hai miền $\{|h| \le \delta\}$ và $\{|h| > \delta\}$:
+
+- Trên miền $|h| \le \delta$: $|g_k''(y + \theta h) - g_k''(y)| \le \omega(g_k''; \delta) \le \omega(f''; \delta)$, suy ra $|R_{g_k}(y, h)| \le \frac{1}{2}\omega(f''; \delta) h^2$.
+- Trên miền $|h| > \delta$: $|g_k''(y + \theta h) - g_k''(y)| \le 2\|g_k''\|_\infty \le 2\|f''\|_\infty$, suy ra $|R_{g_k}(y, h)| \le \|f''\|_\infty h^2$.
+
+Lấy kỳ vọng với $h = \frac{X_k}{\sigma\sqrt{n}}$ rồi cộng theo $k = 1, \dots, n$ (nhân tử $n$ triệt tiêu với $\frac{1}{n}$ từ $\mathbb{E}[h^2]$), ta thu được:
+
+$$\|(T_{S_n} - T_Z) f\|_\infty \le \omega(f''; \delta) + \|f''\|_\infty \mathbb{E}\!\left[\frac{X_1^2}{\sigma^2} \mathbf{1}_{\{|X_1| > \delta\sigma\sqrt{n}\}}\right] + \|f''\|_\infty \mathbb{E}\!\left[Z_1^2 \mathbf{1}_{\{|Z_1| > \delta\sqrt{n}\}}\right].$$
+
+Cho $n \to \infty$, hai số hạng tích phân đuôi tiến về $0$ theo định lý hội tụ bị chặn vì $\mathbb{E}[X_1^2] < \infty$ và $\mathbb{E}[Z_1^2] < \infty$. Sau đó cho $\delta \to 0^+$, do $f''$ liên tục đều nên $\omega(f''; \delta) \to 0$. Vậy $\lim_{n\to\infty} \|T_{S_n} f - T_Z f\|_\infty = 0$ với mọi $f \in C_0^2(\mathbb{R})$, kéo theo $S_n \xrightarrow{d} \mathcal{N}(0, 1)$.
+
+## Khoảng cách Trotter và ứng dụng cho tổng ngẫu nhiên
+
+Từ công cụ toán tử $T_X$, thay vì chỉ dùng cho hội tụ định tính, các nhà toán học (như P. L. Butzer, H. Kirschfink và đặc biệt là PGS.TS. Trần Lộc Hùng tại Việt Nam) đã chuyển sang hướng **metric xác suất** nhằm định lượng trực tiếp tốc độ hội tụ.
+
+### Định nghĩa và tính chất của khoảng cách Trotter (Trotter-distance)
+
+Cho $f \in C_B(\mathbb{R})$. **Khoảng cách Trotter** giữa hai biến ngẫu nhiên $X$ và $Y$ ứng với hàm kiểm tra $f$ được định nghĩa bởi:
+
+$$d_T(X, Y; f) := \|T_X f - T_Y f\|_\infty = \sup_{t \in \mathbb{R}} \big|\mathbb{E}[f(X + t)] - \mathbb{E}[f(Y + t)]\big|.$$
+
+Khoảng cách $d_T(X, Y; f)$ sở hữu các tính chất cơ bản sau trên lớp hàm trơn $C_B^r(\mathbb{R})$ ($r \in \mathbb{N}$):
+
+1. **Tính chất metric xác suất (theo từng hàm $f$):**
+   - $\mathbb{P}(X = Y) = 1 \implies d_T(X, Y; f) = 0$.
+   - Tính đối xứng: $d_T(X, Y; f) = d_T(Y, X; f)$.
+   - Bất đẳng thức tam giác: $d_T(X, Y; f) \le d_T(X, Z; f) + d_T(Z, Y; f)$.
+   - Nếu $d_T(X, Y; f) = 0$ với mọi $f \in C_B^r(\mathbb{R})$, thì $F_X \equiv F_Y$.
+
+2. **Đặc trưng hội tụ yếu:** Nếu $\lim_{n\to\infty} d_T(X_n, X; f) = 0$ với mọi $f \in C_B^r(\mathbb{R})$ ($r \in \mathbb{N}$ cố định), thì $X_n \xrightarrow{d} X$.
+
+3. **Tính bán cộng tính cho tổng độc lập:** Nếu $\{X_1, \dots, X_n\}$ độc lập và $\{Y_1, \dots, Y_n\}$ độc lập (theo từng nhóm), thì nhờ tính giao hoán $A_1 \cdots A_{j-1}(A_j - B_j)B_{j+1}\cdots B_n = A_1 \cdots A_{j-1}B_{j+1}\cdots B_n (A_j - B_j)$ (trường hợp các biến độc lập toàn bộ, hoặc chọn phiên bản độc lập vì $d_T$ chỉ phụ thuộc phân phối biên) và tính chất co:
+
+   $$d_T\!\left(\sum_{j=1}^n X_j, \sum_{j=1}^n Y_j; f\right) \le \sum_{j=1}^n d_T(X_j, Y_j; f).$$
+
+   Nếu các biến trong mỗi nhóm cùng phân phối, ta có $d_T\!\left(\sum_{j=1}^n X_j, \sum_{j=1}^n Y_j; f\right) \le n\, d_T(X_1, Y_1; f)$.
+
+### Cơ chế đánh giá tốc độ hội tụ cho tổng ngẫu nhiên (random sums)
+
+Xét tổng ngẫu nhiên
+
+$$S_{N_n} = \sum_{j=1}^{N_n} X_j,$$
+
+trong đó $\{N_n, n \ge 1\}$ là dãy biến ngẫu nhiên nhận giá trị nguyên dương (hoặc không âm), độc lập với dãy $\{X_j, j \ge 1\}$ (và $\{Y_j, j \ge 1\}$). Bằng công thức xác suất toàn phần theo các biến cố $\{N_n = k\}$, bất đẳng thức bán cộng tính mở rộng trực tiếp thành:
+
+$$d_T\!\left(\sum_{j=1}^{N_n} X_j, \sum_{j=1}^{N_n} Y_j; f\right) \le \sum_{k=1}^\infty \mathbb{P}(N_n = k) \sum_{j=1}^k d_T(X_j, Y_j; f).$$
+
+Đặc biệt, khi $\{X_j\}$ i.i.d., $\{Y_j\}$ i.i.d. và $\mathbb{E}[N_n] < \infty$, ta thu được bất đẳng thức rất gọn:
+
+$$d_T\!\left(\sum_{j=1}^{N_n} X_j, \sum_{j=1}^{N_n} Y_j; f\right) \le \mathbb{E}[N_n]\, d_T(X_1, Y_1; f).$$
+
+**Cách áp dụng vào định lý giới hạn chuẩn hóa:** Để đánh giá khoảng cách từ tổng ngẫu nhiên chuẩn hóa $\frac{S_{N_n}}{b_n}$ (chẳng hạn $b_n = \sqrt{\mathbb{E}[N_n]}$ với $\sigma = 1$) đến phân phối chuẩn $X^* \sim \mathcal{N}(0, 1)$, ta biểu diễn $X^* \stackrel{d}{=} \sum_{j=1}^k \frac{X_j^*}{\sqrt{k}}$ cho mọi $k \ge 1$ (với $X_j^*$ i.i.d. $\mathcal{N}(0, 1)$). Điều kiện hóa theo $N_n = k$ cho ta:
+
+$$d_T\!\left(\frac{S_{N_n}}{b_n}, X^*; f\right) \le \sum_{k=1}^\infty \mathbb{P}(N_n = k)\, d_T\!\left(\sum_{j=1}^k \frac{X_j}{b_n}, \sum_{j=1}^k \frac{X_j^*}{\sqrt{k}}; f\right) \le \sum_{k=1}^\infty k\,\mathbb{P}(N_n = k)\, d_T\!\left(\frac{X_1}{b_n}, \frac{X_1^*}{\sqrt{k}}; f\right).$$
+
+Sau đó, khai triển Taylor trên $C_B^r(\mathbb{R})$ (với $r = 2$ hoặc $r \ge 3$) cho $T_{X_1 / b_n} f(t)$ và $T_{X_1^* / \sqrt{k}} f(t)$:
+
+- Hiệu số hạng bậc hai sinh ra đại lượng $\left|\frac{1}{b_n^2} - \frac{1}{k}\right|$; khi lấy tổng theo $k\,\mathbb{P}(N_n = k)$ và đặt $b_n = \sqrt{\mathbb{E}[N_n]}$, đại lượng này quy về $\frac{\mathbb{E}|N_n - \mathbb{E}[N_n]|}{\mathbb{E}[N_n]}$.
+- Phần dư Taylor kết hợp với mô-đun liên tục $\omega(f^{(r)}; \cdot)$ hoặc các momen bậc cao hơn $\mathbb{E}|X_1|^{r+1}$ cho ra các ước lượng tốc độ hội tụ tường minh kiểu $o(1)$, $o(\cdot)$ hoặc $O(\cdot)$.
+
+## Đóng góp của PGS.TS. NGƯT. Trần Lộc Hùng
+
+### Vài nét về tiểu sử học thuật
+
+**PGS.TS. NGƯT. Trần Lộc Hùng (1954–2024)** là nhà toán học Việt Nam chuyên sâu về Lý thuyết xác suất và Thống kê toán:
+
+- **Đào tạo và học hàm:** Ông bảo vệ luận án Tiến sĩ ngành Toán – Lý năm 1992 tại Trường Đại học Tổng hợp Quốc gia Belarus (BSU, Minsk), được phong học hàm Phó Giáo sư năm 2002 và được trao tặng danh hiệu Nhà giáo Ưu tú năm 2021.
+- **Đơn vị công tác:** Trường Đại học Tài chính - Marketing (UFM), TP. Hồ Chí Minh.
+- **Hướng nghiên cứu chính:** Định lý giới hạn trong lý thuyết xác suất, metric xác suất (khoảng cách Trotter, khoảng cách Zolotarev), đánh giá tốc độ hội tụ, xấp xỉ phân phối và tổng ngẫu nhiên.
+
+### Những đóng góp tiêu biểu gắn với toán tử Trotter
+
+1. **Hệ thống hóa khoảng cách xác suất dựa trên toán tử Trotter:** Đưa khoảng cách $d_T(X, Y; f)$ vào nghiên cứu luật số lớn yếu và các định lý giới hạn cho biến ngẫu nhiên độc lập.
+2. **Mở rộng cho tổng ngẫu nhiên, tổng đa chiều và phân phối phi chuẩn:** Áp dụng phương pháp toán tử Trotter và khoảng cách Trotter để đánh giá tốc độ hội tụ cho tổng ngẫu nhiên có trọng số trên $\mathbb{R}^d$, tổng hình học (geometric random sums), tổng nhị thức âm (negative-binomial random sums), dãy $m$-phụ thuộc dừng chặt, cũng như các bài toán xấp xỉ Poisson, Gamma và Laplace đối xứng.
+3. **Định lý giới hạn trung tâm phi cổ điển:** Trong các công trình gần đây (2023), ông mở rộng định lý giới hạn trung tâm kiểu Rotar (không đòi hỏi điều kiện vô cùng bé tiệm cận cho từng số hạng) sang mô hình tổng ngẫu nhiên của dãy hai chỉ số.
+
+### Một số công trình tiêu biểu
+
+- **Trần Lộc Hùng (2005):** *"On trotter metric and its applications in weak law of large numbers"*, BSU Digital Library (Đại học Tổng hợp Quốc gia Belarus).
+- **Trần Lộc Hùng (2007):** *"On a probability metric based on Trotter operator"*, *Vietnam Journal of Mathematics*, 35(1), 21–33.
+- **Trần Lộc Hùng (2009):** *"Estimations of the Trotter's distance of two weighted random sums of d-dimensional independent random variables"*, *International Mathematical Forum*, 4(22), 1079–1089.
+- **Trần Lộc Hùng (2013):** *"On the rate of convergence in limit theorems for random sums via Trotter-distance"*, *Journal of Inequalities and Applications*, 2013:404 (`doi:10.1186/1029-242x-2013-404`).
+- **Các công trình về tổng ngẫu nhiên và CLT phi cổ điển:** Loạt bài trên *Kybernetika* (2018, 2020), *Acta Mathematica Vietnamica* (2021), *Lobachevskii Journal of Mathematics* (2021, 2023) và bản thảo *"On the Rotar central limit theorem for sums of a random number of independent random variables"* (`arXiv:2309.13988`, 2023).
+
+## Mở rộng và liên hệ với các lý thuyết khác
+
+1. **Chứng minh trực tiếp định lý Lindeberg–Feller:** Nếu thay dãy i.i.d. bằng mảng tam giác các biến ngẫu nhiên độc lập $X_{n,1}, \dots, X_{n,k_n}$ có $\mathbb{E}[X_{n,k}] = 0$ và $\sum_{k=1}^{k_n} \sigma_{n,k}^2 = 1$, ta chỉ việc chọn các biến chuẩn $Z_{n,k} \sim \mathcal{N}(0, \sigma_{n,k}^2)$ tương ứng. Khi đó phần đuôi của $X_{n,k}$ trong phép đánh giá trên cho ra chính xác điều kiện Lindeberg:
+
+   $$\sum_{k=1}^{k_n} \mathbb{E}\big[X_{n,k}^2 \mathbf{1}_{\{|X_{n,k}| > \delta\}}\big] \xrightarrow{n \to \infty} 0.$$
+
+2. **Tốc độ hội tụ kiểu Berry–Esseen trên hàm trơn:** Nếu giả sử thêm $\mathbb{E}|X_1|^3 < \infty$ và lấy $f \in C_0^3(\mathbb{R})$, thay vì cắt đuôi bậc hai ta dùng phần dư Taylor bậc ba $|R_g(y, h)| \le \frac{1}{6}\|f'''\|_\infty |h|^3$. Khi đó phương pháp Trotter lập tức cho tốc độ hội tụ $O(n^{-1/2})$:
+
+   $$\|(T_{S_n} - T_Z) f\|_\infty \le \frac{\|f'''\|_\infty}{6\sqrt{n}} \left(\frac{\mathbb{E}|X_1|^3}{\sigma^3} + \mathbb{E}|Z_1|^3\right).$$
+
+3. **Liên hệ với nửa nhóm Markov và công thức tích Trotter:** Họ toán tử $P_t = T_{\sqrt{t}Z}$ ($t \ge 0$) chính là **nửa nhóm nhiệt (heat semigroup)** trên $\mathbb{R}$ với toán tử sinh (generator) là $\mathcal{L}f = \frac{1}{2}f''$. Nhìn từ giải tích hàm, chứng minh CLT của Trotter mang cùng tinh thần với định lý hội tụ nửa nhóm Trotter–Kato: xấp xỉ một nửa nhóm liên tục $e^{t\mathcal{L}}$ bằng tích các toán tử bước nhỏ $A_1 \cdots A_n$.
+
+4. **Tổng quát hóa lên không gian vô hạn chiều:** Một ưu thế lớn của phương pháp toán tử Trotter là có thể mở rộng sang vector ngẫu nhiên trong $\mathbb{R}^d$, và thậm chí sang **không gian Banach hoặc Hilbert** — nơi mà phương pháp hàm đặc trưng gặp nhiều trở ngại kỹ thuật vì không còn độ đo Lebesgue và định lý liên tục Lévy đơn giản như trên $\mathbb{R}^d$.
+
+5. **So sánh với phương pháp Stein:** Phương pháp Trotter rất mạnh cho tổng các biến độc lập (hoặc cấu trúc tích chập), nhưng khi các biến ngẫu nhiên có sự phụ thuộc (dependent random variables), tính chất $T_{X+Y} = T_X T_Y$ bị phá vỡ. Lúc đó, **phương pháp Stein** (dùng đặc trưng hóa $\mathbb{E}[f'(Z) - Zf(Z)] = 0$) thường linh hoạt và hiệu quả hơn.
