@@ -25,7 +25,8 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 - **Tồn đọng & Bước tiếp theo:**
 
-  - Điền địa chỉ cơ quan công tác (`\address`), email (`\email`), và link/DOI Zenodo/GitHub thật sau khi đẩy `reproducibility_package` lên kho công khai, rồi nộp `arxiv_submission_2026_random_rotar_trotter.tar.gz` lên arXiv (`math.PR`) và tạp chí mục tiêu.
+  - Đã điền đầy đủ thông tin tác giả (`Tran Manh Tuong`, `Faculty of Data Science, University of Finance -- Marketing, Ho Chi Minh City, Vietnam`, `tmtuong@ufm.edu.vn`) vào [main.tex](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.tex), [main.pdf](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.pdf) và hai gói công bố.
+  - Chỉ còn bước đẩy `reproducibility_package` lên GitHub/Zenodo để gắn mã DOI thật vào mục `Data and code availability`, sau đó tải thẳng `arxiv_submission_2026_random_rotar_trotter.tar.gz` lên arXiv (`math.PR`) và nộp tạp chí.
 
 ## [2026-11-28 23:37] Hoàn thiện bản thảo bài báo Random-Rota-R Trotter và nâng cấp Lean 4 lên Tier 2
 
