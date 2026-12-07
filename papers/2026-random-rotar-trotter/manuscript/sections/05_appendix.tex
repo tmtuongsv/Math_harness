@@ -1,0 +1,54 @@
+\section{Technical Calculations and Example Verifications}
+\label{sec:appendix}
+
+\subsection{Polynomial cutoff norms and multi-regime rate constants}
+\label{subsec:app_constants}
+
+\begin{proof}[Verification of the $C_B^3(\RR)$ regularity and derivative norms of $\psi_7$ in Lemma~\ref{lem:smoothing}]
+Direct differentiation of $\psi_7(u) = 1 - 35u^4 + 84u^5 - 70u^6 + 20u^7$ on $(0,1)$ gives
+\begin{align*}
+\psi_7'(u) &= -140\,u^3(1 - u)^3, \\
+\psi_7''(u) &= -420\,u^2(1 - u)^2(1 - 2u), \\
+\psi_7'''(u) &= -840\,u(1 - u)(5u^2 - 5u + 1).
+\end{align*}
+At $u = 0$ and $u = 1$, $\psi_7'(u) = \psi_7''(u) = \psi_7'''(u) = 0$, and $\psi_7(0) = 1$, $\psi_7(1) = 0$, so $\psi_7 \in C_B^3(\RR)$ and $\psi_7' \le 0$ everywhere. Maximizing $|\psi_7'(u)|$ on $[0,1]$ occurs at $u = 1/2$, giving $\|\psi_7'\|_\infty = 35/16 = 2.1875$. Setting $\psi_7'''(u) = 0$ yields $u \in \{0, 1, \frac{1}{2} \pm \frac{\sqrt{5}}{10}\}$, at which $|\psi_7''(\frac{1}{2} \pm \frac{\sqrt{5}}{10})| = \frac{168\sqrt{5}}{50} \approx 7.51319 < 7.514$. Differentiating $\psi_7'''$ gives $\psi_7^{(4)}(u) = -840(1 - 2u)(10u^2 - 10u + 1)$, whose roots in $(0,1)$ are $u = 1/2$ and $u = \frac{1}{2} \pm \frac{\sqrt{15}}{10}$; evaluating $|\psi_7'''|$ at these points gives $|\psi_7'''(1/2)| = 105/2 = 52.5$ and $|\psi_7'''(\frac{1}{2} \pm \frac{\sqrt{15}}{10})| = 42$, hence $\|\psi_7'''\|_\infty = 52.5$.
+\end{proof}
+
+\begin{proof}[Multi-regime constant optimization and Lipschitz truncation in Theorem~\ref{thm:kolmogorov_wasserstein_rates}]
+\emph{1. Kolmogorov constants in $\kappa := \kappa_{\nu_n}^{\mathrm{rand}} \in [0, 1]$.} From $\Delta_{\nu_n} \le A_1 \kappa / h^3 + h / \sqrt{2\pi}$ ($0 < h \le 1$, where $A_1 := 2\|\psi_7'\|_\infty + \|\psi_7''\|_\infty + \frac{1}{2}\|\psi_7'''\|_\infty < 4.375 + 7.514 + 26.25 = 38.139 \le 38.145$), if $\kappa = 0$ then letting $h \to 0^+$ yields $\Delta_{\nu_n} = 0$. For $0 < \kappa \le \kappa_0 := (3 A_1 \sqrt{2\pi})^{-1} \approx 3.486 \times 10^{-3}$ (in particular for $\kappa \le 3.4 \times 10^{-3}$), the minimizer $h_* := (3 A_1 \sqrt{2\pi}\,\kappa)^{1/4}$ satisfies $h_* \le 1$ and gives
+\[
+\Delta_{\nu_n} \le \left((3 A_1 \sqrt{2\pi})^{-3/4} A_1 + (3 A_1 \sqrt{2\pi})^{1/4}(2\pi)^{-1/2}\right)\kappa^{1/4} < 2.19\,\kappa^{1/4},
+\]
+proving~\eqref{eq:kolm_kappa_tight}. For $\kappa > \kappa_0$, the trivial bound $\Delta_{\nu_n} \le 1$ yields $\Delta_{\nu_n} \le \kappa_0^{-1/4}\kappa^{1/4} < 4.12\,\kappa^{1/4}$.
+
+\smallskip\noindent
+\emph{2. Truncation of unbounded $g \in \mathrm{Lip}(1)$ and multi-regime $W_1$ constants.} Fix $g \in \mathrm{Lip}(1)$. For each $M \in \NN$, define the bounded $1$-Lipschitz clamping $g_M(x) := \max(-M, \min(M, g(x)))$, so that $(g_M)_h(y) := \EE[g_M(y + hX^*)] \in C_B^3(\RR)$ satisfies the derivative bounds of Lemma~\ref{lem:smoothing}. Since $|g_M(u)| \le |g(u)| \le |g(0)| + |u|$ and $\EE|S_{\nu_n}/B_{\nu_n}| \le (\EE[(S_{\nu_n}/B_{\nu_n})^2])^{1/2} = 1 < \infty$, applying Theorem~\ref{thm:trotter_rate}(b)--(c) to $(g_M)_h$ and letting $M \to \infty$ by dominated convergence yields, for all $h > 0$,
+\begin{align*}
+W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) &\le \frac{2 e^{-1/2}}{\sqrt{2\pi}\,h^2}\,\Lambda_{\nu_n} + 2h\sqrt{\frac{2}{\pi}}, \\
+W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) &\le \max\!\left(2 + \frac{\sqrt{2/\pi}}{h},\, \frac{2 e^{-1/2}}{\sqrt{2\pi}\,h^2}\right)\kappa + 2h\sqrt{\frac{2}{\pi}}.
+\end{align*}
+In the first inequality, setting $h = e^{-1/6}\Lambda_{\nu_n}^{1/3}$ gives $3e^{-1/6}\sqrt{2/\pi}\,\Lambda_{\nu_n}^{1/3} \approx 2.026\,\Lambda_{\nu_n}^{1/3} \le 2.03\,\Lambda_{\nu_n}^{1/3}$. In the second inequality, let $h_{\mathrm{crit}} \approx 0.3313$ be the positive root of $2h^2 + \sqrt{2/\pi}\,h = 2e^{-1/2}/\sqrt{2\pi}$. If $0 < \kappa \le 0.059$, then $h := e^{-1/6}\kappa^{1/3} < 0.33 < h_{\mathrm{crit}}$, so the maximum equals $2e^{-1/2}/(\sqrt{2\pi}\,h^2)$ and we obtain $W_1 \le 2.03\,\kappa^{1/3}$. If $0.059 < \kappa \le 0.27$, setting $h = 1/2$ gives $W_1 \le (2 + 2\sqrt{2/\pi})\kappa + \sqrt{2/\pi} \le 2.74\,\kappa^{1/3} \le 2.79\,\kappa^{1/3}$. Finally, if $\kappa > 0.27$, the elementary bound $W_1(S_{\nu_n}/B_{\nu_n}, X^*) \le \EE|S_{\nu_n}/B_{\nu_n}| + \EE|X^*| \le 1 + \sqrt{2/\pi} < 1.7979 \le 2.79\,\kappa^{1/3}$ holds.
+\end{proof}
+
+\subsection{Verifications of Examples~\ref{ex:nonfeller}--\ref{ex:stopping_time}}
+\label{subsec:app_examples}
+
+\begin{proof}[Verification of Example~\ref{ex:nonfeller}]
+(i) Since $Z_j$ and $R_j$ are independent with mean $0$ and variance $1$, $\EE[X_j] = 0$, $\Var(X_j) = \sigma_j^2$, and $B_m^2 = 2^{m-1}$ for all $m \ge 1$ by induction. Since $\delta_j > 0$, $X_j/\sigma_j$ has density $\frac{1}{2}\phi_{\sqrt{1-\delta_j^2}}(v-\delta_j) + \frac{1}{2}\phi_{\sqrt{1-\delta_j^2}}(v+\delta_j)$ and is strictly non-Gaussian.
+
+(ii) For all $m \ge 2$, $\max_{1 \le j \le m} \sigma_j^2 / B_m^2 = 2^{m-2}/2^{m-1} = 1/2$, so for $n \ge 2$ ($\nu_n \ge 2$ everywhere) the random Feller ratio is identically $1/2$.
+
+(iii) Set $\tilde{X}_j := X_j/\sigma_j$ with CDF $\tilde{F}_j$ and $I_j := \int_{\RR} |v|\,|\tilde{F}_j(v) - \Phi(v)|\,dv$. As $j \to \infty$, $\delta_j \to 0$ gives $\tilde{F}_j(v) \to \Phi(v)$ pointwise, while $|\tilde{X}_j| \le |Z_j| + 1$ gives $|v|\,|\tilde{F}_j(v) - \Phi(v)| \le |v|(\PP(|Z_1|+1 \ge |v|) + \PP(|X^*| \ge |v|))$, which is integrable since $\EE[(|Z_1|+1)^2] < \infty$. By DCT, $I_j \to 0$. Substituting $u = \sigma_j v$ gives $\kappa_m \le B_m^{-2}\sum_{j=1}^m \sigma_j^2 I_j \to 0$ by the Toeplitz summation theorem, hence $\kappa_{\nu_n}^{\mathrm{rand}} = \EE[\kappa_{\nu_n}] \to 0$ by bounded convergence.
+\end{proof}
+
+\begin{proof}[Verification of Example~\ref{ex:sparse_random}]
+(i) At $m = m_k = 2^k$, retaining only the $j = m_k$ summand in $\kappa_{m_k}$ and substituting $u = \sigma_{m_k} v$ ($\sigma_{m_k}/B_{m_k} = 1/\sqrt{2}$) gives $\kappa_{m_k} \ge \frac{1}{2}\int_{\RR} |v|\min(|v|/\sqrt{2}, 1)\,|F_{R_1}(v)-\Phi(v)|\,dv = c_0 \approx 0.1757 > 0$. For $m \in [m_k + 1, m_{k+1} - 1]$, every $X_j$ with $j \notin \mathcal{M}$ is Gaussian ($F_j - \Phi_j \equiv 0$), so Lemma~\ref{lem:rotar_global_bound} gives $\kappa_m \le B_m^{-2}\sum_{r=2}^{k} \sigma_{m_r}^2 \le B_{m_k}^2 / B_{m_k + 1}^2 = 1/(k+1) \to 0$. In particular, $\kappa_{m_k - 1} \le 1/k \to 0$ implies $S_{m_k - 1}/B_{m_k - 1} \xrightarrow{d} X^*$ by Theorem~\ref{thm:trotter_rate}, so $S_{m_k}/B_{m_k} = \frac{1}{\sqrt{2}}R_k + \frac{1}{\sqrt{2}}(S_{m_k - 1}/B_{m_k - 1}) \xrightarrow{d} \frac{1}{\sqrt{2}}(R_1 + X^*) \not\sim \mathcal{N}(0, 1)$ (fourth moment $5/2 \ne 3$).
+
+(ii) By induction $B_{m_k}^2 \ge 2^{k-1}(k-1)!$, so for $m \in [m_k + 1, m_{k+1} - 1]$ we have $B_m^2 - B_{m_k + 1}^2 < 2^k$ and $\max_{1 \le j \le m} \sigma_j^2 / B_m^2 \ge k B_{m_k}^2 / ((k+1)B_{m_k}^2 + 2^k) \to 1$, whence $\EE[B_{\nu_n}^{-2}\max_{1 \le j \le \nu_n}\sigma_j^2] \to 1$.
+
+(iii) For $n \ge 4$, $\{n, \dots, 2n-1\}$ contains at most one power of $2$, so $\PP(\nu_n \in \mathcal{M}) \le 1/n$, while on $\{\nu_n \notin \mathcal{M}\}$ we have $\kappa_{\nu_n} \le 1/(\lfloor \log_2 n \rfloor + 1) \le 1/\log_2 n$. Thus $\kappa_{\nu_n}^{\mathrm{rand}} \le \frac{1}{n} + \frac{1}{\log_2 n} \to 0$.
+\end{proof}
+
+\begin{proof}[Verification of Example~\ref{ex:stopping_time}]
+For each $n \ge 2$ and $m \ge 1$, $\{\nu_n \le m\}$ equals $\emptyset$ if $m < n$, $\{X_1 \le 0\} \in \mathcal{F}_1 \subset \mathcal{F}_n$ if $m = n$, and $\Omega$ if $m \ge n+1$; hence $\nu_n$ is a finite $\mathcal{F}_m$-stopping time. Since $B_m^2 = 2^{m-1}$ for all $m \ge 1$ and $n \ge 2$, we have $B_{\nu_n}^2 / B_n^2 = 2^{\nu_n - n} = 2^{\ind_{\{X_1 > 0\}}} = 1 + \ind_{\{X_1 > 0\}} = \tau$ identically, where $\tau$ is $\mathcal{F}_1$-measurable with $\PP(\tau = 1) = \PP(\tau = 2) = 1/2$. Moreover, $\frac{S_{n+1}}{B_{n+1}} - \frac{S_n}{B_n} = \frac{1}{\sqrt{2}}\frac{X_{n+1}}{\sigma_{n+1}} - \left(1 - \frac{1}{\sqrt{2}}\right)\frac{S_n}{B_n}$ has variance $\frac{1}{2} + (1 - \frac{1}{\sqrt{2}})^2 > 0$ and does not converge to $0$ in probability, whereas Example~\ref{ex:nonfeller}(iii) gives $\kappa_m \to 0$; thus Theorem~\ref{thm:anscombe_rotar} yields $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$.
+\end{proof}

@@ -11,25 +11,24 @@ Let $(X_j)_{j \ge 1}$ be a sequence of mutually independent real-valued random v
 \]
 Denote $F_j(x) := \PP(X_j \le x)$ for $x \in \RR$. For each $m \in \NN$, set
 \[
-S_m := \sum_{j=1}^m X_j, \qquad B_m^2 := \sum_{j=1}^m \sigma_j^2 > 0, \qquad B_m := \sqrt{B_m^2},
+S_m := \sum_{j=1}^m X_j, \qquad B_m^2 := \sum_{j=1}^m \sigma_j^2 > 0, \qquad B_m := \sqrt{B_m^2}.
 \]
-and assume that $\lim_{m \to \infty} B_m = \infty$.
 \end{assumption}
 
 \begin{assumption}[Gaussian comparison sequence and random indices]
 \label{assump:random_index}
-Let $(X_j^*)_{j \ge 1}$ be a sequence of mutually independent Gaussian random variables with $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ and cumulative distribution function $\Phi_j(x) := \Phi(x/\sigma_j)$, where $\Phi$ denotes the cumulative distribution function of a standard normal random variable $X^* \sim \mathcal{N}(0, 1)$. Let $(\nu_n)_{n \ge 1}$ be a sequence of $\NN$-valued random variables such that, for each $n \ge 1$, $\nu_n$ is independent of both $(X_j)_{j \ge 1}$ and $(X_j^*)_{j \ge 1}$, and assume that
-\[
-\nu_n \xrightarrow{p} \infty \qquad \text{as } n \to \infty.
-\]
+Let $(X_j^*)_{j \ge 1}$ be a sequence of mutually independent Gaussian random variables with $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ and cumulative distribution function $\Phi_j(x) := \Phi(x/\sigma_j)$, where $\Phi$ denotes the cumulative distribution function of a standard normal random variable $X^* \sim \mathcal{N}(0, 1)$. Let $(\nu_n)_{n \ge 1}$ be a sequence of $\NN$-valued random variables such that, for each $n \ge 1$, $\nu_n$ is independent of $(X_j)_{j \ge 1}$.
 \end{assumption}
 
-Because $B_m \to \infty$ deterministically as $m \to \infty$, the condition $\nu_n \xrightarrow{p} \infty$ immediately implies $B_{\nu_n} \xrightarrow{p} \infty$: indeed, for any $M > 0$, choosing $m_0 \in \NN$ such that $B_m > M$ for all $m \ge m_0$ yields $\PP(B_{\nu_n} \le M) \le \PP(\nu_n < m_0) \to 0$. Moreover, the random sum and random variance sum
+\begin{remark}[Non-asymptotic bounds versus asymptotic divergence conditions]
+\label{rem:nonasymptotic_scope}
+Assumptions~\ref{assump:summands} and~\ref{assump:random_index} impose \emph{no} asymptotic divergence conditions on $B_m$ or $\nu_n$: every quantitative inequality in Lemma~\ref{lem:equiv_char}, Theorem~\ref{thm:trotter_rate}(a)--(c), and Theorem~\ref{thm:kolmogorov_wasserstein_rates} holds non-asymptotically for each fixed $n \in \NN$ (including degenerate indices $\nu_n \equiv m$ and single-variable cases $m = 1$, as in Proposition~\ref{prop:lower_bounds}(b), matching the Lean~4 structure \texttt{RotarSetup}). Even the asymptotic CLT assertion $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$ in Theorem~\ref{thm:trotter_rate} requires only $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$. The familiar divergence conditions $B_m \to \infty$ (as $m \to \infty$) and $\nu_n \xrightarrow{p} \infty$ (as $n \to \infty$, which together imply $B_{\nu_n} \xrightarrow{p} \infty$) are invoked only when deducing $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ from deterministic decay $\kappa_m \to 0$ (Examples~\ref{ex:nonfeller}--\ref{ex:sparse_random}) or in the Anscombe--R\'enyi transfer theorem (Theorem~\ref{thm:anscombe_rotar}, where $B_{k_n} \to \infty$ is stated explicitly). Moreover, the random sum and random variance sum
 \begin{align*}
 S_{\nu_n}(\omega) &:= \sum_{j=1}^{\nu_n(\omega)} X_j(\omega) = \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}}(\omega) S_m(\omega), \\
 B_{\nu_n}^2(\omega) &:= \sum_{j=1}^{\nu_n(\omega)} \sigma_j^2 = \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}}(\omega) B_m^2
 \end{align*}
-are $\mathcal{F}$-measurable as countable sums of $\mathcal{F}$-measurable functions, and $B_{\nu_n} > 0$ everywhere on $\Omega$. Notice that Theorems~\ref{thm:trotter_rate} and~\ref{thm:kolmogorov_wasserstein_rates} only require $\nu_n$ to be $\NN$-valued and independent of $(X_j)_{j\ge 1}$ (the condition $\nu_n \xrightarrow{p} \infty$ is used to deduce $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ from $\kappa_m \to 0$, as in Example~\ref{ex:nonfeller}).
+are $\mathcal{F}$-measurable as countable sums of $\mathcal{F}$-measurable functions, with $B_{\nu_n} > 0$ everywhere on $\Omega$.
+\end{remark}
 
 \subsection{Function spaces, Trotter operator, and Trotter distance}
 

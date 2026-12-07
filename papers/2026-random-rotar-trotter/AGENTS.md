@@ -4,7 +4,7 @@
 - **Created:** 2026-11-28
 - **Target Documentclass:** `amsart`
 - **Target Venues (Candidate):** *Kybernetika*, *Vietnam Journal of Mathematics*, *Lithuanian Mathematical Journal*, or *Statistics & Probability Letters*
-- **Default Lean Tier:** Tier 2 (`Statements.lean` Tier 1 + `CoreLemmas.lean` Tier 2 zero-`sorry` core proofs)
+- **Default Lean Tier:** Tier 3 (`Total sorry = 0` across all 10 files in `Papers.Y2026RandomRotarTrotter`, verified via `lean_audit.py --build` and `AxiomAudit.lean`)
 - **Lean Module:** `Papers.Y2026RandomRotarTrotter` (path: `~/lean_workspace/Papers/Y2026RandomRotarTrotter`, built from `~/lean_workspace/`)
 
 ## Standing Mathematical Assumptions

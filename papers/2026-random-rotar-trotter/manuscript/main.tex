@@ -3,13 +3,18 @@
 \input{preamble}
 
 \title[Trotter-Operator Proof for the Random Rotar CLT]{Trotter-Operator Proof and Convergence Rates for the Random Rotar Central Limit Theorem}
-\author{Research Draft}
+\author{T.~M.~Tuong}
+% Before journal submission, fill in institutional affiliation and email below:
+% \address{Department of Mathematics, ...}
+% \email{...}
+\subjclass[2020]{Primary 60F05; Secondary 60G50, 60E15}
+\keywords{Central limit theorem, Rotar condition, Trotter operator, random sums, Kolmogorov distance, Wasserstein distance, Anscombe condition, Lean 4 formalization}
 \date{\today}
 
 \begin{document}
 
 \begin{abstract}
-We establish a purely operator-theoretic proof and quantitative convergence rates for the non-classical Rotar central limit theorem (CLT) for sums of a random number of independent, not necessarily identically distributed random variables, completely avoiding characteristic functions and asymptotic infinitesimality assumptions. Using the Trotter convolution operator and Lebesgue--Stieltjes integration by parts, we obtain an exact single-summand representation whose truncated tail matches the dimensionally normalized Rotar integral, while the bulk term is uniformly bounded via the global variance bound $\int_{\RR} |u|\,|F_j(u)-\Phi_j(u)|\,du \le \sigma_j^2$. This removes an unfeasible uniform variance-sum restriction present in earlier preprints and yields explicit Trotter-distance bounds both in terms of the truncated Rotar characteristic $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon)$ and an equivalent parameter-free Rotar characteristic $\kappa_{\nu_n}^{\mathrm{rand}}$. Combining these bounds with smooth cutoff and Gaussian smoothing inequalities, we derive explicit convergence rates in the Kolmogorov uniform metric and the $1$-Wasserstein metric. A concrete non-Gaussian mixture example demonstrates that our theorem applies even when the random Feller and random Lindeberg conditions fail simultaneously.
+We establish a purely operator-theoretic proof (sufficiency) and explicit non-asymptotic convergence bounds for the non-classical Rotar central limit theorem (CLT) for sums of a random number of independent, not necessarily identically distributed random variables, avoiding characteristic functions and asymptotic infinitesimality assumptions. Using the Trotter convolution operator and Lebesgue--Stieltjes integration by parts on $C_B^2(\RR)$ and $C_B^3(\RR)$, we obtain an exact single-summand representation whose truncated tail matches the $B_m^{-2}$-normalized Rotar integral, while the bulk term self-normalizes via the global variance bound $\int_{\RR} |u|\,|F_j(u)-\Phi_j(u)|\,du \le \sigma_j^2$ without imposing uniform bounds on $\sum_{j=1}^n \sigma_j^2$. This yields explicit Trotter-distance bounds both in terms of the truncated Rotar characteristic $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon)$ and an equivalent parameter-free Rotar characteristic $\kappa_{\nu_n}^{\mathrm{rand}}$. Combining these bounds with smooth cutoff and Gaussian smoothing inequalities, we derive explicit convergence rates in the Kolmogorov uniform metric ($\Delta_{\nu_n} \le 4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$) and the $1$-Wasserstein metric ($W_1 \le 2.79\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/3}$ unconditionally, without third-moment assumptions), alongside sharpness on $C_B^3(\RR)$ and exponent barriers ($\Delta = \Omega(\kappa^{1/3})$, $W_1 = \Omega(\kappa^{2/3})$) in the general Rotar class. By verifying Anscombe-type oscillation on the variance clock $B_{\nu_n}^2 / B_{k_n}^2 \xrightarrow{p} \tau > 0$ via Kolmogorov's maximal inequality (without Feller's condition) within the R\'enyi--Guia\c{s}u mixing framework, we also treat dependent random indices and stopping times. Three examples illustrate non-Feller mixtures, genuinely random-index separation from the deterministic Rotar CLT, and non-Feller dependent stopping times with random variance ratios.
 \end{abstract}
 
 \maketitle
@@ -18,6 +23,9 @@ We establish a purely operator-theoretic proof and quantitative convergence rate
 \input{sections/02_setup}
 \input{sections/03_main_results}
 \input{sections/04_proofs}
+
+\appendix
+\input{sections/05_appendix}
 
 \bibliographystyle{plain}
 \bibliography{../literature/references}

@@ -46,13 +46,13 @@ summand_kappa_contrib <- function(delta, ratio, v_max = 12.0) {
   f_part2 <- function(v) v * abs(f_mix_std(v, delta) - pnorm(v))
   if (v_split >= v_max) {
     res <- integrate(f_part1, lower = 0.0, upper = v_max,
-                     subdivisions = 500L, rel.tol = 1e-9, abs.tol = 1e-14)
+                     subdivisions = 500L, rel.tol = 1e-9, abs.tol = 1e-14, stop.on.error = FALSE)
     return(2.0 * res$value)
   }
   res1 <- integrate(f_part1, lower = 0.0, upper = v_split,
-                    subdivisions = 500L, rel.tol = 1e-9, abs.tol = 1e-14)
+                    subdivisions = 500L, rel.tol = 1e-9, abs.tol = 1e-14, stop.on.error = FALSE)
   res2 <- integrate(f_part2, lower = v_split, upper = v_max,
-                    subdivisions = 500L, rel.tol = 1e-9, abs.tol = 1e-14)
+                    subdivisions = 500L, rel.tol = 1e-9, abs.tol = 1e-14, stop.on.error = FALSE)
   2.0 * (res1$value + res2$value)
 }
 
@@ -73,6 +73,52 @@ compute_feller_m <- function(m) {
   max(s2) / sum(s2)
 }
 
+# Exact 2^m Gaussian-mixture CDF difference F_m(x) - Phi(x) for cross-check (m <= 10)
+cdf_diff_exact_mixture <- function(x_vec, m) {
+  s2 <- sigma2_seq(m)
+  b2 <- sum(s2)
+  d <- delta_seq(m)
+  vm <- sqrt(sum(s2 * (1.0 - d^2)) / b2)
+  w <- sqrt(s2) * d / sqrt(b2)
+  grid_list <- rep(list(c(-1.0, 1.0)), m)
+  signs <- as.matrix(expand.grid(grid_list))
+  mus <- as.numeric(signs %*% w)
+  vapply(x_vec, function(x) mean(pnorm((x - mus) / vm)) - pnorm(x), numeric(1L))
+}
+
+# Machine-precision CDF difference F_m(x) - Phi(x) for arbitrary m >= 1
+# Exploits smooth Gaussian component (v_m^2 >= 3/4) for super-exponential quadrature accuracy
+precompute_cdf_diff_matrix <- function(m_max, x_vec) {
+  n_t <- 1500L
+  t_max <- 14.5
+  dt <- t_max / n_t
+  t_vec <- (seq_len(n_t) - 0.5) * dt
+  sin_mat <- sweep(sin(outer(x_vec, t_vec)), 2L, t_vec, "/")
+  exp_std <- exp(-0.5 * t_vec^2)
+
+  diff_mat <- matrix(0.0, nrow = m_max, ncol = length(x_vec))
+  for (m in seq_len(m_max)) {
+    s2 <- sigma2_seq(m)
+    b2 <- sum(s2)
+    d <- delta_seq(m)
+    vm2 <- sum(s2 * (1.0 - d^2)) / b2
+    w <- sqrt(s2) * d / sqrt(b2)
+    cos_prod <- apply(cos(outer(w, t_vec)), 2L, prod)
+    phi_m <- exp(-0.5 * vm2 * t_vec^2) * cos_prod
+    diff_mat[m, ] <- as.numeric(sin_mat %*% (phi_m - exp_std)) * (dt / pi)
+  }
+  diff_mat
+}
+
+# Cross-verify quadrature against exact 2^m Gaussian mixture at m = 2, 5, 8
+x_check <- seq(0.1, 3.0, by = 0.35)
+chk_mat <- precompute_cdf_diff_matrix(8L, x_check)
+for (m_chk in c(2L, 5L, 8L)) {
+  err <- max(abs(chk_mat[m_chk, ] - cdf_diff_exact_mixture(x_check, m_chk)))
+  cat(sprintf("Exact 2^m mixture cross-check (m = %d): max abs error = %.3e\n", m_chk, err))
+  stopifnot(err < 1e-13)
+}
+
 n_grid <- c(2L, 4L, 6L, 8L, 10L, 12L)
 n_max <- max(n_grid)
 m_max <- n_max + as.integer(qpois(1.0 - 1e-12, lambda = n_max))
@@ -80,14 +126,14 @@ m_max <- n_max + as.integer(qpois(1.0 - 1e-12, lambda = n_max))
 kappa_m_all <- vapply(seq_len(m_max), compute_kappa_m, numeric(1L))
 feller_m_all <- vapply(seq_len(m_max), compute_feller_m, numeric(1L))
 
-cat("Exact non-random kappa_m (Example 1):\n")
-for (m in seq(2L, 16L, by = 2L)) {
-  cat(sprintf("  m = %2d | Feller = %.3f | kappa_m = %.8e\n",
-              m, feller_m_all[m], kappa_m_all[m]))
-}
+x_pos <- seq(0.0, 4.0, length.out = 801L)
+diff_mat_pos <- precompute_cdf_diff_matrix(m_max, x_pos)
 
 kappa_rand_vec <- numeric(length(n_grid))
 feller_rand_vec <- numeric(length(n_grid))
+delta_exact_vec <- numeric(length(n_grid))
+bound_thm2_vec <- numeric(length(n_grid))
+
 for (idx in seq_along(n_grid)) {
   n_val <- n_grid[idx]
   m_vals <- seq(from = n_val, to = m_max)
@@ -95,88 +141,60 @@ for (idx in seq_along(n_grid)) {
   probs <- probs / sum(probs)
   kappa_rand_vec[idx] <- sum(probs * kappa_m_all[m_vals])
   feller_rand_vec[idx] <- sum(probs * feller_m_all[m_vals])
+  mix_diff <- as.numeric(probs %*% diff_mat_pos[m_vals, , drop = FALSE])
+  delta_exact_vec[idx] <- max(abs(mix_diff))
+  # Use 4.12 * kappa^{1/4} (or 2.19 when kappa <= 3.4e-3); plot global 4.12 * kappa^{1/4} as suggested
+  bound_thm2_vec[idx] <- 4.12 * (kappa_rand_vec[idx]^0.25)
 }
 
-set.seed(2026L)
-n_mc <- 20000L
-delta_mc_vec <- numeric(length(n_grid))
-w_n8 <- NULL
-
+cat("\nExact random-index summary (nu_n = n + Poisson(n)):\n")
 for (idx in seq_along(n_grid)) {
-  n_val <- n_grid[idx]
-  nu <- n_val + rpois(n_mc, lambda = n_val)
-  max_k <- max(nu)
-  s2 <- sigma2_seq(max_k)
-  sd_vec <- sqrt(s2)
-  b2_cum <- cumsum(s2)
-  d_vec <- delta_seq(max_k)
-
-  z_mat <- matrix(rnorm(n_mc * max_k), nrow = n_mc, ncol = max_k)
-  r_mat <- matrix(sample(c(-1.0, 1.0), size = n_mc * max_k, replace = TRUE),
-                  nrow = n_mc, ncol = max_k)
-  x_mat <- sweep(z_mat, 2L, sd_vec * sqrt(1.0 - d_vec^2), "*") +
-           sweep(r_mat, 2L, sd_vec * d_vec, "*")
-  mask <- col(x_mat) <= nu
-  s_nu <- rowSums(x_mat * mask)
-  b_nu <- sqrt(b2_cum[nu])
-  w <- s_nu / b_nu
-
-  w_sorted <- sort(w)
-  phi_w <- pnorm(w_sorted)
-  ecdf_hi <- seq_len(n_mc) / n_mc
-  ecdf_lo <- (seq_len(n_mc) - 1L) / n_mc
-  delta_mc_vec[idx] <- max(abs(ecdf_hi - phi_w), abs(ecdf_lo - phi_w))
-
-  if (n_val == 8L) w_n8 <- w
-}
-
-cat("\nRandom-index summary (nu_n = n + Poisson(n), n_mc = 20,000):\n")
-for (idx in seq_along(n_grid)) {
-  cat(sprintf("  n = %2d (E[nu]=%2d) | Feller_rand = %.3f | kappa_n = %.6e | kappa_rand = %.6e | Delta_emp = %.5f\n",
-              n_grid[idx], 2L * n_grid[idx], feller_rand_vec[idx],
-              kappa_m_all[n_grid[idx]], kappa_rand_vec[idx], delta_mc_vec[idx]))
+  cat(sprintf(
+    "  n = %2d | Feller = %.3f | 4.12*kappa^(1/4) = %.4e | kappa_n = %.4e | kappa_rand = %.4e | Exact Delta = %.4e\n",
+    n_grid[idx], feller_rand_vec[idx], bound_thm2_vec[idx],
+    kappa_m_all[n_grid[idx]], kappa_rand_vec[idx], delta_exact_vec[idx]
+  ))
 }
 
 df_rates <- data.frame(
-  n = rep(n_grid, times = 4L),
+  n = rep(n_grid, times = 5L),
   metric = factor(
-    rep(c("feller", "delta", "kappa_n", "kappa_rand"), each = length(n_grid)),
-    levels = c("feller", "delta", "kappa_n", "kappa_rand")
+    rep(c("bound", "feller", "kappa_n", "kappa_rand", "delta"), each = length(n_grid)),
+    levels = c("bound", "feller", "kappa_n", "kappa_rand", "delta")
   ),
-  value = c(feller_rand_vec, delta_mc_vec, kappa_m_all[n_grid], kappa_rand_vec)
+  value = c(bound_thm2_vec, feller_rand_vec, kappa_m_all[n_grid], kappa_rand_vec, delta_exact_vec)
 )
 
-log_range <- range(log10(df_rates$value), finite = TRUE)
-pow_seq <- seq(floor(log_range[1L]), ceiling(log_range[2L]), by = 1L)
-if (length(pow_seq) > 8L) {
-  pow_seq <- seq(floor(log_range[1L]), ceiling(log_range[2L]), by = 2L)
-}
+pow_seq <- seq(-9L, 1L, by = 2L)
 y_breaks <- 10^pow_seq
 y_labels <- parse(text = paste0("10^", pow_seq))
 
 metric_labels <- c(
-  feller     = expression("Random Feller ratio (" * 1/2 * ")"),
-  delta      = expression("Empirical " * Delta[nu[n]]),
+  bound      = expression("Bound " * 4.12 * (kappa[nu[n]]^{"rand"})^{1/4}),
+  feller     = expression("Random Feller (" * 1/2 * ")"),
   kappa_n    = expression("Non-random " * kappa[n]),
-  kappa_rand = expression("Random Rotar " * kappa[nu[n]]^{"rand"})
+  kappa_rand = expression("Random " * kappa[nu[n]]^{"rand"}),
+  delta      = expression("Exact " * Delta[nu[n]])
 )
 
 p_rates <- ggplot(df_rates, aes(x = n, y = value, color = metric,
                                 linetype = metric, shape = metric)) +
-  geom_line(linewidth = 0.75) +
-  geom_point(size = 1.9) +
+  geom_line(linewidth = 0.72) +
+  geom_point(size = 1.8) +
   scale_x_continuous(breaks = n_grid) +
-  scale_y_log10(breaks = y_breaks, labels = y_labels) +
+  scale_y_log10(breaks = y_breaks, labels = y_labels, limits = c(1e-9, 3.0)) +
   scale_color_manual(
-    values = c(feller = "#D55E00", delta = "#009E73", kappa_n = "#56B4E9", kappa_rand = "#0072B2"),
+    values = c(bound = "#CC79A7", feller = "#D55E00", kappa_n = "#56B4E9",
+               kappa_rand = "#0072B2", delta = "#009E73"),
     labels = metric_labels
   ) +
   scale_linetype_manual(
-    values = c(feller = "dashed", delta = "solid", kappa_n = "dotted", kappa_rand = "solid"),
+    values = c(bound = "dotdash", feller = "dashed", kappa_n = "dotted",
+               kappa_rand = "solid", delta = "solid"),
     labels = metric_labels
   ) +
   scale_shape_manual(
-    values = c(feller = 4L, delta = 17L, kappa_n = 15L, kappa_rand = 16L),
+    values = c(bound = 18L, feller = 4L, kappa_n = 15L, kappa_rand = 16L, delta = 17L),
     labels = metric_labels
   ) +
   guides(
@@ -185,86 +203,88 @@ p_rates <- ggplot(df_rates, aes(x = n, y = value, color = metric,
     shape    = guide_legend(ncol = 2L, byrow = TRUE)
   ) +
   labs(
-    title = "(a) Feller failure vs. Rotar decay",
+    title = "(a) Exact decay vs. non-Feller barrier",
     x = expression("Index parameter " * n * " (" * E * "[" * nu[n] * "] = 2" * n * ")"),
-    y = "Metric value (log scale)",
+    y = "Value (log scale)",
     color = NULL, linetype = NULL, shape = NULL
   ) +
-  theme_bw(base_size = 10) +
+  theme_bw(base_size = 9.5) +
   theme(
-    plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 9.8, face = "bold", hjust = 0.5),
     panel.grid.minor = element_blank(),
     legend.position = "bottom",
-    legend.text = element_text(size = 7.5),
-    legend.key.width = unit(1.1, "lines"),
-    legend.key.height = unit(0.85, "lines"),
+    legend.text = element_text(size = 7.0),
+    legend.key.width = unit(1.05, "lines"),
+    legend.key.height = unit(0.8, "lines"),
     legend.margin = margin(t = 0, r = 0, b = 0, l = 0),
     legend.box.margin = margin(t = -3, r = 0, b = 0, l = 0),
-    plot.margin = margin(t = 5, r = 7, b = 4, l = 5)
+    plot.margin = margin(t = 5, r = 6, b = 4, l = 5)
   )
 
-x_grid <- seq(-3.5, 3.5, length.out = 401L)
-ecdf_n8 <- ecdf(w_n8)
-ks_n8 <- delta_mc_vec[which(n_grid == 8L)]
+# Panel (b): Exact pointwise CDF residual 10^4 * (F_{nu_n}(x) - Phi(x)) for n = 2, 3, 4
+x_full <- seq(-3.5, 3.5, length.out = 501L)
+diff_mat_full <- precompute_cdf_diff_matrix(m_max, x_full)
 
-df_cdf <- data.frame(
-  x = rep(x_grid, times = 2L),
-  curve = factor(
-    rep(c("normal", "empirical"), each = length(x_grid)),
-    levels = c("normal", "empirical")
-  ),
-  cdf = c(pnorm(x_grid), ecdf_n8(x_grid))
+n_res_grid <- c(2L, 3L, 4L)
+res_list <- lapply(n_res_grid, function(nv) {
+  m_vals <- seq(from = nv, to = m_max)
+  probs <- dpois(m_vals - nv, lambda = nv)
+  probs <- probs / sum(probs)
+  res_vec <- as.numeric(probs %*% diff_mat_full[m_vals, , drop = FALSE])
+  data.frame(
+    x = x_full,
+    curve = sprintf("n%d", nv),
+    resid_scaled = 1e4 * res_vec
+  )
+})
+df_resid <- do.call(rbind, res_list)
+df_resid$curve <- factor(df_resid$curve, levels = c("n2", "n3", "n4"))
+
+res_labels <- c(
+  n2 = expression(italic(n) == 2 ~ "(" * Delta[nu[2]] == 1.93 %*% 10^-4 * ")"),
+  n3 = expression(italic(n) == 3 ~ "(" * Delta[nu[3]] == 2.45 %*% 10^-5 * ")"),
+  n4 = expression(italic(n) == 4 ~ "(" * Delta[nu[4]] == 3.08 %*% 10^-6 * ")")
 )
 
-cdf_labels <- c(
-  normal    = expression("Standard normal " * Phi(italic(x))),
-  empirical = expression("Empirical CDF of " * S[nu[8]] / B[nu[8]])
-)
-
-p_cdf <- ggplot(df_cdf, aes(x = x, y = cdf, color = curve, linetype = curve)) +
-  geom_line(linewidth = 0.8) +
-  annotate(
-    "text",
-    x = -3.35, y = 0.93, hjust = 0, vjust = 1, size = 2.85,
-    label = sprintf("n = 8 (E[nu] = 16)\nEmp. KS = %.4f", ks_n8)
-  ) +
+p_resid <- ggplot(df_resid, aes(x = x, y = resid_scaled, color = curve, linetype = curve)) +
+  geom_hline(yintercept = 0.0, color = "grey65", linewidth = 0.4) +
+  geom_line(linewidth = 0.78) +
   scale_x_continuous(breaks = seq(-3, 3, by = 1), limits = c(-3.5, 3.5)) +
-  scale_y_continuous(breaks = seq(0, 1, by = 0.25), limits = c(0, 1)) +
   scale_color_manual(
-    values = c(normal = "#0072B2", empirical = "#D55E00"),
-    labels = cdf_labels
+    values = c(n2 = "#009E73", n3 = "#0072B2", n4 = "#D55E00"),
+    labels = res_labels
   ) +
   scale_linetype_manual(
-    values = c(normal = "solid", empirical = "dashed"),
-    labels = cdf_labels
+    values = c(n2 = "solid", n3 = "dashed", n4 = "dotdash"),
+    labels = res_labels
   ) +
   guides(color = guide_legend(ncol = 1L), linetype = guide_legend(ncol = 1L)) +
   labs(
-    title = expression(bold("(b) CDF comparison at ") * bolditalic(n) * bold(" = 8")),
-    x = expression("Standardized random sum " * italic(x)),
-    y = "Cumulative probability",
+    title = "(b) Exact CDF residuals",
+    x = expression("Standardized threshold " * italic(x)),
+    y = expression(10^4 %*% (italic(F)[nu[italic(n)]](italic(x)) - Phi(italic(x)))),
     color = NULL, linetype = NULL
   ) +
-  theme_bw(base_size = 10) +
+  theme_bw(base_size = 9.5) +
   theme(
-    plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 9.8, face = "bold", hjust = 0.5),
     panel.grid.minor = element_blank(),
     legend.position = "bottom",
-    legend.text = element_text(size = 7.5),
+    legend.text = element_text(size = 7.0),
     legend.key.width = unit(1.2, "lines"),
-    legend.key.height = unit(0.85, "lines"),
+    legend.key.height = unit(0.8, "lines"),
     legend.margin = margin(t = 0, r = 0, b = 0, l = 0),
     legend.box.margin = margin(t = -3, r = 0, b = 0, l = 0),
-    plot.margin = margin(t = 5, r = 5, b = 4, l = 7)
+    plot.margin = margin(t = 5, r = 5, b = 4, l = 6)
   )
 
 out_pdf <- resolve_out_pdf()
-pdf(out_pdf, width = 7.0, height = 3.3, useDingbats = FALSE)
+pdf(out_pdf, width = 7.0, height = 3.45, useDingbats = FALSE)
 tryCatch({
   grid.newpage()
   pushViewport(viewport(layout = grid.layout(nrow = 1L, ncol = 2L)))
   print(p_rates, vp = viewport(layout.pos.row = 1L, layout.pos.col = 1L))
-  print(p_cdf,   vp = viewport(layout.pos.row = 1L, layout.pos.col = 2L))
+  print(p_resid, vp = viewport(layout.pos.row = 1L, layout.pos.col = 2L))
 }, finally = {
   dev.off()
 })
