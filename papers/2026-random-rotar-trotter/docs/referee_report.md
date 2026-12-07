@@ -1,55 +1,44 @@
-# Adversarial Referee Report — 2026-random-rotar-trotter
+# Adversarial Referee Report (Round 2 — Post-Tier-3 & Expanded Manuscript Audit)
 
-**Manuscript:** *Trotter-Operator Proof and Convergence Rates for the Random Rotar Central Limit Theorem*  
-**Date:** 2026-11-28  
-**Reviewers:** Referee A (Proof Rigor), Referee B (Assumptions & Counterexamples), Referee C (Notation, Citations & Lean Sync)
-
-## 1. Overall Verdict
-
-**Accept (Revised)** — Both Major issues and all Minor/Typo items raised by Referees A, B, and C have been resolved in the revised manuscript (`manuscript/sections/01_intro.tex`–`04_proofs.tex`) and `docs/proof_map.md`.
+- **Paper:** *Trotter-Operator Proof and Convergence Rates for the Random Rotar Central Limit Theorem* (`2026-random-rotar-trotter`)
+- **Audit Date:** 2026-12-07
+- **Initial Round-2 Verdict:** `Major Revision` (0 issues in the 8 Lean-4-formalized theorems; 3 repairable proof-rigor gaps in the new non-Lean analytical proofs, 6 minor items, 2 typos)
+- **Post-Revision Verdict:** **`Accept`** (all 3 `Major`, 6 `Minor`, and 2 `Typo` items resolved and re-verified)
 
 ---
 
-## 2. Major Issues
+## 1. Major Issues (All Resolved)
 
-1. **[Major — Referee A] Factor-of-2 discrepancy in intermediate inequality of Lemma 2 (`manuscript/sections/04_proofs.tex`, lines 46–52)**
-   - **Finding:** Bounding $|F_j(u) - \Phi_j(u)| \le \mathbb{P}(|X_j| \ge |u|) + \mathbb{P}(|X_j^*| \ge |u|)$ on the two-sided set $\{|u| > \varepsilon B_m\}$ yields $\int_{|u| > \varepsilon B_m} |u|\,\mathbb{P}(|X_j| \ge |u|)\,du = \mathbb{E}[(X_j^2 - \varepsilon^2 B_m^2)\mathbf{1}_{\{|X_j| > \varepsilon B_m\}}]$ (without a $1/2$ factor). While the final inequality with $1/2$ is true, the intermediate bound is slightly too loose to carry the $1/2$ factor.
-   - **Fix:** Split $\{|u| > \varepsilon B_m\}$ into $u > \varepsilon B_m$ and $u < -\varepsilon B_m$ before applying Tonelli's theorem on each half-line; each half contributes $\frac{1}{2}\mathbb{E}[X_j^2 \mathbf{1}_{\{\pm X_j > \varepsilon B_m\}}]$, preserving the exact $1/2$ factor.
-
-2. **[Major — Referee A] Unjustified appeal to the Portmanteau theorem on $C_c^\infty(\mathbb{R})$ (`manuscript/sections/04_proofs.tex`, line 153)**
-   - **Finding:** Convergence $\mathbb{E}[f(S_{\nu_n}/B_{\nu_n})] \to \mathbb{E}[f(X^*)]$ for all $f \in C_c^\infty(\mathbb{R})$ gives vague convergence, not directly weak convergence, unless tightness (no mass escaping to $\pm\infty$) or $C_b(\mathbb{R})$ / cutoff convergence is shown.
-   - **Fix:** Explicitly deduce tightness from $\mathbb{P}(X^* \in [-R, R]) > 1 - \varepsilon$ using a smooth bump $\chi_R \in C_c^\infty(\mathbb{R})$ with $\mathbf{1}_{[-R, R]} \le \chi_R \le \mathbf{1}_{[-2R, 2R]}$ (or deduce weak convergence directly via the $C_B^3(\mathbb{R})$ cutoffs $f_{x,h}, \tilde{f}_{x,h}$ of Lemma 4).
-
----
-
-## 3. Minor Issues & Notation Discrepancies
-
-1. **[Minor — Referee A & B] Algebraic typo in Theorem 2(a) display (`04_proofs.tex`, line 196) and $\kappa = 0$ boundary case**
-   - Displayed intermediate substitution printed $(3 A_1 / \sqrt{2\pi})$ instead of $(3 A_1 \sqrt{2\pi})$, though the stated numerical bound $2.19\,\kappa^{1/4}$ ($2.1891$) is exact for $h_* = (3 A_1 \sqrt{2\pi}\,\kappa)^{1/4}$. Also explicitly handle $\kappa = 0$ by letting $h \to 0^+$.
-2. **[Minor — Referee A] Unbounded test function $g_h$ wording in Theorem 2(b) (`04_proofs.tex`, line 207)**
-   - Clarify why Lemma 3(c) and Theorem 1(c) extend to $g_h \notin C_B^3(\mathbb{R})$ using $|g_h(y)| \le |y| + h\sqrt{2/\pi}$, $g_h', g_h'', g_h''' \in C_B(\mathbb{R})$, and $\mathbb{E}|S_{\nu_n}/B_{\nu_n}| \le 1 < \infty$.
-3. **[Minor — Referee A] Justification for $g_h'(y) = \mathbb{E}[g'(y + h X^*)]$ in Lemma 4 (`04_proofs.tex`, lines 181–182)**
-   - Justify $g_h'(y) = \mathbb{E}[g'(y + h X^*)]$ via difference quotients and DCT (using Rademacher's theorem and the Lebesgue density of $h X^*$).
-4. **[Minor — Referee A] Missing intermediate step for Gaussian tail vanishing in Lemma 2 (`04_proofs.tex`, line 59)**
-   - Add one line bridging $\mathbb{E}[r_{\nu_n}] \to 0$ to $\mathbb{E}[\psi_\varepsilon(r_{\nu_n})] \to 0$ via Markov's inequality and bounded convergence in probability.
-5. **[Minor — Referee A] Example 1 at $n = 1$ and tight-rate threshold (`01_intro.tex` line 23; `03_main_results.tex` lines 155–160)**
-   - Restrict the exact random Feller ratio $= 1/2$ claim in Example 1 to $n \ge 2$ (since $\mathbb{P}(\nu_1 = 1) = e^{-1} > 0$), and note that~\eqref{eq:kolm_kappa_tight} holds for all sufficiently large $n$ while~\eqref{eq:kolm_kappa} holds for all $n \ge 1$.
-6. **[Minor — Referee A & B] Redundant hypotheses remark (`02_setup.tex`) and Fubini note (`04_proofs.tex`)**
-   - Add a remark noting that $\nu_n \xrightarrow{p} \infty$ and independence from $(X_j^*)$ are not required in Theorems 1–2 themselves (only independence from $(X_j)$ is used, while $\nu_n \xrightarrow{p} \infty$ is used to deduce $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ from $\kappa_m \to 0$ as in Example 1).
-7. **[Minor — Referee C] Lean 4 Tier 1 sync and residual overfull hboxes (`manuscript/main.log`, `docs/proof_map.md`)**
-   - `build_latex.py` reported 21 minor overfull hboxes in `amsart`, and `Statements.lean` was still a placeholder stub (`sorry=0` empty namespace). Populate Tier 1 declarations in `Definitions.lean` / `Statements.lean` (or keep `proof_map.md` synced) and break remaining wide lines.
-8. **[Typo — Referee A] Undefined $\phi_{\sqrt{1-\delta_j^2}}$ notation (`04_proofs.tex`, line 219)**
-   - Define $\phi_\sigma(u) := \sigma^{-1}\phi(u/\sigma)$ explicitly.
+1. **`[Major-A1]` Decoupling $\sum_r \EE[(|S_{m_n^-(r)}|/B_{m_n^-(r)})\ind_{A_r}]$ without a $(2R+1)$ factor in Theorem 3.9 (`thm:anscombe_rotar`, `04_proofs.tex`):**
+   - *Diagnosis:* Because $A_r \in \mathcal{H}$ is not independent of $Y_{n,r} := |S_{m_n^-(r)}|/B_{m_n^-(r)}$, using $\EE[Y_{n,r}] \le 1$ term-by-term would incur $(2R+1)\frac{\delta}{2}$ where $R \asymp 1/\delta$.
+   - *Resolution:* Strengthened the $\sigma(\mathcal{F}_k, \mathcal{G})$ approximation condition to $\sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k})^{1/2} < \eta$, decomposed $|S_{m_n^-(r)}| \le |S_k| + |S_{m_n^-(r)} - S_k|$, and applied Cauchy–Schwarz on $A_r \setminus A_{r,k}$ plus independence of $S_{m_n^-(r)} - S_k$ from $A_{r,k}$ to prove $\sum_{r \in \mathcal{R}_+} \EE[Y_{n,r}\ind_{A_r}] \le 1 + 2\eta + o(1)$, yielding $(1+2\eta)\frac{\delta}{2} \to 0$ cleanly as $\delta \to 0^+$.
+2. **`[Major-A2]` Well-definedness of $m_n^\pm(r)$ and $M_{n,r}$ when $J_{n,r} = \emptyset$ (`04_proofs.tex`):**
+   - *Diagnosis:* For non-Feller geometric variance sums ($B_m^2 = 2^{m-1}$), many grid intervals $[a_r B_{k_n}^2, a_{r+1} B_{k_n}^2]$ have $J_{n,r} = \emptyset$ for all $n$.
+   - *Resolution:* Restricted all sums over $r$ to the active set $\mathcal{R}_+ := \{r \in \{-R, \dots, R\} : \PP(A_r) > 0\}$, for which $\PP(E_{n,r}) \to \PP(A_r) > 0$ guarantees $E_{n,r} \ne \emptyset$ and $J_{n,r} \ne \emptyset$ for all $n \ge N_0$ and all $r \in \mathcal{R}_+$.
+3. **`[Major-A3]` Missing absolute-value bars on $[0, c_r r]$ in $W_1(X_r, Z)$ (`prop:lower_bounds`(b), `04_proofs.tex`):**
+   - *Diagnosis:* Since $c_r > 1$, $\Phi(r) - \Phi(u) < 0$ on $(r, c_r r)$ (an $O(r^8)$ error, so asymptotics were unaffected, but the exact equality was strictly false).
+   - *Resolution:* Restored $|\Phi(r) - \Phi(u)|$ inside $2\int_0^{c_r r} |\Phi(r) - \Phi(u)|\,du$ and explicitly invoked the 1D Kantorovich–Rubinstein identity $W_1(X_r, Z) = \int_{\RR} |F_r(u) - \Phi(u)|\,du$.
 
 ---
 
-## 4. Verification Summary
+## 2. Minor Issues & Typos (All Resolved)
 
-- **`check_citations.py`:** PASSED (`13` BibTeX entries, `13` cited keys, `0` undefined citations).
-- **`build_latex.py`:** PASSED (`Errors: 0`, `Undef citations: 0`, `Undef refs: 0`).
-- **Referee B Python Stress Tests (`referee_b_audit.py`):**
-  - All constants in Lemma 4 and Theorem 2 verified (`||\psi_7'||_\infty = 2.1875`, `||\psi_7''||_\infty = 7.513188`, `||\psi_7'''||_\infty = 52.5`, `C_1 \approx 2.1891 < 2.19`, `C_{1,\mathrm{uncond}} \approx 4.1154 < 4.12`, `C_2 \approx 1.9938 \le 2.00`, `C_3 \approx 2.0262 \le 2.03`).
-  - Lemma 1 verified across Rademacher, extreme asymmetric Bernoulli, shifted Poisson(0.1), $t(3)/\sqrt{3}$, and symmetric Lomax ($\alpha = 2.5$).
-  - Lemma 3 integration-by-parts identity verified to machine precision (`diff = 2.776e-16`) on asymmetric discrete distribution.
-  - Theorem 2 bounds verified on degenerate $\nu_n = 1$ ($n = 1$) across asymmetric Bernoulli, $t(3)/\sqrt{3}$, and Rademacher.
-- **`lean_audit.py --build`:** PASSED (`5303 jobs`, `Total sorry: 0`).
+- **`[Minor-A1]` Pure Trotter 4th-order expansion in Proposition 3.8(a):** Replaced the informal reference to Edgeworth expansions (which require Cramér's condition for CDFs) with an explicit fourth-order Trotter telescoping expansion on $f \in C_B^\infty(\RR)$ plus Theorem 3.4(c) applied to $f''' \in C_B^3(\RR)$, and noted $\rho^*(X_1) > 0$ since $\EE[X_1^3] \ne 0$.
+- **`[Minor-A2]` Pointwise DCT domination for $\kappa_1(X_r)$:** Stated pointwise convergence for fixed $u > 0$ and explicit MVT domination $0 \le \Phi(u) - \Phi(u/c_r) \le (c_r - 1)u\phi(u/2)$ using $1 < c_r \le c_{1/2} < 2$ for $r \in (0, 1/2)$.
+- **`[Minor-A3]` Explicit $n \ge 2$ in Remark 3.10 counterexample:** Added $n \ge 2$ and noted that $B_{\nu_n}^2/B_n^2 = 1 + \ind_{\{X_n \le 0\}}$ are i.i.d.\ $\mathrm{Uniform}\{1, 2\}$.
+- **`[Minor-A4]` Non-vanishing in probability in Appendix verification of Example 3.13:** Proved $\frac{S_{n+1}}{B_{n+1}} - \frac{S_n}{B_n} \xrightarrow{d} \mathcal{N}(0, 2 - \sqrt{2}) \not\xrightarrow{p} 0$ instead of relying on positive variance alone.
+- **`[Minor-A5]` Explicit definition of deterministic $\Lambda_m$:** Defined $\Lambda_m := B_m^{-3}\sum_{j=1}^m \rho_j^*$ in Theorem 3.4(c) and `docs/notation.md`.
+- **`[Minor-A6]` Specify $(k_n)_{n \ge 1}$ in $\NN$:** Added in Theorem 3.9 (`03_main_results.tex`).
+- **`[Typo-A1]` & `[Typo-C1]`:** Removed hard `\\` inside `itemize` and corrected `\texttt{lakefile.lean}` to `\texttt{lakefile.toml}` in `04_proofs.tex`.
+
+---
+
+## 3. Verification Summary
+
+- **`check_citations.py`:** `TeX files: 7 | Bib entries: 20 | Cited keys: 20 — PASSED`.
+- **`build_latex.py`:** `Errors: 0 | Undef citations: 0 | Undef refs: 0 | Overfull hbox: 0 — PASSED`.
+- **`lean_audit.py`:** `Papers.Y2026RandomRotarTrotter` (10 files): `Total sorry: 0`, `AxiomAudit.lean`: 8/8 public theorems depend exclusively on `[propext, Classical.choice, Quot.sound]`.
+- **Numerical & Counterexample Checks (Python/SciPy/SymPy & R):**
+  - Proposition 3.8(a) against exact $\mathrm{Gamma}(m, 1)$ shifted law: $\sqrt{m}\,\EE[f(S_m/\sqrt{m})] = -0.08776$ at $m=200$ (theoretical $-\sqrt{2}/16 = -0.08839$).
+  - Proposition 3.8(b) across $r \in [0.002, 0.49]$: jump at $0$ strictly dominates tail supremum; $\Delta/\kappa_1^{1/3} \to 0.796416$, $W_1/\kappa_1^{2/3} \to 1.589898$.
+  - Figure 1 exact quadrature vs. $2^m$-component Gaussian mixture ($m = 2, 5, 8$): max abs error $1.02 \times 10^{-16}$.
