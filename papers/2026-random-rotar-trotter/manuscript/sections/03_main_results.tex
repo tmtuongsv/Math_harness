@@ -33,7 +33,7 @@ In particular, $\lim_{n \to \infty} \kappa_{\nu_n}^{\mathrm{rand}} = 0$ if and o
 then $\lim_{n \to \infty} \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) = 0$ for all $\varepsilon > 0$, and hence $\lim_{n \to \infty} \kappa_{\nu_n}^{\mathrm{rand}} = 0$.
 \end{lemma}
 
-The key technical tool enabling a purely Trotter-operator proof of the Rotar CLT is the following integration-by-parts representation.
+The key technical tool for the Trotter-operator proof of the Rotar CLT is the following integration-by-parts representation.
 
 \begin{lemma}[Integration-by-parts Trotter bound for one summand]
 \label{lem:ibp_trotter}
@@ -61,9 +61,9 @@ Consequently:
 \end{enumerate}
 \end{lemma}
 
-Applying Trotter's telescoping decomposition together with Lemma~\ref{lem:ibp_trotter} yields our first main theorem: a completely non-Fourier proof of the random Rotar CLT and explicit Trotter-distance convergence rates without any uniform bound on $\sum_{j=1}^n \sigma_j^2$.
+Applying Trotter's telescoping decomposition together with Lemma~\ref{lem:ibp_trotter} yields our first main theorem: a proof of the random Rotar CLT that does not use characteristic functions, together with explicit Trotter-distance bounds that require no uniform bound on $\sum_{j=1}^n \sigma_j^2$.
 
-\begin{theorem}[Trotter-distance bounds and pure Trotter proof of the random Rotar CLT]
+\begin{theorem}[Trotter-distance bounds and a characteristic-function-free proof of the random Rotar CLT]
 \label{thm:trotter_rate}
 Suppose Assumptions~\ref{assump:summands} and~\ref{assump:random_index} hold. Then for every $n \in \NN$:
 \begin{enumerate}[label=(\alph*)]
@@ -107,9 +107,9 @@ W_1(W, X^*) \le \sup_{g \in \mathrm{Lip}(1)} \big|\EE[g_h(W)] - \EE[g_h(X^*)]\bi
 where $g_h(y) := \EE[g(y + h X^*)] \in C^\infty(\RR)$ satisfies $\|g_h'\|_\infty \le 1$, $\|g_h''\|_\infty \le \frac{\sqrt{2/\pi}}{h}$, and $\|g_h'''\|_\infty \le \frac{4 e^{-1/2}}{\sqrt{2\pi}\,h^2}$.
 \end{lemma}
 
-Combining Theorem~\ref{thm:trotter_rate} with Lemma~\ref{lem:smoothing} yields explicit, non-Fourier rates of convergence in the Kolmogorov and $1$-Wasserstein metrics.
+Combining Theorem~\ref{thm:trotter_rate} with Lemma~\ref{lem:smoothing} yields explicit, non-Fourier bounds in the Kolmogorov and $1$-Wasserstein metrics.
 
-\begin{theorem}[Kolmogorov and Wasserstein convergence rates]
+\begin{theorem}[Kolmogorov and Wasserstein bounds]
 \label{thm:kolmogorov_wasserstein_rates}
 Suppose Assumptions~\ref{assump:summands} and~\ref{assump:random_index} hold. Then for every $n \in \NN$:
 \begin{enumerate}[label=(\alph*)]
@@ -136,7 +136,7 @@ Suppose Assumptions~\ref{assump:summands} and~\ref{assump:random_index} hold. Th
 
 \begin{remark}[Sharpness on $C_B^3(\RR)$, smoothing gap, and independent-index reduction]
 \label{rem:sharpness_tradeoff}
-In the special case where $\EE|X_j|^3 < \infty$, integrating by parts yields $\rho_j^* \le \frac{1}{3}(\EE|X_j|^3 + \EE|X_j^*|^3)$, so~\eqref{eq:dt_bound_pseudo} recovers the sharp $O(\EE[B_{\nu_n}^{-3}\sum_{j=1}^{\nu_n} \EE|X_j|^3])$ rate in $d_T(\cdot, \cdot; f)$ for $f \in C_B^3(\RR)$ (equivalently in Zolotarev's $\zeta_3$ ideal metric~\cite{zolotarev1984probability}). For i.i.d.\ summands with finite third moment, $\Lambda_{\nu_n} = O(\EE[\nu_n^{-1/2}])$. By contrast, the Kolmogorov and $1$-Wasserstein exponents $\Lambda_{\nu_n}^{1/4}$ ($O(n^{-1/8})$ when $\nu_n \asymp n$) and $\Lambda_{\nu_n}^{1/3}$ ($O(n^{-1/6})$) in~\eqref{eq:kolm_wass_pseudo} are \emph{not} sharp relative to the classical Berry--Esseen rate $O(\EE[\nu_n^{-1/2}])$~\cite{berry1941accuracy,esseen1942liapounoff}. Likewise, in the general Rotar class without third-moment control, Proposition~\ref{prop:lower_bounds}(b) establishes exponent barriers $\Delta = \Omega(\kappa^{1/3})$ and $W_1 = \Omega(\kappa^{2/3})$ by concentrating a localized point mass at the origin (creating a jump in $F_r$ while the weight $|u|\min(|u|,1) \asymp u^2$ suppresses $\kappa_1(X_r)$ near $u=0$), whereas for smooth Gaussian-convolved mixtures such as Example~\ref{ex:nonfeller} one observes empirically $\Delta_{\nu_n} \approx 0.12\,\kappa_{\nu_n}^{\mathrm{rand}}$ (linear in $\kappa_{\nu_n}^{\mathrm{rand}}$; cf.\ Figure~\ref{fig:nonfeller_rotar}(a)). Taken together, this contrast between smooth mixtures ($\Delta \asymp \kappa$) and localized atomic perturbations ($\Delta \asymp \kappa^{1/3}$), alongside the intrinsic $C_B^3(\RR)$ smoothing cost ($\|\psi_{7,h}'''\|_\infty \asymp h^{-3}$ and $\|g_h'''\|_\infty \asymp h^{-2}$) yielding our upper bounds $\kappa^{1/4}$ and $\kappa^{1/3}$, explains why determining the optimal worst-case exponents over the Rotar class without characteristic functions or Stein's equation remains open. Finally, we note transparently that under Assumption~\ref{assump:random_index} ($\nu_n$ independent of $(X_j)$), Theorem~\ref{thm:kolmogorov_wasserstein_rates} can alternatively be deduced from the deterministic-index bounds by conditioning on $\nu_n$, applying convexity of $\Delta$ and $W_1$, and using Jensen's inequality for $x \mapsto x^{1/4}$ and $x \mapsto x^{1/3}$; genuinely dependent random indices are treated in Theorem~\ref{thm:anscombe_rotar} below.
+In the special case where $\EE|X_j|^3 < \infty$, integrating by parts yields $\rho_j^* \le \frac{1}{3}(\EE|X_j|^3 + \EE|X_j^*|^3)$, so~\eqref{eq:dt_bound_pseudo} recovers the sharp $O(\EE[B_{\nu_n}^{-3}\sum_{j=1}^{\nu_n} \EE|X_j|^3])$ rate in $d_T(\cdot, \cdot; f)$ for $f \in C_B^3(\RR)$ (see Proposition~\ref{prop:lower_bounds}(a), and equivalently in Zolotarev's $\zeta_3$ ideal metric~\cite{zolotarev1984probability}). For i.i.d.\ summands with finite third moment, $\Lambda_{\nu_n} = O(\EE[\nu_n^{-1/2}])$. By contrast, the Kolmogorov and $1$-Wasserstein exponents $\Lambda_{\nu_n}^{1/4}$ ($O(n^{-1/8})$ when $\nu_n \asymp n$) and $\Lambda_{\nu_n}^{1/3}$ ($O(n^{-1/6})$) in~\eqref{eq:kolm_wass_pseudo} are \emph{not} sharp relative to the classical Berry--Esseen rate $O(\EE[\nu_n^{-1/2}])$~\cite{berry1941accuracy,esseen1942liapounoff}. Likewise, in the general Rotar class without third-moment control, Proposition~\ref{prop:lower_bounds}(b) establishes exponent barriers $\Delta = \Omega(\kappa^{1/3})$ and $W_1 = \Omega(\kappa^{2/3})$ by concentrating a localized point mass at the origin (creating a jump in $F_r$ while the weight $|u|\min(|u|,1) \asymp u^2$ suppresses $\kappa_1(X_r)$ near $u=0$), whereas for smooth Gaussian-convolved mixtures such as Example~\ref{ex:nonfeller} one observes empirically $\Delta_{\nu_n} \approx 0.12\,\kappa_{\nu_n}^{\mathrm{rand}}$ (linear in $\kappa_{\nu_n}^{\mathrm{rand}}$; cf.\ Figure~\ref{fig:nonfeller_rotar}(a)). Taken together, this contrast between smooth mixtures ($\Delta \asymp \kappa$) and localized atomic perturbations ($\Delta \asymp \kappa^{1/3}$), alongside the intrinsic $C_B^3(\RR)$ smoothing cost ($\|\psi_{7,h}'''\|_\infty \asymp h^{-3}$ and $\|g_h'''\|_\infty \asymp h^{-2}$) yielding our upper bounds $\kappa^{1/4}$ and $\kappa^{1/3}$, explains why determining the optimal worst-case exponents over the Rotar class without characteristic functions or Stein's equation remains open. Finally, we note transparently that under Assumption~\ref{assump:random_index} ($\nu_n$ independent of $(X_j)$), Theorem~\ref{thm:kolmogorov_wasserstein_rates} can alternatively be deduced from the deterministic-index bounds by conditioning on $\nu_n$, applying convexity of $\Delta$ and $W_1$, and using Jensen's inequality for $x \mapsto x^{1/4}$ and $x \mapsto x^{1/3}$; genuinely dependent random indices are treated in Theorem~\ref{thm:anscombe_rotar} below.
 \end{remark}
 
 \begin{proposition}[Sharpness and Rotar-class barriers]
@@ -201,16 +201,16 @@ Let $\nu_n := n + P_n$ where $P_n \sim \mathrm{Poisson}(n)$ is independent of $(
     \EE\!\left[\frac{1}{B_{\nu_n}^2}\max_{1 \le j \le \nu_n} \sigma_j^2\right] = \frac{1}{2} \not\to 0,
     \]
     and thus both the random Feller and random Lindeberg conditions fail.
-    \item Nevertheless, $\int_{\RR} |v|\,|F_{X_j/\sigma_j}(v) - \Phi(v)|\,dv \to 0$ as $j \to \infty$, so $\kappa_m \to 0$ as $m \to \infty$. Since $\kappa_m \in [0, 1]$ and $\nu_n \ge n \to \infty$, we obtain $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, and hence $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0,1)$ by Theorem~\ref{thm:trotter_rate} with explicit Kolmogorov rate~\eqref{eq:kolm_kappa} (and~\eqref{eq:kolm_kappa_tight} for all sufficiently large $n$).
+    \item Nevertheless, $\int_{\RR} |v|\,|F_{X_j/\sigma_j}(v) - \Phi(v)|\,dv \to 0$ as $j \to \infty$, so $\kappa_m \to 0$ as $m \to \infty$. Since $\kappa_m \in [0, 1]$ and $\nu_n \ge n \to \infty$, we obtain $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, and hence $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0,1)$ by Theorem~\ref{thm:trotter_rate} with explicit Kolmogorov bound~\eqref{eq:kolm_kappa} (and~\eqref{eq:kolm_kappa_tight} for all sufficiently large $n$).
 \end{enumerate}
 \end{example}
 
-Figure~\ref{fig:nonfeller_rotar} illustrates Example~\ref{ex:nonfeller} by exploiting the exact $2^m$-component Gaussian-mixture representation $S_m / B_m \,|\, (R_1, \dots, R_m) \sim \mathcal{N}(\mu_m(R), v_m^2)$ (avoiding Monte Carlo Kolmogorov--Smirnov sampling floors), contrasting the constant random Feller ratio ($1/2$) against the upper bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$ and the rapid exact decay of $\kappa_n$, $\kappa_{\nu_n}^{\mathrm{rand}}$, and $\Delta_{\nu_n}$.
+Figure~\ref{fig:nonfeller_rotar} illustrates Example~\ref{ex:nonfeller} by exploiting the $2^m$-component Gaussian-mixture representation $S_m / B_m \,|\, (R_1, \dots, R_m) \sim \mathcal{N}(\mu_m(R), v_m^2)$: because $v_m^2 \ge 3/4$ gives super-exponential tail decay of the characteristic function, $F_m(x) - \Phi(x)$ is evaluated numerically via Fourier-inversion quadrature (cross-checked against direct $2^m$-mixture enumeration up to $m = 8$ with maximum absolute error below $10^{-13}$, avoiding Monte Carlo Kolmogorov--Smirnov sampling floors), contrasting the constant random Feller ratio ($1/2$) against the upper bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$ and the rapid numerically exact decay of $\kappa_n$, $\kappa_{\nu_n}^{\mathrm{rand}}$, and $\Delta_{\nu_n}$.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\linewidth]{figures/nonfeller_rotar_convergence.pdf}
-  \caption{Exact numerical evaluation of Example~\ref{ex:nonfeller} ($\nu_n = n + P_n$ with $P_n \sim \mathrm{Poisson}(n)$). \textbf{(a)}~Across $n \in \{2, 4, 6, 8, 10, 12\}$ on a logarithmic scale, the random Feller ratio $\EE[\max_{1 \le j \le \nu_n} \sigma_j^2 / B_{\nu_n}^2]$ remains identically $1/2$, whereas the Theorem~\ref{thm:kolmogorov_wasserstein_rates}(a) bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$, the deterministic characteristic $\kappa_n$, its random-index expectation $\kappa_{\nu_n}^{\mathrm{rand}}$, and the exact mixture Kolmogorov distance $\Delta_{\nu_n}$ (from $1.93 \times 10^{-4}$ at $n=2$ down to $3.85 \times 10^{-9}$ at $n=12$) decay monotonically. \textbf{(b)}~Exact scaled CDF residuals $10^4\,(F_{\nu_n}(x) - \Phi(x))$ for $n \in \{2, 3, 4\}$.}
+  \caption{Numerically exact evaluation of Example~\ref{ex:nonfeller} ($\nu_n = n + P_n$ with $P_n \sim \mathrm{Poisson}(n)$), using Fourier-inversion quadrature of the $2^m$-component Gaussian mixture (cross-checked against direct enumeration for $m \le 8$ with error $< 10^{-13}$). \textbf{(a)}~Across $n \in \{2, 4, 6, 8, 10, 12\}$ on a logarithmic scale, the random Feller ratio $\EE[\max_{1 \le j \le \nu_n} \sigma_j^2 / B_{\nu_n}^2]$ remains identically $1/2$, whereas the Theorem~\ref{thm:kolmogorov_wasserstein_rates}(a) bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$, the deterministic characteristic $\kappa_n$, its random-index expectation $\kappa_{\nu_n}^{\mathrm{rand}}$, and the numerically exact Kolmogorov distance $\Delta_{\nu_n}$ (from $1.93 \times 10^{-4}$ at $n=2$ down to $3.85 \times 10^{-9}$ at $n=12$) decay monotonically. \textbf{(b)}~Numerically exact scaled CDF residuals $10^4\,(F_{\nu_n}(x) - \Phi(x))$ for $n \in \{2, 3, 4\}$.}
   \label{fig:nonfeller_rotar}
 \end{figure}
 

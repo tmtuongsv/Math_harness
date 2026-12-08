@@ -90,7 +90,7 @@ We say that $(X_j)_{j \ge 1}$ satisfies the \emph{random Rotar condition} with r
 \end{equation}
 \end{definition}
 
-Observe that~\eqref{eq:rotar_m} uses the dimensionless variance-sum normalization $B_m^{-2}$ (matching the units of $\int |u|\,du$) rather than $B_m^{-1}$. Finally, we denote the Kolmogorov uniform distance and the $1$-Wasserstein distance between a random variable $W$ and $X^* \sim \mathcal{N}(0, 1)$ by
+Observe that~\eqref{eq:rotar_m} uses the dimensionless weight $B_m^{-2}$, which matches the units of $\int |u|\,du$ and is obtained from the array form of Rotar's condition~\cite{hung2023classical} by the substitution $x = u/B_m$. Finally, we denote the Kolmogorov uniform distance and the $1$-Wasserstein distance between a random variable $W$ and $X^* \sim \mathcal{N}(0, 1)$ by
 \begin{align*}
 \Delta(W, X^*) &:= \sup_{x \in \RR} \big|\PP(W \le x) - \Phi(x)\big|, \\
 W_1(W, X^*) &:= \sup_{g \in \mathrm{Lip}(1)} \big|\EE[g(W)] - \EE[g(X^*)]\big|,

@@ -34,3 +34,9 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
+
+## 6. Public Release & Submission Separation (`/mnt/data/publicPapers/`)
+
+- Keep `Math_harness` strictly for mathematical research and verification (original `.tex` manuscripts, Python/R verification scripts, Lean 4 proofs, bibliography, and referee reports).
+- Perform all **public reproducibility releases** (GitHub/Zenodo: `README.md`, `LICENSE`, `CITATION.cff`, clean Lean/R code) and **submission packaging** (arXiv `.tar.gz`, journal templates such as `VMSTA/`, `cover_letter`, `.zip`/`.tar.gz` archives) inside `/mnt/data/publicPapers/<slug>/`.
+- Place journal and arXiv submission artifacts inside `/mnt/data/publicPapers/<slug>/submission/` and ensure `submission/` is listed in `/mnt/data/publicPapers/<slug>/.gitignore` so submission files are never accidentally pushed to the public GitHub/Zenodo repository.
