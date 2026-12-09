@@ -17,11 +17,18 @@ Create a self-contained paper workspace synchronized with the shared `Mathlib` w
    - Working `title`.
    - LaTeX `documentclass` (`amsart` default, or `article`).
    - Target default Lean verification tier (`1`, `2`, or `3`; default `1`).
-2. Run the bootstrap script from the repository root:
+2. Run the bootstrap script from the repository root (either from scratch or promoted from an approved Step 0 idea in `ideas/<year>-<slug>/`):
    ```bash
+   # From scratch:
    ~/.venv/bin/python shared/scripts/new_paper.py \
      --slug "<slug>" \
      --title "<title>" \
+     --journal amsart \
+     --lean-tier 1
+
+   # Or promoted from a Step 0 idea blueprint:
+   ~/.venv/bin/python shared/scripts/new_paper.py \
+     --from-idea "<year>-<slug>" \
      --journal amsart \
      --lean-tier 1
    ```

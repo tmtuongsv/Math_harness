@@ -1,0 +1,77 @@
+---
+name: idea-brainstorm
+description: >-
+  Runs an interactive, multi-agent research brainstorming workflow (Step 0) that
+  combines diverse mathematical reasoning and creative thinking frameworks to
+  develop a raw idea into a persisted, vetted paper blueprint under
+  ideas/<yyyy-slug>/. Use when the user presents a rough research idea, wants
+  agents to brainstorm and debate directions interactively, or wants to shape an
+  idea before paper-bootstrap.
+---
+
+# Interactive Multi-Agent Research Brainstorming (Step 0)
+
+Turn a raw mathematical hunch, question, or generalization idea into a vetted, publishable research blueprint persisted in `ideas/<yyyy-slug>/`, with **high user interactivity** at every round.
+
+## Core Rules
+
+1. **Always persist to `ideas/<yyyy-slug>/`:** Initialize an isolated idea folder via `shared/scripts/new_idea.py` before brainstorming so nothing is lost across sessions.
+2. **Human-in-the-loop at every round:** Never run all rounds silently end-to-end. After each round, present a clear, intuitive summary in Vietnamese (highlighting key mathematical insights, tradeoffs, and disagreements between agents), update `brainstorm_log.md`, and **pause for user input** (questions, steering, pruning, merging, or asking a specific agent to dig deeper).
+3. **Combine reasoning & creative frameworks systematically:** Consult [references/reasoning_toolbox.md](./references/reasoning_toolbox.md) and explicitly apply both creative expansion (Analogy, Mathematical SCAMPER, First-Principles, Inversion) and rigorous reasoning (Deductive, Inductive/Python toy experiments, Abductive, Reductio ad absurdum).
+4. **Anti-fabrication:** All prior results cited by the Literature Scout must come from real API lookups (`literature-search-arxiv`, `literature-search-openalex`). All numerical/symbolic checks by the Skeptic must be executed with `~/.venv/bin/python` and saved in `ideas/<yyyy-slug>/experiments/`.
+
+## Multi-Agent Roles
+
+Launch isolated subagents via `invoke_subagent` (in parallel where appropriate) so each role argues from a distinct perspective without confirmation bias:
+
+- **Ideator (Divergent Thinker, `TypeName: "self"` or `"research"`):** Generates 3–4 distinct research directions (ranging from safe/incremental to ambitious/breakthrough) using the creative toolbox.
+- **Literature Scout (`TypeName: "self"` with literature skills):** Queries arXiv and OpenAlex to check novelty, map closest known theorems, and identify genuine research gaps.
+- **Skeptic (Counterexample Hunter, `TypeName: "self"`):** Tries to break candidate conjectures via reductio ad absurdum, edge-case distributions (heavy-tailed, degenerate, strongly dependent), and quick Python scripts saved in `ideas/<yyyy-slug>/experiments/`.
+- **Proof Architect (`TypeName: "research"` or `"self"`):** Sketches candidate proof architectures, decomposes core lemmas, identifies the main technical bottleneck, and estimates Lean 4 verification feasibility (Tier 1 / 2 / 3).
+- **Synthesizer (Coordinator — main agent):** Orchestrates rounds, explains debates clearly in Vietnamese, logs decisions to `brainstorm_log.md`, and maintains `blueprint.md`.
+
+## Interactive 4-Round Protocol
+
+### Round 0 — Seed Capture & Initialization
+
+1. Propose a concise lowercase hyphenated `slug` and initialize the idea folder:
+   ```bash
+   ~/.venv/bin/python shared/scripts/new_idea.py --slug "<slug>" --title "<Working Idea Title>"
+   ```
+2. Record the user's raw idea, intuition, constraints, and goals in `ideas/<yyyy-slug>/brief.md`.
+3. If the seed idea is broad or ambiguous, ask 1–2 concise clarifying questions before launching Round 1.
+
+### Round 1 — Divergent Expansion & Literature Grounding
+
+1. Invoke **Ideator** and **Literature Scout** in parallel on `ideas/<yyyy-slug>/brief.md`.
+2. Require explicit use of at least 3 frameworks from [references/reasoning_toolbox.md](./references/reasoning_toolbox.md) (e.g., Mathematical SCAMPER, Analogical transfer, First-Principles assumption audit).
+3. Log findings to `ideas/<yyyy-slug>/brainstorm_log.md` under `## Round 1`.
+4. **CHECKPOINT — Pause for user:** Present 3–4 clearly contrasted directions in Vietnamese (intuitive core, novelty vs. prior work, difficulty). Let the user ask questions, eliminate weak branches, combine ideas, or choose 1–2 directions for stress-testing.
+
+### Round 2 — Dialectical Stress-Test & Toy Verification (Repeatable)
+
+1. On the user-selected direction(s), invoke **Skeptic** and **Proof Architect** in parallel.
+   - **Skeptic** writes and runs quick Python scripts in `ideas/<yyyy-slug>/experiments/` to test sharp constants, boundary cases, or counterexamples, and applies abductive reasoning to explain *why* a conjecture fails if it breaks.
+   - **Proof Architect** outlines a lemma tree, flags the hardest analytical/probabilistic bottleneck, and suggests a target Lean 4 tier.
+2. Log all findings, counterexamples, script paths, and proof sketches to `ideas/<yyyy-slug>/brainstorm_log.md` under `## Round 2`.
+3. **CHECKPOINT — Pause for user:** Report breakage points, sharpened hypotheses, and proof bottlenecks clearly. Invite the user to:
+   - Cross-examine a specific role (e.g., send a follow-up to Skeptic or Proof Architect),
+   - Adjust assumptions or test a new toy example,
+   - Run an additional Round 2b if needed, or proceed to Round 3.
+
+### Round 3 — Convergence & Blueprint Approval
+
+1. Score surviving candidate(s) on 4 criteria: **Novelty**, **Technical Depth**, **Proof Feasibility**, and **Python/Lean Verifiability**.
+2. Draft the complete `ideas/<yyyy-slug>/blueprint.md` including:
+   - Core research question & verified literature gap,
+   - Candidate main theorem(s) and standing assumptions,
+   - Preliminary proof strategy & key technical bottlenecks,
+   - Summary of toy experiments / dead ends to avoid,
+   - Concrete promotion settings (`slug`, working English title, target journal/documentclass, target Lean tier).
+3. **CHECKPOINT — Pause for user approval:** Present the finalized `blueprint.md` and ask whether to:
+   - Refine further,
+   - Park the idea in `ideas/<yyyy-slug>/` for later, or
+   - Promote immediately to a paper workspace via `paper-bootstrap`:
+     ```bash
+     ~/.venv/bin/python shared/scripts/new_paper.py --from-idea "<yyyy-slug>" --journal amsart --lean-tier 1
+     ```

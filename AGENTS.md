@@ -16,6 +16,7 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 
 ## 3. Multi-Paper Isolation & Shared Infrastructure
 
+- Keep pre-paper brainstorming ideas isolated under `ideas/<yyyy-slug>/` (`brief.md`, `brainstorm_log.md`, `experiments/`, `blueprint.md`) using the `idea-brainstorm` skill (Step 0) with interactive user checkpoints after each round, before promoting approved ideas to `papers/` via `new_paper.py --from-idea <yyyy-slug>`.
 - Keep each paper isolated under `papers/<yyyy-slug>/` with its own `AGENTS.md`, `docs/`, `literature/references.bib`, `code/`, and `manuscript/`.
 - **Do not create symlinks inside `Math/`** (`/mnt/data` is `exfat`). Reference each paper's Lean module via its local `AGENTS.md` and `docs/proof_map.md`.
 - **Python vs. R division of labor:**

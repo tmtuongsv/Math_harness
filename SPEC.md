@@ -68,7 +68,8 @@ Math/                                 # Workspace nghiên cứu (/home/tmt/data/
 │   │   ├── post_edit_verify.py       # Kiểm tra nhanh .tex/.bib/.lean sau khi sửa, ghi .last_check.json
 │   │   └── stop_gate.py              # Nhắc hoàn tất nếu còn lỗi build/citation (kiểm tra continuationActive)
 │   └── skills/
-│       ├── paper-bootstrap/          # Khởi tạo bài báo mới từ template
+│       ├── idea-brainstorm/          # Bước 0: Brainstorm đa agent tương tác theo vòng, lưu tại ideas/
+│       ├── paper-bootstrap/          # Khởi tạo bài báo mới từ template hoặc từ ideas/<slug>/
 │       ├── lit-radar-bibtex/         # Tổng quan tài liệu thật + quản lý references.bib
 │       ├── proof-discovery-audit/    # Khám phá chứng minh, kiểm tra SymPy & săn phản ví dụ (Python/R)
 │       ├── lean-3tier-verifier/      # Quy trình kiểm chứng Lean 4 theo 3 cấp độ trên ~/lean_workspace/
@@ -76,11 +77,13 @@ Math/                                 # Workspace nghiên cứu (/home/tmt/data/
 │       └── adversarial-referee/      # Phản biện độc lập đa góc nhìn qua subagent/workflow
 ├── shared/
 │   ├── scripts/
-│   │   ├── new_paper.py              # CLI tạo thư mục bài báo mới + đăng ký module trong ~/lean_workspace/
+│   │   ├── new_idea.py               # CLI tạo thư mục brainstorm ý tưởng mới dưới ideas/
+│   │   ├── new_paper.py              # CLI tạo thư mục bài báo mới (hỗ trợ --from-idea) + đăng ký module Lean
 │   │   ├── build_latex.py            # Trình biên dịch & phân tích log pdflatex/bibtex đa nền tảng
 │   │   ├── check_citations.py        # Đối chiếu \cite{} trong .tex với entries trong .bib
 │   │   └── lean_audit.py             # Đếm sorry, kiểm tra #print axioms và tổng hợp trạng thái Lean 3 cấp
 │   └── templates/
+│       ├── idea_template/            # Khuôn mẫu cho ideas/<yyyy-slug>/ (brief, brainstorm_log, blueprint, experiments)
 │       └── paper_template/
 │           ├── AGENTS.md             # Quy ước riêng + ánh xạ module Lean (không dùng symlink vì exfat)
 │           ├── docs/
@@ -97,6 +100,7 @@ Math/                                 # Workspace nghiên cứu (/home/tmt/data/
 │               ├── preamble.tex
 │               ├── sections/
 │               └── figures/
+├── ideas/                            # Kho ý tưởng tiền khởi tạo (Bước 0: brief, brainstorm_log, experiments, blueprint)
 └── papers/                           # Chứa từng bài báo độc lập, ví dụ: 2026-concentration-martingales/
 ```
 
@@ -130,7 +134,16 @@ Khai báo ngắn gọn ngữ cảnh cục bộ:
 
 ---
 
-## 5. Đặc tả 6 Skills cốt lõi
+## 5. Đặc tả 7 Skills cốt lõi
+
+### Skill 0: `idea-brainstorm` (Tiền khởi tạo & phát triển ý tưởng đa agent)
+
+- **Kích hoạt:** Khi người dùng chỉ mới có ý tưởng thô, trực giác toán học hoặc câu hỏi mở và muốn các agent brainstorm tương tác theo từng vòng để phát triển thành đề cương bài báo.
+- **Quy trình tương tác 4 vòng (Human-in-the-loop):**
+  1. **Vòng 0:** Khởi tạo thư mục lưu trữ `ideas/<yyyy-slug>/` qua `shared/scripts/new_idea.py` và ghi ý tưởng gốc vào `brief.md`.
+  2. **Vòng 1 (Phân kỳ & kiểm tra tài liệu):** `Ideator` (SCAMPER toán học, tư duy tương tự, nguyên lý gốc) và `Literature Scout` (arXiv/OpenAlex) đề xuất 3–4 hướng phát triển $\to$ **dừng để người dùng trao đổi, chọn/gộp hướng**.
+  3. **Vòng 2 (Phản biện & thử lửa):** `Skeptic` (phản chứng, săn phản ví dụ bằng script Python trong `experiments/`, suy luận quy nạp/abductive) và `Proof Architect` (phác khung bổ đề, chỉ ra nút thắt kỹ thuật và cấp Lean dự kiến) $\to$ **dừng để người dùng chất vấn, điều chỉnh giả thiết hoặc lặp thêm vòng đào sâu**.
+  4. **Vòng 3 (Hội tụ & chốt đề cương):** Chấm điểm theo 4 tiêu chí (*Novelty, Technical Depth, Proof Feasibility, Verifiability*) và chốt `blueprint.md` $\to$ **dừng để người dùng duyệt** hoặc chuyển thẳng sang Bước 1 bằng `new_paper.py --from-idea <yyyy-slug>`.
 
 ### Skill 1: `paper-bootstrap`
 

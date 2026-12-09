@@ -11,9 +11,10 @@ Do phân vùng `/mnt/data` sử dụng định dạng `exfat` (không hỗ trợ
 1. **Vùng nghiên cứu và bản thảo ([Math](file:///home/tmt/data/Harness/Math)):**
    - [AGENTS.md](file:///home/tmt/data/Harness/Math/AGENTS.md): Bộ luật cốt lõi chi phối hành vi của AI agent (tách ngôn ngữ Anh cho LaTeX và Việt cho nhật ký, kỷ luật chứng minh xác suất, cấm bịa trích dẫn, quy ước Python/R/Lean).
    - [SPEC.md](file:///home/tmt/data/Harness/Math/SPEC.md): Đặc tả kỹ thuật gốc của toàn hệ thống.
-   - [.agents/](file:///home/tmt/data/Harness/Math/.agents): Chứa 6 kỹ năng chuyên môn (`skills/`) và 3 cổng kiểm tra tự động ([hooks.json](file:///home/tmt/data/Harness/Math/.agents/hooks.json)).
-   - [shared/](file:///home/tmt/data/Harness/Math/shared): Chứa 4 công cụ dòng lệnh dùng chung (`scripts/`) và khuôn mẫu chuẩn cho bài báo mới (`templates/paper_template/`).
-   - [papers/](file:///home/tmt/data/Harness/Math/papers): Mỗi bài báo là một thư mục độc lập (`papers/<yyyy-slug>/`), không lẫn ký hiệu hay trích dẫn giữa các bài.
+   - [.agents/](file:///mnt/data/Harness/Math_harness/.agents): Chứa 7 kỹ năng chuyên môn (`skills/`) và 3 cổng kiểm tra tự động ([hooks.json](file:///mnt/data/Harness/Math_harness/.agents/hooks.json)).
+   - [shared/](file:///mnt/data/Harness/Math_harness/shared): Chứa 5 công cụ dòng lệnh dùng chung (`scripts/`) và khuôn mẫu chuẩn cho ý tưởng mới (`templates/idea_template/`) cùng bài báo mới (`templates/paper_template/`).
+   - [ideas/](file:///mnt/data/Harness/Math_harness/ideas): Lưu trữ bền vững từng phiên brainstorm ý tưởng ở Bước 0 (`ideas/<yyyy-slug>/`), gồm `brief.md`, `brainstorm_log.md`, `experiments/` và `blueprint.md`.
+   - [papers/](file:///mnt/data/Harness/Math_harness/papers): Mỗi bài báo là một thư mục độc lập (`papers/<yyyy-slug>/`), không lẫn ký hiệu hay trích dẫn giữa các bài.
    - [00_nhật ký làm việc/](file:///home/tmt/data/Harness/Math/00_nhật%20ký%20làm%20việc): Nhật ký xuyên phiên giúp khôi phục ngữ cảnh nhanh mà không tốn nhiều token.
 2. **Vùng hạ tầng tính toán trên phân vùng `ext4`:**
    - **`~/.venv`:** Môi trường Python `3.14.4` (quản lý qua `uv`), cài sẵn `sympy`, `mpmath`, `numpy`, `scipy`, `matplotlib`.
@@ -23,13 +24,14 @@ Do phân vùng `/mnt/data` sử dụng định dạng `exfat` (không hỗ trợ
 
 ## 2. Giải thích cơ chế tự động hóa (Skills & Hooks)
 
-### 2.1. Sáu kỹ năng chuyên môn (`.agents/skills/`)
+### 2.1. Bảy kỹ năng chuyên môn (`.agents/skills/`)
 
 Bạn không cần nhớ tên kỹ năng để gọi thủ công — chỉ cần mô tả ý định, agent sẽ tự nạp đúng quy trình từ `.agents/skills/`:
 
 | Kỹ năng | Vai trò chính | Khi nào được kích hoạt |
 | :--- | :--- | :--- |
-| `paper-bootstrap` | Tạo khung bài báo mới và đăng ký module Lean tương ứng | Khi bạn yêu cầu mở một đề tài/bài báo mới |
+| `idea-brainstorm` | Brainstorm đa agent tương tác theo vòng (kết hợp tư duy sáng tạo & suy luận chặt), lưu kết quả tại `ideas/` | Khi bạn có ý tưởng thô và muốn cùng các agent mài giũa thành đề cương bài báo |
+| `paper-bootstrap` | Tạo khung bài báo mới (từ đầu hoặc kế thừa từ `ideas/<slug>/`) và đăng ký module Lean tương ứng | Khi bạn yêu cầu mở một đề tài/bài báo mới |
 | `lit-radar-bibtex` | Tìm bài báo thật qua arXiv/OpenAlex, lập ma trận tổng quan và tạo `.bib` chuẩn | Khi tổng quan tài liệu, kiểm tra giả thiết trước đây, thêm trích dẫn |
 | `proof-discovery-audit` | Tách bổ đề, kiểm tra giải tích bằng `SymPy`, săn phản ví dụ bằng `Python`, rà checklist độ đo | Khi xây dựng chứng minh mới, kiểm tra bất đẳng thức hoặc tìm lỗ hổng |
 | `lean-3tier-verifier` | Kiểm chứng Lean 4 theo 3 cấp độ trong `~/lean_workspace/` | Khi formal hóa định nghĩa, phát biểu định lý hoặc chứng minh bổ đề |
@@ -48,13 +50,31 @@ Hệ thống hooks chạy ngầm tự động theo vòng đời của agent:
 
 ## 3. Quy trình vận hành chuẩn cho một bài báo mới
 
-Dưới đây là luồng làm việc 6 bước khuyến nghị từ lúc có ý tưởng đến khi hoàn thiện bản thảo.
+Dưới đây là luồng làm việc 7 bước khuyến nghị (từ Bước 0 đến Bước 6) từ lúc chỉ mới có ý tưởng thô đến khi hoàn thiện bản thảo.
+
+### Bước 0: Brainstorm và mài giũa ý tưởng đa agent (`idea-brainstorm`)
+
+Khi bạn chỉ mới có một trực giác, một câu hỏi mở, hoặc một định lý muốn tổng quát hóa, hãy nói trực tiếp với agent (ví dụ: *"Mình có ý tưởng thô về ..., mở phiên brainstorm ở Bước 0 để cùng phân tích nhé"*). Hệ thống sẽ:
+
+1. **Khởi tạo kho lưu trữ ý tưởng:** Tạo thư mục `ideas/<yyyy-slug>/` (hoặc chạy tay `~/.venv/bin/python shared/scripts/new_idea.py --slug "<slug>" --title "<Working Title>"`) gồm `brief.md`, `brainstorm_log.md`, `experiments/`, và `blueprint.md`.
+2. **Vòng 1 — Phân kỳ sáng tạo & đối chiếu tài liệu:** Hai agent `Ideator` (dùng SCAMPER toán học, tư duy tương tự, nguyên lý gốc) và `Literature Scout` (tra cứu arXiv/OpenAlex) đề xuất 3–4 hướng phát triển, sau đó **dừng lại để trao đổi với bạn** (hỏi sâu, loại bớt hoặc ghép hướng).
+3. **Vòng 2 — Phản biện & thử lửa (có thể lặp nhiều vòng):** Hai agent `Skeptic` (phản chứng, săn phản ví dụ biên bằng script Python lưu tại `experiments/`, suy luận abductive tìm nguyên nhân) và `Proof Architect` (phác khung bổ đề, chỉ ra nút thắt kỹ thuật và cấp Lean dự kiến) kiểm tra các hướng bạn chọn, rồi **dừng để bạn chất vấn từng agent hoặc điều chỉnh giả thiết**.
+4. **Vòng 3 — Hội tụ & chốt bản thiết kế:** Chấm điểm theo 4 tiêu chí (*Độ mới, Độ sâu kỹ thuật, Tính khả thi chứng minh, Khả năng kiểm chứng Python/Lean*) và hoàn thiện `ideas/<yyyy-slug>/blueprint.md` chờ bạn duyệt.
+
+Ý tưởng chưa làm ngay vẫn được lưu trọn vẹn trong `ideas/<yyyy-slug>/` để mở lại bất cứ lúc nào.
 
 ### Bước 1: Khởi tạo bài báo mới
 
-Bạn có thể yêu cầu trực tiếp agent (*"Khởi tạo bài báo mới về ... với slug ..."*) hoặc chạy tay bằng lệnh:
+Bạn có thể yêu cầu trực tiếp agent (*"Chuyển ý tưởng `<yyyy-slug>` sang Bước 1"* hoặc *"Khởi tạo bài báo mới về ... với slug ..."*) hoặc chạy tay bằng lệnh:
 
 ```bash
+# Cách A: Kế thừa trực tiếp từ bản thiết kế Bước 0 (tự chép blueprint, brainstorm_log và experiments)
+~/.venv/bin/python shared/scripts/new_paper.py \
+  --from-idea "<yyyy-ten-y-tuong>" \
+  --journal amsart \
+  --lean-tier 1
+
+# Cách B: Khởi tạo mới hoàn toàn không qua Bước 0
 ~/.venv/bin/python shared/scripts/new_paper.py \
   --slug "ten-bai-bao" \
   --title "Working English Title of the Paper" \
@@ -124,9 +144,11 @@ Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy ph
 
 ## 4. Bảng tra cứu nhanh các lệnh thường dùng
 
-| Mục đích | Lệnh thực thi (tại gốc workspace `Math/`) |
+| Mục đích | Lệnh thực thi (tại gốc workspace `Math_harness/`) |
 | :--- | :--- |
-| Tạo bài báo mới | `~/.venv/bin/python shared/scripts/new_paper.py --slug "<slug>" --title "<Title>" --lean-tier 1` |
+| Tạo phiên brainstorm ý tưởng (Bước 0) | `~/.venv/bin/python shared/scripts/new_idea.py --slug "<slug>" --title "<Title>"` |
+| Chuyển ý tưởng Bước 0 thành bài báo | `~/.venv/bin/python shared/scripts/new_paper.py --from-idea "<yyyy-slug>" --lean-tier 1` |
+| Tạo bài báo mới từ đầu | `~/.venv/bin/python shared/scripts/new_paper.py --slug "<slug>" --title "<Title>" --lean-tier 1` |
 | Kiểm tra trích dẫn & môi trường LaTeX | `~/.venv/bin/python shared/scripts/check_citations.py --paper "<paper>"` |
 | Biên dịch PDF LaTeX + BibTeX | `~/.venv/bin/python shared/scripts/build_latex.py --paper "<paper>"` |
 | Kiểm tra Lean (`sorry`, axioms, build) | `~/.venv/bin/python shared/scripts/lean_audit.py --paper "<paper>" --build` |

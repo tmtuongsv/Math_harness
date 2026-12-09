@@ -5,17 +5,30 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
-## [2026-12-08 19:02] Tách bạch thư mục nộp bài sang `publicPapers` và hoàn tất quy trình nộp tạp chí VMSTA
+## [2026-12-10 00:06] Bổ sung Bước 0 (`idea-brainstorm`) và luồng lưu trữ/kế thừa ý tưởng (`ideas/` $\to$ `papers/`)
+
+- **Môi trường:** Linux (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [SKILL.md](file:///mnt/data/Harness/Math_harness/.agents/skills/idea-brainstorm/SKILL.md), [reasoning_toolbox.md](file:///mnt/data/Harness/Math_harness/.agents/skills/idea-brainstorm/references/reasoning_toolbox.md), [new_idea.py](file:///mnt/data/Harness/Math_harness/shared/scripts/new_idea.py), [new_paper.py](file:///mnt/data/Harness/Math_harness/shared/scripts/new_paper.py), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [SPEC.md](file:///mnt/data/Harness/Math_harness/SPEC.md), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md)
+- **Mục tiêu phiên:** Tích hợp Bước 0 brainstorming đa agent tương tác theo từng vòng (kết hợp tư duy sáng tạo và suy luận toán học chặt chẽ), lưu trữ bền vững ý tưởng tại `ideas/<yyyy-slug>/` và hỗ trợ chuyển tiếp tự động sang Bước 1 (`paper-bootstrap`).
+- **Nội dung đã hoàn thành:**
+  - Tạo skill mới `idea-brainstorm` ([SKILL.md](file:///mnt/data/Harness/Math_harness/.agents/skills/idea-brainstorm/SKILL.md)) cùng tài liệu công cụ suy luận & sáng tạo ([reasoning_toolbox.md](file:///mnt/data/Harness/Math_harness/.agents/skills/idea-brainstorm/references/reasoning_toolbox.md)), quy định 5 vai trò agent (`Ideator`, `Literature Scout`, `Skeptic`, `Proof Architect`, `Synthesizer`) và quy trình 4 vòng có điểm dừng tương tác với người dùng.
+  - Tạo khuôn mẫu `shared/templates/idea_template/` (`brief.md`, `brainstorm_log.md`, `blueprint.md`, `experiments/`), thư mục `ideas/` và script [new_idea.py](file:///mnt/data/Harness/Math_harness/shared/scripts/new_idea.py).
+  - Nâng cấp [new_paper.py](file:///mnt/data/Harness/Math_harness/shared/scripts/new_paper.py) thêm tùy chọn `--from-idea <yyyy-slug>` để tự động chép `blueprint.md`, `brainstorm_log.md`, các script thử nghiệm trong `experiments/` và ghi nhận vào `research_log.md` của bài báo mới; kiểm thử thông suốt cả chu trình `new_idea.py` $\to$ `new_paper.py --from-idea`.
+  - Cập nhật đồng bộ [paper-bootstrap/SKILL.md](file:///mnt/data/Harness/Math_harness/.agents/skills/paper-bootstrap/SKILL.md), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [SPEC.md](file:///mnt/data/Harness/Math_harness/SPEC.md) và [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md).
+- **Tồn đọng & Bước tiếp theo:** Sẵn sàng khởi chạy phiên brainstorm Bước 0 đầu tiên bất cứ khi nào người dùng đưa ra ý tưởng thô.
+
+## [2026-12-08 19:22] Tách bạch thư mục nộp bài sang `publicPapers` và hoàn tất nộp bài VMSTA + arXiv
 
 - **Môi trường:** Linux (`/mnt/data/Harness/Math_harness`, `/mnt/data/publicPapers/random-rotar-trotter`)
 - **Tệp liên quan:** [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [.gitignore](file:///mnt/data/publicPapers/random-rotar-trotter/.gitignore), [main_vmsta.pdf](file:///mnt/data/publicPapers/random-rotar-trotter/submission/VMSTA/main_vmsta.pdf), [main_vmsta.zip](file:///mnt/data/publicPapers/random-rotar-trotter/submission/VMSTA/main_vmsta.zip), [cover_letter_VMSTA.md](file:///mnt/data/publicPapers/random-rotar-trotter/submission/VMSTA/cover_letter_VMSTA.md), [arxiv_submission_2026_random_rotar_trotter.tar.gz](file:///mnt/data/publicPapers/random-rotar-trotter/submission/arxiv_submission_2026_random_rotar_trotter.tar.gz)
-- **Mục tiêu phiên:** Tách bạch không gian nghiên cứu (`Math_harness`) và không gian công bố/nộp bài (`publicPapers`), thiết lập quy tắc vào `AGENTS.md`, và hỗ trợ hoàn tất các bước nộp bài trên cổng VMSTA.
+- **Mục tiêu phiên:** Tách bạch không gian nghiên cứu (`Math_harness`) và không gian công bố/nộp bài (`publicPapers`), thiết lập quy tắc vào `AGENTS.md`, và hoàn tất nộp bài lên cả tạp chí VMSTA lẫn arXiv (`math.PR`).
 - **Nội dung đã hoàn thành:**
   - Dời toàn bộ thư mục `VMSTA/` và gói `arxiv_submission_2026_random_rotar_trotter.tar.gz` sang `/mnt/data/publicPapers/random-rotar-trotter/submission/`, đồng thời thêm `submission/` vào [.gitignore](file:///mnt/data/publicPapers/random-rotar-trotter/.gitignore) để không đẩy nhầm hồ sơ nộp tạp chí lên GitHub/Zenodo.
   - Bổ sung **Mục 6: Public Release & Submission Separation** vào [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md#L38-L42) để cố định quy trình tách bạch cho các bài báo sau.
-  - Hướng dẫn và rà soát toàn bộ các bước đăng ký tài khoản tác giả, điền metadata (`Abstract`, `Keywords`, `MSC 2020`, `Cover Letter`), tải lên `main_vmsta.pdf` + `main_vmsta.zip`, và khắc phục lỗi dán nhầm phần đầu Cover Letter vào ô Abstract trước khi xác nhận nộp bài trên cổng VMSTA.
+  - Hoàn tất nộp bản thảo chính thức lên cổng tạp chí **VMSTA** (đăng ký tài khoản tác giả, điền metadata, tải lên `main_vmsta.pdf` + `main_vmsta.zip`, gửi `cover_letter_VMSTA.md`).
+  - Hoàn tất nộp bản preprint lên **arXiv** (chuyên mục `math.PR`, giấy phép phân phối, metadata kèm bọc `$...$` cho MathJax và gói `arxiv_submission_2026_random_rotar_trotter.tar.gz`).
 - **Tồn đọng & Bước tiếp theo:**
-  - Theo dõi email `tmtuong@ufm.edu.vn` để nhận xác nhận từ Ban biên tập VMSTA, và tải [arxiv_submission_2026_random_rotar_trotter.tar.gz](file:///mnt/data/publicPapers/random-rotar-trotter/submission/arxiv_submission_2026_random_rotar_trotter.tar.gz) lên arXiv (`math.PR`) nếu chưa nộp.
+  - Theo dõi email `tmtuong@ufm.edu.vn` để nhận mã số arXiv (`arXiv:2612.xxxxx`) và phản hồi từ Ban biên tập VMSTA.
 
 ## [2026-12-08 12:27] Hoàn tất chuẩn hóa bản thảo, phát hành GitHub/Zenodo (DOI thật) và bộ hồ sơ nộp tạp chí VMSTA
 
