@@ -58,6 +58,7 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
+- Check custom macros and notation consistency with `~/.venv/bin/python shared/scripts/notation_audit.py --paper <slug>`, and complete the Pre-Submission Checklist in `latex-paper-authoring` (MSC 2020, keywords, AI disclosure, reproducibility) before exporting to `/mnt/data/publicPapers/`. For journal revision rounds, use the `referee-revision-response` skill.
 
 ## 6. Public Release & Submission Separation (`/mnt/data/publicPapers/`)
 

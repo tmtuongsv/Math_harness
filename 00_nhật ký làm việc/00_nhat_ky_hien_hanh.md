@@ -5,6 +5,19 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-11 21:16] Hoàn thiện bước cuối gia cố harness: săn phản ví dụ đối kháng, brainstorm, notation audit và skill revision
+
+- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [notation_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/notation_audit.py), [SKILL.md (proof-discovery-audit)](file:///mnt/data/Harness/Math_harness/.agents/skills/proof-discovery-audit/SKILL.md), [verify_symbolic.py (template)](file:///mnt/data/Harness/Math_harness/shared/templates/paper_template/code/python/verify_symbolic.py), [SKILL.md (idea-brainstorm)](file:///mnt/data/Harness/Math_harness/.agents/skills/idea-brainstorm/SKILL.md), [SKILL.md (latex-paper-authoring)](file:///mnt/data/Harness/Math_harness/.agents/skills/latex-paper-authoring/SKILL.md), [SKILL.md (referee-revision-response)](file:///mnt/data/Harness/Math_harness/.agents/skills/referee-revision-response/SKILL.md)
+- **Mục tiêu phiên:** Hoàn tất các cải tiến còn lại từ bản nhận xét harness (mục 4, 6, 7).
+- **Nội dung đã hoàn thành:**
+  - Nâng cấp `proof-discovery-audit` và template `verify_symbolic.py`: bổ sung tối ưu đối kháng (`scipy.optimize.differential_evolution`), số học chính xác/khoảng (`fractions.Fraction`, `mpmath.iv`), hướng dẫn property-based testing (`hypothesis`), và quy tắc gắn script kiểm cho từng hằng số trong định lý.
+  - Nâng cấp `idea-brainstorm`: thêm nguồn **zbMATH Open** và **Semantic Scholar**, đối chiếu sách xác suất chuẩn (Kallenberg, Petrov, Durrett, Shiryaev, Gut), thêm bước **Triviality Test** và điểm dừng khuyến nghị nhờ chuyên gia người đọc `blueprint.md`.
+  - Viết `notation_audit.py` đối chiếu macro trong `preamble.tex` với `docs/notation.md` (phát hiện macro thừa, macro chưa ghi vào bảng ký hiệu và dùng lẫn ký hiệu gốc); chạy thử trên `2026-random-rotar-trotter` và `2026-smoke-test`.
+  - Bổ sung hướng dẫn viết Introduction/Contribution Statement và **Pre-Submission Checklist** (MSC 2020, keywords, tuyên bố AI, tái lập) vào `latex-paper-authoring`; tạo skill mới `referee-revision-response` cho vòng sửa bài theo phản biện tạp chí thật.
+- **Tồn đọng & Bước tiếp theo:**
+  - Toàn bộ 6 bước gia cố harness đã hoàn thành và commit trên nhánh `main` (chưa push). Có thể quay lại tiếp tục Vòng 2 brainstorm cho `ideas/2026-sharp-rotar-exponents/` bất cứ lúc nào.
+
 ## [2026-12-11 21:12] Tách trạng thái theo từng bài (dựa trên hash) và nâng cấp phản biện đối kháng
 
 - **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)

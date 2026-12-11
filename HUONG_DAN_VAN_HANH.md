@@ -181,6 +181,7 @@ Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy ph
 | Kiểm tra gán nguồn định lý (attribution ledger) | `~/.venv/bin/python shared/scripts/attribution_audit.py --paper "<paper>"` |
 | Xem trạng thái hash tất cả bài báo | `~/.venv/bin/python shared/scripts/paper_state.py --status` |
 | Đóng dấu hash bản thảo vào `referee_report.md` | `~/.venv/bin/python shared/scripts/paper_state.py --paper "<paper>" --stamp-referee --models "..."` |
+| Kiểm tra macro & tính nhất quán ký hiệu (`notation.md`) | `~/.venv/bin/python shared/scripts/notation_audit.py --paper "<paper>"` |
 | Chạy script Python (`sympy`, `numpy`...) | `~/.venv/bin/python papers/<paper>/code/python/<script>.py` |
 | Chạy script R vẽ đồ thị (`ggplot2`) | `Rscript papers/<paper>/code/r/<script>.R` |
 
