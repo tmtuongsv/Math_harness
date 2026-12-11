@@ -5,61 +5,21 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
-## [2026-12-11 21:16] Hoàn thiện bước cuối gia cố harness: săn phản ví dụ đối kháng, brainstorm, notation audit và skill revision
+## [2026-12-11 21:29] Gia cố toàn diện Math Research Harness (6 bước) và xuất bản sao sang `tmp/`
 
 - **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [notation_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/notation_audit.py), [SKILL.md (proof-discovery-audit)](file:///mnt/data/Harness/Math_harness/.agents/skills/proof-discovery-audit/SKILL.md), [verify_symbolic.py (template)](file:///mnt/data/Harness/Math_harness/shared/templates/paper_template/code/python/verify_symbolic.py), [SKILL.md (idea-brainstorm)](file:///mnt/data/Harness/Math_harness/.agents/skills/idea-brainstorm/SKILL.md), [SKILL.md (latex-paper-authoring)](file:///mnt/data/Harness/Math_harness/.agents/skills/latex-paper-authoring/SKILL.md), [SKILL.md (referee-revision-response)](file:///mnt/data/Harness/Math_harness/.agents/skills/referee-revision-response/SKILL.md)
-- **Mục tiêu phiên:** Hoàn tất các cải tiến còn lại từ bản nhận xét harness (mục 4, 6, 7).
+- **Tệp liên quan:** [lean_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_audit.py), [claims_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/claims_audit.py), [verify_bib.py](file:///mnt/data/Harness/Math_harness/shared/scripts/verify_bib.py), [attribution_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/attribution_audit.py), [paper_state.py](file:///mnt/data/Harness/Math_harness/shared/scripts/paper_state.py), [notation_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/notation_audit.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [post_edit_verify.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/post_edit_verify.py), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md)
+- **Mục tiêu phiên:** Kiểm tra chéo và triển khai trọn bộ 6 bước nâng cấp harness dựa trên đánh giá phản biện kỹ thuật (chống bịa trích dẫn, kiểm axiom Lean thật, claims ledger, trạng thái hash theo bài, phản biện đối kháng có Editor/chứng minh mù, săn phản ví dụ tối ưu đối kháng, và công cụ viết/sửa bài).
 - **Nội dung đã hoàn thành:**
-  - Nâng cấp `proof-discovery-audit` và template `verify_symbolic.py`: bổ sung tối ưu đối kháng (`scipy.optimize.differential_evolution`), số học chính xác/khoảng (`fractions.Fraction`, `mpmath.iv`), hướng dẫn property-based testing (`hypothesis`), và quy tắc gắn script kiểm cho từng hằng số trong định lý.
-  - Nâng cấp `idea-brainstorm`: thêm nguồn **zbMATH Open** và **Semantic Scholar**, đối chiếu sách xác suất chuẩn (Kallenberg, Petrov, Durrett, Shiryaev, Gut), thêm bước **Triviality Test** và điểm dừng khuyến nghị nhờ chuyên gia người đọc `blueprint.md`.
-  - Viết `notation_audit.py` đối chiếu macro trong `preamble.tex` với `docs/notation.md` (phát hiện macro thừa, macro chưa ghi vào bảng ký hiệu và dùng lẫn ký hiệu gốc); chạy thử trên `2026-random-rotar-trotter` và `2026-smoke-test`.
-  - Bổ sung hướng dẫn viết Introduction/Contribution Statement và **Pre-Submission Checklist** (MSC 2020, keywords, tuyên bố AI, tái lập) vào `latex-paper-authoring`; tạo skill mới `referee-revision-response` cho vòng sửa bài theo phản biện tạp chí thật.
+  - **Lean & claims ledger (`976b9f4`):** nâng cấp `lean_audit.py` đọc output `#print axioms` thật (bắt `sorryAx`, `native_decide`, `axiom`, `unsafe`, `implemented_by`); viết `claims_audit.py` kiểm sổ theo dõi kết quả trong `docs/proof_map.md` và chặn abstract/intro công bố kết quả chưa `proved`/`lean-t3`/`cited`; chuyển `proof_map.md` của 2 bài sang định dạng ledger.
+  - **Xác thực trích dẫn & gán nguồn (`1fc6ec5`, `94f4ae5`):** viết `verify_bib.py` (Crossref/DataCite/arXiv/zbMATH Open, cache theo hash entry, `--mark-manual`); viết `attribution_audit.py` đối chiếu trích dẫn cấp định lý với bảng attribution trong `docs/lit_matrix.md` (điền 5 dòng cho `2026-random-rotar-trotter`, giữ nguyên `rotar1975generalization` với `manual-verified` theo quyết định người dùng).
+  - **Trạng thái hash theo từng bài & phản biện đối kháng (`1231734`):** viết `paper_state.py` lưu `papers/<slug>/.harness_state.json` (git-ignored) theo hash nội dung, nối vào `build_latex.py`, `lean_audit.py`, `post_edit_verify.py` và `stop_gate.py` để bắt cả sửa file qua shell và chạy song song nhiều bài; nâng cấp `adversarial-referee` thêm vai **Editor**, đa mô hình, **tái dựng chứng minh mù** và đóng dấu hash bản thảo (`--stamp-referee`).
+  - **Săn phản ví dụ, brainstorm & quy trình nộp/sửa bài (`13b0549`):** bổ sung tối ưu đối kháng (`differential_evolution`) + `mpmath.iv` vào `proof-discovery-audit` và template `verify_symbolic.py`; thêm **zbMATH Open**, **Semantic Scholar**, sách xác suất cổ điển và **Triviality Test** vào `idea-brainstorm`; viết `notation_audit.py`; bổ sung hướng dẫn Introduction/Contribution + Pre-Submission Checklist vào `latex-paper-authoring`; tạo skill mới `referee-revision-response`.
+  - **Xuất bản sao harness sạch:** copy toàn bộ bộ harness mới nhất (loại `__pycache__` và `.last_check.json`) vào `tmp/` theo yêu cầu người dùng; đồng thời lưu trữ 3 phiên tháng 11/2026 sang [2026-11_nhat_ky.md](file:///mnt/data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/2026-11_nhat_ky.md) để giữ cửa sổ trượt gọn.
 - **Tồn đọng & Bước tiếp theo:**
-  - Toàn bộ 6 bước gia cố harness đã hoàn thành và commit trên nhánh `main` (chưa push). Có thể quay lại tiếp tục Vòng 2 brainstorm cho `ideas/2026-sharp-rotar-exponents/` bất cứ lúc nào.
-
-## [2026-12-11 21:12] Tách trạng thái theo từng bài (dựa trên hash) và nâng cấp phản biện đối kháng
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [paper_state.py](file:///mnt/data/Harness/Math_harness/shared/scripts/paper_state.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [post_edit_verify.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/post_edit_verify.py), [build_latex.py](file:///mnt/data/Harness/Math_harness/shared/scripts/build_latex.py), [lean_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_audit.py), [SKILL.md (adversarial-referee)](file:///mnt/data/Harness/Math_harness/.agents/skills/adversarial-referee/SKILL.md), [referee_rubric.md](file:///mnt/data/Harness/Math_harness/.agents/skills/adversarial-referee/references/referee_rubric.md)
-- **Mục tiêu phiên:** Giải quyết điểm mù của phản biện nội bộ (vai Editor, đa mô hình, tái dựng chứng minh mù, đóng dấu hash bản thảo) và tách trạng thái kiểm chứng theo từng bài dựa trên hash nội dung để bắt cả chỉnh sửa qua shell.
-- **Nội dung đã hoàn thành:**
-  - `paper_state.py`: quản lý `papers/<slug>/.harness_state.json` (git-ignored) theo hash nội dung của bản thảo và module Lean; lệnh `--status` xem nhanh tất cả bài; `--stamp-referee --models "..."` đóng dấu hash bản thảo vào `docs/referee_report.md`.
-  - Nối `build_latex.py`, `lean_audit.py`, `post_edit_verify.py` và `stop_gate.py` vào trạng thái theo từng bài: sửa file qua shell hoặc làm song song nhiều bài đều được phát hiện độc lập.
-  - Cập nhật `claims_audit.py` cảnh báo khi kết quả gắn `referee-reviewed` nhưng hash bản thảo đã đổi so với `referee_report.md`.
-  - Nâng cấp skill `adversarial-referee` và `referee_rubric.md`: thêm vai **Editor** (đánh giá độ mới, đối chiếu contribution statement với `lit_matrix.md`), hướng dẫn dùng nhiều mô hình, bước **tái dựng chứng minh mù** cho định lý chính, và bước đóng dấu hash báo cáo.
-- **Tồn đọng & Bước tiếp theo:**
-  - Các cải tiến còn lại (ưu tiên thấp hơn): tối ưu đối kháng + `hypothesis` cho săn phản ví dụ, thêm zbMATH/Semantic Scholar vào bước brainstorm, script so macro/ký hiệu với `notation.md`, checklist trước khi nộp bài, skill soạn thư phản hồi referee thật.
-
-## [2026-12-11 21:05] Xác thực tài liệu tham khảo và kiểm tra gán nguồn định lý
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [verify_bib.py](file:///mnt/data/Harness/Math_harness/shared/scripts/verify_bib.py), [attribution_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/attribution_audit.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [lit_matrix.md (rotar-trotter)](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/lit_matrix.md), [bib_verification.json](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/literature/bib_verification.json)
-- **Mục tiêu phiên:** Bước 3 của kế hoạch gia cố harness: kiểm bài được trích có thật, đúng thông tin, và mỗi lần trích "Định lý X của [Y]" được ghi lại kèm phát biểu chính xác.
-- **Nội dung đã hoàn thành:**
-  - `verify_bib.py`: tra DOI (Crossref, DataCite), arXiv (fallback DataCite khi arXiv API timeout), tìm zbMATH Open/Crossref khi entry không có mã; so tiêu đề, tác giả, năm; lưu cache theo hash entry; `--mark-manual` cho kiểm tra thủ công. Thử với 4 entry giả (DOI của bài khác, tiêu đề bịa, arXiv sai tiêu đề, DOI không tồn tại): bắt được cả 4.
-  - `attribution_audit.py`: nhận diện `\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`, `\cite{key}, Theorem X`; mỗi trích dẫn phải có dòng trong bảng attribution của `lit_matrix.md`; dòng `used` phải có kiểm giả thiết và nơi dùng.
-  - Bài `2026-random-rotar-trotter`: 19/20 entry đạt. Điền bảng attribution 5 dòng, trong đó phát biểu Hung (2023) Thm 3.1, 3.2–3.3, 5.4 được trích từ PDF có trang.
-  - Stop gate thêm 2 cổng: attribution và bib (chỉ đọc cache, không gọi mạng). Cập nhật template, `AGENTS.md`, `HUONG_DAN_VAN_HANH.md`, các skill `lit-radar-bibtex`, `adversarial-referee`.
-- **Tồn đọng & Bước tiếp theo:**
-  - `rotar1975generalization` ở trạng thái `weak`: bản dịch tiếng Anh chính thức có tiêu đề "An extension of the Lindeberg-Feller theorem", Math. Notes 18 (1975), 660–663, doi:10.1007/BF01461150. Người dùng cần quyết định sửa entry hay ghi `--mark-manual`; stop gate đang chặn bài này cho đến khi xử lý.
-  - Bước tiếp: vai Editor và hash bản thảo cho referee; tách trạng thái theo từng bài.
-
-## [2026-12-11 20:44] Gia cố harness: audit axiom Lean thật, claims ledger và stop gate
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [lean_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_audit.py), [claims_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/claims_audit.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [proof_map.md (template)](file:///mnt/data/Harness/Math_harness/shared/templates/paper_template/docs/proof_map.md), [proof_map.md (rotar-trotter)](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/proof_map.md), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md)
-- **Mục tiêu phiên:** Thực hiện bước 1 và 2 trong bản nhận xét harness: chặn Lean chưa build, đọc output `#print axioms` thật, và thêm sổ theo dõi kết quả (claims ledger) có kiểm tra tự động.
-- **Nội dung đã hoàn thành:**
-  - `lean_audit.py`: quét `sorry`, `admit`, `native_decide`, `axiom` tự khai báo, `unsafe`, `implemented_by`/`extern`; chạy `lake env lean` trên các file có `#print axioms` và chỉ chấp nhận `propext`, `Classical.choice`, `Quot.sound` (`sorryAx` chỉ được phép dưới Tier 3); tự đọc tier từ `proof_map.md`; xóa cờ `needs_lean_build` khi `--build` qua. Đã xác nhận 20 khai báo của `Papers.Y2026RandomRotarTrotter` đều sạch axiom.
-  - `claims_audit.py` mới: mọi `\label{thm|lem|prop|cor|conj|claim:...}` phải có dòng trong ledger; kiểm tra token trạng thái, script kiểm tồn tại, tên Lean, nguồn ngoài; abstract (qua comment `% claims:`) và phần mở đầu chỉ được công bố kết quả `proved`/`lean-t3`/`cited`.
-  - `stop_gate.py`: thêm cổng chặn Lean chưa build, Lean audit có lỗi, và claims ledger không đạt. Đã thử âm tính cả ba cổng.
-  - Chuyển proof_map của `2026-random-rotar-trotter` và `2026-smoke-test` sang định dạng ledger; thêm `% claims:` vào abstract; bản thảo build lại sạch.
-  - Cập nhật template, `AGENTS.md`, `HUONG_DAN_VAN_HANH.md` và các skill `lean-3tier-verifier`, `latex-paper-authoring`, `adversarial-referee`.
-- **Tồn đọng & Bước tiếp theo:**
-  - `prop:lower_bounds` chưa có script kiểm riêng dù proof_map cũ ghi "SymPy & SciPy verified": cần viết script rồi mới gắn `py-checked`.
-  - Hook chỉ chạy khi mở workspace ở gốc `Math_harness/`; nếu mở `/mnt/data/Harness` thì hook không được nạp.
-  - Bước tiếp: `verify_bib.py` (Crossref/arXiv/zbMATH) và kiểm tra gán nguồn; vai Editor, ghi hash bản thảo cho referee; tách trạng thái theo từng bài.
+  - Các commit gia cố harness (`976b9f4`..`13b0549`) hiện ở local nhánh `main`, chưa push lên `origin`.
+  - Bài `2026-random-rotar-trotter`: cân nhắc viết script kiểm riêng cho `prop:lower_bounds` nếu muốn gắn `py-checked`, và bổ sung `\ind` vào `docs/notation.md`.
+  - Sẵn sàng quay lại tiếp tục **Vòng 2** brainstorm cho `ideas/2026-sharp-rotar-exponents/` (đang dừng ở Checkpoint 1).
 
 ## [2026-12-10 23:33] Khởi chạy Bước 0 (`idea-brainstorm`) — Vòng 0 & Vòng 1 cho bài báo Q1 tiếp nối (`2026-sharp-rotar-exponents`)
 
@@ -143,37 +103,3 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
   - Đã điền đầy đủ thông tin tác giả (`Tran Manh Tuong`, `Faculty of Data Science, University of Finance -- Marketing, Ho Chi Minh City, Vietnam`, `tmtuong@ufm.edu.vn`) vào [main.tex](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.tex), [main.pdf](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.pdf) và hai gói công bố.
   - Chỉ còn bước đẩy `reproducibility_package` lên GitHub/Zenodo để gắn mã DOI thật vào mục `Data and code availability`, sau đó tải thẳng `arxiv_submission_2026_random_rotar_trotter.tar.gz` lên arXiv (`math.PR`) và nộp tạp chí.
-
-## [2026-11-28 23:37] Hoàn thiện bản thảo bài báo Random-Rota-R Trotter và nâng cấp Lean 4 lên Tier 2
-
-- **Môi trường:** Linux (`/home/tmt/data/Harness/Math_harness`, `/home/tmt/lean_workspace`) — Nhánh Git `main`
-- **Tệp liên quan:** [trotter.pdf](file:///home/tmt/data/Harness/Math_harness/Trotter/trotter.pdf), [main_detailed.pdf](file:///home/tmt/data/Harness/Math_harness/Trotter/main_detailed.pdf), [main.pdf](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.pdf), [referee_report.md](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/referee_report.md), [proof_map.md](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/proof_map.md), [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026RandomRotarTrotter/CoreLemmas.lean), [SKILL.md](file:///home/tmt/data/Harness/Math_harness/.agents/skills/latex-paper-authoring/SKILL.md), [plot_template.R](file:///home/tmt/data/Harness/Math_harness/shared/templates/paper_template/code/r/plot_template.R)
-- **Mục tiêu phiên:** Nghiên cứu và chứng minh chi tiết định lý giới hạn trung tâm (CLT) bằng phương pháp toán tử Trotter, mở rộng sang bài toán khoảng trống nghiên cứu với toán tử ngẫu nhiên (random-Rota-R) và kiểm chứng chính thức bằng Lean 4.
-- **Nội dung đã hoàn thành:**
-  - Hoàn thiện bộ tài liệu chứng minh tiếng Việt và xuất PDF trong `Trotter/`: [trotter.qmd](file:///home/tmt/data/Harness/Math_harness/Trotter/trotter.qmd) (`trotter.pdf`), bản giải thích từng bước cho sinh viên năm 4 [main_detailed.qmd](file:///home/tmt/data/Harness/Math_harness/Trotter/main_detailed.qmd) (`main_detailed.pdf`), phân tích khoảng trống nghiên cứu [research_gap for Trotter.qmd](file:///home/tmt/data/Harness/Math_harness/Trotter/research_gap%20for%20Trotter.qmd) và tải 9 bài báo tham khảo vào `Trotter/ref_papers/`.
-  - Khởi tạo và viết hoàn chỉnh bản thảo bài báo `papers/2026-random-rotar-trotter/` ([main.tex](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.tex), [main.pdf](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.pdf)): 13 trích dẫn BibTeX đã xác minh, kiểm chứng ký hiệu Python (`verify_symbolic.py`), biểu đồ R `ggplot2` (`nonfeller_rotar_convergence.pdf`), phản biện đối kháng ([referee_report.md](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/referee_report.md)) và biên dịch LaTeX 0 lỗi.
-  - Cập nhật [SKILL.md](file:///home/tmt/data/Harness/Math_harness/.agents/skills/latex-paper-authoring/SKILL.md) và [plot_template.R](file:///home/tmt/data/Harness/Math_harness/shared/templates/paper_template/code/r/plot_template.R) để tự động căn giữa tiêu đề đồ thị (`hjust = 0.5`).
-  - Nâng cấp Lean 4 cho mô-đun `Papers.Y2026RandomRotarTrotter` từ Tier 1 lên Tier 2: hoàn thành [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026RandomRotarTrotter/CoreLemmas.lean) không còn `sorry` (bao phủ Bổ đề 1–4 và các hằng số tốc độ Định lý 2), vượt qua `lean_audit.py --build` (`6471` jobs, `CoreLemmas.lean`: `sorry=0`, `12` kiểm tra `#print axioms` chỉ dùng `[propext, Classical.choice, Quot.sound]`, giữ `7` `sorry` ở cấp tuyên bố trong [Statements.lean](file:///home/tmt/lean_workspace/Papers/Y2026RandomRotarTrotter/Statements.lean)), đồng thời cập nhật [AGENTS.md](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/AGENTS.md) và [proof_map.md](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/proof_map.md).
-- **Tồn đọng & Bước tiếp theo:**
-  - Nếu muốn nâng cấp Lean 4 lên Tier 3 (`sorry=0` toàn phần ở [Statements.lean](file:///home/tmt/lean_workspace/Papers/Y2026RandomRotarTrotter/Statements.lean)), cần nối các định lý xác suất trừu tượng trên không gian mẫu $(\Omega, \mathcal{F}, \mathbb{P})$ với các lõi giải tích đã chứng minh trong [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026RandomRotarTrotter/CoreLemmas.lean).
-  - Rà soát cuối cùng bản thảo [main.pdf](file:///home/tmt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/main.pdf) và đóng gói nộp tạp chí hoặc chuẩn bị commit Git khi người dùng yêu cầu.
-
-## [2026-11-25 23:29] Hoàn tất tài liệu hướng dẫn vận hành Harness
-
-- **Môi trường:** Linux (`/mnt/data` `exfat` cho workspace `Math/`, `/home/tmt` `ext4` cho `~/.venv` và `~/lean_workspace`) — Nhánh Git `master`
-- **Tệp liên quan:** [HUONG_DAN_VAN_HANH.md](file:///home/tmt/data/Harness/Math/HUONG_DAN_VAN_HANH.md), [SPEC.md](file:///home/tmt/data/Harness/Math/SPEC.md), [AGENTS.md](file:///home/tmt/data/Harness/Math/AGENTS.md)
-- **Mục tiêu phiên:** Lưu nhật ký cập nhật và biên soạn tài liệu hướng dẫn giải thích kiến trúc cùng quy trình vận hành thực tế của harness.
-- **Nội dung đã hoàn thành:** Tạo [HUONG_DAN_VAN_HANH.md](file:///home/tmt/data/Harness/Math/HUONG_DAN_VAN_HANH.md) tổng hợp kiến trúc 2 vùng (`exfat`/`ext4`), giải thích 6 skills và 3 hooks, quy trình 6 bước cho một bài báo mới, bảng lệnh tra cứu nhanh và lưu ý bảo trì.
-- **Tồn đọng & Bước tiếp theo:** Sẵn sàng mở bài báo nghiên cứu thực tế đầu tiên hoặc dọn bài mẫu `2026-smoke-test` khi người dùng yêu cầu.
-
-## [2026-11-25 23:23] Hoàn tất triển khai Math Research Harness (Pha 1–4)
-
-- **Môi trường:** Linux (`/mnt/data` `exfat` cho mã nguồn/bản thảo, `/home/tmt` `ext4` cho `~/.venv` và `~/lean_workspace`) — Nhánh Git `master`
-- **Tệp liên quan:** [SPEC.md](file:///home/tmt/data/Harness/Math/SPEC.md), [AGENTS.md](file:///home/tmt/data/Harness/Math/AGENTS.md), [hooks.json](file:///home/tmt/data/Harness/Math/.agents/hooks.json)
-- **Mục tiêu phiên:** Thiết kế và triển khai hoàn chỉnh harness nghiên cứu Lý thuyết xác suất thuần túy.
-- **Nội dung đã hoàn thành:**
-  - Hoàn tất Pha 1: cài `leanprover/lean4:v4.36.0`, gỡ 2 bản cũ (`v4.29.1`, `v4.30.0-rc2`), cài `uv 0.13.10` và các thư viện Python (`sympy`, `mpmath`, `numpy`, `scipy`, `matplotlib`) vào `~/.venv`.
-  - Hoàn tất Pha 2: khởi tạo Git, `AGENTS.md`, `~/lean_workspace/` với `mathlib4` tag `v4.36.0` (tải đủ 9.117 tệp cache `.olean`), tạo `shared/scripts/` và `shared/templates/paper_template/`.
-  - Hoàn tất Pha 3: cài 6 skills (`paper-bootstrap`, `lit-radar-bibtex`, `proof-discovery-audit`, `lean-3tier-verifier`, `latex-paper-authoring`, `adversarial-referee`) và 3 lifecycle hooks (`PreToolUse`, `PostToolUse`, `Stop`).
-  - Hoàn tất Pha 4: chạy smoke test thành công trên `papers/2026-smoke-test/` (Python SymPy/NumPy, R `ggplot2`, Lean 4 Cấp 1 + Cấp 2 với `#print axioms`, biên dịch PDF LaTeX 0 lỗi, kiểm chứng cả 3 hooks).
-- **Tồn đọng & Bước tiếp theo:** Sẵn sàng khởi tạo bài báo nghiên cứu thực tế đầu tiên bằng `new_paper.py` (hoặc xóa `papers/2026-smoke-test` và `~/lean_workspace/Papers/Y2026SmokeTest*` nếu muốn dọn mẫu thử).
