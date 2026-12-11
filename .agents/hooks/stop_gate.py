@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Stop hook: block finishing while LaTeX, Lean, or claims-ledger checks are unresolved.
+"""Stop hook: block finishing while any active paper has unresolved LaTeX, Lean, claims,
+attribution, or bibliography checks.
 
-Gates (first failing gate wins):
-  1. Citation / environment errors recorded by post_edit_verify.py.
-  2. Manuscript edited without a passing build_latex.py run.
-  3. Lean file edited without a passing ``lean_audit.py --build`` run.
-  4. Last Lean audit reported problems (sorry at Tier 3, sorryAx, native_decide, custom axioms...).
-  5. Claims ledger of the pending paper fails claims_audit.py (unlisted theorem labels, abstract or
-     introduction announcing results that are not proved / lean-t3 / cited, missing check scripts...).
-  6. Theorem-level citations (``Theorem~X in~\\cite{key}``) missing from the attribution ledger in
-     docs/lit_matrix.md, or used without a hypotheses check (attribution_audit.py).
-  7. Cited BibTeX entries not verified against Crossref / arXiv / zbMATH according to the cached
-     results of verify_bib.py (offline check; never touches the network).
+Per-paper state lives in ``papers/<slug>/.harness_state.json`` (keyed by content hashes), so:
+  - edits made through the shell / scripts (bypassing write_file|edit_file) are detected by
+    hash mismatch or git dirty status;
+  - multiple papers edited in parallel never overwrite each other's state.
+
+Gates checked per active paper (first failing gate wins):
+  1. Citation / environment errors (check_citations.py).
+  2. Manuscript content hash differs from last clean build_latex.py run.
+  3. Lean module content hash differs from last clean lean_audit.py --build run, or last Lean
+     audit reported problems (sorry at Tier 3, sorryAx, native_decide, custom axioms...).
+  4. Claims ledger fails claims_audit.py.
+  5. Theorem-level citations fail attribution_audit.py.
+  6. Cited BibTeX entries not verified in cached verify_bib.py output (offline, no network).
 """
 
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -34,6 +38,126 @@ def block(reason: str) -> int:
     return 0
 
 
+def git_dirty_papers() -> set[Path]:
+    """Papers with uncommitted changes in manuscript/, literature/, or docs/."""
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain", "papers"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+        )
+        if proc.returncode != 0:
+            return set()
+    except Exception:
+        return set()
+    dirty: set[Path] = set()
+    papers_root = (REPO_ROOT / "papers").resolve()
+    for line in proc.stdout.splitlines():
+        if len(line) < 4:
+            continue
+        rel = line[3:].strip().strip('"')
+        parts = Path(rel).parts
+        if len(parts) >= 3 and parts[0] == "papers" and parts[2] in {"manuscript", "literature", "docs"}:
+            cand = papers_root / parts[1]
+            if cand.is_dir():
+                dirty.add(cand)
+    return dirty
+
+
+def check_paper(paper_dir: Path) -> str | None:
+    from paper_state import freshness, load_state
+
+    slug = paper_dir.name
+    st = load_state(paper_dir)
+    fr = freshness(paper_dir)
+
+    # 1. Live citation/environment check (catches shell edits too)
+    try:
+        from check_citations import audit_paper
+
+        cit = audit_paper(paper_dir)
+        cit_errors = cit["bib_errors"] + cit["citation_errors"] + cit["env_errors"]
+    except Exception:
+        cit_errors = st.get("citation_errors") or []
+    if cit_errors:
+        return (
+            f"Unresolved LaTeX/BibTeX issues in {slug}: "
+            + "; ".join(cit_errors[:5])
+            + f". Fix them and run `{PY} shared/scripts/build_latex.py --paper {slug}`."
+        )
+
+    # 2. LaTeX freshness (hash-based)
+    if not fr["latex_fresh"]:
+        return (
+            f"Manuscript files in {slug} changed (hash {fr['manuscript_hash']}) without a passing "
+            f"build_latex.py run. Run `{PY} shared/scripts/build_latex.py --paper {slug}`."
+        )
+
+    # 3. Lean freshness & problems (hash-based)
+    if fr["lean_hash"] is not None:
+        if fr["lean_problems"]:
+            return (
+                f"Last Lean audit for {slug} ({fr['lean_module']}) reported problems: "
+                + "; ".join(fr["lean_problems"][:5])
+                + f". Fix them and run `{PY} shared/scripts/lean_audit.py --paper {slug} --build`."
+            )
+        if not fr["lean_fresh"]:
+            return (
+                f"Lean files for {slug} ({fr['lean_module']}, hash {fr['lean_hash']}) changed without a passing "
+                f"Lean build + axiom audit. Run `{PY} shared/scripts/lean_audit.py --paper {slug} --build`."
+            )
+
+    # 4. Claims ledger
+    try:
+        from claims_audit import audit_claims
+
+        res = audit_claims(paper_dir)
+    except Exception:
+        res = {"ok": True, "errors": []}
+    if not res.get("ok", True):
+        return (
+            f"Claims ledger check failed for {slug}: "
+            + "; ".join(res["errors"][:5])
+            + f". Update docs/proof_map.md or tone down abstract/intro, then run "
+            f"`{PY} shared/scripts/claims_audit.py --paper {slug}`."
+        )
+
+    # 5. Theorem-level attribution ledger
+    try:
+        from attribution_audit import audit_attributions
+
+        att = audit_attributions(paper_dir)
+    except Exception:
+        att = {"ok": True, "errors": []}
+    if not att.get("ok", True):
+        return (
+            f"Attribution ledger check failed for {slug}: "
+            + "; ".join(att["errors"][:5])
+            + ". Update docs/lit_matrix.md and run "
+            f"`{PY} shared/scripts/attribution_audit.py --paper {slug}`."
+        )
+
+    # 6. Offline bibliography verification
+    try:
+        from verify_bib import offline_problems
+
+        bib_problems = offline_problems(paper_dir)
+    except Exception:
+        bib_problems = []
+    if bib_problems:
+        return (
+            f"Unverified bibliography entries in {slug}: "
+            + "; ".join(bib_problems[:6])
+            + f". Run `{PY} shared/scripts/verify_bib.py --paper {slug}` (needs network); fix mismatches, "
+            "or after a genuine human check record it with `--mark-manual KEY --note '...'`."
+        )
+
+    return None
+
+
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
@@ -49,92 +173,27 @@ def main() -> int:
         print("{}")
         return 0
 
-    if not LAST_CHECK_PATH.exists():
-        print("{}")
-        return 0
+    from paper_state import paper_dirs, state_path
 
-    try:
-        state = json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        print("{}")
-        return 0
+    dirty = git_dirty_papers()
+    candidates = [p for p in paper_dirs() if state_path(p).exists() or p in dirty]
 
-    pending_paper = state.get("pending_paper")
-    paper_ok = bool(pending_paper) and Path(pending_paper).exists()
-    slug = Path(pending_paper).name if paper_ok else "<slug>"
+    for pdir in candidates:
+        reason = check_paper(pdir)
+        if reason:
+            return block(reason)
 
-    errors = state.get("citation_errors") or []
-    if errors and paper_ok:
-        return block(
-            f"Unresolved LaTeX/BibTeX issues detected in {pending_paper}: "
-            + "; ".join(errors[:5])
-            + ". Please fix them and run build_latex.py before finishing."
-        )
-
-    if state.get("needs_latex_build") and paper_ok:
-        return block(
-            f"Manuscript files were modified in {pending_paper} without a passing "
-            "build_latex.py run. Please compile and verify zero errors/warnings."
-        )
-
-    lean_file = state.get("last_lean_file")
-    if state.get("needs_lean_build") and lean_file and Path(lean_file).exists():
-        return block(
-            f"Lean file {lean_file} was modified without a passing Lean build + axiom audit. Run "
-            f"`{PY} shared/scripts/lean_audit.py --paper {slug} --build` (or `--module Papers.<Name> --build`) "
-            "and fix every reported PROBLEM before finishing."
-        )
-
-    lean_problems = state.get("last_lean_audit_problems") or []
-    if lean_problems:
-        return block(
-            f"Last Lean audit ({state.get('last_lean_module', '?')}) reported problems: "
-            + "; ".join(lean_problems[:5])
-            + ". Fix them and re-run lean_audit.py --build."
-        )
-
-    if paper_ok:
+    # Fallback: Lean edits outside any paper module (e.g. SharedProb)
+    if LAST_CHECK_PATH.exists():
         try:
-            from claims_audit import audit_claims
-
-            res = audit_claims(Path(pending_paper))
-        except Exception as exc:  # never crash the agent loop because of the gate itself
-            res = {"ok": True, "errors": [], "_exc": str(exc)}
-        if not res.get("ok", True):
+            gstate = json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            gstate = {}
+        lean_file = gstate.get("last_lean_file")
+        if gstate.get("needs_lean_build") and lean_file and Path(lean_file).exists():
             return block(
-                f"Claims ledger check failed for {pending_paper}: "
-                + "; ".join(res["errors"][:5])
-                + f". Update docs/proof_map.md (claims ledger) or tone down the abstract/introduction, then run "
-                f"`{PY} shared/scripts/claims_audit.py --paper {slug}`."
-            )
-
-        try:
-            from attribution_audit import audit_attributions
-
-            att = audit_attributions(Path(pending_paper))
-        except Exception as exc:
-            att = {"ok": True, "errors": [], "_exc": str(exc)}
-        if not att.get("ok", True):
-            return block(
-                f"Attribution ledger check failed for {pending_paper}: "
-                + "; ".join(att["errors"][:5])
-                + ". Add the exact statement (with page), Use, and hypotheses check to the attribution ledger in "
-                f"docs/lit_matrix.md, then run `{PY} shared/scripts/attribution_audit.py --paper {slug}`."
-            )
-
-        try:
-            from verify_bib import offline_problems
-
-            bib_problems = offline_problems(Path(pending_paper))
-        except Exception as exc:
-            bib_problems = []
-        if bib_problems:
-            return block(
-                f"Unverified bibliography entries in {pending_paper}: "
-                + "; ".join(bib_problems[:6])
-                + f". Run `{PY} shared/scripts/verify_bib.py --paper {slug}` (needs network); fix mismatches, or after a "
-                "genuine human check record it with `--mark-manual KEY --note '...'`. Never mark an entry manually without "
-                "checking the source."
+                f"Lean file {lean_file} was modified without a passing Lean build + axiom audit. "
+                f"Run `{PY} shared/scripts/lean_audit.py --module <Module> --build`."
             )
 
     print("{}")

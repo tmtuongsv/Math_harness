@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PostToolUse hook: run fast checks after editing .tex/.bib/.lean and record state."""
+"""PostToolUse hook: run fast checks after editing .tex/.bib/.lean and record per-paper state."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ LAST_CHECK_PATH = REPO_ROOT / ".agents" / ".last_check.json"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 
-def load_state() -> dict:
+def load_global_state() -> dict:
     if LAST_CHECK_PATH.exists():
         try:
             return json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
@@ -25,7 +25,7 @@ def load_state() -> dict:
     return {}
 
 
-def save_state(state: dict) -> None:
+def save_global_state(state: dict) -> None:
     LAST_CHECK_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8", newline="\n")
 
 
@@ -38,6 +38,24 @@ def find_paper_root(file_path: Path) -> Path | None:
     if not rel.parts:
         return None
     return papers_root / rel.parts[0]
+
+
+def find_paper_for_lean(file_path: Path) -> Path | None:
+    from paper_state import DEFAULT_LEAN_ROOT, lean_module, paper_dirs
+
+    resolved = file_path.resolve()
+    lean_root = DEFAULT_LEAN_ROOT.resolve()
+    try:
+        rel = resolved.relative_to(lean_root)
+    except Exception:
+        return None
+    if len(rel.parts) < 2 or rel.parts[0] != "Papers":
+        return None
+    mod_name = f"Papers.{Path(rel.parts[1]).stem}"
+    for pdir in paper_dirs():
+        if lean_module(pdir) == mod_name:
+            return pdir
+    return None
 
 
 def main() -> int:
@@ -56,31 +74,46 @@ def main() -> int:
 
     target_path = Path(target)
     suffix = target_path.suffix.lower()
-    state = load_state()
-    state["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    state["last_edited_file"] = str(target_path)
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    gstate = load_global_state()
+    gstate["updated_at"] = now
+    gstate["last_edited_file"] = str(target_path)
 
     if suffix in {".tex", ".bib"}:
         paper_dir = find_paper_root(target_path)
         if paper_dir is not None and paper_dir.exists():
+            from paper_state import update_state
+
             try:
                 from check_citations import audit_paper
 
                 audit = audit_paper(paper_dir)
-                state["needs_latex_build"] = True
-                state["pending_paper"] = str(paper_dir)
-                state["citation_check_ok"] = audit["ok"]
-                state["citation_errors"] = (
-                    audit["bib_errors"] + audit["citation_errors"] + audit["env_errors"]
-                )
+                cit_ok = audit["ok"]
+                cit_errors = audit["bib_errors"] + audit["citation_errors"] + audit["env_errors"]
             except Exception as exc:
-                state["citation_check_ok"] = False
-                state["citation_errors"] = [f"Hook audit exception: {exc}"]
-            save_state(state)
+                cit_ok = False
+                cit_errors = [f"Hook audit exception: {exc}"]
+
+            update_state(
+                paper_dir,
+                last_edited_file=str(target_path),
+                citation_check_ok=cit_ok,
+                citation_errors=cit_errors,
+            )
+            gstate["needs_latex_build"] = True
+            gstate["pending_paper"] = str(paper_dir)
+            gstate["citation_check_ok"] = cit_ok
+            gstate["citation_errors"] = cit_errors
+            save_global_state(gstate)
     elif suffix == ".lean":
-        state["needs_lean_build"] = True
-        state["last_lean_file"] = str(target_path)
-        save_state(state)
+        from paper_state import update_state
+
+        paper_dir = find_paper_for_lean(target_path)
+        if paper_dir is not None and paper_dir.exists():
+            update_state(paper_dir, last_lean_file=str(target_path))
+        gstate["needs_lean_build"] = True
+        gstate["last_lean_file"] = str(target_path)
+        save_global_state(gstate)
 
     print("{}")
     return 0

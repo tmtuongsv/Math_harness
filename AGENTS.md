@@ -47,6 +47,14 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 - Every theorem-level citation (`\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`) needs a row in the attribution ledger of `docs/lit_matrix.md` (exact statement with page; `Use` = `used` / `comparison` / `background`; for `used`, a hypothesis-by-hypothesis check in our setting). Check with `attribution_audit.py --paper <slug>`.
 - The Stop hook enforces both (bibliography from the cache only, no network).
 
+## 4d. Per-Paper Hash State & Adversarial Referee
+
+- Per-paper verification state is stored in `papers/<slug>/.harness_state.json` (git-ignored) and keyed by content hashes via `shared/scripts/paper_state.py`. Any edit to `.tex`, `.bib`, or `.lean` — including edits made via shell commands — invalidates the corresponding hash and triggers the Stop hook without overwriting other papers' state.
+- Check all papers at once with `~/.venv/bin/python shared/scripts/paper_state.py --status`.
+- After an `adversarial-referee` round (Referees A/B/C + Editor + blind proof reconstruction for main theorems), stamp `docs/referee_report.md` with:
+  `~/.venv/bin/python shared/scripts/paper_state.py --paper <slug> --stamp-referee --models "A=...,B=...,C=...,Editor=...,Blind=..."`.
+- Commit git milestones locally after clean builds and after each resolved referee round (never push unless requested).
+
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.

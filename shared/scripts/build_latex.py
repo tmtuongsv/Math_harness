@@ -11,6 +11,7 @@ import subprocess
 from pathlib import Path
 
 from check_citations import audit_paper, resolve_paper_dir
+from paper_state import record_latex
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -40,6 +41,7 @@ def parse_log(log_path: Path) -> dict:
 
 
 def update_last_check(paper_dir: Path, ok: bool, summary: dict) -> None:
+    record_latex(paper_dir, ok, summary)
     if not LAST_CHECK_PATH.parent.exists():
         return
     data: dict = {}

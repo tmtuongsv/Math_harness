@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Per-paper verification state based on content hashes (not on edit events).
+
+State lives in ``papers/<slug>/.harness_state.json`` (git-ignored). Each successful check
+records the content hash it verified:
+
+* ``latex_ok_hash``  – written by ``build_latex.py`` after a clean build;
+* ``lean_ok_hash``   – written by ``lean_audit.py --build`` after a clean build + axiom audit.
+
+A paper is *dirty* when the current hash of its sources differs from the last verified hash.
+Because the hash is recomputed from disk, edits made through the shell, scripts or other tools
+are detected exactly like edits made with the agent's file tools, and several papers can be in
+flight at once without overwriting each other's state.
+
+CLI::
+
+    paper_state.py --status                 # all papers: latex / lean / referee freshness
+    paper_state.py --paper <slug> --hash    # print manuscript hash
+    paper_state.py --paper <slug> --stamp-referee [--models "A=...,B=..."]
+                                            # write the current manuscript hash into docs/referee_report.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+PAPERS_DIR = REPO_ROOT / "papers"
+STATE_NAME = ".harness_state.json"
+DEFAULT_LEAN_ROOT = Path.home() / "lean_workspace"
+MANUSCRIPT_SUFFIXES = {".tex", ".bib", ".sty", ".cls", ".bst"}
+REFEREE_HASH_RE = re.compile(r"<!--\s*manuscript-hash:\s*([0-9a-f]+)\s*-->")
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def _hash_files(files: list[Path], root: Path) -> str:
+    h = hashlib.sha256()
+    for f in sorted(files):
+        h.update(str(f.relative_to(root)).encode())
+        h.update(b"\0")
+        h.update(f.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()[:16]
+
+
+def manuscript_files(paper_dir: Path) -> list[Path]:
+    files = []
+    for sub in ("manuscript", "literature"):
+        d = paper_dir / sub
+        if d.exists():
+            files += [p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in MANUSCRIPT_SUFFIXES]
+    return files
+
+
+def manuscript_hash(paper_dir: Path) -> str:
+    return _hash_files(manuscript_files(paper_dir), paper_dir)
+
+
+def lean_module(paper_dir: Path) -> str | None:
+    agents_md = paper_dir / "AGENTS.md"
+    if not agents_md.exists():
+        return None
+    m = re.search(r"Papers\.[A-Za-z0-9_]+", agents_md.read_text(encoding="utf-8"))
+    return m.group(0) if m else None
+
+
+def lean_files(module: str, lean_root: Path = DEFAULT_LEAN_ROOT) -> list[Path]:
+    parts = module.split(".")
+    files = []
+    barrel = lean_root.joinpath(*parts[:-1], f"{parts[-1]}.lean")
+    if barrel.exists():
+        files.append(barrel)
+    d = lean_root.joinpath(*parts)
+    if d.exists():
+        files += sorted(d.rglob("*.lean"))
+    return files
+
+
+def lean_hash(paper_dir: Path, lean_root: Path = DEFAULT_LEAN_ROOT) -> str | None:
+    module = lean_module(paper_dir)
+    if not module:
+        return None
+    files = lean_files(module, lean_root)
+    return _hash_files(files, lean_root) if files else None
+
+
+def state_path(paper_dir: Path) -> Path:
+    return paper_dir / STATE_NAME
+
+
+def load_state(paper_dir: Path) -> dict:
+    p = state_path(paper_dir)
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def update_state(paper_dir: Path, **fields) -> dict:
+    st = load_state(paper_dir)
+    st.update(fields)
+    st["updated_at"] = now()
+    state_path(paper_dir).write_text(json.dumps(st, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return st
+
+
+def record_latex(paper_dir: Path, ok: bool, summary: dict | None = None) -> None:
+    fields: dict = {"latex_last_ok": ok, "latex_checked_at": now()}
+    if summary is not None:
+        fields["latex_summary"] = summary
+    if ok:
+        fields["latex_ok_hash"] = manuscript_hash(paper_dir)
+    update_state(paper_dir, **fields)
+
+
+def record_lean(paper_dir: Path, ok: bool, problems: list[str], lean_root: Path = DEFAULT_LEAN_ROOT) -> None:
+    fields: dict = {"lean_last_ok": ok, "lean_problems": problems, "lean_checked_at": now()}
+    if ok:
+        fields["lean_ok_hash"] = lean_hash(paper_dir, lean_root)
+    update_state(paper_dir, **fields)
+
+
+def referee_hash(paper_dir: Path) -> str | None:
+    rep = paper_dir / "docs" / "referee_report.md"
+    if not rep.exists():
+        return None
+    m = REFEREE_HASH_RE.search(rep.read_text(encoding="utf-8"))
+    return m.group(1) if m else None
+
+
+def paper_dirs() -> list[Path]:
+    if not PAPERS_DIR.exists():
+        return []
+    return sorted(p for p in PAPERS_DIR.iterdir() if p.is_dir() and (p / "manuscript" / "main.tex").exists())
+
+
+def freshness(paper_dir: Path) -> dict:
+    st = load_state(paper_dir)
+    mh = manuscript_hash(paper_dir)
+    lh = lean_hash(paper_dir)
+    rh = referee_hash(paper_dir)
+    return {
+        "paper": paper_dir.name,
+        "manuscript_hash": mh,
+        "latex_fresh": st.get("latex_ok_hash") == mh,
+        "lean_module": lean_module(paper_dir),
+        "lean_hash": lh,
+        "lean_fresh": lh is None or st.get("lean_ok_hash") == lh,
+        "lean_problems": st.get("lean_problems") or [],
+        "referee_hash": rh,
+        "referee_fresh": rh is not None and rh == mh,
+    }
+
+
+def stamp_referee(paper_dir: Path, models: str | None) -> str:
+    rep = paper_dir / "docs" / "referee_report.md"
+    if not rep.exists():
+        raise SystemExit(f"{rep} does not exist; write the report first.")
+    text = rep.read_text(encoding="utf-8")
+    mh = manuscript_hash(paper_dir)
+    line = f"<!-- manuscript-hash: {mh} -->"
+    meta = f"<!-- referee-stamped-at: {now()} -->"
+    if models:
+        meta += f"\n<!-- referee-models: {models} -->"
+    text = REFEREE_HASH_RE.sub("", text)
+    text = re.sub(r"<!--\s*referee-(?:stamped-at|models):[^>]*-->\n?", "", text)
+    text = line + "\n" + meta + "\n" + text.lstrip("\n")
+    rep.write_text(text, encoding="utf-8", newline="\n")
+    return mh
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Per-paper verification state (content hashes).")
+    ap.add_argument("--paper")
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--hash", action="store_true")
+    ap.add_argument("--stamp-referee", action="store_true")
+    ap.add_argument("--models", help='e.g. "A=gemini-pro,B=flash,C=inherit,Editor=pro"')
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    if args.paper:
+        from check_citations import resolve_paper_dir
+
+        paper_dir = resolve_paper_dir(args.paper)
+        if args.hash:
+            print(manuscript_hash(paper_dir))
+            return 0
+        if args.stamp_referee:
+            print(f"Stamped referee report with manuscript hash {stamp_referee(paper_dir, args.models)}")
+            return 0
+        dirs = [paper_dir]
+    else:
+        dirs = paper_dirs()
+
+    rows = [freshness(d) for d in dirs]
+    if args.json:
+        print(json.dumps(rows, indent=2))
+    else:
+        for r in rows:
+            lean = "n/a" if r["lean_hash"] is None else ("fresh" if r["lean_fresh"] else "STALE")
+            ref = "none" if r["referee_hash"] is None else ("fresh" if r["referee_fresh"] else "stale")
+            print(
+                f"{r['paper']:32s} manuscript={r['manuscript_hash']} latex={'fresh' if r['latex_fresh'] else 'STALE'} "
+                f"lean={lean} referee={ref}" + (f" lean_problems={len(r['lean_problems'])}" if r["lean_problems"] else "")
+            )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

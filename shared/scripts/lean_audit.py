@@ -26,6 +26,7 @@ import subprocess
 from pathlib import Path
 
 from check_citations import REPO_ROOT, resolve_paper_dir
+from paper_state import lean_module as paper_lean_module, paper_dirs, record_lean
 
 
 DEFAULT_LEAN_ROOT = Path.home() / "lean_workspace"
@@ -215,6 +216,11 @@ def main() -> int:
     if args.paper:
         paper_dir = resolve_paper_dir(args.paper)
         module = module or infer_module_from_paper(paper_dir)
+    elif module:
+        for cand in paper_dirs():
+            if paper_lean_module(cand) == module:
+                paper_dir = cand
+                break
     if not module:
         raise SystemExit("Provide --module Papers.<Name> or --paper <slug> containing Papers.<Name> in AGENTS.md.")
     tier = args.tier or (infer_tier_from_paper(paper_dir) if paper_dir else None) or 1
@@ -250,6 +256,8 @@ def main() -> int:
 
     if args.build:
         update_last_check(module, bool(build_ok), problems)
+        if paper_dir is not None:
+            record_lean(paper_dir, bool(build_ok) and not problems, problems, lean_root)
 
     report = {
         "module": module,

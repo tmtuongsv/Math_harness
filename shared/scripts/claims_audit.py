@@ -210,6 +210,22 @@ def audit_claims(paper_dir: Path, prefixes: tuple[str, ...] = DEFAULT_PREFIXES) 
         if "lean-t3" in st and ("lean-t1" in st or "lean-t2" in st):
             warnings.append(f"`{lbl}`: several Lean tiers listed; keep only the highest")
 
+    reviewed_labels = [lbl for lbl, r in sorted(ledger.items()) if "referee-reviewed" in r["status"]]
+    if reviewed_labels:
+        try:
+            from paper_state import manuscript_hash, referee_hash
+
+            rh = referee_hash(paper_dir)
+            mh = manuscript_hash(paper_dir)
+            if rh is None:
+                warnings.append("claims marked `referee-reviewed` but docs/referee_report.md has no manuscript-hash stamp")
+            elif rh != mh:
+                warnings.append(
+                    f"claims marked `referee-reviewed` are STALE (report hash {rh} != current manuscript hash {mh})"
+                )
+        except Exception:
+            pass
+
     claimed: dict[str, list[str]] = {}
     if main_tex.exists():
         regions = claim_regions(expand_inputs(main_tex))

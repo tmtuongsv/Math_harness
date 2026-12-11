@@ -5,6 +5,19 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-11 21:12] Tách trạng thái theo từng bài (dựa trên hash) và nâng cấp phản biện đối kháng
+
+- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [paper_state.py](file:///mnt/data/Harness/Math_harness/shared/scripts/paper_state.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [post_edit_verify.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/post_edit_verify.py), [build_latex.py](file:///mnt/data/Harness/Math_harness/shared/scripts/build_latex.py), [lean_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_audit.py), [SKILL.md (adversarial-referee)](file:///mnt/data/Harness/Math_harness/.agents/skills/adversarial-referee/SKILL.md), [referee_rubric.md](file:///mnt/data/Harness/Math_harness/.agents/skills/adversarial-referee/references/referee_rubric.md)
+- **Mục tiêu phiên:** Giải quyết điểm mù của phản biện nội bộ (vai Editor, đa mô hình, tái dựng chứng minh mù, đóng dấu hash bản thảo) và tách trạng thái kiểm chứng theo từng bài dựa trên hash nội dung để bắt cả chỉnh sửa qua shell.
+- **Nội dung đã hoàn thành:**
+  - `paper_state.py`: quản lý `papers/<slug>/.harness_state.json` (git-ignored) theo hash nội dung của bản thảo và module Lean; lệnh `--status` xem nhanh tất cả bài; `--stamp-referee --models "..."` đóng dấu hash bản thảo vào `docs/referee_report.md`.
+  - Nối `build_latex.py`, `lean_audit.py`, `post_edit_verify.py` và `stop_gate.py` vào trạng thái theo từng bài: sửa file qua shell hoặc làm song song nhiều bài đều được phát hiện độc lập.
+  - Cập nhật `claims_audit.py` cảnh báo khi kết quả gắn `referee-reviewed` nhưng hash bản thảo đã đổi so với `referee_report.md`.
+  - Nâng cấp skill `adversarial-referee` và `referee_rubric.md`: thêm vai **Editor** (đánh giá độ mới, đối chiếu contribution statement với `lit_matrix.md`), hướng dẫn dùng nhiều mô hình, bước **tái dựng chứng minh mù** cho định lý chính, và bước đóng dấu hash báo cáo.
+- **Tồn đọng & Bước tiếp theo:**
+  - Các cải tiến còn lại (ưu tiên thấp hơn): tối ưu đối kháng + `hypothesis` cho săn phản ví dụ, thêm zbMATH/Semantic Scholar vào bước brainstorm, script so macro/ký hiệu với `notation.md`, checklist trước khi nộp bài, skill soạn thư phản hồi referee thật.
+
 ## [2026-12-11 21:05] Xác thực tài liệu tham khảo và kiểm tra gán nguồn định lý
 
 - **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)

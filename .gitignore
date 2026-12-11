@@ -24,6 +24,7 @@ __pycache__/
 
 # Harness runtime state
 .agents/.last_check.json
+.harness_state.json
 .licenses/
 
 # OS & editor files
