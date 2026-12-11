@@ -100,6 +100,16 @@ Kiểm tra thủ công bất kỳ lúc nào bằng:
 ~/.venv/bin/python shared/scripts/check_citations.py --paper "<yyyy-ten-bai-bao>"
 ```
 
+`check_citations.py` chỉ kiểm key có trong `.bib`. Để biết bài được trích có thật và đúng thông tin hay không, chạy thêm:
+
+```bash
+~/.venv/bin/python shared/scripts/verify_bib.py --paper "<yyyy-ten-bai-bao>"
+~/.venv/bin/python shared/scripts/attribution_audit.py --paper "<yyyy-ten-bai-bao>"
+```
+
+- `verify_bib.py` tra DOI qua Crossref/DataCite, mã arXiv, hoặc tìm trên zbMATH Open và Crossref khi entry không có mã định danh, rồi so tiêu đề, tác giả và năm. Kết quả được lưu vào `literature/bib_verification.json`. Trạng thái `mismatch` nghĩa là DOI hoặc mã arXiv trỏ sang bài khác; `weak` thường do tiêu đề dịch hoặc bản gốc tiếng Nga khác bản dịch, cần người kiểm rồi ghi lại bằng `--mark-manual KEY --note "..."`.
+- `attribution_audit.py` yêu cầu mỗi lần trích "Theorem X in \cite{key}" phải có một dòng trong bảng attribution của `docs/lit_matrix.md`, gồm phát biểu chính xác kèm trang, mục đích sử dụng, và (nếu dùng trong chứng minh) phần kiểm từng giả thiết trong bối cảnh bài mình.
+
 ### Bước 3: Khám phá chứng minh và săn phản ví dụ
 
 Trước khi viết chứng minh dài hay đưa vào Lean, hãy yêu cầu agent kiểm chứng bằng tính toán:
@@ -167,6 +177,8 @@ Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy ph
 | Biên dịch PDF LaTeX + BibTeX | `~/.venv/bin/python shared/scripts/build_latex.py --paper "<paper>"` |
 | Kiểm tra Lean (`sorry`, axioms, build) | `~/.venv/bin/python shared/scripts/lean_audit.py --paper "<paper>" --build` |
 | Kiểm tra sổ theo dõi kết quả (claims ledger) | `~/.venv/bin/python shared/scripts/claims_audit.py --paper "<paper>"` |
+| Xác thực tài liệu tham khảo (Crossref, arXiv, zbMATH) | `~/.venv/bin/python shared/scripts/verify_bib.py --paper "<paper>"` |
+| Kiểm tra gán nguồn định lý (attribution ledger) | `~/.venv/bin/python shared/scripts/attribution_audit.py --paper "<paper>"` |
 | Chạy script Python (`sympy`, `numpy`...) | `~/.venv/bin/python papers/<paper>/code/python/<script>.py` |
 | Chạy script R vẽ đồ thị (`ggplot2`) | `Rscript papers/<paper>/code/r/<script>.R` |
 

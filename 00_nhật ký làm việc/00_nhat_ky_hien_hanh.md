@@ -5,6 +5,20 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-11 21:05] Xác thực tài liệu tham khảo và kiểm tra gán nguồn định lý
+
+- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [verify_bib.py](file:///mnt/data/Harness/Math_harness/shared/scripts/verify_bib.py), [attribution_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/attribution_audit.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [lit_matrix.md (rotar-trotter)](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/lit_matrix.md), [bib_verification.json](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/literature/bib_verification.json)
+- **Mục tiêu phiên:** Bước 3 của kế hoạch gia cố harness: kiểm bài được trích có thật, đúng thông tin, và mỗi lần trích "Định lý X của [Y]" được ghi lại kèm phát biểu chính xác.
+- **Nội dung đã hoàn thành:**
+  - `verify_bib.py`: tra DOI (Crossref, DataCite), arXiv (fallback DataCite khi arXiv API timeout), tìm zbMATH Open/Crossref khi entry không có mã; so tiêu đề, tác giả, năm; lưu cache theo hash entry; `--mark-manual` cho kiểm tra thủ công. Thử với 4 entry giả (DOI của bài khác, tiêu đề bịa, arXiv sai tiêu đề, DOI không tồn tại): bắt được cả 4.
+  - `attribution_audit.py`: nhận diện `\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`, `\cite{key}, Theorem X`; mỗi trích dẫn phải có dòng trong bảng attribution của `lit_matrix.md`; dòng `used` phải có kiểm giả thiết và nơi dùng.
+  - Bài `2026-random-rotar-trotter`: 19/20 entry đạt. Điền bảng attribution 5 dòng, trong đó phát biểu Hung (2023) Thm 3.1, 3.2–3.3, 5.4 được trích từ PDF có trang.
+  - Stop gate thêm 2 cổng: attribution và bib (chỉ đọc cache, không gọi mạng). Cập nhật template, `AGENTS.md`, `HUONG_DAN_VAN_HANH.md`, các skill `lit-radar-bibtex`, `adversarial-referee`.
+- **Tồn đọng & Bước tiếp theo:**
+  - `rotar1975generalization` ở trạng thái `weak`: bản dịch tiếng Anh chính thức có tiêu đề "An extension of the Lindeberg-Feller theorem", Math. Notes 18 (1975), 660–663, doi:10.1007/BF01461150. Người dùng cần quyết định sửa entry hay ghi `--mark-manual`; stop gate đang chặn bài này cho đến khi xử lý.
+  - Bước tiếp: vai Editor và hash bản thảo cho referee; tách trạng thái theo từng bài.
+
 ## [2026-12-11 20:44] Gia cố harness: audit axiom Lean thật, claims ledger và stop gate
 
 - **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)

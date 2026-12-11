@@ -8,6 +8,10 @@ Gates (first failing gate wins):
   4. Last Lean audit reported problems (sorry at Tier 3, sorryAx, native_decide, custom axioms...).
   5. Claims ledger of the pending paper fails claims_audit.py (unlisted theorem labels, abstract or
      introduction announcing results that are not proved / lean-t3 / cited, missing check scripts...).
+  6. Theorem-level citations (``Theorem~X in~\\cite{key}``) missing from the attribution ledger in
+     docs/lit_matrix.md, or used without a hypotheses check (attribution_audit.py).
+  7. Cited BibTeX entries not verified against Crossref / arXiv / zbMATH according to the cached
+     results of verify_bib.py (offline check; never touches the network).
 """
 
 from __future__ import annotations
@@ -102,6 +106,35 @@ def main() -> int:
                 + "; ".join(res["errors"][:5])
                 + f". Update docs/proof_map.md (claims ledger) or tone down the abstract/introduction, then run "
                 f"`{PY} shared/scripts/claims_audit.py --paper {slug}`."
+            )
+
+        try:
+            from attribution_audit import audit_attributions
+
+            att = audit_attributions(Path(pending_paper))
+        except Exception as exc:
+            att = {"ok": True, "errors": [], "_exc": str(exc)}
+        if not att.get("ok", True):
+            return block(
+                f"Attribution ledger check failed for {pending_paper}: "
+                + "; ".join(att["errors"][:5])
+                + ". Add the exact statement (with page), Use, and hypotheses check to the attribution ledger in "
+                f"docs/lit_matrix.md, then run `{PY} shared/scripts/attribution_audit.py --paper {slug}`."
+            )
+
+        try:
+            from verify_bib import offline_problems
+
+            bib_problems = offline_problems(Path(pending_paper))
+        except Exception as exc:
+            bib_problems = []
+        if bib_problems:
+            return block(
+                f"Unverified bibliography entries in {pending_paper}: "
+                + "; ".join(bib_problems[:6])
+                + f". Run `{PY} shared/scripts/verify_bib.py --paper {slug}` (needs network); fix mismatches, or after a "
+                "genuine human check record it with `--mark-manual KEY --note '...'`. Never mark an entry manually without "
+                "checking the source."
             )
 
     print("{}")

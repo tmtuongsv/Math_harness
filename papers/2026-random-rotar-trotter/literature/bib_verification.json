@@ -1,0 +1,584 @@
+{
+  "anscombe1952large": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Large-sample theory of sequential estimation",
+      "authors": [
+        "F. J. Anscombe"
+      ],
+      "years": [
+        1952,
+        2008
+      ],
+      "venue": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "ids": {
+        "doi": "10.1017/s0305004100076386"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "6cb319852301ffff",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "berry1941accuracy": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "The accuracy of the Gaussian approximation to the sum of independent variates",
+      "authors": [
+        "Andrew C. Berry"
+      ],
+      "years": [
+        1941,
+        2010
+      ],
+      "venue": "Transactions of the American Mathematical Society",
+      "ids": {
+        "doi": "10.1090/s0002-9947-1941-0003498-3"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "e968b61efbb28f72",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "cioczek1987convergence": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "On the convergence rate in terms of the Trotter operator in the central limit theorem without moment conditions",
+      "alt_titles": [],
+      "authors": [
+        "Cioczek, Renata",
+        "Szynal, Dominik"
+      ],
+      "years": [
+        1987
+      ],
+      "venue": "Bull. Pol. Acad. Sci., Math. 35, No. 1-10, 617-627 (1987).",
+      "ids": {
+        "zbl": "0663.60020"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0663.60020"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "ef7107108f305fa3",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "esseen1942liapounoff": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "On the Liapounoff limit of error in the theory of probability.",
+      "alt_titles": [],
+      "authors": [
+        "Esseen, C. G."
+      ],
+      "years": [
+        1942
+      ],
+      "venue": "Ark. Mat. Astron. Fysik, A 28, No. 9, 19 p. (1942).",
+      "ids": {
+        "zbl": "68.0277.02"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=68.0277.02"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "01662d5facc9fc72",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "formanov2022rotar": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "On a Rotar generalized condition and the central limit theorem",
+      "alt_titles": [],
+      "authors": [
+        "Formanov, Shakir K.",
+        "Sirojitdinov, Abdulhamid A.",
+        "Khusainova, B. B."
+      ],
+      "years": [
+        2022
+      ],
+      "venue": "Trans. Natl. Acad. Sci. Azerb., Ser. Phys.-Tech. Math. Sci. 42, No. 1, Math., 111-119 (2022).",
+      "ids": {
+        "zbl": "1513.60008"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=1513.60008"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "45cc8eee9d02381f",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "guiasu1971asymptotic": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "On the Asymptotic Distribution of the Sequences of Random Variables with Random Indices",
+      "authors": [
+        "Silviu Guiasu"
+      ],
+      "years": [
+        1971,
+        2007
+      ],
+      "venue": "The Annals of Mathematical Statistics",
+      "ids": {
+        "doi": "10.1214/aoms/1177693069"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "a2cff06f098f726b",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "gut2009stopped": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Stopped Random Walks: Limit Theorems and Applications",
+      "authors": [
+        "Allan Gut"
+      ],
+      "years": [
+        2009
+      ],
+      "venue": "Springer Series in Operations Research and Financial Engineering",
+      "ids": {
+        "doi": "10.1007/978-0-387-87835-5"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "6a1c8ce72e7ae796",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "hung2007probability": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "On a probability metric based on Trotter operator",
+      "alt_titles": [],
+      "authors": [
+        "Hung, Tran Loc"
+      ],
+      "years": [
+        2007
+      ],
+      "venue": "Vietnam J. Math. 35, No. 1, 21-32 (2007).",
+      "ids": {
+        "zbl": "1167.60328"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=1167.60328"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "bc9df30d3eb4f68b",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "hung2009estimations": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Estimations of the Trotter's distance of two weighted random sums of \\(d\\)-dimensional independent random variables",
+      "alt_titles": [],
+      "authors": [
+        "Tran Loc Hung"
+      ],
+      "years": [
+        2009
+      ],
+      "venue": "Int. Math. Forum 4, No. 21-24, 1079-1089 (2009).",
+      "ids": {
+        "zbl": "1202.60014"
+      }
+    },
+    "title_sim": 0.991,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=1202.60014"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "fc774b2c6453b817",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "hung2013trotter": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "On the rate of convergence in limit theorems for random sums via Trotter-distance",
+      "authors": [
+        "Tran Loc Hung",
+        "Tran Thien Thanh"
+      ],
+      "years": [
+        2013
+      ],
+      "venue": "Journal of Inequalities and Applications",
+      "ids": {
+        "doi": "10.1186/1029-242x-2013-404"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "23051b4616be4a69",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "hung2023classical": {
+    "status": "verified",
+    "method": "arxiv",
+    "remote": {
+      "source": "arxiv",
+      "title": "Classical and non-classical central limit theorems for random sums of independent random variables of a double sequence",
+      "authors": [
+        "Tran Loc Hung"
+      ],
+      "years": [
+        2023
+      ],
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2307.16570"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "arxiv"
+    ],
+    "hash": "e89b883c09ed9996",
+    "checked_at": "2026-12-11T13:58:45+00:00"
+  },
+  "hung2023rotar": {
+    "status": "verified",
+    "method": "datacite",
+    "remote": {
+      "source": "datacite",
+      "title": "On the Rotar central limit theorem for sums of a random number of independent random variables",
+      "authors": [
+        "Hung, Tran Loc"
+      ],
+      "years": [
+        2023
+      ],
+      "venue": "arXiv",
+      "ids": {
+        "doi": "10.48550/arXiv.2309.13988"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "arxiv",
+      "arxiv-failed(TimeoutError)",
+      "datacite-arxiv-doi"
+    ],
+    "hash": "f15badf658175ac7",
+    "checked_at": "2026-12-11T13:58:45+00:00"
+  },
+  "lindeberg1922neue": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Eine neue Herleitung des Exponentialgesetzes in der Wahrscheinlichkeitsrechnung",
+      "authors": [
+        "J. W. Lindeberg"
+      ],
+      "years": [
+        1922,
+        2005
+      ],
+      "venue": "Mathematische Zeitschrift",
+      "ids": {
+        "doi": "10.1007/bf01494395"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "fbecb8169025432a",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "renyi1958mixing": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "On mixing sequences of sets",
+      "authors": [
+        "A. Rényi"
+      ],
+      "years": [
+        1958,
+        2005
+      ],
+      "venue": "Acta Mathematica Academiae Scientiarum Hungaricae",
+      "ids": {
+        "doi": "10.1007/bf02023873"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "38012facadd03084",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "robbins1948asymptotic": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "The asymptotic distribution of the sum of a random number of random variables",
+      "authors": [
+        "Herbert Robbins"
+      ],
+      "years": [
+        1948,
+        2008
+      ],
+      "venue": "Bulletin of the American Mathematical Society",
+      "ids": {
+        "doi": "10.1090/s0002-9904-1948-09142-x"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "7699ac323609712e",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "rotar1975generalization": {
+    "status": "weak",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "An extension of the Lindeberg-Feller theorem",
+      "authors": [
+        "V. I. Rotar'"
+      ],
+      "years": [
+        1975,
+        2005
+      ],
+      "venue": "Mathematical Notes of the Academy of Sciences of the USSR",
+      "ids": {
+        "doi": "10.1007/bf01461150"
+      }
+    },
+    "title_sim": 0.825,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "partial match (title_sim=0.825, year_delta=0); check translation/edition/title"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "4903402ccb84342d",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "rotar1997probability": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Probability theory",
+      "alt_titles": [],
+      "authors": [
+        "Rotar, V. I."
+      ],
+      "years": [
+        1998
+      ],
+      "venue": "Singapore: World Scientific. xviii, 414 p. (1998).",
+      "ids": {
+        "zbl": "0914.60003"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 1,
+    "notes": [
+      "year differs by 1 (online/print, translation, or edition)",
+      "consider adding to .bib: zbl=0914.60003"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "26fdbf7725fac0e4",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "shiryaev1996probability": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Probability",
+      "authors": [
+        "A. N. Shiryaev"
+      ],
+      "years": [
+        1996,
+        2013
+      ],
+      "venue": "Graduate Texts in Mathematics",
+      "ids": {
+        "doi": "10.1007/978-1-4757-2539-1"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: doi=10.1007/978-1-4757-2539-1"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "3a0b50f7832a4d99",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "trotter1959elementary": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "An elementary proof of the central limit theorem",
+      "authors": [
+        "H. F. Trotter"
+      ],
+      "years": [
+        1959,
+        2005
+      ],
+      "venue": "Archiv der Mathematik",
+      "ids": {
+        "doi": "10.1007/bf01240790"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "00f56137a96393eb",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  },
+  "zolotarev1984probability": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Probability Metrics",
+      "authors": [
+        "V. M. Zolotarev"
+      ],
+      "years": [
+        1984,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "ids": {
+        "doi": "10.1137/1128025"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "558a918e4a78d78c",
+    "checked_at": "2026-12-11T13:56:54+00:00"
+  }
+}

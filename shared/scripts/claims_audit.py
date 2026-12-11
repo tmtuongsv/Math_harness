@@ -78,7 +78,7 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
         line = line.strip()
         if not line.startswith("|"):
             continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if header is None:
             header = [c.lower() for c in cells]
             continue

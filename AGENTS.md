@@ -41,6 +41,12 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 - Every `\label{thm:|lem:|prop:|cor:|conj:|claim:...}` needs a ledger row. The abstract must declare its claims with a `% claims: thm:a, lem:b` comment; the abstract and introduction may only announce claims whose status contains `proved`, `lean-t3`, or `cited`.
 - Check with `~/.venv/bin/python shared/scripts/claims_audit.py --paper <slug>`; the Stop hook runs the same audit on the pending paper.
 
+## 4c. Bibliography Verification & Attribution
+
+- Every cited BibTeX entry must be verified by `~/.venv/bin/python shared/scripts/verify_bib.py --paper <slug>` (Crossref / arXiv / DataCite / zbMATH Open; cache in `literature/bib_verification.json`). Accepted statuses: `verified`, `verified-search`, `manual-verified`. `--mark-manual KEY --note "..."` is only allowed after a genuine check of the source.
+- Every theorem-level citation (`\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`) needs a row in the attribution ledger of `docs/lit_matrix.md` (exact statement with page; `Use` = `used` / `comparison` / `background`; for `used`, a hypothesis-by-hypothesis check in our setting). Check with `attribution_audit.py --paper <slug>`.
+- The Stop hook enforces both (bibliography from the cache only, no network).
+
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
