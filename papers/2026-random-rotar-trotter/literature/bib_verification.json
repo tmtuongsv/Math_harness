@@ -432,7 +432,7 @@
     "checked_at": "2026-12-11T13:56:54+00:00"
   },
   "rotar1975generalization": {
-    "status": "weak",
+    "status": "manual-verified",
     "method": "crossref-search",
     "remote": {
       "source": "crossref",
@@ -460,7 +460,8 @@
       "crossref-search"
     ],
     "hash": "4903402ccb84342d",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "checked_at": "2026-12-11T14:03:37+00:00",
+    "manual_note": "Kept as submitted (user decision 2026-12-11). Entry cites the Russian original Mat. Zametki 18(1) (1975) 129-135 with a translated title; zbMATH Zbl 0348.60025 confirms author/journal/volume/pages. Official English translation: 'An extension of the Lindeberg-Feller theorem', Math. Notes 18 (1975) 660-663, doi:10.1007/BF01461150."
   },
   "rotar1997probability": {
     "status": "verified-search",
