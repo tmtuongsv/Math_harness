@@ -26,4 +26,6 @@ Verify mathematical statements and proofs in `~/lean_workspace/` (`leanprover/le
    ```bash
    ~/.venv/bin/python shared/scripts/lean_audit.py --paper "<slug>" --build
    ```
+   The audit fails on any non-standard axiom in the real `#print axioms` output (`sorryAx` is tolerated only below Tier 3; `Lean.ofReduceBool` from `native_decide`, user `axiom`s, `unsafe`, `implemented_by`/`extern` always fail). Tier 3 requires an `AxiomAudit.lean` listing `#print axioms` for every public theorem. Use `--axioms` to re-run only the axiom audit.
+   After a passing audit, update the `Status` and `Lean symbol` columns of the claims ledger in `docs/proof_map.md` (`lean-t1` / `lean-t2` / `lean-t3`) and run `claims_audit.py --paper "<slug>"`.
 4. **Circuit Breaker (Max 5 Fix Loops):** If blocked for more than 5 consecutive edit-build iterations due to missing infrastructure in `Mathlib`, stop, document the exact Mathlib gap in `papers/<slug>/docs/proof_map.md`, keep the result at Tier 1 (`sorry` with explanatory comment), and ask the user whether to build custom infrastructure or rely on symbolic/referee audit.

@@ -123,6 +123,20 @@ Lệnh kiểm tra trạng thái và biên dịch Lean cho bài báo:
 ~/.venv/bin/python shared/scripts/lean_audit.py --paper "<yyyy-ten-bai-bao>" --build
 ```
 
+Script này đọc output thật của `#print axioms` sau khi build, không chỉ đếm chữ `sorry`. Audit sẽ thất bại nếu gặp `native_decide` (`Lean.ofReduceBool`), `axiom` tự khai báo, `unsafe`, `implemented_by`/`extern`, hoặc `sorryAx` ở Cấp 3. Bài nhắm Cấp 3 cần có file `AxiomAudit.lean` chứa `#print axioms` cho mọi định lý công khai. Khi audit chưa qua, Stop hook sẽ chặn agent kết thúc phiên.
+
+### Sổ theo dõi kết quả (claims ledger)
+
+Trong `docs/proof_map.md` có một bảng máy đọc được, nằm giữa `<!-- claims-ledger:start -->` và `<!-- claims-ledger:end -->`. Mỗi `\label{thm:...}`, `lem:`, `prop:`, `cor:`, `conj:`, `claim:` trong bản thảo phải có một dòng, với trạng thái lấy từ danh sách `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`.
+
+- Abstract khai báo các kết quả nó công bố bằng một dòng comment `% claims: thm:a, lem:b`.
+- Abstract và phần mở đầu chỉ được công bố kết quả có trạng thái `proved`, `lean-t3` hoặc `cited`.
+- `py-checked` phải kèm script tồn tại thật; `lean-t*` phải kèm tên Lean; `cited` phải kèm nguồn ngoài.
+
+```bash
+~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>"
+```
+
 > [!TIP]
 > Nếu một bổ đề bị kẹt quá **5 lần sửa liên tiếp** do thiếu API nền trong Mathlib, quy tắc **Circuit Breaker** sẽ yêu cầu agent dừng lại, ghi rõ khoảng trống vào `docs/proof_map.md` và hỏi ý kiến bạn trước khi đi tiếp.
 
@@ -152,6 +166,7 @@ Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy ph
 | Kiểm tra trích dẫn & môi trường LaTeX | `~/.venv/bin/python shared/scripts/check_citations.py --paper "<paper>"` |
 | Biên dịch PDF LaTeX + BibTeX | `~/.venv/bin/python shared/scripts/build_latex.py --paper "<paper>"` |
 | Kiểm tra Lean (`sorry`, axioms, build) | `~/.venv/bin/python shared/scripts/lean_audit.py --paper "<paper>" --build` |
+| Kiểm tra sổ theo dõi kết quả (claims ledger) | `~/.venv/bin/python shared/scripts/claims_audit.py --paper "<paper>"` |
 | Chạy script Python (`sympy`, `numpy`...) | `~/.venv/bin/python papers/<paper>/code/python/<script>.py` |
 | Chạy script R vẽ đồ thị (`ggplot2`) | `Rscript papers/<paper>/code/r/<script>.R` |
 

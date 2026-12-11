@@ -3,6 +3,25 @@
 Lean module: `Papers.Y2026RandomRotarTrotter` (`~/lean_workspace/Papers/Y2026RandomRotarTrotter`)  
 Current paper tier: **Tier 3** (`Total sorry = 0` across all 10 files, `6483 jobs`, `#print axioms` clean on all 8 public theorems in `Statements.lean` via `AxiomAudit.lean` and all 12 core lemmas in `CoreLemmas.lean`)
 
+## Claims ledger (machine-readable)
+
+Checked by `shared/scripts/claims_audit.py` and the Stop hook. Status tokens: `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`. Only `proved` / `lean-t3` / `cited` claims may be announced in the abstract or introduction. Script paths are relative to the paper directory.
+
+<!-- claims-ledger:start -->
+| Label | Kind | Status | Check script | Lean symbol | External sources | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `lem:rotar_global_bound` | lemma | proved, py-checked, lean-t3 | `code/python/verify_symbolic.py` | `rotar_global_bound`, `rotar_chars_unit_bounds` | — | py: numeric check on Exp(1)-1 and scaled t(3) |
+| `lem:equiv_char` | lemma | proved, lean-t3 | — | `rotar_char_equiv` | — | |
+| `lem:ibp_trotter` | lemma | proved, lean-t3 | — | `trotter_ibp_bound` | — | |
+| `thm:trotter_rate` | theorem | proved, lean-t3 | — | `random_rotar_trotter_rate` | — | |
+| `lem:smoothing` | lemma | proved, py-checked, lean-t3 | `code/python/verify_symbolic.py` | `trotter_kolmogorov_smoothing` | — | py: psi_7 cutoff sup-norms |
+| `thm:kolmogorov_wasserstein_rates` | theorem | proved, lean-t3 | — | `random_rotar_kolmogorov_rate`, `random_rotar_wasserstein_kappa_rate` | — | constants 4.12 / 2.00 / 2.79 / 2.03 |
+| `prop:lower_bounds` | proposition | proved | — | — | — | Old table says "SymPy & SciPy verified" but no dedicated script exists in `code/`; add one before marking py-checked |
+| `thm:anscombe_rotar` | theorem | proved | — | — | — | Analytic proof only (Rényi mixing + Kolmogorov maximal inequality); not formalized |
+<!-- claims-ledger:end -->
+
+## Detailed proof map (human-readable)
+
 | Result ID | LaTeX Label | Short Statement | Lean Tier Target (1/2/3) | Lean File / Symbol | Status | Notes / Mathlib Gaps |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `Lemma 1` | `lem:rotar_global_bound` | $\int_{\mathbb{R}} \|u\|\,\|F_X(u) - \Phi_\sigma(u)\|\,du \le \sigma^2$, hence $\mathcal{R}_m(\varepsilon) \le 1$ and $\kappa_m \le 1$ | Tier 3 | `Statements.lean` (`rotar_global_bound`, `rotar_chars_unit_bounds`), `CoreLemmas.lean`, `LindebergRotar.lean` | Tier 3 proved (`0` `sorry`) | Layer-cake proof via `lintegral_rpow_eq_lintegral_meas_lt_mul`; `[propext, Classical.choice, Quot.sound]` |

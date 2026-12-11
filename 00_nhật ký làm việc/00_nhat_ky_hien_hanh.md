@@ -5,6 +5,38 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-11 20:44] Gia cố harness: audit axiom Lean thật, claims ledger và stop gate
+
+- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [lean_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_audit.py), [claims_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/claims_audit.py), [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [proof_map.md (template)](file:///mnt/data/Harness/Math_harness/shared/templates/paper_template/docs/proof_map.md), [proof_map.md (rotar-trotter)](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/docs/proof_map.md), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md)
+- **Mục tiêu phiên:** Thực hiện bước 1 và 2 trong bản nhận xét harness: chặn Lean chưa build, đọc output `#print axioms` thật, và thêm sổ theo dõi kết quả (claims ledger) có kiểm tra tự động.
+- **Nội dung đã hoàn thành:**
+  - `lean_audit.py`: quét `sorry`, `admit`, `native_decide`, `axiom` tự khai báo, `unsafe`, `implemented_by`/`extern`; chạy `lake env lean` trên các file có `#print axioms` và chỉ chấp nhận `propext`, `Classical.choice`, `Quot.sound` (`sorryAx` chỉ được phép dưới Tier 3); tự đọc tier từ `proof_map.md`; xóa cờ `needs_lean_build` khi `--build` qua. Đã xác nhận 20 khai báo của `Papers.Y2026RandomRotarTrotter` đều sạch axiom.
+  - `claims_audit.py` mới: mọi `\label{thm|lem|prop|cor|conj|claim:...}` phải có dòng trong ledger; kiểm tra token trạng thái, script kiểm tồn tại, tên Lean, nguồn ngoài; abstract (qua comment `% claims:`) và phần mở đầu chỉ được công bố kết quả `proved`/`lean-t3`/`cited`.
+  - `stop_gate.py`: thêm cổng chặn Lean chưa build, Lean audit có lỗi, và claims ledger không đạt. Đã thử âm tính cả ba cổng.
+  - Chuyển proof_map của `2026-random-rotar-trotter` và `2026-smoke-test` sang định dạng ledger; thêm `% claims:` vào abstract; bản thảo build lại sạch.
+  - Cập nhật template, `AGENTS.md`, `HUONG_DAN_VAN_HANH.md` và các skill `lean-3tier-verifier`, `latex-paper-authoring`, `adversarial-referee`.
+- **Tồn đọng & Bước tiếp theo:**
+  - `prop:lower_bounds` chưa có script kiểm riêng dù proof_map cũ ghi "SymPy & SciPy verified": cần viết script rồi mới gắn `py-checked`.
+  - Hook chỉ chạy khi mở workspace ở gốc `Math_harness/`; nếu mở `/mnt/data/Harness` thì hook không được nạp.
+  - Bước tiếp: `verify_bib.py` (Crossref/arXiv/zbMATH) và kiểm tra gán nguồn; vai Editor, ghi hash bản thảo cho referee; tách trạng thái theo từng bài.
+
+## [2026-12-10 23:33] Khởi chạy Bước 0 (`idea-brainstorm`) — Vòng 0 & Vòng 1 cho bài báo Q1 tiếp nối (`2026-sharp-rotar-exponents`)
+
+- **Môi trường:** Linux (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [brief.md](file:///mnt/data/Harness/Math_harness/ideas/2026-sharp-rotar-exponents/brief.md), [brainstorm_log.md](file:///mnt/data/Harness/Math_harness/ideas/2026-sharp-rotar-exponents/brainstorm_log.md), [04_proofs.tex](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/manuscript/sections/04_proofs.tex)
+- **Mục tiêu phiên:** Xác định lại ý tưởng nâng tầm Q1 đã tách ra từ bài báo nộp VMSTA (`2026-random-rotar-trotter`) và khởi chạy Bước 0 (`idea-brainstorm`) để lưu vết đầy đủ, chuẩn bị cho Vòng 2 phản biện đối kháng.
+- **Nội dung đã hoàn thành:**
+  - Đối chiếu lại bài báo nộp VMSTA (`2026-random-rotar-trotter`) và nhật ký trao đổi ngày 07/12 để chốt đúng ý tưởng Q1: **đóng khoảng cách số mũ làm trơn trong lớp Rotar** ($\Delta: \kappa^{1/4} \leftrightarrow \kappa^{1/3}$; $W_1: \kappa^{1/3} \leftrightarrow \kappa^{2/3}$) cùng các hướng mở rộng về chỉ số phụ thuộc và chiều cần.
+  - Khởi tạo thư mục ý tưởng bền vững `ideas/2026-sharp-rotar-exponents/` bằng `new_idea.py` và hoàn thiện [brief.md](file:///mnt/data/Harness/Math_harness/ideas/2026-sharp-rotar-exponents/brief.md) (Vòng 0).
+  - Hoàn tất **Vòng 1** (Ideator + rà soát tài liệu thực tế qua OpenAlex API) và lưu toàn bộ vào [brainstorm_log.md](file:///mnt/data/Harness/Math_harness/ideas/2026-sharp-rotar-exponents/brainstorm_log.md):
+    - **Phát hiện nổi bật (Hướng 1):** Phép *phẫu thuật khớp phương sai cục bộ* $Y_r$ loại bỏ rò phương sai ở Mệnh đề 3.8(b), cho $\kappa_1(Y_r) = \Theta(r^4)$, $\Delta(Y_r, Z) = \Theta(\kappa_1^{1/4})$ và $W_1(Y_r, Z) = \Theta(\kappa_1^{1/2})$ — chứng tỏ $\alpha^* = 1/4$ **đã sắc nét** ở lớp tổng quát ($m=1$), còn $W_1$ có thể nâng từ $\kappa^{1/3}$ lên sắc nét $\kappa^{1/2}$.
+    - **Phát hiện đột phá Q1 (Hướng 2):** Giả thuyết **chuyển pha bậc thang lượng tử hóa** $\alpha^*(k) = \min(k/4, 1)$ theo số khối phương sai $k$ qua khai triển tích chập Bergström (đạt tốc độ tuyến tính $O(\kappa_m)$ ngay khi $\max_j \sigma_j^2/B_m^2 \le 1/4$ dù vẫn phi-Feller).
+    - **Định vị tài liệu (OpenAlex):** Xác định công trình gần nhất là **Lutz Mattner (2024)** (*TPMS*, `doi:10.1090/tpms/1217`) nối tiếp Ul'yanov (1976) & Senatov (1998) nhưng chỉ xét trường hợp i.i.d. với chuẩn Zolotarev $\zeta_s$ không cắt cụt; khoảng trống cho mảng phi-Feller, đặc trưng Rotar cắt cụt $\kappa_m$ và tổng ngẫu nhiên vẫn còn mở hoàn toàn.
+- **Tồn đọng & Bước tiếp theo (phiên kế tiếp):**
+  - Đang dừng ở **Checkpoint 1** trong [brainstorm_log.md](file:///mnt/data/Harness/Math_harness/ideas/2026-sharp-rotar-exponents/brainstorm_log.md).
+  - Ngày mai bắt đầu ngay **Vòng 2** (chọn hướng — đề xuất ghép **Hướng 1 + Hướng 2**, tùy chọn thêm Hướng 4): chạy **Skeptic** (viết script Python trong `ideas/2026-sharp-rotar-exponents/experiments/` kiểm chứng $Y_r$, tích chập $k=1,2,3,4$ và săn phản ví dụ cho cận Bergström $k$-khối + $W_1 \lesssim \kappa_m^{1/2}$) song song với **Proof Architect** (dựng cây bổ đề và kiểm tra nút thắt chứng minh).
+
 ## [2026-12-10 00:06] Bổ sung Bước 0 (`idea-brainstorm`) và luồng lưu trữ/kế thừa ý tưởng (`ideas/` $\to$ `papers/`)
 
 - **Môi trường:** Linux (`/mnt/data/Harness/Math_harness`)

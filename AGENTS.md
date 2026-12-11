@@ -31,6 +31,15 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
   - **Tier 2 (Selective Core Proof):** Key lemmas, tricky algebraic bounds, or discrete/martingale cores proved without `sorry`, checked with `#print axioms`.
   - **Tier 3 (Full Formalization):** Complete zero-`sorry` formalization across `Definitions`, `CoreLemmas`, and `MainTheorem`.
 - **Circuit breaker:** If blocked > 5 consecutive fix attempts on a missing Mathlib API, stop, document the gap in `docs/proof_map.md`, keep Tier 1 `sorry` annotated, and report to the user.
+- **Trust surface:** A tier claim counts only after `~/.venv/bin/python shared/scripts/lean_audit.py --paper <slug> --build` passes. It parses the real `#print axioms` output: only `propext`, `Classical.choice`, `Quot.sound` are allowed (`sorryAx` only below Tier 3); `native_decide` (`Lean.ofReduceBool`), user `axiom`s, `unsafe`, `implemented_by`/`extern` are always rejected. Tier 3 modules must contain an `AxiomAudit.lean` with `#print axioms` for every public theorem.
+- The Stop hook blocks while a Lean edit has no passing `lean_audit.py --build`, or while the last audit reported problems.
+
+## 4b. Claims Ledger
+
+- `papers/<slug>/docs/proof_map.md` contains a machine-readable claims ledger between `<!-- claims-ledger:start -->` and `<!-- claims-ledger:end -->` with columns `Label | Kind | Status | Check script | Lean symbol | External sources | Notes`.
+- Status tokens: `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`.
+- Every `\label{thm:|lem:|prop:|cor:|conj:|claim:...}` needs a ledger row. The abstract must declare its claims with a `% claims: thm:a, lem:b` comment; the abstract and introduction may only announce claims whose status contains `proved`, `lean-t3`, or `cited`.
+- Check with `~/.venv/bin/python shared/scripts/claims_audit.py --paper <slug>`; the Stop hook runs the same audit on the pending paper.
 
 ## 5. LaTeX Build Standard
 
