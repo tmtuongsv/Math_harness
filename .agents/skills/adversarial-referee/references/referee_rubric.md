@@ -1,7 +1,7 @@
-# Journal Referee Rubric (Pure Probability)
+# Journal Referee Rubric (Mathematics & Statistics)
 
 Classify every finding as:
-- **Major:** Logical gap, missing measurability/integrability/tightness hypothesis, incorrect constant or bound direction, unjustified limit/expectation swap, fabricated or mismatched citation, overclaimed contribution not backed by proofs, or Tier 1/2 Lean type mismatch.
+- **Major:** Logical gap, missing side condition (e.g. measurability/integrability/tightness/continuity/compactness/positivity), incorrect constant or bound direction, unjustified limit/integral/expectation swap, fabricated or mismatched citation, overclaimed contribution not backed by proofs, or Lean–LaTeX semantic mismatch (autoformalization drift / Tier 1–3 statement mismatch).
 - **Minor:** Ambiguous notation, missing intuition/remark for boundary cases, weak examples, or overfull boxes / unclear cross-references.
 - **Typo:** Spelling, punctuation, or minor LaTeX formatting issues.
 
@@ -13,4 +13,4 @@ Classify every finding as:
 3. **Major Issues** (with exact file, line/equation, and concrete fix).
 4. **Blind Proof Reconstruction Notes:** Which theorem(s)/lemma(s) were tested blind, where the blind prover got stuck or required extra hypotheses, and whether `04_proofs.tex` genuinely resolves those points.
 5. **Minor Issues & Notation Discrepancies.**
-6. **Verification Summary** (`check_citations.py`, `verify_bib.py`, `attribution_audit.py`, `claims_audit.py`, `build_latex.py`, `lean_audit.py --build`, counterexample script results).
+6. **Verification Summary** (`check_citations.py`, `verify_bib.py`, `attribution_audit.py`, `claims_audit.py`, `build_latex.py`, `lean_audit.py --build`, Lean-to-English back-translation check, counterexample script results).

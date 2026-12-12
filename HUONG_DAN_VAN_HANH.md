@@ -1,6 +1,6 @@
 # Hướng dẫn giải thích và vận hành Math Research Harness
 
-Tài liệu này giải thích kiến trúc tổng thể và hướng dẫn từng bước cách vận hành **harness nghiên cứu và viết bài báo khoa học lĩnh vực Xác suất – Thống kê** tại [Math](file:///home/tmt/data/Harness/Math).
+Tài liệu này giải thích kiến trúc tổng thể và hướng dẫn từng bước cách vận hành **harness nghiên cứu và viết bài báo khoa học lĩnh vực Xác suất – Thống kê** tại workspace `Math_harness/`.
 
 ---
 
@@ -8,23 +8,26 @@ Tài liệu này giải thích kiến trúc tổng thể và hướng dẫn từ
 
 Do phân vùng `/mnt/data` sử dụng định dạng `exfat` (không hỗ trợ symlink và hạn chế dung lượng trống cho bộ nhớ đệm `.olean`), hệ thống được chia làm **2 vùng phối hợp chặt chẽ**:
 
-1. **Vùng nghiên cứu và bản thảo ([Math](file:///home/tmt/data/Harness/Math)):**
-   - [AGENTS.md](file:///home/tmt/data/Harness/Math/AGENTS.md): Bộ luật cốt lõi chi phối hành vi của AI agent (tách ngôn ngữ Anh cho LaTeX và Việt cho nhật ký, kỷ luật chứng minh xác suất, cấm bịa trích dẫn, quy ước Python/R/Lean).
-   - [SPEC.md](file:///home/tmt/data/Harness/Math/SPEC.md): Đặc tả kỹ thuật gốc của toàn hệ thống.
-   - [.agents/](file:///mnt/data/Harness/Math_harness/.agents): Chứa 7 kỹ năng chuyên môn (`skills/`) và 3 cổng kiểm tra tự động ([hooks.json](file:///mnt/data/Harness/Math_harness/.agents/hooks.json)).
-   - [shared/](file:///mnt/data/Harness/Math_harness/shared): Chứa 5 công cụ dòng lệnh dùng chung (`scripts/`) và khuôn mẫu chuẩn cho ý tưởng mới (`templates/idea_template/`) cùng bài báo mới (`templates/paper_template/`).
-   - [ideas/](file:///mnt/data/Harness/Math_harness/ideas): Lưu trữ bền vững từng phiên brainstorm ý tưởng ở Bước 0 (`ideas/<yyyy-slug>/`), gồm `brief.md`, `brainstorm_log.md`, `experiments/` và `blueprint.md`.
-   - [papers/](file:///mnt/data/Harness/Math_harness/papers): Mỗi bài báo là một thư mục độc lập (`papers/<yyyy-slug>/`), không lẫn ký hiệu hay trích dẫn giữa các bài.
-   - [00_nhật ký làm việc/](file:///home/tmt/data/Harness/Math/00_nhật%20ký%20làm%20việc): Nhật ký xuyên phiên giúp khôi phục ngữ cảnh nhanh mà không tốn nhiều token.
-2. **Vùng hạ tầng tính toán trên phân vùng `ext4`:**
-   - **`~/.venv`:** Môi trường Python `3.14.4` (quản lý qua `uv`), cài sẵn `sympy`, `mpmath`, `numpy`, `scipy`, `matplotlib`.
+1. **Vùng nghiên cứu và bản thảo (`Math_harness/`):**
+   - [AGENTS.md](AGENTS.md): Bộ luật cốt lõi chi phối hành vi của AI agent (tách ngôn ngữ Anh cho LaTeX và Việt cho nhật ký, kỷ luật chứng minh xác suất, cấm bịa trích dẫn, quy ước Python/R/Lean).
+   - [SPEC.md](SPEC.md): Đặc tả kỹ thuật gốc của toàn hệ thống.
+   - [.agents/](.agents/): Chứa 8 kỹ năng chuyên môn (`skills/`) và 3 cổng kiểm tra tự động ([hooks.json](.agents/hooks.json)).
+   - [shared/](shared/): Chứa 10 công cụ dòng lệnh dùng chung (`scripts/`) và khuôn mẫu chuẩn cho ý tưởng mới (`templates/idea_template/`) cùng bài báo mới (`templates/paper_template/`).
+   - `ideas/` *(tự tạo khi chạy `new_idea.py`)*: Lưu trữ bền vững từng phiên brainstorm ý tưởng ở Bước 0 (`ideas/<yyyy-slug>/`), gồm `brief.md`, `brainstorm_log.md`, `experiments/` và `blueprint.md`.
+   - `papers/` *(tự tạo khi chạy `new_paper.py`)*: Mỗi bài báo là một thư mục độc lập (`papers/<yyyy-slug>/`), không lẫn ký hiệu hay trích dẫn giữa các bài.
+   - `00_nhật ký làm việc/` *(tự tạo khi vận hành phiên)*: Nhật ký xuyên phiên giúp khôi phục ngữ cảnh nhanh mà không tốn nhiều token.
+2. **Vùng hạ tầng tính toán trên phân vùng `ext4` (cài đặt một lần trên máy làm việc):**
+   - **`~/.venv`:** Môi trường Python `3.14.4` (quản lý qua `uv`), cài sẵn `sympy`, `mpmath`, `numpy`, `scipy`, `matplotlib` (được dùng bởi các script và hooks).
    - **`~/lean_workspace/`:** Workspace Lean `v4.36.0` dùng chung một kho `Mathlib` (tag `v4.36.0` kèm cache `.olean` đã tải sẵn), chứa thư viện tái sử dụng `SharedProb` và các module từng bài báo `Papers/<Module>`.
+
+> [!NOTE]
+> Nếu bạn cài mới từ bản nén khung harness, các thư mục dữ liệu (`ideas/`, `papers/`, `00_nhật ký làm việc/`) và môi trường ngoài (`~/.venv`, `~/lean_workspace/`) không nằm sẵn trong gói khung mà sẽ được tạo trong bước chuẩn bị môi trường hoặc khi chạy lệnh tạo ý tưởng/bài báo đầu tiên.
 
 ---
 
 ## 2. Giải thích cơ chế tự động hóa (Skills & Hooks)
 
-### 2.1. Bảy kỹ năng chuyên môn (`.agents/skills/`)
+### 2.1. Tám kỹ năng chuyên môn (`.agents/skills/`)
 
 Bạn không cần nhớ tên kỹ năng để gọi thủ công — chỉ cần mô tả ý định, agent sẽ tự nạp đúng quy trình từ `.agents/skills/`:
 
@@ -37,20 +40,21 @@ Bạn không cần nhớ tên kỹ năng để gọi thủ công — chỉ cần
 | `lean-3tier-verifier` | Kiểm chứng Lean 4 theo 3 cấp độ trong `~/lean_workspace/` | Khi formal hóa định nghĩa, phát biểu định lý hoặc chứng minh bổ đề |
 | `latex-paper-authoring` | Soạn LaTeX tiếng Anh theo `docs/notation.md`, nhúng hình R/Python, biên dịch PDF sạch lỗi | Khi viết bài, sửa chứng minh, thêm hình hoặc xuất PDF |
 | `adversarial-referee` | Tạo hội đồng 3 phản biện độc lập (Logic, Phản ví dụ, Ký hiệu/Trích dẫn) | Khi hoàn thành chứng minh lớn hoặc chuẩn bị hoàn thiện bản thảo |
+| `referee-revision-response` | Tổ chức vòng chỉnh sửa theo báo cáo phản biện tạp chí, chạy kiểm chứng lại và soạn thư trả lời point-by-point | Khi nhận báo cáo phản biện thật từ tạp chí và cần viết rebuttal / bản thảo sửa lại |
 
 ### 2.2. Ba cổng kiểm soát tự động (`.agents/hooks.json`)
 
 Hệ thống hooks chạy ngầm tự động theo vòng đời của agent:
 
-1. **Bảo vệ khuôn mẫu (`PreToolUse` — [pre_tool_guard.py](file:///home/tmt/data/Harness/Math/.agents/hooks/pre_tool_guard.py)):** Nếu đã có bài báo trong `papers/` mà agent định sửa vào `shared/templates/`, hệ thống sẽ hỏi xác nhận để tránh làm hỏng mẫu gốc.
-2. **Kiểm tra ngay sau khi sửa (`PostToolUse` — [post_edit_verify.py](file:///home/tmt/data/Harness/Math/.agents/hooks/post_edit_verify.py)):** Mỗi khi sửa tệp `.tex` hoặc `.bib`, hook tự động kiểm tra sự khớp nhau giữa `\cite{...}` và `references.bib`, kiểm tra cân bằng `\begin{...}`/`\end{...}`, rồi lưu trạng thái vào `.agents/.last_check.json`.
-3. **Cổng nhắc trước khi kết thúc lượt (`Stop` — [stop_gate.py](file:///home/tmt/data/Harness/Math/.agents/hooks/stop_gate.py)):** Nếu bản thảo `.tex` vừa sửa vẫn còn lỗi citation hoặc chưa biên dịch lại bằng `build_latex.py`, hook sẽ yêu cầu agent biên dịch và xử lý sạch trước khi bàn giao.
+1. **Bảo vệ khuôn mẫu (`PreToolUse` — [pre_tool_guard.py](.agents/hooks/pre_tool_guard.py)):** Nếu đã có bài báo trong `papers/` mà agent định sửa vào `shared/templates/`, hệ thống sẽ hỏi xác nhận để tránh làm hỏng mẫu gốc.
+2. **Kiểm tra ngay sau khi sửa (`PostToolUse` — [post_edit_verify.py](.agents/hooks/post_edit_verify.py)):** Mỗi khi sửa tệp `.tex` hoặc `.bib`, hook tự động kiểm tra sự khớp nhau giữa `\cite{...}` và `references.bib`, kiểm tra cân bằng `\begin{...}`/`\end{...}`, rồi lưu trạng thái vào `.agents/.last_check.json`.
+3. **Cổng nhắc trước khi kết thúc lượt (`Stop` — [stop_gate.py](.agents/hooks/stop_gate.py)):** Nếu bản thảo `.tex` vừa sửa vẫn còn lỗi citation hoặc chưa biên dịch lại bằng `build_latex.py`, hook sẽ yêu cầu agent biên dịch và xử lý sạch trước khi bàn giao.
 
 ---
 
 ## 3. Quy trình vận hành chuẩn cho một bài báo mới
 
-Dưới đây là luồng làm việc 7 bước khuyến nghị (từ Bước 0 đến Bước 6) từ lúc chỉ mới có ý tưởng thô đến khi hoàn thiện bản thảo.
+Dưới đây là luồng làm việc 8 bước khuyến nghị (từ Bước 0 đến Bước 7) từ lúc chỉ mới có ý tưởng thô đến khi hoàn thiện bản thảo và xử lý phản biện tạp chí.
 
 ### Bước 0: Brainstorm và mài giũa ý tưởng đa agent (`idea-brainstorm`)
 
@@ -123,8 +127,8 @@ Trước khi viết chứng minh dài hay đưa vào Lean, hãy yêu cầu agent
 
 Trong `docs/proof_map.md`, mỗi kết quả được gán một cấp độ kiểm chứng:
 
-- **Cấp 1 — Statement Check (Mặc định):** Viết định nghĩa và phát biểu định lý trong `Statements.lean` với phần chứng minh là `by sorry`. Nếu `lake build` thông qua, bạn đã loại trừ được lỗi quên giả thiết `Measurable`, `Integrable`, `SigmaFinite`, hoặc nhầm kiểu không gian.
-- **Cấp 2 — Selective Core Proof:** Chọn những bổ đề xương sống hoặc bất đẳng thức dễ nhầm dấu/hệ số để chứng minh hoàn chỉnh không còn `sorry` trong `CoreLemmas.lean`, đồng thời kiểm tra `#print axioms` (chỉ dùng `[propext, Classical.choice, Quot.sound]`).
+- **Cấp 1 — Statement Check (Nền tối thiểu cho định lý tầng cao):** Viết định nghĩa và phát biểu định lý trong `Statements.lean` với phần chứng minh là `by sorry`. Vì type-check không chứng minh phát biểu Lean trùng ngữ nghĩa với `.tex`, mọi kết quả `lean-t*` **bắt buộc** qua một bước **dịch ngược độc lập Lean $\to$ tiếng Anh** (subagent chỉ đọc `.lean`, rồi đối chiếu từng giả thiết/hằng số/lượng từ với `.tex`) trước khi ghim `-- claim-hash`.
+- **Cấp 2 — Core Proof (Mặc định cho bất đẳng thức & bổ đề định lượng then chốt):** Mọi bất đẳng thức then chốt và bổ đề kỹ thuật dễ nhầm dấu/hệ số mặc định nhắm Cấp 2 (chứng minh hoàn chỉnh không còn `sorry` trong `CoreLemmas.lean`, sạch `#print axioms`, chỉ hạ xuống Cấp 1 khi đụng Circuit Breaker thiếu API Mathlib).
 - **Cấp 3 — Full Formalization:** Xóa sạch toàn bộ `sorry` cho cả bài báo khi phạm vi Mathlib đáp ứng tốt.
 
 Lệnh kiểm tra trạng thái và biên dịch Lean cho bài báo:
@@ -141,10 +145,15 @@ Trong `docs/proof_map.md` có một bảng máy đọc được, nằm giữa `<
 
 - Abstract khai báo các kết quả nó công bố bằng một dòng comment `% claims: thm:a, lem:b`.
 - Abstract và phần mở đầu chỉ được công bố kết quả có trạng thái `proved`, `lean-t3` hoặc `cited`.
+- Mỗi dòng có cột `Statement hash` (12 ký tự SHA-256 của phát biểu `.tex` đã chuẩn hóa); sửa định lý trong `.tex` sẽ báo `STALE` ngay. Script kiểm và tệp Lean gắn hash bằng dòng comment `claim-hash: <label>=<hash>`.
 - `py-checked` phải kèm script tồn tại thật; `lean-t*` phải kèm tên Lean; `cited` phải kèm nguồn ngoài.
 
 ```bash
 ~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>"
+# Điền cột Statement hash còn trống (không ghi đè hash lệch trừ khi thêm --force-sync):
+~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>" --sync-hashes
+# Chế độ nghiêm ngặt trước khi nộp (buộc có hash, pin trong script/Lean, và `proved` có `lean-t3` hoặc `referee-reviewed` mới):
+~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>" --strict
 ```
 
 > [!TIP]
@@ -163,6 +172,10 @@ Trong `docs/proof_map.md` có một bảng máy đọc được, nằm giữa `<
 ### Bước 6: Phản biện nội bộ độc lập
 
 Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy phản biện nội bộ (`adversarial-referee`) cho bài báo `<yyyy-ten-bai-bao>`"*. Ba tác nhân phản biện độc lập sẽ kiểm tra chéo từ góc độ logic chứng minh, phản ví dụ, và đồng bộ ký hiệu/trích dẫn, sau đó xuất báo cáo tại `docs/referee_report.md` theo mức độ `Major / Minor / Typo`.
+
+### Bước 7: Xử lý phản biện tạp chí và viết thư trả lời (`referee-revision-response`)
+
+Khi nhận được báo cáo phản biện thật từ tạp chí sau khi nộp bài, hãy yêu cầu agent kích hoạt `referee-revision-response`. Agent sẽ tách từng nhận xét thành mã theo dõi (`R1-1`, `R1-2`, ...) trong `docs/journal_referee_round<N>.md`, thống nhất phương án cho các ý kiến `Major`, chạy lại toàn bộ bộ kiểm chứng (`build_latex.py`, `lean_audit.py`, `claims_audit.py`, `attribution_audit.py`, `verify_bib.py`, `notation_audit.py`), và soạn thư trả lời point-by-point tại `docs/response_to_referees_round<N>.md`.
 
 ---
 
@@ -189,8 +202,8 @@ Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy ph
 
 ## 5. Bảo trì và lưu ý vận hành thực tế
 
-1. **Không tạo symlink trong `Math/`:** Vì `/mnt/data` là `exfat`, mọi ánh xạ tới module Lean phải khai báo bằng văn bản trong `papers/<slug>/AGENTS.md` và `docs/proof_map.md`.
+1. **Không tạo symlink trong `Math_harness/`:** Vì `/mnt/data` là `exfat`, mọi ánh xạ tới module Lean phải khai báo bằng văn bản trong `papers/<slug>/AGENTS.md` và `docs/proof_map.md`.
 2. **Không sửa nhầm khuôn mẫu chung:** Chỉ sửa `shared/templates/paper_template/` khi bạn muốn áp dụng thay đổi cho *mọi bài báo tương lai*; nếu `PreToolUse` hook hỏi xác nhận khi sửa templates, hãy kiểm tra kỹ đường dẫn trước khi đồng ý.
-3. **Dọn bài mẫu kiểm thử (tùy chọn):** Bài mẫu [2026-smoke-test](file:///home/tmt/data/Harness/Math/papers/2026-smoke-test) dùng để kiểm thử hệ thống; bạn có thể giữ làm tham khảo hoặc xóa bất cứ lúc nào bằng cách xóa `papers/2026-smoke-test/` cùng `~/lean_workspace/Papers/Y2026SmokeTest*`.
+3. **Dọn bài mẫu kiểm thử (nếu có):** Nếu bạn đã tạo bài mẫu kiểm thử `papers/2026-smoke-test/` trong Pha 4, bạn có thể giữ làm tham khảo hoặc xóa bất cứ lúc nào bằng cách xóa `papers/2026-smoke-test/` cùng `~/lean_workspace/Papers/Y2026SmokeTest*`.
 4. **Dịch sang tiếng Việt khi cần:** Khi bản `.tex` tiếng Anh đã ổn định, chỉ cần yêu cầu agent dịch từng mục hoặc toàn bài sang tiếng Việt vào một thư mục ghi chú riêng (không ghi đè nguồn `.tex` tiếng Anh).
 5. **Mở rộng sang Thống kê sau này:** Khi bắt đầu nghiên cứu Thống kê toán hoặc ứng dụng, chỉ cần bổ sung thêm các kỹ năng như `mc-simulation-rigor` (mô phỏng Monte Carlo, MCSE) và `real-data-reproducibility` vào `.agents/skills/` mà không cần thay đổi cấu trúc hiện tại.

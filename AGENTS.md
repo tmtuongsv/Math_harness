@@ -1,6 +1,6 @@
 # Math Research Harness — Core Rules
 
-This workspace (`Math/`) is a shared research harness for **pure probability theory** (with modular support for future expansion into mathematical statistics).
+This workspace (`Math_harness/`) is a shared research harness for **pure probability theory** (with modular support for future expansion into mathematical statistics).
 
 ## 1. Language & Scope Separation
 
@@ -18,7 +18,7 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 
 - Keep pre-paper brainstorming ideas isolated under `ideas/<yyyy-slug>/` (`brief.md`, `brainstorm_log.md`, `experiments/`, `blueprint.md`) using the `idea-brainstorm` skill (Step 0) with interactive user checkpoints after each round, before promoting approved ideas to `papers/` via `new_paper.py --from-idea <yyyy-slug>`.
 - Keep each paper isolated under `papers/<yyyy-slug>/` with its own `AGENTS.md`, `docs/`, `literature/references.bib`, `code/`, and `manuscript/`.
-- **Do not create symlinks inside `Math/`** (`/mnt/data` is `exfat`). Reference each paper's Lean module via its local `AGENTS.md` and `docs/proof_map.md`.
+- **Do not create symlinks inside `Math_harness/`** (`/mnt/data` is `exfat`). Reference each paper's Lean module via its local `AGENTS.md` and `docs/proof_map.md`.
 - **Python vs. R division of labor:**
   - Use **Python** (`~/.venv/bin/python`) for symbolic checks (`sympy`, `mpmath`), counterexample search, and edge-case numerical tests (`numpy`, `scipy`).
   - Use **R** (`Rscript`) for publication-quality figures (`ggplot2` -> `manuscript/figures/*.pdf`) and statistical experiments.
@@ -27,8 +27,8 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 
 - All Lean modules share one `Mathlib` checkout at `~/lean_workspace/` (`leanprover/lean4:v4.36.0`, `mathlib4` tag `v4.36.0`). Always run `lake` commands inside `~/lean_workspace/`.
 - Check `papers/<slug>/docs/proof_map.md` for each result's target tier:
-  - **Tier 1 (Statement Check — default):** Definitions + theorem/lemma signatures with `by sorry` must type-check via `lake build Papers.<Module>.Statements`.
-  - **Tier 2 (Selective Core Proof):** Key lemmas, tricky algebraic bounds, or discrete/martingale cores proved without `sorry`, checked with `#print axioms`.
+  - **Tier 1 (Statement Check — baseline for high-level theorems):** Definitions + theorem/lemma signatures with `by sorry` must type-check via `lake build Papers.<Module>.Statements`. Because type-checking alone does not prove semantic equivalence with `.tex`, every `lean-t*` claim **must** pass an independent **Lean-to-English back-translation** check (subagent reading only `.lean`, then compared against `.tex`) before pinning `-- claim-hash: <label>=<hash>`.
+  - **Tier 2 (Core Proof — default for core inequalities & quantitative lemmas):** Key inequalities, algebraic/combinatorial/analytic bounds, and high-risk technical lemmas default to Tier 2 (proved without `sorry` in `CoreLemmas.lean`, checked with `#print axioms`), falling back to Tier 1 only on a documented Circuit Breaker Mathlib gap.
   - **Tier 3 (Full Formalization):** Complete zero-`sorry` formalization across `Definitions`, `CoreLemmas`, and `MainTheorem`.
 - **Circuit breaker:** If blocked > 5 consecutive fix attempts on a missing Mathlib API, stop, document the gap in `docs/proof_map.md`, keep Tier 1 `sorry` annotated, and report to the user.
 - **Trust surface:** A tier claim counts only after `~/.venv/bin/python shared/scripts/lean_audit.py --paper <slug> --build` passes. It parses the real `#print axioms` output: only `propext`, `Classical.choice`, `Quot.sound` are allowed (`sorryAx` only below Tier 3); `native_decide` (`Lean.ofReduceBool`), user `axiom`s, `unsafe`, `implemented_by`/`extern` are always rejected. Tier 3 modules must contain an `AxiomAudit.lean` with `#print axioms` for every public theorem.
@@ -36,10 +36,11 @@ This workspace (`Math/`) is a shared research harness for **pure probability the
 
 ## 4b. Claims Ledger
 
-- `papers/<slug>/docs/proof_map.md` contains a machine-readable claims ledger between `<!-- claims-ledger:start -->` and `<!-- claims-ledger:end -->` with columns `Label | Kind | Status | Check script | Lean symbol | External sources | Notes`.
+- `papers/<slug>/docs/proof_map.md` contains a machine-readable claims ledger between `<!-- claims-ledger:start -->` and `<!-- claims-ledger:end -->` with columns `Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes`.
 - Status tokens: `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`.
-- Every `\label{thm:|lem:|prop:|cor:|conj:|claim:...}` needs a ledger row. The abstract must declare its claims with a `% claims: thm:a, lem:b` comment; the abstract and introduction may only announce claims whose status contains `proved`, `lean-t3`, or `cited`.
-- Check with `~/.venv/bin/python shared/scripts/claims_audit.py --paper <slug>`; the Stop hook runs the same audit on the pending paper.
+- Every `\label{thm:|lem:|prop:|cor:|conj:|claim:...}` needs a ledger row with its normalized 12-hex `Statement hash`. Editing a theorem statement in `.tex` invalidates the hash (`STALE` error). Check scripts and Lean files pin the verified hash with `claim-hash: <label>=<hash>`.
+- The abstract must declare its claims with a `% claims: thm:a, lem:b` comment; the abstract and introduction may only announce claims whose status contains `proved`, `lean-t3`, or `cited`.
+- Check with `~/.venv/bin/python shared/scripts/claims_audit.py --paper <slug>` (use `--sync-hashes` to populate empty hashes, and `--strict` before submission so `proved` requires `lean-t3` or a fresh `referee-reviewed` stamp); the Stop hook runs the audit on the pending paper.
 
 ## 4c. Bibliography Verification & Attribution
 

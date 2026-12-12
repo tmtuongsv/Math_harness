@@ -10,17 +10,21 @@ Checked by `shared/scripts/claims_audit.py` and the Stop hook. Every `\label{thm
 Status tokens (comma separated): `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`.
 
 - Only `proved` / `lean-t3` / `cited` claims may be announced in the abstract or introduction (via `\ref{...}` or a `% claims: thm:a, lem:b` comment inside the abstract).
-- `py-checked` requires an existing script in *Check script* (path relative to the paper dir); `lean-t*` requires a *Lean symbol*; `cited` requires *External sources* (BibTeX key + theorem/page).
+- `Statement hash` is the 12-hex SHA-256 of the normalized `.tex` claim body (populate empty hashes with `claims_audit.py --paper <slug> --sync-hashes`). Editing the theorem statement in `.tex` marks the row `STALE` until re-verified.
+- `py-checked` requires an existing script in *Check script* (path relative to the paper dir) pinning `# claim-hash: <label>=<hash>`; `lean-t*` requires a *Lean symbol* (and `-- claim-hash: <label>=<hash>` in Lean); `cited` requires *External sources* (BibTeX key + theorem/page).
+- Before submission, run `claims_audit.py --paper <slug> --strict` (requires `proved` claims to carry `lean-t3` or a fresh `referee-reviewed` stamp).
 
 <!-- claims-ledger:start -->
-| Label | Kind | Status | Check script | Lean symbol | External sources | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `thm:main` | theorem | stated | — | — | — | |
+| Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `thm:main` | theorem | — | stated | — | — | — | |
 <!-- claims-ledger:end -->
 
 ## Detailed proof map (human-readable)
 
-| Result ID | LaTeX Label | Short Statement | Lean Tier Target (1/2/3) | Lean File / Symbol | Status | Notes / Mathlib Gaps |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Theorem 1` | `thm:main` | Main theorem | Tier {{LEAN_TIER}} | `Statements.lean` | Pending | — |
-| `Lemma 1` | `lem:core` | Core technical lemma | Tier 2 | `CoreLemmas.lean` | Pending | — |
+> Core inequalities and quantitative technical lemmas default to **Tier 2** (zero `sorry` in `CoreLemmas.lean`), falling back to Tier 1 only if a documented Mathlib API gap triggers the Circuit Breaker. Every `lean-t*` result must pass an independent blind **Lean-to-English back-translation** before pinning `-- claim-hash: <label>=<hash>`.
+
+| Result ID | LaTeX Label | Short Statement | Lean Tier Target (1/2/3) | Lean File / Symbol | Back-translated? | Status | Notes / Mathlib Gaps |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Theorem 1` | `thm:main` | Main theorem | Tier {{LEAN_TIER}} | `Statements.lean` | Pending | Pending | — |
+| `Lemma 1` | `lem:core` | Core inequality / technical lemma | Tier 2 | `CoreLemmas.lean` | Pending | Pending | — |
