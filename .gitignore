@@ -32,3 +32,6 @@ __pycache__/
 Thumbs.db
 *.swp
 *~
+_inbox/
+test_reports/
+.agents/hook_payloads.jsonl

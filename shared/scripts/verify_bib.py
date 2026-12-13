@@ -163,7 +163,11 @@ def authors_match(bib_last: list[str], remote_names: list[str]) -> bool:
     for n in remote_names:
         tokens.update(norm(n).split())
     # transliteration noise (Rotar / Rotar'), first author must appear somewhere
-    return any(any(t == s or (len(s) > 4 and difflib.SequenceMatcher(None, t, s).ratio() > 0.85) for t in tokens) for s in bib_last[:1])
+    check_authors = bib_last[:2]
+    return all(
+        any(t == s or (len(s) > 4 and difflib.SequenceMatcher(None, t, s).ratio() > 0.85) for t in tokens)
+        for s in check_authors
+    )
 
 
 def entry_hash(fields: dict[str, str]) -> str:
@@ -334,7 +338,7 @@ def compare(fields: dict[str, str], remote: dict) -> dict:
 def classify(cmp: dict, etype: str, by_identifier: bool) -> tuple[str, list[str]]:
     notes = []
     sim, a_ok, dy = cmp["title_sim"], cmp["author_ok"], cmp["year_delta"]
-    year_tol = 50 if etype in {"book", "incollection", "inbook"} else 1
+    year_tol = 15 if etype in {"book", "incollection", "inbook"} else 1
     year_ok = dy is None or dy <= year_tol
     if dy and dy <= year_tol:
         notes.append(f"year differs by {dy} (online/print, translation, or edition)")

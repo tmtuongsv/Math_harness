@@ -81,7 +81,14 @@ def lean_files(module: str, lean_root: Path = DEFAULT_LEAN_ROOT) -> list[Path]:
     d = lean_root.joinpath(*parts)
     if d.exists():
         files += sorted(d.rglob("*.lean"))
-    return files
+    # Include SharedProb library files so shared library edits invalidate dependent papers
+    shared_barrel = lean_root / "SharedProb.lean"
+    if shared_barrel.exists():
+        files.append(shared_barrel)
+    shared_dir = lean_root / "SharedProb"
+    if shared_dir.exists():
+        files += sorted(shared_dir.rglob("*.lean"))
+    return sorted(set(files))
 
 
 def lean_hash(paper_dir: Path, lean_root: Path = DEFAULT_LEAN_ROOT) -> str | None:
@@ -121,6 +128,23 @@ def record_latex(paper_dir: Path, ok: bool, summary: dict | None = None) -> None
     if ok:
         fields["latex_ok_hash"] = manuscript_hash(paper_dir)
     update_state(paper_dir, **fields)
+
+
+def script_hash(script_path: Path) -> str:
+    return hashlib.sha256(script_path.read_bytes()).hexdigest()[:16]
+
+
+def record_py_check(paper_dir: Path, script_rel: str, ok: bool, exit_code: int) -> dict:
+    p = (paper_dir / script_rel).resolve()
+    st = load_state(paper_dir)
+    py_checks = dict(st.get("py_checks") or {})
+    py_checks[script_rel] = {
+        "ok": ok,
+        "exit_code": exit_code,
+        "hash": script_hash(p) if p.exists() else None,
+        "checked_at": now(),
+    }
+    return update_state(paper_dir, py_checks=py_checks)
 
 
 def record_lean(paper_dir: Path, ok: bool, problems: list[str], lean_root: Path = DEFAULT_LEAN_ROOT) -> None:
@@ -167,6 +191,16 @@ def stamp_referee(paper_dir: Path, models: str | None) -> str:
     if not rep.exists():
         raise SystemExit(f"{rep} does not exist; write the report first.")
     text = rep.read_text(encoding="utf-8")
+    # Basic rubric presence check so empty/placeholder reports cannot be stamped
+    missing_sections = [
+        sec for sec in ("Major", "Editor", "Blind")
+        if not re.search(rf"\b{sec}\b", text, re.I)
+    ]
+    if missing_sections:
+        raise SystemExit(
+            f"{rep} is missing required adversarial-referee sections ({', '.join(missing_sections)}); "
+            "complete the referee report before stamping."
+        )
     mh = manuscript_hash(paper_dir)
     line = f"<!-- manuscript-hash: {mh} -->"
     meta = f"<!-- referee-stamped-at: {now()} -->"

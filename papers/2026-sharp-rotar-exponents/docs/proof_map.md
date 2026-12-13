@@ -17,9 +17,9 @@ Status tokens (comma separated): `stated`, `conjecture`, `sketch`, `proved`, `ci
 <!-- claims-ledger:start -->
 | Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes | Stmt hash |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `thm:sharp_lower` | theorem | — | proved, py-checked | `code/python/verify_rotar_surgery.py` | — | — | Local variance-matched surgery $Y_r$ | 75c6dc0c831f |
-| `thm:w1_upper` | theorem | — | proved | — | — | — | $m=1$ proved in 5 lines; conditional on $\kappa_1(S_m/B_m) \le C\kappa_m$ for $m \ge 2$ | 0dde59c83561 |
-| `thm:k_block_phase` | theorem | — | sketch | — | — | — | $k$-block Bergström expansion; $R_k$ jump-smooth decomposition sketched |  |
+| `thm:sharp_lower` | theorem | `75c6dc0c831f` | proved, py-checked | `code/python/verify_rotar_surgery.py` | — | — | Local variance-matched surgery $Y_r$ | 75c6dc0c831f |
+| `thm:w1_upper` | theorem | `0dde59c83561` | proved | — | — | — | $m=1$ proved in 5 lines; conditional on $\kappa_1(S_m/B_m) \le C\kappa_m$ for $m \ge 2$ | 0dde59c83561 |
+| `thm:k_block_phase` | theorem | `94cb976c9b06` | sketch | — | — | — | $k$-block Bergström expansion; $R_k$ jump-smooth decomposition sketched |  |
 <!-- claims-ledger:end -->
 
 ## Detailed proof map (human-readable)

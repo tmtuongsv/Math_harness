@@ -70,7 +70,7 @@ STATUS_TOKENS = {
     "cited": "imported from the literature (External sources column required)",
     "py-checked": "numerical/symbolic check script passes (Check script column required)",
     "lean-t1": "Lean statement type-checks (Lean symbol required)",
-    "lean-t2": "Lean proof with documented sorry gaps",
+    "lean-t2": "Core lemma proved in Lean (0 sorry, standard axioms)",
     "lean-t3": "Lean proof, 0 sorry, standard axioms only",
     "referee-reviewed": "survived an adversarial-referee round on the current manuscript hash",
 }
@@ -417,20 +417,32 @@ def audit_claims(
         if "py-checked" in st:
             if not r["scripts"]:
                 errors.append(f"`{lbl}`: status py-checked but no check script given")
+            from paper_state import load_state, script_hash
+
+            py_checks = (load_state(paper_dir).get("py_checks") or {})
             for s in r["scripts"]:
                 sp = paper_dir / s
                 if not sp.exists():
                     errors.append(f"`{lbl}`: check script '{s}' does not exist (paths are relative to the paper dir)")
-                elif cur_hash:
-                    pins = extract_hash_pins(sp.read_text(encoding="utf-8", errors="ignore"))
-                    if lbl in pins:
-                        if pins[lbl] != cur_hash:
-                            errors.append(
-                                f"`{lbl}`: check script '{s}' pinned hash `{pins[lbl]}` != current `{cur_hash}` (STALE)"
-                            )
-                    else:
-                        msg = f"`{lbl}`: check script '{s}' does not pin `# claim-hash: {lbl}={cur_hash}`"
+                else:
+                    rec = py_checks.get(s)
+                    cur_sh = script_hash(sp)
+                    if not rec or not rec.get("ok") or rec.get("hash") != cur_sh:
+                        msg = (
+                            f"`{lbl}`: check script '{s}' has no passing run matching its current content "
+                            f"(run `shared/scripts/run_py_check.py --paper {paper_dir.name} --script {s}`)"
+                        )
                         (errors if strict else warnings).append(msg)
+                    if cur_hash:
+                        pins = extract_hash_pins(sp.read_text(encoding="utf-8", errors="ignore"))
+                        if lbl in pins:
+                            if pins[lbl] != cur_hash:
+                                errors.append(
+                                    f"`{lbl}`: check script '{s}' pinned hash `{pins[lbl]}` != current `{cur_hash}` (STALE)"
+                                )
+                        else:
+                            msg = f"`{lbl}`: check script '{s}' does not pin `# claim-hash: {lbl}={cur_hash}`"
+                            (errors if strict else warnings).append(msg)
         if any(t.startswith("lean-") for t in st):
             if not r["lean"]:
                 errors.append(f"`{lbl}`: Lean status but no Lean symbol given")

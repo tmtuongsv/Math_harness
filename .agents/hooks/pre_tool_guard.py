@@ -16,7 +16,7 @@ def main() -> int:
         print(json.dumps({"decision": "allow"}))
         return 0
 
-    if os.environ.get("HARNESS_ALLOW_TEMPLATE_EDIT") == "1":
+    if os.environ.get("HARNESS_ALLOW_TEMPLATE_EDIT") == "1" or os.environ.get("HARNESS_ALLOW_HARNESS_EDIT") == "1":
         print(json.dumps({"decision": "allow"}))
         return 0
 
@@ -25,7 +25,9 @@ def main() -> int:
     target_path = str(args.get("Path") or args.get("path") or "")
     normalized = target_path.replace("\\", "/")
 
-    if "/shared/templates/" in normalized:
+    protected_roots = ("/shared/templates/", "/shared/scripts/", "/.agents/")
+    matched_root = next((r for r in protected_roots if r in normalized), None)
+    if matched_root is not None:
         repo_root = Path(__file__).resolve().parents[2]
         papers_dir = repo_root / "papers"
         has_papers = papers_dir.exists() and any(p.is_dir() for p in papers_dir.iterdir())
@@ -35,8 +37,8 @@ def main() -> int:
                     {
                         "decision": "ask",
                         "reason": (
-                            f"Target '{target_path}' is inside shared/templates/. "
-                            "Confirm you intend to modify the shared template rather than a specific paper under papers/."
+                            f"Target '{target_path}' is inside protected harness path '{matched_root.strip('/')}'. "
+                            "Confirm you intend to modify the harness infrastructure rather than a paper under papers/."
                         ),
                     }
                 )

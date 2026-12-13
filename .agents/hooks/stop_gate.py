@@ -42,7 +42,7 @@ def git_dirty_papers() -> set[Path]:
     """Papers with uncommitted changes in manuscript/, literature/, or docs/."""
     try:
         proc = subprocess.run(
-            ["git", "status", "--porcelain", "papers"],
+            ["git", "status", "--porcelain", "-uall", "papers"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
@@ -74,14 +74,14 @@ def check_paper(paper_dir: Path) -> str | None:
     st = load_state(paper_dir)
     fr = freshness(paper_dir)
 
-    # 1. Live citation/environment check (catches shell edits too)
+    # 1. Live citation/environment check (catches shell edits too; fail-closed)
     try:
         from check_citations import audit_paper
 
         cit = audit_paper(paper_dir)
         cit_errors = cit["bib_errors"] + cit["citation_errors"] + cit["env_errors"]
-    except Exception:
-        cit_errors = st.get("citation_errors") or []
+    except Exception as exc:
+        return f"Stop hook error running check_citations for {slug}: {exc}"
     if cit_errors:
         return (
             f"Unresolved LaTeX/BibTeX issues in {slug}: "
@@ -110,13 +110,13 @@ def check_paper(paper_dir: Path) -> str | None:
                 f"Lean build + axiom audit. Run `{PY} shared/scripts/lean_audit.py --paper {slug} --build`."
             )
 
-    # 4. Claims ledger
+    # 4. Claims ledger (fail-closed)
     try:
         from claims_audit import audit_claims
 
         res = audit_claims(paper_dir)
-    except Exception:
-        res = {"ok": True, "errors": []}
+    except Exception as exc:
+        return f"Stop hook error running claims_audit for {slug}: {exc}"
     if not res.get("ok", True):
         return (
             f"Claims ledger check failed for {slug}: "
@@ -125,13 +125,13 @@ def check_paper(paper_dir: Path) -> str | None:
             f"`{PY} shared/scripts/claims_audit.py --paper {slug}`."
         )
 
-    # 5. Theorem-level attribution ledger
+    # 5. Theorem-level attribution ledger (fail-closed)
     try:
         from attribution_audit import audit_attributions
 
         att = audit_attributions(paper_dir)
-    except Exception:
-        att = {"ok": True, "errors": []}
+    except Exception as exc:
+        return f"Stop hook error running attribution_audit for {slug}: {exc}"
     if not att.get("ok", True):
         return (
             f"Attribution ledger check failed for {slug}: "
@@ -140,13 +140,13 @@ def check_paper(paper_dir: Path) -> str | None:
             f"`{PY} shared/scripts/attribution_audit.py --paper {slug}`."
         )
 
-    # 6. Offline bibliography verification
+    # 6. Offline bibliography verification (fail-closed)
     try:
         from verify_bib import offline_problems
 
         bib_problems = offline_problems(paper_dir)
-    except Exception:
-        bib_problems = []
+    except Exception as exc:
+        return f"Stop hook error running verify_bib offline check for {slug}: {exc}"
     if bib_problems:
         return (
             f"Unverified bibliography entries in {slug}: "
@@ -176,7 +176,19 @@ def main() -> int:
     from paper_state import paper_dirs, state_path
 
     dirty = git_dirty_papers()
-    candidates = [p for p in paper_dirs() if state_path(p).exists() or p in dirty]
+    active: set[Path] = set(dirty)
+    if LAST_CHECK_PATH.exists():
+        try:
+            gstate = json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
+            pend = gstate.get("pending_paper")
+            if pend:
+                p_cand = Path(pend).resolve()
+                if p_cand.is_dir() and (p_cand / "manuscript" / "main.tex").exists():
+                    active.add(p_cand)
+        except Exception:
+            pass
+    # Only gate papers currently being worked on (dirty in git or active pending_paper)
+    candidates = [p for p in paper_dirs() if p.resolve() in active]
 
     for pdir in candidates:
         reason = check_paper(pdir)

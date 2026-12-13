@@ -2,8 +2,8 @@
 """Audit Lean 4 verification status (Tier 1/2/3) in ~/lean_workspace.
 
 Checks performed:
-  1. Source scan (always): counts `sorry`, `admit`, `native_decide`, `decide := true`-style
-     kernel bypasses, user-declared `axiom`s, `unsafe`/`implemented_by`/`extern` escapes.
+  1. Source scan (always): counts `sorry`, `admit`, `native_decide`,
+     user-declared `axiom`s, `unsafe`/`implemented_by`/`extern`, and `debug.skipKernelTC` escapes.
   2. Build (``--build``): runs ``lake build <module>``.
   3. Axiom audit (``--build`` or ``--axioms``): runs ``lake env lean`` on every module file
      containing ``#print axioms`` and parses the reported axioms. Only
@@ -160,6 +160,56 @@ def run_axiom_audit(files: list[Path], lean_root: Path) -> tuple[dict[str, list[
     return results, errors
 
 
+def check_ledger_lean_claims(paper_dir: Path | None, axioms: dict[str, list[str]] | None) -> list[str]:
+    """Verify per-claim lean-t2 / lean-t3 ledger entries exist in `#print axioms` and have no sorryAx."""
+    if paper_dir is None or axioms is None:
+        return []
+    pm = paper_dir / "docs" / "proof_map.md"
+    if not pm.exists():
+        return []
+    text = pm.read_text(encoding="utf-8")
+    m = re.search(r"<!--\s*claims-ledger:start\s*-->(.*?)<!--\s*claims-ledger:end\s*-->", text, re.S)
+    if not m:
+        return []
+    problems: list[str] = []
+    for line in m.group(1).splitlines():
+        s = line.strip()
+        if not s.startswith("|") or s.startswith("| :---") or s.startswith("| Label"):
+            continue
+        cells = [c.strip().strip("`") for c in s.strip("|").split("|")]
+        if len(cells) < 6:
+            continue
+        lbl = cells[0]
+        # Handle both 7-col and 8-col ledgers (with/without Statement hash)
+        if len(cells) >= 8:
+            status_cell, lean_sym = cells[3], cells[5]
+        else:
+            status_cell, lean_sym = cells[2], cells[4]
+        tokens = {t.strip() for t in status_cell.split(",") if t.strip()}
+        if not ({"lean-t2", "lean-t3"} & tokens):
+            continue
+        if not lean_sym or lean_sym in {"-", "—", "none", "N/A"}:
+            problems.append(f"claim `{lbl}` has lean-t2/lean-t3 status but no Lean symbol in proof_map.md")
+            continue
+        matched = [
+            decl for decl in axioms
+            if decl == lean_sym or decl.endswith("." + lean_sym)
+        ]
+        if not matched:
+            problems.append(
+                f"claim `{lbl}` ({'/'.join(sorted({'lean-t2', 'lean-t3'} & tokens))}) names Lean symbol "
+                f"`{lean_sym}`, which was not found in `#print axioms` output"
+            )
+            continue
+        for decl in matched:
+            bad = [a for a in axioms[decl] if a not in STANDARD_AXIOMS]
+            if bad:
+                problems.append(
+                    f"claim `{lbl}` symbol `{decl}` depends on forbidden axioms at lean-t2/t3: {', '.join(bad)}"
+                )
+    return problems
+
+
 def judge(tier: int, totals: dict[str, int], axioms: dict[str, list[str]] | None) -> list[str]:
     problems: list[str] = []
     for key, (_, always) in SOURCE_PATTERNS.items():
@@ -250,7 +300,7 @@ def main() -> int:
     if (args.build and build_ok) or args.axioms:
         axioms, axiom_errors = run_axiom_audit(files, lean_root)
 
-    problems = axiom_errors + judge(tier, totals, axioms)
+    problems = axiom_errors + judge(tier, totals, axioms) + check_ledger_lean_claims(paper_dir, axioms)
     if build_ok is False:
         problems.insert(0, f"`lake build {module}` failed")
 
