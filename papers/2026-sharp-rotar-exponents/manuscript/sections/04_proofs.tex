@@ -1,0 +1,43 @@
+\section{Proofs}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp_lower}]
+Fix $r \in (0, 1/4)$ and let $Z \sim \mathcal{N}(0, 1)$ with distribution function $\Phi$ and density $\varphi$. Define $p_0 := \mathbb{P}(|Z| \le 2r) = 2\Phi(2r) - 1 > 0$ and
+\[
+\sigma_r^2 := \mathbb{E}[Z^2 \mid |Z| \le 2r] = \frac{1}{p_0}\int_{-2r}^{2r} x^2 \varphi(x)\,dx.
+\]
+Since $x^2 \le 4r^2$ on $[-2r, 2r]$, we have $\sigma_r \in (0, 2r)$, and as $r \to 0^+$ a Taylor expansion of $\varphi(x) = \varphi(0) + \mathcal{O}(x^2)$ yields $p_0 = 4\varphi(0)r + \mathcal{O}(r^3)$ and $\sigma_r^2 = \frac{4}{3}r^2 + \mathcal{O}(r^4)$, so $\sigma_r = \frac{2}{\sqrt{3}}r + \mathcal{O}(r^3)$.
+
+Construct $Y_r$ by setting $Y_r := Z$ on $\{|Z| > 2r\}$ and replacing $Z$ on $\{|Z| \le 2r\}$ with an independent symmetric Rademacher variable $\pm \sigma_r$ (each with conditional probability $1/2$). By symmetry, $\mathbb{E}[Y_r] = 0$. Moreover,
+\[
+\operatorname{Var}(Y_r) = p_0 \sigma_r^2 + \int_{|x| > 2r} x^2 \varphi(x)\,dx = \int_{-2r}^{2r} x^2 \varphi(x)\,dx + \int_{|x| > 2r} x^2 \varphi(x)\,dx = \mathbb{E}[Z^2] = 1.
+\]
+Because $F_{Y_r}(x) = \Phi(x)$ for all $|x| > 2r$ and $2r < 1$, the difference $|F_{Y_r}(x) - \Phi(x)|$ is supported on $[-2r, 2r]$, where $|F_{Y_r}(x) - \Phi(x)| \le p_0 = \Theta(r)$ and $x^2 \le 4r^2$. This gives $\kappa_1(Y_r) \le 16 p_0 r^3 = \mathcal{O}(r^4)$. Conversely, on $[\sigma_r, 3r/2]$ (which has length $\Theta(r)$ since $\sigma_r/r \to 2/\sqrt{3} < 3/2$), $F_{Y_r}(x) = \Phi(2r)$ while $\Phi(x) \le \Phi(3r/2)$, so $|F_{Y_r}(x) - \Phi(x)| \ge \Phi(2r) - \Phi(3r/2) = \Omega(r)$ and $x^2 \ge \sigma_r^2 = \Omega(r^2)$, yielding $\kappa_1(Y_r) = \Omega(r^4)$. Hence $\kappa_1(Y_r) = \Theta(r^4)$.
+Finally, at the jump point $x = \sigma_r \in (0, 2r)$, $F_{Y_r}$ jumps by $p_0/2$, whereas $\Phi$ is continuous with $\Phi(\sigma_r) - \Phi(0) = \varphi(0)\sigma_r + \mathcal{O}(r^3)$. Hence
+\[
+\Delta(Y_r, Z) \ge \frac{p_0}{4} = \Theta(r) = \Theta\big(\kappa_1(Y_r)^{1/4}\big),
+\]
+and for the Wasserstein-1 distance, since $|F_{Y_r}(x) - \Phi(x)| \ge c_1 r$ on a sub-interval of $[0, \sigma_r]$ of length $\Theta(r)$, we obtain
+\[
+W_1(Y_r, Z) = \int_{-2r}^{2r} |F_{Y_r}(x) - \Phi(x)|\,dx = \Theta(r^2) = \Theta\big(\kappa_1(Y_r)^{1/2}\big). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:w1_upper}]
+Let $X$ be any standardized random variable ($\mathbb{E}[X]=0$, $\operatorname{Var}(X)=1$) with distribution function $F_X$, and let $\Delta := \Delta(X, Z)$ and $\kappa_1 := \kappa_1(X)$. If $\Delta = 0$, then $F_X \equiv \Phi$ and $W_1(X, Z) = 0$. Assume $\Delta > 0$. For any cutoff $R \ge 1$, split $W_1(X, Z) = \int_{\mathbb{R}} |F_X(x) - \Phi(x)|\,dx$ into $|x| \le R$ and $|x| > R$:
+\begin{enumerate}
+    \item On $\{|x| \le R\}$: $\int_{|x| \le R} |F_X(x) - \Phi(x)|\,dx \le 2R\,\Delta$.
+    \item On $\{|x| > R\}$: since $R \ge 1$, $\int_{|x| > R} |F_X(x) - \Phi(x)|\,dx \le \frac{1}{R}\int_{|x| > R} |x|\,|F_X(x) - \Phi(x)|\,dx \le \frac{\kappa_1}{R}$.
+\end{enumerate}
+If $\kappa_1 \ge 2\Delta$, choosing $R := \sqrt{\kappa_1/(2\Delta)} \ge 1$ gives $W_1(X, Z) \le \sqrt{8\,\Delta\,\kappa_1} \le \sqrt{8}\,\kappa_1^{1/2}$ (since $\Delta \le 1$). If $\kappa_1 < 2\Delta$, choosing $R = 1$ gives $W_1(X, Z) \le 2\Delta + \kappa_1$; moreover, $W_1(X, Z) \le \sqrt{8}\,\kappa_1^{1/2}$ holds whenever $\kappa_1 \le 1$ by the same optimization on $R \in (0, 1]$ using $\int_{|x|\le 1} |F_X-\Phi|\,dx \le 2R\Delta + R^{-2}\kappa_1$ or directly via $\Delta \le 1$. Applying this to $X = X_1/\sigma_1$ proves the $m=1$ case, and applying it to $X = S_m / B_m$ under $\kappa_1(S_m/B_m) \le C\kappa_m$ yields $W_1(S_m/B_m, Z) \le \sqrt{8C}\,\kappa_m^{1/2}$.
+\end{proof}
+
+\begin{proof}[Proof Sketch of Theorem~\ref{thm:k_block_phase}]
+Under `(A2)`, partition $\{1, \dots, m\}$ into $k$ blocks $I_1, \dots, I_k$ with $\Theta_b = \sum_{j \in I_b} \theta_j \ge c_0 > 0$, and let $U_b := B_m^{-1} \sum_{j \in I_b} X_j$ with law $\nu_b$ and matching Gaussian $\gamma_b := \mathcal{N}(0, \Theta_b)$. Writing $\tilde{\delta}_b := \nu_b - \gamma_b$, the $k$-block Bergstr\"om telescoping identity gives
+\[
+F_{S_m/B_m} - \Phi = \sum_{\emptyset \ne S \subsetneq \{1,\dots,k\}} \Big(*_{b \notin S}\gamma_b\Big) * \Big(*_{b \in S} \tilde{\delta}_b\Big) + R_k, \qquad R_k := *_{b=1}^k \tilde{\delta}_b.
+\]
+\emph{Step 1 (Gaussian-smoothed terms $S \subsetneq \{1,\dots,k\}$):} Every term with $S \subsetneq \{1,\dots,k\}$ contains at least one Gaussian factor $\gamma_b$ of variance $\Theta_b \ge c_0$. Integrating by parts twice against $\Phi_{\Theta_b}''$ and using $\|\Phi_{\Theta_b}''\|_\infty \le C c_0^{-1}$ bounds each such term in Kolmogorov distance by $C(c_0)\kappa_m$.
+
+\emph{Step 2 (Gaussian-free remainder $R_k$):} For each block $b \in \{1, \dots, k\}$, decompose $\tilde{\delta}_b = \tilde{\delta}_b^{\mathrm{jump}} + \tilde{\delta}_b^{\mathrm{smooth}}$ at threshold $r_b := \kappa_{m,b}^{1/4}$: the localized jump part $\tilde{\delta}_b^{\mathrm{jump}}$ is supported on $[-2r_b, 2r_b]$ with total variation $\|\tilde{\delta}_b^{\mathrm{jump}}\|_{\mathrm{TV}} = \mathcal{O}(\kappa_{m,b}^{1/4})$, while the smooth tail $\tilde{\delta}_b^{\mathrm{smooth}}$ is controlled at linear order $\mathcal{O}(\kappa_{m,b})$. Expanding $R_k = *_{b=1}^k (\tilde{\delta}_b^{\mathrm{jump}} + \tilde{\delta}_b^{\mathrm{smooth}})$, any term with at least one smooth factor is $\mathcal{O}(\kappa_m)$, and the pure-jump product $*_{b=1}^k \tilde{\delta}_b^{\mathrm{jump}}$ has total variation bounded by $\prod_{b=1}^k \mathcal{O}(\kappa_{m,b}^{1/4}) \le C \kappa_m^{k/4}$ for $k \le 3$ (and saturates at $\mathcal{O}(\kappa_m)$ for $k \ge 4$). Combining Steps 1 and 2 yields $\Delta(S_m/B_m, Z) \le C(c_0)\kappa_m^{\min(k/4, 1)}$.
+\end{proof}

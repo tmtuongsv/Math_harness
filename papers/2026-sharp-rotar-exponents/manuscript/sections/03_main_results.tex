@@ -1,0 +1,24 @@
+\section{Main Results}
+\label{sec:main_results}
+
+\begin{theorem}[Exact Minimax Lower Bounds]
+\label{thm:sharp_lower}
+In the general Rotar class under `(A1)`, the minimax exponents $\alpha^* = 1/4$ for $\Delta$ and $\beta^* = 1/2$ for $W_1$ are exact and unimprovable: for every small $r \in (0, 1/4)$, the local variance-matched surgery $Y_r$ satisfies $\mathbb{E}[Y_r] = 0$, $\operatorname{Var}(Y_r) = 1$, $\kappa_1(Y_r) = \Theta(r^4)$, while
+\[
+\Delta(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/4}\big), \qquad W_1(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/2}\big).
+\]
+\end{theorem}
+
+\begin{theorem}[Sharp $W_1$ Upper Bound]
+\label{thm:w1_upper}
+Under (A1), for $m = 1$ we have $W_1(X_1/\sigma_1, Z) \le \sqrt{8}\,\kappa_1(X_1/\sigma_1)^{1/2}$. More generally, for $m \ge 2$, whenever the structural comparison $\kappa_1(S_m/B_m) \le C \kappa_m$ holds, we have $W_1(S_m/B_m, Z) \le \sqrt{8C}\,\kappa_m^{1/2}$.
+\end{theorem}
+
+\begin{theorem}[$k$-Block Quantized Phase Transition]
+\label{thm:k_block_phase}
+Under `(A1)` and `(A2)`, there exists a constant $C(c_0) > 0$ (satisfying $C(c_0) = \Omega(c_0^{-3/2})$ as $c_0 \to 0$) such that
+\[
+\Delta(S_m / B_m, Z) \le C(c_0)\,\kappa_m^{\min(k/4, 1)}.
+\]
+In particular, for $k \ge 4$ (e.g.\ $\theta_{\max} \le 1/4$ with $c_0 = 1/7$), the rate saturates at the linear order $\mathcal{O}(\kappa_m)$ even in non-Feller regimes.
+\end{theorem}

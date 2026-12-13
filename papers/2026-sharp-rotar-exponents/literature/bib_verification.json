@@ -1,0 +1,84 @@
+{
+  "bobkov2026": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A quantitative Cramér-Wold theorem for Zolotarev distances",
+      "authors": [
+        "Sergey G. Bobkov",
+        "Friedrich Götze"
+      ],
+      "years": [
+        2026
+      ],
+      "venue": "Electronic Journal of Probability",
+      "ids": {
+        "doi": "10.1214/26-ejp1491"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "8b448d2056d9c28b",
+    "checked_at": "2026-12-13T13:40:53+00:00"
+  },
+  "mattner2024": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A convolution inequality, yielding a sharper Berry–Esseen theorem for summands Zolotarev-close to normal",
+      "authors": [
+        "Lutz Mattner"
+      ],
+      "years": [
+        2024
+      ],
+      "venue": "Theory of Probability and Mathematical Statistics",
+      "ids": {
+        "doi": "10.1090/tpms/1217"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "a47be414088f3749",
+    "checked_at": "2026-12-13T13:04:14+00:00"
+  },
+  "zhilova2020": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Nonclassical Berry–Esseen inequalities and accuracy of the bootstrap",
+      "authors": [
+        "Mayya Zhilova"
+      ],
+      "years": [
+        2020
+      ],
+      "venue": "The Annals of Statistics",
+      "ids": {
+        "doi": "10.1214/18-aos1802"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "2845b37dbacabff1",
+    "checked_at": "2026-12-13T13:04:14+00:00"
+  }
+}

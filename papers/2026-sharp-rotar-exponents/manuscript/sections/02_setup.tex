@@ -1,0 +1,17 @@
+\section{Setup and Standing Assumptions}
+\label{sec:setup}
+
+Let $(\Omega, \mathcal{F}, \mathbb{P})$ be a probability space supporting an independent array $\{X_j\}_{j=1}^m$ of mean-zero random variables with finite variances $\sigma_j^2 := \mathbb{E}[X_j^2] \in (0, \infty)$. Set $S_m := \sum_{j=1}^m X_j$, $B_m^2 := \sum_{j=1}^m \sigma_j^2$, and $\theta_j := \sigma_j^2 / B_m^2$, with $\theta_{\max} := \max_{1 \le j \le m} \theta_j$. Let $Z \sim \mathcal{N}(0,1)$ with distribution function $\Phi$, and write $F_X(x) := \mathbb{P}(X \le x)$.
+
+For any standardized random variable $X$ ($\mathbb{E}[X]=0$, $\operatorname{Var}(X)=1$), we measure its closeness to $Z$ in the Kolmogorov distance $\Delta(X, Z) := \sup_{x \in \mathbb{R}} |F_X(x) - \Phi(x)|$ and the Wasserstein-1 distance $W_1(X, Z) := \int_{\mathbb{R}} |F_X(x) - \Phi(x)|\,dx$. We define the \emph{truncated Rotar functional} by
+\[
+\kappa_1(X) := \int_{|x| \le 1} x^2 |F_X(x) - \Phi(x)|\,dx + \int_{|x| > 1} |x|\,|F_X(x) - \Phi(x)|\,dx,
+\]
+which is finite whenever $\mathbb{E}[X^2] < \infty$, and set $\kappa_m := \sum_{j=1}^m \theta_j^{3/2} \kappa_1(X_j/\sigma_j)$ (and $\kappa_{m,b} := \sum_{j \in I_b} \theta_j^{3/2}\kappa_1(X_j/\sigma_j)$ for a block $I_b$).
+
+We work under the following standing assumptions:
+\begin{enumerate}
+    \item[(A1)] \emph{Finite second moments:} $\mathbb{E}[X_j^2] < \infty$ for all $1 \le j \le m$ (no third-moment finiteness is assumed).
+    \item[(A2)] \emph{$k$-block variance partition:} For a fixed integer $k \ge 1$ and $c_0 \in (0, 1/k]$, $\{1, \dots, m\}$ admits a partition into $k$ blocks $I_1, \dots, I_k$ such that $\Theta_b := \sum_{j \in I_b} \theta_j \ge c_0$ for all $1 \le b \le k$. (In particular, $\theta_{\max} \le 1/4$ guarantees $c_0 = 1/7$ for $k=4$.)
+    \item[(A3)] \emph{Random-sum block-good event:} When lifting to random sums $S_{\nu_n}$, bounds are conditioned on the block-good event $E_n$ on which (A2) holds.
+\end{enumerate}
