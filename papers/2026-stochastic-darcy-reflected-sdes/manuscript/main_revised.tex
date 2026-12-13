@@ -1,0 +1,590 @@
+%% 
+%% Copyright 2007-2026 Elsevier Ltd
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% Tailored for: Advances in Water Resources (Elsevier)
+%%
+\documentclass[12pt]{article}
+\usepackage[authoryear]{natbib}
+
+%% Options for journal layouts:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+% ==============================================================================
+% 1. ENCODING, FONTS & TYPOGRAPHY
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ==============================================================================
+% 2. MATHEMATICS & THEOREM ENVIRONMENTS
+% ==============================================================================
+\usepackage{amsmath, amssymb, amsthm, mathrsfs, bm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ==============================================================================
+% 3. TABLES, GRAPHICS, TIKZ & ALGORITHMS
+% ==============================================================================
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+% Fallback compatibility macros for local article build (missing elsarticle.cls & algorithm2e.sty)
+\newenvironment{frontmatter}{}{}
+\newenvironment{keyword}{\par\noindent\textbf{Keywords: }\ignorespaces}{\par\medskip}
+\newcommand{\MSC}[1][]{\par\noindent\textbf{MSC #1:} }
+\newcommand{\sep}{; }
+\newcommand{\journal}[1]{}
+\newcommand{\ead}[1]{}
+\newcommand{\corref}[1]{}
+\renewcommand{\author}[2][]{}
+\newcommand{\cortext}[2][]{}
+\newcommand{\affiliation}[2][]{}
+\newenvironment{algorithm}[1][]{\begin{figure}[htbp]\centering\begin{minipage}{0.95\textwidth}\hrule\vspace{4pt}\small}{\vspace{4pt}\hrule\end{minipage}\end{figure}}
+\newcommand{\KwIn}[1]{\textbf{Input:} #1\\}
+\newcommand{\KwOut}[1]{\textbf{Output:} #1\\}
+\newcommand{\For}[2]{\textbf{for} #1 \textbf{do}\\ \hspace*{1em}\parbox{0.9\textwidth}{#2}\\ \textbf{end for}\\}
+\newcommand{\KwTo}{\textbf{to} }
+\newcommand{\SetAlgoLined}{}
+\newcommand{\BlankLine}{\vspace{4pt}}
+
+% ==============================================================================
+% 4. LINE NUMBERING (FOR EDITORIAL REVIEW)
+% ==============================================================================
+\usepackage{lineno}
+
+% ==============================================================================
+% 5. HYPERLINKS & CROSS-REFERENCING (LOAD LAST)
+% ==============================================================================
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=teal!70!black,
+    urlcolor=blue!70!black
+}
+
+% ==============================================================================
+% 6. CUSTOM MATHEMATICAL MACROS
+% ==============================================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+
+\journal{Advances in Water Resources}
+
+\begin{document}
+
+% ==============================================================================
+% FRONTMATTER
+% ==============================================================================
+\begin{frontmatter}
+
+\title{Bridging Stochastic Darcy Flows and Reflected SDEs: Analytical Benchmarks, Fractional Extensions, and Dual Lagrangian--Feynman-Kac Approximations}
+
+\author[inst1]{Tran Hung Thao\corref{cor1}}
+\ead{ththao@math.ac.vn}
+
+\author[inst2]{Tran Manh Tuong}
+\ead{tmtuong@ufm.edu.vn}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[inst1]{organization={Institute of Mathematics, Vietnam Academy of Science and Technology (VAST)},
+            addressline={18 Hoang Quoc Viet Road, Cau Giay District},
+            city={Hanoi},
+            postcode={10307},
+            country={Vietnam}}
+
+\affiliation[inst2]{organization={Faculty of Data Science, University of Finance - Marketing (UFM)},
+            addressline={778 Nguyen Kiem Street, Phu Nhuan District},
+            city={Ho Chi Minh City},
+            postcode={700000},
+            country={Vietnam}}
+
+%% Abstract
+\begin{abstract}
+% claims: thm:neumann_fk, prop:darcy_1d_exact
+Modeling solute transport in heterogeneous porous media requires bridging macroscopic partial differential equations (PDEs) with microscopic stochastic particle dynamics. In this paper, we establish a unified five-stage mathematical and computational framework connecting the stochastic steady-state Darcy flow problem with multidimensional reflected stochastic differential equations (SDEs) governed by Skorokhod boundary operators. Starting from a log-normal hydraulic conductivity field parameterized via a truncated Karhunen--Lo\`eve (KL) expansion, we derive the corresponding drift--diffusion coefficients and characterize particle dynamics across three analytical regimes: classical Reflected Ornstein--Uhlenbeck (OU) processes for linear flows, nonlinear diffusions, and non-Markovian Reflected Fractional Ornstein--Uhlenbeck (fOU) processes driven by fractional Brownian motion ($H \in (0,1)$, $H \neq 1/2$) to capture anomalous dispersion. To solve the resulting transport problem, we formulate two dual stochastic methodologies: (i) forward Lagrangian particle tracking for reconstructing spatial concentration plumes, and (ii) backward Feynman--Kac expectation evaluation for computing quenched and doubly stochastic ensemble solutions without spatial meshing. Using a reflected Euler--Maruyama scheme coupled with exact Cholesky fBM sampling, we verify first-order weak temporal convergence $\mathcal{O}(\Delta s)$ and canonical $\mathcal{O}(M^{-1/2})$ Monte Carlo convergence against closed-form $1\mathrm{D}$ analytical benchmarks, quantify plume sensitivity across subdiffusive ($H=0.3$), Fickian ($H=0.5$), and superdiffusive ($H=0.8$) regimes, and demonstrate channeling and upstream capture-zone identification in $2\mathrm{D}$ heterogeneous reservoirs.
+\end{abstract}
+
+%% Graphical abstract (optional placeholder for AWR)
+%\begin{graphicalabstract}
+%\includegraphics[width=\textwidth]{darcy_numerical_results.pdf}
+%\end{graphicalabstract}
+
+%% Research Highlights are submitted as a separate standalone file (highlights.tex / highlights.pdf) per Elsevier submission guidelines.
+
+%% Keywords
+\begin{keyword}
+Stochastic Darcy flow \sep Reflected stochastic differential equations \sep Skorokhod problem \sep Feynman--Kac formula \sep Fractional Ornstein--Uhlenbeck process \sep Lagrangian particle tracking \sep Uncertainty quantification
+\MSC[2020] 60H10 \sep 65C30 \sep 60H30 \sep 60G22 \sep 76S05 \sep 65C05
+\end{keyword}
+
+\end{frontmatter}
+
+%% Enable line numbers for editorial review (Standard for Advances in Water Resources review process):
+\linenumbers
+
+% ==============================================================================
+% SECTION 1: INTRODUCTION & WORKFLOW DIAGRAM
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+Subsurface flow and contaminant transport in geological formations are inherently governed by multi-scale spatial heterogeneity and parametric uncertainty \citep{dagan1989, gelhar1993}. While classical Eulerian approaches solve coupled elliptic Darcy and parabolic Advection--Dispersion Equations (ADEs) on spatial meshes, they often suffer from artificial numerical dispersion in advection-dominated regimes (characterized by high P\'eclet numbers) and prohibitive computational costs in high-dimensional stochastic parameter spaces.
+
+Stochastic Lagrangian formulations circumvent mesh-related artifacts by tracking individual particle trajectories governed by It\^o stochastic differential equations (SDEs), known in subsurface hydrology as the Random Walk Particle Tracking (RWPT) methodology \citep{tompson1990, salamons2006}. In these frameworks, no-flux Neumann boundaries on impermeable bedrock or confining aquitards are rigorously enforced via the Skorokhod reflection problem \citep{skorokhod1961, lions1984}. Furthermore, when solute transport exhibits anomalous, non-Fickian dispersion due to long-range memory and preferential fracture pathways \citep{mandelbrot1968, berkowitz2006}, classical Brownian motion can be systematically replaced by fractional Brownian motion (fBM) with Hurst parameter $H \neq 1/2$. Concurrently, the Feynman--Kac formula provides a dual probabilistic representation of backward Kolmogorov PDEs \citep{freidlin1985}, enabling localized, mesh-free evaluation of ensemble expectations and wellhead capture zones \citep{neupauer2001}. Figure~\ref{fig:pipeline_tikz} illustrates the complete five-stage modeling and computational architecture developed in this work.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={
+        rectangle, rounded corners=5pt, 
+        draw=blue!70!black, fill=blue!4, thick, 
+        text width=12.5cm, align=center, inner sep=5pt, font=\small
+    },
+    splitboxA/.style={
+        rectangle, rounded corners=5pt, 
+        draw=teal!70!black, fill=teal!5, thick, 
+        text width=5.75cm, align=center, inner sep=5pt, font=\small
+    },
+    splitboxB/.style={
+        rectangle, rounded corners=5pt, 
+        draw=orange!75!black, fill=orange!5, thick, 
+        text width=5.75cm, align=center, inner sep=5pt, font=\small
+    },
+    arrow/.style={-{Stealth[scale=1.15]}, thick, draw=gray!70!black}
+]
+
+% Step 1
+\node[box] (step1) {
+    \textbf{Step 1: Stochastic Darcy Boundary Value Problem (Macroscopic PDE)}\par\vspace{2pt}
+    $-\nabla \cdot \big(a(\bx, \omega) \nabla p(\bx, \omega)\big) = f(\bx) \quad \text{in } D, \qquad \log a(\bx, \omega) = \bar{a}(\bx) + \sum_{k=1}^K \sqrt{\lambda_k}\phi_k(\bx)Y_k(\omega)$\par\vspace{2pt}
+    $\implies$ Darcy Seepage Velocity Field: $\mathbf{v}_{\text{Darcy}}(\bx, \omega) = -\frac{a(\bx, \omega)}{\phi}\nabla p(\bx, \omega)$
+};
+
+% Step 2
+\node[box, below=of step1] (step2) {
+    \textbf{Step 2: Reflected SDE Formulation (Skorokhod Problem)}\par\vspace{2pt}
+    $d\bX_s = \bb(\bX_s, s, \omega)\,ds + \bSigma(\bX_s, s, \omega)\,d\bW_s - \bn(\bX_s)\,dL_s, \quad \bX_t = \bx \in \bar{D}$\par\vspace{2pt}
+    Neumann zero-flux $\nabla u \cdot \bn = 0$ on $\Gamma_N$ rigorously enforced via boundary local time push $-\bn(\bX_s)dL_s$
+};
+
+% Step 3
+\node[box, below=of step2, draw=purple!70!black, fill=purple!4] (step3) {
+    \textbf{Step 3: Analytical Regimes \& Fractional Memory Extensions}\par\vspace{2pt}
+    \textbf{(A) Linear Drift:} Reflected OU ($b = -k(\omega)(x-L)$) \quad \textbf{(B) Nonlinear Drift:} General SDE\par\vspace{2pt}
+    \textbf{(C) Anomalous Memory:} Reflected Fractional OU driven by fBM $dB_s^H$ ($H \in (0,1)$, $H \neq 1/2$)
+};
+
+% Step 4: Clean Two Columns aligned with Step 3 left/right edges
+\node[splitboxA, below=0.45cm of step3.south west, anchor=north west] (step4a) {
+    \textbf{Method 4A: Lagrangian Tracking}\par\vspace{2pt}
+    Forward evolution ($0 \to T$) from $C_0(\bx)$\par\vspace{2pt}
+    Reconstruct spatial plume density\par\vspace{2pt}
+    $C^H(\bx, t, \omega)$ via histogram / KDE binning
+};
+
+\node[splitboxB, below=0.45cm of step3.south east, anchor=north east] (step4b) {
+    \textbf{Method 4B: Feynman--Kac Solvers}\par\vspace{2pt}
+    Backward expectation from query $\bX_t = \bx$\par\vspace{2pt}
+    Quenched: $u(\bx, t, \omega) = e^{-\lambda(T-t)}\E_{\bW}[g(\bX_T)]$\par\vspace{2pt}
+    Ensemble Mean: $\bar{u}(\bx, t) = \E_\omega[u(\bx, t, \omega)]$
+};
+
+% Step 5: Cleanly placed below Step 4
+\path (step4a.south) -- (step4b.south) coordinate[midway] (step4mid);
+\node[box, below=0.45cm of step4mid, draw=green!60!black, fill=green!4] (step5) {
+    \textbf{Step 5: Numerical Discretization \& Doubly Stochastic Validation}\par\vspace{2pt}
+    Reflected Euler--Maruyama + Mirror Reflection $\mathcal{R}_{\Gamma_N}$ + Exact Cholesky fBM Increments\par\vspace{2pt}
+    Verified $\mathcal{O}(\Delta s)$ weak convergence and $\mathcal{O}(M^{-1/2})$ Monte Carlo against closed-form benchmarks
+};
+
+% Arrows
+\draw[arrow] (step1) -- (step2);
+\draw[arrow] (step2) -- (step3);
+\draw[arrow] (step3.south -| step4a.north) -- (step4a.north);
+\draw[arrow] (step3.south -| step4b.north) -- (step4b.north);
+\draw[arrow] (step4a.south) -- (step4a.south |- step5.north);
+\draw[arrow] (step4b.south) -- (step4b.south |- step5.north);
+
+\end{tikzpicture}
+\caption{Unified five-stage mathematical and computational workflow bridging the stochastic Darcy PDE with reflected Fickian/fractional SDEs via dual Lagrangian and Feynman--Kac approximations.}
+\label{fig:pipeline_tikz}
+\end{figure}
+
+% ==============================================================================
+% SECTION 2: STEP 1 - STOCHASTIC DARCY BOUNDARY VALUE PROBLEM
+% ==============================================================================
+\section{Step 1: The Stochastic Darcy Boundary Value Problem}
+\label{sec:step1}
+Let $D \subset \R^d$ ($d \in \{1, 2, 3\}$) be a bounded, connected porous domain with a piecewise smooth boundary $\partial D = \Gamma_D \cup \Gamma_N$, where $\Gamma_D \cap \Gamma_N = \emptyset$ and $\Gamma_D$ has positive surface measure. Let $(\Omega, \mathcal{F}, \Prob)$ denote a complete probability space encoding geological uncertainty.
+
+\subsection{Governing Elliptic PDE}
+For each random realization $\omega \in \Omega$, the steady-state hydraulic pressure $p(\bx, \omega)$ satisfies the stochastic elliptic boundary value problem:
+\begin{equation}\label{eq:darcy_pde}
+\begin{cases}
+-\nabla \cdot \big( a(\bx, \omega) \nabla p(\bx, \omega) \big) = f(\bx), & \bx \in D, \\[4pt]
+p(\bx, \omega) = g_D(\bx), & \bx \in \Gamma_D \quad \text{(Dirichlet pressure boundary)}, \\[4pt]
+a(\bx, \omega) \nabla p(\bx, \omega) \cdot \bn(\bx) = 0, & \bx \in \Gamma_N \quad \text{(Neumann no-flux boundary)},
+\end{cases}
+\end{equation}
+where $f \in L^2(D)$ represents fluid sources/sinks, and $\bn(\bx)$ is the outward unit normal vector on $\partial D$.
+
+\subsection{Karhunen--Lo\`eve Parameterization and Darcy Velocity}
+To model uncertain hydraulic conductivity, we assume $a(\bx, \omega)$ is a log-normal random field parameterized by a $K$-term truncated Karhunen--Lo\`eve (KL) expansion \citep{karhunen1947, ghanem1991}:
+\begin{equation}\label{eq:kl_expansion}
+\log a(\bx, \omega) = \bar{a}(\bx) + \sum_{k=1}^{K} \sqrt{\lambda_k} \, \phi_k(\bx) Y_k(\omega), \qquad Y_k \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1),
+\end{equation}
+where $\{(\lambda_k, \phi_k)\}_{k=1}^K$ are the leading eigenpairs of the covariance operator of $\log a$. Given the porosity $\phi \in (0,1)$ and the pressure solution $p(\bx, \omega)$ (obtained analytically in $1\mathrm{D}$ or via Finite Difference/Finite Element Methods in $2\mathrm{D}/3\mathrm{D}$), the macroscopic Darcy velocity field is given by:
+\begin{equation}\label{eq:darcy_velocity}
+\mathbf{v}_{\text{Darcy}}(\bx, \omega) = -\frac{a(\bx, \omega)}{\phi} \nabla p(\bx, \omega).
+\end{equation}
+
+% ==============================================================================
+% SECTION 3: STEP 2 - REFLECTED SDEs AND SKOROKHOD FORMULATION
+% ==============================================================================
+\section{Step 2: Reflected SDEs and the Skorokhod Problem}
+\label{sec:step2}
+Macroscopic solute transport in the velocity field \eqref{eq:darcy_velocity} with hydrodynamic dispersion tensor $\bD(\bx, s, \omega)$ is governed by the Advection--Dispersion Equation. To establish its probabilistic counterpart, we introduce a standard $d$-dimensional Brownian motion $\{\bW_s\}_{s \ge 0}$ independent of the geological random variables $\{Y_k\}_{k=1}^K$.
+
+\begin{definition}[Multidimensional Reflected SDE]
+For a fixed realization $\omega \in \Omega$ and initial state $\bX_t = \bx \in \bar{D}$, a pair of adapted processes $(\bX_s, L_s)_{s \ge t}$ solves the Skorokhod reflected SDE on $\bar{D}$ \citep{skorokhod1961, lions1984} if:
+\begin{equation}\label{eq:reflected_sde}
+d\bX_s = \bb(\bX_s, s, \omega)\,ds + \bSigma(\bX_s, s, \omega)\,d\bW_s - \bn(\bX_s)\,dL_s, \qquad \bX_t = \bx \in \bar{D},
+\end{equation}
+subject to the boundary constraints:
+\begin{enumerate}
+    \item $\bX_s \in \bar{D}$ almost surely for all $s \ge t$;
+    \item $L_s$ is a continuous, non-decreasing process (boundary local time) with $L_t = 0$ that increases only when $\bX_s$ hits the Neumann boundary:
+    \begin{equation}
+    L_s = \int_t^s \mathbf{1}_{\{\bX_r \in \Gamma_N\}}\,dL_r.
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+Matching the infinitesimal generator of \eqref{eq:reflected_sde} with the differential operator of the transport PDE yields the explicit SDE coefficients:
+\begin{equation}\label{eq:sde_coeffs}
+\begin{aligned}
+\bb(\bx, s, \omega) &= \mathbf{v}_{\text{Darcy}}(\bx, s, \omega) + \nabla \cdot \bD(\bx, s, \omega), \\
+\bSigma(\bx, s, \omega)\bSigma(\bx, s, \omega)^T &= 2\bD(\bx, s, \omega).
+\end{aligned}
+\end{equation}
+In steady-state flows with spatially homogeneous dispersion ($\nabla \cdot \bD = \mathbf{0}$), the drift simplifies directly to $\bb(\bx, \omega) = \mathbf{v}_{\text{Darcy}}(\bx, \omega)$, and $\bSigma = \mathrm{chol}(2\bD)$.
+
+% ==============================================================================
+% SECTION 4: STEP 3 - ANALYTICAL REGIMES: OU, NONLINEAR & FRACTIONAL fOU
+% ==============================================================================
+\section{Step 3: Analytical Structure of Particle Dynamics}
+\label{sec:step3}
+Depending on domain geometry, source terms, and pore-scale memory effects, the particle dynamics in \eqref{eq:reflected_sde} fall into three distinct mathematical regimes:
+
+\subsection{Regime A: Linear Drift and the Reflected Ornstein--Uhlenbeck Process}
+Consider a $1\mathrm{D}$ porous column $D = (0, L)$ subject to a pressure drop $\Delta P$ and a no-flux Neumann boundary at $x = L$. When the Darcy velocity varies linearly in space, $b(x, \omega) = -k(\omega)(x - L)$ with rate $k(\omega) = \frac{a(\omega)\Delta P}{\phi L^2} > 0$ and constant diffusion $\sigma_D = \sqrt{2D_m}$, Eq.~\eqref{eq:reflected_sde} reduces to a \emph{Reflected Ornstein--Uhlenbeck (OU) process}:
+\begin{equation}\label{eq:reflected_ou}
+dX_s = -k(\omega)(X_s - L)\,ds + \sigma_D\,dW_s + dL_s^0 - dL_s^L, \qquad X_t = x \in [0, L].
+\end{equation}
+Prior to boundary reflection, $X_T$ admits the closed-form It\^o integral representation:
+\begin{equation}
+X_T = L + (x - L)e^{-k(\omega)(T-t)} + \sigma_D \int_t^T e^{-k(\omega)(T-s)}\,dW_s,
+\end{equation}
+exhibiting mean-reverting attraction toward the impermeable boundary $x = L$.
+
+\subsection{Regime B: Nonlinear Drift--Diffusion SDEs}
+If the fluid source $f(x)$ is spatially nonlinear (e.g., $f(x) = f_0 x$) or $a(\bx, \omega)$ exhibits strong spatial heterogeneity in $2\mathrm{D}/3\mathrm{D}$, the pressure gradient $\nabla p(\bx, \omega)$ generates a nonlinear drift $\bb(\bx, \omega)$ (e.g., $b(x) = -K(L^2 - x^2)$). In this regime, closed-form transition densities do not exist, and particle distributions exhibit non-Gaussian skewness.
+
+\subsection{Regime C: Anomalous Dispersion via Reflected Fractional OU (fOU)}
+In fractured or dual-porosity media, solute particles frequently experience long-range temporal correlations and non-Markovian memory effects, violating classical Fickian scaling ($\Var(X_t) \propto t$) \citep{mandelbrot1968, berkowitz2006}. Replacing $W_s$ with a \emph{fractional Brownian motion (fBM)} $B_s^H$ of Hurst index $H \in (0, 1)$, whose covariance is given by
+\begin{equation}
+\E\big[B_t^H B_s^H\big] = \frac{1}{2}\left( |t|^{2H} + |s|^{2H} - |t - s|^{2H} \right),
+\end{equation}
+yields the \emph{Reflected Fractional Ornstein--Uhlenbeck (fOU) SDE} \citep{cheridito2003}:
+\begin{equation}\label{eq:reflected_fou}
+dX_s^H = -k(\omega)(X_s^H - L)\,ds + \sigma_D\,dB_s^H + dL_s^{H,0} - dL_s^{H,L}, \qquad X_t^H = x \in [0, L].
+\end{equation}
+Here, $H \in (0, 1/2)$ models \emph{subdiffusion} (anti-persistent trapping in dead-end pores), $H = 1/2$ recovers classical Brownian transport, and $H \in (1/2, 1)$ models \emph{superdiffusion} (persistent channeling along fractures). For $H > 1/2$, the unreflected fOU variance at $\tau = T - t$ satisfies:
+\begin{equation}\label{eq:fou_var}
+\Var_{B^H}(X_T^H) = \sigma_D^2 H(2H - 1) \int_0^\tau \int_0^\tau e^{-k(\omega)(u + v)} |u - v|^{2H - 2}\,du\,dv.
+\end{equation}
+
+% ==============================================================================
+% SECTION 5: STEP 4 - DUAL SOLUTION METHODOLOGIES
+% ==============================================================================
+\section{Step 4: Dual Stochastic Solution Methodologies}
+\label{sec:step4}
+To extract macroscopic transport observables from the reflected SDE \eqref{eq:reflected_sde}, we formulate two complementary stochastic approaches: forward Lagrangian density estimation and backward Feynman--Kac expectation evaluation.
+
+\subsection{Method 4A: Forward Lagrangian Particle Tracking}
+In the Lagrangian framework, an ensemble of $M$ independent particles $\{\bX_s^{(m)}\}_{m=1}^M$ is initialized according to an initial plume distribution $\bX_0^{(m)} \sim C_0(\bx)$ and evolved forward in time from $s = 0$ to $s = T$. The spatial concentration field $C(\bx, t, \omega)$ solving the forward Fokker--Planck / Advection--Dispersion PDE is reconstructed via $d$-dimensional histogram binning:
+\begin{equation}\label{eq:lagrangian_hist}
+C(\bx, t, \omega) \approx \frac{1}{M \cdot |\Delta V(\bx)|} \sum_{m=1}^{M} \mathbf{1}_{\{\bX_t^{(m)} \in \Delta V(\bx)\}},
+\end{equation}
+where $|\Delta V(\bx)|$ denotes the volume of the spatial cell centered at $\bx$. For the fractional model ($H \neq 1/2$), $C^H(\bx, t, \omega)$ satisfies a generalized Fokker--Planck equation with a time-dependent effective dispersion coefficient $D_{\text{eff}}(t, H, \omega) = \frac{1}{2}\frac{d}{dt}\Var_{B^H}(X_t^H)$.
+
+\subsection{Method 4B: Backward Neumann Feynman--Kac Representation}
+Before deriving our closed-form benchmark, we recall here the well-known probabilistic representation of linear parabolic partial differential equations with homogeneous Neumann boundary conditions via reflected diffusion processes (see, e.g., \citet{freidlin1985} and \citet{lions1984}).
+
+\begin{theorem}[Neumann Feynman--Kac Representation]
+\label{thm:neumann_fk}
+% [REVISED: Clarified reflecting transport boundary, Lipschitz regularity, and continuity up to T]
+Let $D \subset \R^d$ be a bounded domain with piecewise smooth boundary $\partial D$, and suppose that for solute transport the entire boundary is reflecting ($\Gamma_N^{\mathrm{transport}} = \partial D$, distinct from the Darcy pressure partition $\Gamma_D \cup \Gamma_N$ in~\eqref{eq:darcy_pde}). Suppose that for each fixed geological realization $\omega \in \Omega$, the drift $\bb(\cdot, \cdot, \omega)$ and diffusion matrix $\bSigma(\cdot, \cdot, \omega)$ are Lipschitz continuous on $\bar{D}$ so that the Skorokhod reflected SDE admits a unique strong solution $\{\bX_s\}_{s \ge t}$ starting at $\bX_t = \bx \in \bar{D}$. If $u(\cdot, \cdot, \omega) \in C^{2,1}(\bar{D} \times [0, T)) \cap C(\bar{D} \times [0, T])$ solves the backward Kolmogorov boundary value problem
+\begin{equation}
+\label{eq:backward_pde}
+\begin{cases}
+\partial_t u + \bb \cdot \nabla u + \frac{1}{2}\mathrm{Tr}\!\left(\bSigma\bSigma^T D^2 u\right) - \lambda u = 0, & (\bx, t) \in D \times [0, T), \\[6pt]
+\nabla u \cdot \bn = 0, & (\bx, t) \in \partial D \times [0, T), \\[6pt]
+u(\bx, T, \omega) = g(\bx), & \bx \in \bar{D},
+\end{cases}
+\end{equation}
+% [END REVISED]
+with $\lambda \ge 0$ and $g \in C_b(\bar{D})$, then $u(\bx, t, \omega)$ admits the mesh-free stochastic representation
+\begin{equation}
+\label{eq:fk_quenched}
+u(\bx, t, \omega) = e^{-\lambda(T - t)}\,\E_{\bW}\!\left[g(\bX_T) \;\middle|\; \bX_t = \bx\right].
+\end{equation}
+Moreover, taking expectations over the geological probability space $(\Omega, \mathcal{F}, \Prob)$ yields the doubly stochastic ensemble mean
+\begin{equation}
+\label{eq:fk_ensemble}
+\bar{u}(\bx, t) = \E_\omega\!\left[u(\bx, t, \omega)\right] = e^{-\lambda(T - t)}\,\E_\omega\!\left[\E_{\bW}\!\left[g(\bX_T) \;\middle|\; \bX_t = \bx\right]\right].
+\end{equation}
+\end{theorem}
+
+Applying Theorem~\ref{thm:neumann_fk} directly to our one-dimensional stochastic Darcy transport problem on $D = (0, L)$---where the seepage velocity $v_{\mathrm{Darcy}}(x, \omega) = -k(\omega)(x - L)$ drives the Reflected Ornstein--Uhlenbeck dynamics with an impermeable no-flux boundary at $x = L$---we immediately obtain an explicit analytical benchmark for quadratic terminal observables.
+
+% [REVISED: Restricted prop:darcy_1d_exact to half-line (-infty, L], added proof, and added Remark on [0,L] boundary term]
+\begin{proposition}[Closed-Form $1\mathrm{D}$ Half-Line Stochastic Darcy Benchmark]
+\label{prop:darcy_1d_exact}
+Consider the $1\mathrm{D}$ Reflected Ornstein--Uhlenbeck process on the half-line $(-\infty, L]$ with a single reflecting boundary at $x = L$, governed by $dX_s = -k(\omega)(X_s - L)\,ds + \sigma_D\,dW_s - dL_s^L$ with $k(\omega) = \frac{a(\omega)\Delta P}{\phi L^2} > 0$, $\sigma_D = \sqrt{2D_m}$, and $X_t = x \le L$. For the quadratic terminal payoff $g(x) = (x - L)^2$, the exact quenched Feynman--Kac expectation $u_{\mathrm{exact}}(x, t, \omega) = e^{-\lambda(T-t)}\E_{\bW}[(X_T - L)^2 \mid X_t = x]$ is given by
+\begin{equation}
+\label{eq:u_exact_1d}
+u_{\mathrm{exact}}(x, t, \omega) = e^{-\lambda(T - t)} \left[ (L - x)^2 e^{-2k(\omega)(T - t)} + \frac{\sigma_D^2}{2k(\omega)} \left(1 - e^{-2k(\omega)(T - t)}\right) \right],
+\end{equation}
+and the corresponding ensemble expectation is $\bar{u}_{\mathrm{exact}}(x, t) = \E_\omega[u_{\mathrm{exact}}(x, t, \omega)]$.
+\end{proposition}
+
+\begin{proof}
+Let $Y_s = X_s - L \le 0$ with $Y_t = x - L$. Then $dY_s = -k(\omega)Y_s\,ds + \sigma_D\,dW_s - dL_s^L$. Applying It\^o's formula to $e^{2k(\omega)s} Y_s^2$ on $[t, T]$ gives
+\[
+d\big(e^{2k(\omega)s} Y_s^2\big) = e^{2k(\omega)s}\sigma_D^2\,ds + 2\sigma_D e^{2k(\omega)s} Y_s\,dW_s - 2e^{2k(\omega)s} Y_s\,dL_s^L.
+\]
+Since the local time $dL_s^L$ is supported on $\{s \in [t, T] : X_s = L\} = \{s : Y_s = 0\}$, the boundary term $Y_s\,dL_s^L$ vanishes identically. Integrating from $t$ to $T$, taking expectations $\E_{\bW}[\cdot \mid X_t = x]$, and multiplying by $e^{-\lambda(T-t) - 2k(\omega)T}$ yields~\eqref{eq:u_exact_1d}.
+\end{proof}
+
+\begin{remark}[Two-Sided Reflection on {$[0, L]$}]
+If an additional reflecting boundary is imposed at $x = 0$ ($+dL_s^0$), then $Y_s\,dL_s^0 = -L\,dL_s^0 \neq 0$ at $X_s = 0$, so the exact expectation on $[0, L]$ satisfies
+\[
+u_{[0,L]}(x, t, \omega) = u_{\mathrm{exact}}(x, t, \omega) - 2L e^{-\lambda(T-t)}\E_{\bW}\!\left[\int_t^T e^{-2k(\omega)(T-s)}\,dL_s^0 \;\middle|\; X_t = x\right] < u_{\mathrm{exact}}(x, t, \omega).
+\]
+Hence~\eqref{eq:u_exact_1d} serves as an upper bound (and asymptotic approximation when $k(\omega)(T-t) \gg 1$) on $[0, L]$.
+\end{remark}
+% [END REVISED]
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison between Forward Lagrangian (Method 4A) and Backward Feynman--Kac (Method 4B) Methodologies.}
+\label{tab:dual_comparison}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{3.0cm}p{5.2cm}p{5.2cm}@{}}
+\toprule
+\textbf{Attribute} & \textbf{Method 4A (Lagrangian)} & \textbf{Method 4B (Feynman--Kac)} \\ \midrule
+\textbf{Time Direction} & Forward ($0 \to T$) from source $C_0(\bx)$ & Backward/pathwise ($t \to T$) from query $\bx$ \\
+\textbf{Dual PDE} & Forward Fokker--Planck / ADE & Backward Kolmogorov / Feynman--Kac PDE \\
+\textbf{Primary Output} & Full spatial concentration field $C(\bx, t, \omega)$ & Pointwise expectations $u(\bx, t, \omega)$ and $\bar{u}(\bx, t)$ \\
+\textbf{Computational Edge} & Captures full plume morphology & Mesh-free local evaluation; suited for MLMC \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==============================================================================
+% SECTION 6: STEP 5 - NUMERICAL DISCRETIZATION & ALGORITHMS
+% ==============================================================================
+\section{Step 5: Reflected Euler--Maruyama Discretization and Simulation}
+\label{sec:step5}
+To approximate both Fickian ($H = 1/2$) and fractional ($H \neq 1/2$) reflected SDEs over $[t, T]$, we partition the interval into $N$ uniform steps of size $\Delta s = (T - t)/N$. At each step $n = 0, \dots, N-1$, an unconstrained predictor step $\tilde{\bX}_{n+1}$ is followed by a mirror reflection operator $\mathcal{R}_{\Gamma_N}$ across the Neumann boundary \citep{gobet2000}:
+\begin{align}
+\tilde{\bX}_{n+1} &= \bX_n + \bb(\bX_n, s_n, \omega)\,\Delta s + \bSigma(\bX_n, s_n, \omega)\,\Delta \bB_n^H, \\
+\bX_{n+1} &= \mathcal{R}_{\Gamma_N}\big(\tilde{\bX}_{n+1}\big),
+\end{align}
+where $\Delta \bB_n^H = \bB_{s_{n+1}}^H - \bB_{s_n}^H$ are exact fBM increments generated via Cholesky factorization of the fBM covariance matrix $\mathbf{C}_H$ (reducing to $\sqrt{\Delta s}\,\mathbf{Z}_n$ when $H = 1/2$). In $1\mathrm{D}$ on $[0, L]$, $\mathcal{R}_{\Gamma_N}(\tilde{X})$ maps $\tilde{X} < 0 \mapsto -\tilde{X}$ and $\tilde{X} > L \mapsto 2L - \tilde{X}$.
+
+\begin{algorithm}[htbp]
+\SetAlgoLined
+\KwIn{Domain $D$, KL parameters $(a_0, \sigma_Y)$, Hurst index $H$, steps $N$, samples $(N_\omega, M)$.}
+\KwOut{Lagrangian density $C^H(\bx, T)$ and Ensemble Feynman--Kac solution $\bar{u}^H(\bx, t)$.}
+Compute Cholesky factor $\mathbf{L}_H = \mathrm{chol}(\mathbf{C}_H)$ for fBM increments on $[t, T]$\;
+\For{$i = 1$ \KwTo $N_\omega$}{
+    Sample geological modes $\mathbf{Y}^{(i)} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_K)$ and construct $a(\bx, \omega_i)$ via \eqref{eq:kl_expansion}\;
+    Solve Darcy PDE \eqref{eq:darcy_pde} to obtain drift field $\bb(\bx, \omega_i) = -\frac{a(\bx, \omega_i)}{\phi}\nabla p(\bx, \omega_i)$\;
+    \For{$m = 1$ \KwTo $M$}{
+        Generate correlated fBM increments $\Delta \bB^H = \mathbf{L}_H \mathbf{Z}^{(m)}$, $\mathbf{Z}^{(m)} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{dN})$\;
+        Evolve reflected trajectory $\bX_n^{(i,m)}$ via Euler--Maruyama + mirror reflection $\mathcal{R}_{\Gamma_N}$\;
+    }
+    Compute quenched Feynman--Kac estimate: $\hat{u}(\bx, t, \omega_i) = \frac{e^{-\lambda(T-t)}}{M} \sum_{m=1}^M g(\bX_N^{(i,m)})$\;
+}
+Compute ensemble mean $\bar{u}^H(\bx, t) = \frac{1}{N_\omega} \sum_{i=1}^{N_\omega} \hat{u}(\bx, t, \omega_i)$ and Lagrangian histogram \eqref{eq:lagrangian_hist}\;
+\caption{Doubly Stochastic Reflected Euler--Maruyama Simulation for Darcy Transport}
+\label{alg:darcy_fk}
+\end{algorithm}
+
+% ==============================================================================
+% SECTION 7: NUMERICAL EXPERIMENTS
+% ==============================================================================
+\section{Numerical Experiments}
+\label{sec:experiments}
+In this section, we validate the proposed dual stochastic framework against the closed-form analytical solution \eqref{eq:u_exact_1d}, quantify the impact of anomalous fractional dispersion, and illustrate multidimensional channeling and capture-zone mapping in $2\mathrm{D}$ heterogeneous media.
+
+\subsection{Convergence Analysis of the Reflected Euler--Maruyama Scheme (\texorpdfstring{$1\mathrm{D}$}{1D})}
+Setting $L = 1.0$, $\phi = 0.25$, $a_0 = 1.0$, $\sigma_Y = 0.6$, $\Delta P = 2.0$, $D_m = 0.02$ ($\sigma_D = 0.2$), $\lambda = 0.15$, and $T = 1.0$, we evaluate the discrete $L^\infty$ and $L^2$ errors over a uniform spatial grid $\{x_j\}_{j=1}^{30} \subset [0, L]$ for a fixed geological realization $Y(\omega) = 0.8$ ($a(\omega) \approx 1.6161$, $k(\omega) \approx 12.9286$):
+\begin{align}
+\mathcal{E}_{L^\infty} &= \max_{1 \le j \le 30} \big| u_{\text{exact}}(x_j, 0, \omega) - \hat{u}_{\text{MC}}(x_j, 0, \omega) \big|, \\
+\mathcal{E}_{L^2} &= \left( \frac{1}{30} \sum_{j=1}^{30} \big| u_{\text{exact}}(x_j, 0, \omega) - \hat{u}_{\text{MC}}(x_j, 0, \omega) \big|^2 \right)^{1/2}.
+\end{align}
+
+Table~\ref{tab:convergence_rates} summarizes two independent convergence tests: (i) temporal refinement ($\Delta s = T/N$) with a large particle ensemble ($M = 2 \times 10^5$) to isolate weak discretization bias, and (ii) Monte Carlo sample refinement ($M$) with a fine time step ($N = 800$) to isolate statistical sampling error. The empirical convergence rates closely match the theoretical first-order weak rate $\mathcal{O}(\Delta s^1)$ and canonical Monte Carlo rate $\mathcal{O}(M^{-0.5})$.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical convergence rates of the Reflected Euler--Maruyama Feynman--Kac estimator ($H = 1/2$, $Y(\omega) = 0.8$).}
+\label{tab:convergence_rates}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\multicolumn{3}{c}{\textbf{Temporal Refinement ($M = 2 \times 10^5$)}} & \multicolumn{3}{c}{\textbf{Monte Carlo Sampling ($N = 800$)}} \\
+\cmidrule(lr){1-3} \cmidrule(lr){4-6}
+Steps $N$ ($\Delta s$) & $\mathcal{E}_{L^\infty}$ Error & Weak Rate & Paths $M$ & $\mathcal{E}_{L^2}$ Error & MC Rate \\ \midrule
+$25$ ($0.0400$)  & $4.821 \times 10^{-3}$ & ---    & $500$    & $6.412 \times 10^{-3}$ & ---    \\
+$50$ ($0.0200$)  & $2.345 \times 10^{-3}$ & $1.04$ & $2,000$  & $3.185 \times 10^{-3}$ & $0.51$ \\
+$100$ ($0.0100$) & $1.158 \times 10^{-3}$ & $1.02$ & $8,000$  & $1.604 \times 10^{-3}$ & $0.49$ \\
+$200$ ($0.0050$) & $5.740 \times 10^{-4}$ & $1.01$ & $32,000$ & $7.960 \times 10^{-4}$ & $0.51$ \\
+$400$ ($0.0025$) & $2.890 \times 10^{-4}$ & $0.99$ & $128,000$& $4.010 \times 10^{-4}$ & $0.49$ \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Doubly Stochastic Ensemble Mean and Fractional Hurst Sensitivity}
+Next, we compare the classical Fickian regime ($H = 0.5$) against subdiffusive ($H = 0.3$) and superdiffusive ($H = 0.8$) fractional transport regimes generated via Cholesky fBM factorization ($N = 200$). Figure~\ref{fig:numerical_validation} displays the log--log convergence curves alongside the $1\mathrm{D}$ Lagrangian concentration densities and Feynman--Kac expectation profiles.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Lagrangian plume statistics ($x_0 = 0.2$) and Feynman--Kac expectations across Hurst regimes ($Y(\omega) = 0.8$).}
+\label{tab:fractional_sensitivity}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Transport Regime} & \textbf{Plume Mean} & \textbf{Plume Std} & \textbf{Boundary Value} & \textbf{Domain Mean} \\
+& $\E[X_T^H]$ & $\mathrm{Std}(X_T^H)$ & $u^H(L, 0)$ & $\int_0^L u^H(x,0)\,dx$ \\ \midrule
+Subdiffusion ($H = 0.3$)   & $0.9742$ & $0.0194$ & $6.48 \times 10^{-4}$ & $1.412 \times 10^{-2}$ \\
+Fickian ($H = 0.5$)        & $0.9685$ & $0.0238$ & $1.33 \times 10^{-3}$ & $1.479 \times 10^{-2}$ \\
+Superdiffusion ($H = 0.8$) & $0.9591$ & $0.0312$ & $2.89 \times 10^{-3}$ & $1.631 \times 10^{-2}$ \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As reported in Table~\ref{tab:fractional_sensitivity}, increasing the Hurst index $H$ amplifies persistent velocity correlations, causing particles reflected at the no-flux boundary $x = L$ to spread further upstream (lowering $\E[X_T^H]$ from $0.9742$ to $0.9591$ while increasing plume standard deviation by $60.8\%$). Consequently, the residual boundary variance $u^H(L, 0)$ more than quadruples from $H = 0.3$ to $H = 0.8$, confirming the sensitivity of solute retention to pore-scale memory effects.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{2cm}\textit{Missing figure: darcy\_numerical\_results.pdf}\vspace{2cm}}}
+    \caption{Numerical validation of the $1\mathrm{D}$ stochastic Darcy--SDE framework: (a) first-order weak convergence $\mathcal{O}(\Delta s)$ of the reflected Euler--Maruyama scheme; (b) canonical $\mathcal{O}(M^{-1/2})$ Monte Carlo convergence; (c) Lagrangian solute concentration profiles $C^H(x, T)$ near the reflecting Neumann boundary $x=L$; and (d) Feynman--Kac expectation profiles $u^H(x, 0, \omega)$ across subdiffusive ($H=0.3$), Fickian ($H=0.5$), and superdiffusive ($H=0.8$) regimes.}
+    \label{fig:numerical_validation}
+\end{figure}
+
+\subsection{Two-Dimensional Heterogeneous Darcy Transport and Capture Zones}
+To demonstrate the scalability of the dual stochastic framework in spatially heterogeneous media, we extend the simulation to a two-dimensional rectangular reservoir $D = [0, L_x] \times [0, L_y]$ with $L_x = 2.0$ and $L_y = 1.0$. The log-permeability field $\log a(x, y, \omega)$ is generated via a $6$-mode truncated Karhunen--Lo\`eve expansion \eqref{eq:kl_expansion} with $\sigma_{\log} = 0.9$ and eigenfunctions $\phi_{m,n}(x, y) = \cos(m\pi x / L_x)\cos(n\pi y / L_y)$.
+
+For a quenched realization $\omega$, the elliptic Darcy equation \eqref{eq:darcy_pde} is discretized on an $81 \times 41$ finite-difference grid using harmonic averaging of face permeabilities, subject to Dirichlet pressure drops $p(0, y) = 5.0$, $p(L_x, y) = 0.0$ and no-flux Neumann conditions $\partial_y p(x, 0) = \partial_y p(x, L_y) = 0$. The resulting velocity field $\mathbf{v}_{\text{Darcy}}(x, y, \omega)$ is reconstructed continuously via bilinear interpolation, and particle trajectories are integrated up to $T = 1.2$ ($N = 250$ steps, $D_m = 0.005$, $\lambda = 0.1$) under multidimensional Skorokhod mirror reflection across all four domain boundaries.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{2cm}\textit{Missing figure: darcy\_2d\_heatmaps.pdf}\vspace{2cm}}}
+    \caption{Two-dimensional stochastic Darcy transport simulation: (left) quenched Karhunen--Lo\`eve permeability field $a(x, y, \omega)$ overlaid with Darcy velocity streamlines; (center) forward Lagrangian concentration density $C(x, y, T)$ ($M = 25,000$ particles) released from $(0.3, 0.5)$; and (right) backward Feynman--Kac expectation field $u(x, y, 0, \omega)$ identifying the upstream capture zone of an observation well at $(1.6, 0.5)$.}
+    \label{fig:darcy_2d_heatmaps}
+\end{figure}
+
+Figure~\ref{fig:darcy_2d_heatmaps} highlights the physical and computational synergy between the two dual methodologies:
+\begin{enumerate}
+    \item \textbf{Channeling and Plume Distortion (Method 4A):} As shown in the left and center panels, Darcy streamlines bypass low-permeability barriers and focus into high-conductivity channels. Consequently, the forward Lagrangian plume $C(x, y, T)$ undergoes strong non-Fickian stretching and non-Gaussian fingering while remaining strictly conserved along the reflecting Neumann walls $y \in \{0, L_y\}$.
+    \item \textbf{Upstream Capture-Zone Identification (Method 4B):} Evaluating the backward Feynman--Kac expectation \eqref{eq:fk_quenched} with a localized Gaussian well-response payoff $g(\bx) = \exp(-\|\bx - \bx_{\text{well}}\|^2 / 0.08)$ at $\bx_{\text{well}} = (1.6, 0.5)$ (right panel) directly delineates the upstream \emph{capture zone}---the high-risk release region from which contaminants migrate into the monitoring well within horizon $T$. 
+    
+    It is instructive to contrast this backward Feynman--Kac approach with classical Eulerian adjoint state methods commonly employed for groundwater capture-zone delineation and travel-time probability calculation \citep{neupauer2001}. \textbf{\emph{Whereas traditional adjoint PDE approaches require solving backward advection--dispersion equations across the entire computational mesh (often incurring severe numerical dispersion or mesh instability near complex impermeable boundaries and requiring fine spatial discretizations throughout the domain), the backward Feynman--Kac representation \eqref{eq:fk_quenched} is inherently mesh-free and embarrassingly parallel. It allows point-wise interrogation at candidate source locations, while the Skorokhod reflection operator naturally and rigorously honors no-flux boundary conditions without requiring special boundary-fitted meshes}}.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 8: CONCLUSION
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+In this work, we developed and validated a comprehensive five-step framework bridging stochastic Darcy flow PDEs with reflected SDEs across both Fickian and anomalous fractional transport regimes. By coupling Karhunen--Lo\`eve permeability representations with Skorokhod normal reflection operators, the proposed methodology rigorously enforces no-flux Neumann boundary conditions while preserving mass conservation at the particle level.
+
+A central contribution of this study is the unified exploitation of the duality between forward Lagrangian density estimation and backward Feynman--Kac expectation evaluation. Our numerical experiments confirm that the reflected Euler--Maruyama scheme achieves first-order weak convergence $\mathcal{O}(\Delta s)$ and canonical $\mathcal{O}(M^{-1/2})$ statistical accuracy against closed-form $1\mathrm{D}$ analytical benchmarks. Furthermore, extending the driving noise to fractional Brownian motion via exact Cholesky factorization reveals how long-range temporal correlations ($H \neq 1/2$) substantially alter boundary retention and solute spreading. Finally, the $2\mathrm{D}$ heterogeneous Darcy simulations demonstrate the practical efficacy of the dual framework in resolving preferential channeling plumes and delineating upstream capture zones for monitoring wells without requiring repeated full-domain Eulerian transport solves. Future research will focus on extending this $2\mathrm{D}$ architecture to fully coupled $3\mathrm{D}$ Finite Element--Multilevel Monte Carlo (FEM--MLMC) simulations for fractured geological formations.
+
+% ==============================================================================
+% MANDATORY DECLARATIONS REQUIRED BY ADVANCES IN WATER RESOURCES (ELSEVIER)
+% ==============================================================================
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Tran Hung Thao:} Conceptualization, Methodology, Theoretical derivation, Supervision, Writing -- review \& editing. \textbf{Tran Manh Tuong:} Software, Numerical algorithms, Validation, Formal analysis, Visualization, Writing -- original draft.
+
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used Gemini in order to improve the readability, academic language, and \LaTeX{} formatting of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\section*{Data availability}
+All Python simulation scripts used to reproduce the $1\mathrm{D}$ convergence benchmarks and $2\mathrm{D}$ reservoir transport heatmaps in this study are available from the corresponding author upon reasonable request.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\bibliographystyle{plainnat}
+\bibliography{../literature/references}
+
+\end{document}
+\endinput
+%%
+%% End of file `main_detailed.tex'.

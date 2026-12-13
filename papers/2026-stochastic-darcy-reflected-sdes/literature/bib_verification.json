@@ -1,0 +1,505 @@
+{
+  "berkowitz2006": {
+    "status": "weak",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Towards a unified framework for anomalous transport in heterogeneous media",
+      "authors": [
+        "Harvey Scher",
+        "Gennady Margolin",
+        "Brian Berkowitz"
+      ],
+      "years": [
+        2002
+      ],
+      "venue": "Chemical Physics",
+      "ids": {
+        "doi": "10.1016/s0301-0104(02)00558-x"
+      }
+    },
+    "title_sim": 0.672,
+    "author_ok": true,
+    "year_delta": 4,
+    "notes": [
+      "partial match (title_sim=0.672, year_delta=4); check translation/edition/title"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "4721d13561026774",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "cheridito2003": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Fractional Ornstein-Uhlenbeck processes",
+      "authors": [
+        "Patrick Cheridito",
+        "Hideyuki Kawaguchi",
+        "Makoto Maejima"
+      ],
+      "years": [
+        2003,
+        2012
+      ],
+      "venue": "Electronic Journal of Probability",
+      "ids": {
+        "doi": "10.1214/ejp.v8-125"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: doi=10.1214/ejp.v8-125"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "9d7035b695574635",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "dagan1989": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Flow and Transport in Porous Formations",
+      "authors": [
+        "Gedeon Dagan"
+      ],
+      "years": [
+        1989,
+        2011
+      ],
+      "venue": "",
+      "ids": {
+        "doi": "10.1007/978-3-642-75015-1"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: doi=10.1007/978-3-642-75015-1"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "e6a9186f1ee00ea0",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "freidlin1985": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Functional integration and partial differential equations",
+      "alt_titles": [],
+      "authors": [
+        "Freidlin, Mark"
+      ],
+      "years": [
+        1985
+      ],
+      "venue": "Annals of Mathematics Studies, No. 109. Princeton, New Jersey: Princeton University Press. IX, 545 p. hbk: {\\$} 60.00; pbk: {\\$} 19.95 (1985).",
+      "ids": {
+        "zbl": "0568.60057",
+        "doi": "10.1515/9781400881598"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0568.60057, doi=10.1515/9781400881598"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "8e5d35b689c7d838",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "gelhar1993": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Stochastic Subsurface Hydrology From Theory to Applications",
+      "authors": [
+        "Lynn W. Gelhar"
+      ],
+      "years": [
+        1986,
+        2014
+      ],
+      "venue": "Collected Reprint Series 1986, Trends and Directions in Hydrology",
+      "ids": {
+        "doi": "10.1002/9781118782088.ch12"
+      }
+    },
+    "title_sim": 0.95,
+    "author_ok": true,
+    "year_delta": 7,
+    "notes": [
+      "year differs by 7 (online/print, translation, or edition)",
+      "consider adding to .bib: doi=10.1002/9781118782088.ch12"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "65e0324e66f834eb",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "ghanem1991": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Stochastic finite elements: a spectral approach",
+      "alt_titles": [],
+      "authors": [
+        "Ghanem, Roger G.",
+        "Spanos, Pol D."
+      ],
+      "years": [
+        1991
+      ],
+      "venue": "New York etc.: Springer-Verlag. x, 214 p. DM 98.00/hbk (1991).",
+      "ids": {
+        "zbl": "0722.73080"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0722.73080"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "59779cf5dd334991",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "giles2015": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Multilevel Monte Carlo methods",
+      "alt_titles": [],
+      "authors": [
+        "Giles, Michael B."
+      ],
+      "years": [
+        2015
+      ],
+      "venue": "Acta Numerica 24, 259-328 (2015).",
+      "ids": {
+        "zbl": "1316.65010",
+        "doi": "10.1017/S096249291500001X"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=1316.65010, doi=10.1017/S096249291500001X"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "c7133cea48720dc9",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "gobet2000": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Euler schemes and half-space approximation for the simulation of diffusion in a domain",
+      "alt_titles": [],
+      "authors": [
+        "Gobet, Emmanuel"
+      ],
+      "years": [
+        2001
+      ],
+      "venue": "ESAIM, Probab. Stat. 5, 261-297 (2001).",
+      "ids": {
+        "zbl": "0998.60081",
+        "doi": "10.1051/ps:2001112"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 1,
+    "notes": [
+      "year differs by 1 (online/print, translation, or edition)",
+      "consider adding to .bib: zbl=0998.60081, doi=10.1051/ps:2001112"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "20f68928137c1c52",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "karhunen1947": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Über lineare Methoden in der Wahrscheinlichkeitsrechnung",
+      "alt_titles": [],
+      "authors": [
+        "Karhunen, Kari"
+      ],
+      "years": [
+        1947
+      ],
+      "venue": "Ann. Acad. Sci. Fenn., Ser. A I 37, 79 p. (1947).",
+      "ids": {
+        "zbl": "0030.16502"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0030.16502"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "287d4156d7761178",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "lions1984": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Stochastic differential equations with reflecting boundary conditions",
+      "alt_titles": [],
+      "authors": [
+        "Lions, Pierre-Louis",
+        "Sznitman, A. S."
+      ],
+      "years": [
+        1984
+      ],
+      "venue": "Commun. Pure Appl. Math. 37, 511-537 (1984).",
+      "ids": {
+        "zbl": "0598.60060",
+        "doi": "10.1002/cpa.3160370408"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0598.60060, doi=10.1002/cpa.3160370408"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "7b9e26953cc5ce76",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "mandelbrot1968": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Fractional Brownian motions, fractional noises and applications",
+      "alt_titles": [],
+      "authors": [
+        "Mandelbrot, B. B.",
+        "Van Ness, J. W."
+      ],
+      "years": [
+        1968
+      ],
+      "venue": "SIAM Rev. 10, 422-437 (1968).",
+      "ids": {
+        "zbl": "0179.47801",
+        "doi": "10.1137/1010093"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0179.47801, doi=10.1137/1010093"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "2bae4e6ec9a87274",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "neupauer2001": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Adjoint‐derived location and travel time probabilities for a multidimensional groundwater system",
+      "authors": [
+        "Roseanna M. Neupauer",
+        "John L. Wilson"
+      ],
+      "years": [
+        2001,
+        2004
+      ],
+      "venue": "Water Resources Research",
+      "ids": {
+        "doi": "10.1029/2000wr900388"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: doi=10.1029/2000wr900388"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "f4f73908d17d36d9",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "oksendal2003": {
+    "status": "not-found",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Stochastic Differential Equations",
+      "authors": [],
+      "years": [
+        2017
+      ],
+      "venue": "Stochastic Differential Equations",
+      "ids": {
+        "doi": "10.1002/9781119377399.ch5"
+      }
+    },
+    "title_sim": 0.95,
+    "author_ok": false,
+    "year_delta": 14,
+    "notes": [
+      "year differs by 14 (online/print, translation, or edition)",
+      "best hit title_sim=0.95, author_ok=False, year_delta=14"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "f4fe8919dd4e238a",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "salamons2006": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "A review and numerical assessment of the random walk particle tracking method",
+      "authors": [
+        "Peter Salamon",
+        "Daniel Fernàndez-Garcia",
+        "J. Jaime Gómez-Hernández"
+      ],
+      "years": [
+        2006
+      ],
+      "venue": "Journal of Contaminant Hydrology",
+      "ids": {
+        "doi": "10.1016/j.jconhyd.2006.05.005"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: doi=10.1016/j.jconhyd.2006.05.005"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "a6e733e5be70f1e5",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "skorokhod1961": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Stochastic equations for diffusion processes in a bounded region",
+      "alt_titles": [],
+      "authors": [
+        "Skorokhod, A. V."
+      ],
+      "years": [
+        1961
+      ],
+      "venue": "Teor. Veroyatn. Primen. 6, 287-298 (1961); translation from Theor. Probab. Appl. 6, 264-274 (1961).",
+      "ids": {
+        "zbl": "0215.53501"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: zbl=0215.53501"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "cd882e8fc84cf417",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  },
+  "tompson1990": {
+    "status": "verified-search",
+    "method": "crossref-search",
+    "remote": {
+      "source": "crossref",
+      "title": "Numerical simulation of solute transport in three‐dimensional, randomly heterogeneous porous media",
+      "authors": [
+        "Andrew F. B. Tompson",
+        "Lynn W. Gelhar"
+      ],
+      "years": [
+        1990,
+        2008,
+        2010
+      ],
+      "venue": "Water Resources Research",
+      "ids": {
+        "doi": "10.1029/wr026i010p02541"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "notes": [
+      "consider adding to .bib: doi=10.1029/wr026i010p02541"
+    ],
+    "tried": [
+      "zbmath-search",
+      "crossref-search"
+    ],
+    "hash": "377eefd2892334c6",
+    "checked_at": "2026-12-13T04:31:44+00:00"
+  }
+}

@@ -116,3 +116,20 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 - **Tồn đọng & Bước tiếp theo:**
 
   - Tải `/home/tmt/random_rotar_trotter_release/arxiv_submission_2026_random_rotar_trotter.tar.gz` lên arXiv (`math.PR`), rồi nộp [main_vmsta.pdf](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/VMSTA/main_vmsta.pdf) + [main_vmsta.zip](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/VMSTA/main_vmsta.zip) + [cover_letter_VMSTA.md](file:///mnt/data/Harness/Math_harness/papers/2026-random-rotar-trotter/VMSTA/cover_letter_VMSTA.md) lên cổng `https://www.vmsta.org`.
+
+---
+
+## 2026-12-13 — Thử nghiệm harness (Pha 1–3) trên bài `2026-stochastic-darcy-reflected-sdes`
+
+- **Mục tiêu:** Chạy thử nghiệm mù harness (`HUONG_DAN_THU_NGHIEM.md`, Giai đoạn 0–8) trên bản thảo `main_detailed.tex`.
+- **Đã thực hiện:**
+  - **Giai đoạn 0–1:** Giải nén `tmp/harness_test_kit.zip`, chạy 4 bộ test (`test_claims_audit_packs.py`, `test_phase2.py`, `test_phase3.py`, `test_collect_report.py` — tất cả OK), khởi tạo `papers/2026-stochastic-darcy-reflected-sdes` (`theory`, `probability`).
+  - **Giai đoạn 2–3:** Tách 16 mục `\bibitem` sang `literature/references.bib`; `check_citations.py` PASSED; `verify_bib.py` xác minh 14/16 mục (`berkowitz2006` bị `weak`, `oksendal2003` `not-found`); `build_latex.py` lỗi do máy thiếu `elsarticle.cls`. Kiểm kê 2 claim (`thm:neumann_fk` là `cited`, `prop:darcy_1d_exact` là `stated`).
+  - **Giai đoạn 4–5:** Thử `Stmt hash` trên `/tmp/mut` (M1–M5 khớp 100% kỳ vọng). Trong lúc cài debug hook, `.agents/hook_payloads.jsonl` không xuất hiện; sau khi khôi phục `.agents/hooks.json` gốc ở Giai đoạn 8, `Stop` hook đã hoạt động và chặn lượt khi `build_latex.py` chưa pass.
+  - **Giai đoạn 6–8:** Chạy `adversarial-referee` (5 subagent độc lập) phát hiện `prop:darcy_1d_exact` (`eq:u_exact_1d`) sai tại $x=0$ trên $[0,L]$, mâu thuẫn điều kiện biên $\Gamma_D/\Gamma_N$, và công thức $D_{\mathrm{eff}}$ sai. Đóng dấu `referee=fresh` (`fbf68f5d6f3e548e`), ghi nhận desk-reject vào `reviewer_comparison.md`, và xuất báo cáo tại `test_reports/2026-stochastic-darcy-reflected-sdes-20261213-152857.zip` (kèm nguồn LaTeX).
+
+- **Kiểm tra thực chất bài báo & Lean 4 (sau khi hoàn tất test harness):**
+  - Xử lý tương thích `article`/`plainnat` và placeholder cho 2 hình thiếu để `build_latex.py` **PASSED**.
+  - Kiểm chứng bằng số (Monte Carlo) và Lean 4 (**Tier 1, Tier 2, Tier 3** với `AxiomAudit.lean`, `sorry=0`, chỉ dùng `[propext, Classical.choice, Quot.sound]`):
+    - Chứng minh `darcy_1d_neumann_violation_at_zero`: `prop:darcy_1d_exact` (`eq:u_exact_1d`) vi phạm điều kiện biên Neumann tại $x=0$ trên $[0,L]$ (chỉ đúng trên $(-\infty, L]$).
+  - Tạo bản sửa có đánh dấu `% [REVISED]` tại `papers/2026-stochastic-darcy-reflected-sdes/manuscript/main_revised.tex` và render `main_revised.pdf` (17 trang) để đối chiếu với `main.tex` / `main.pdf`.
