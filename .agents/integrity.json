@@ -2,7 +2,7 @@
   "files": {
     ".agents/hooks.json": "9f2c6b72a87fd7e03ef1a8886039fcf2eceec764c06dd4b1c607963219a64897",
     ".agents/hooks/post_edit_verify.py": "b9b35ecbbf066cb179622b2557810961a4a7c3a0e0789b9f96ed2ebcb01d4599",
-    ".agents/hooks/pre_tool_guard.py": "65557ce5010a81cc3b07f6d21a5784273681921a2f60a0f0ddd2500f6a982336",
+    ".agents/hooks/pre_tool_guard.py": "ada611a566783a6fc33210c7e0b71d2658c6ac1db3878a92a0ac45bd4ac3ed6c",
     ".agents/hooks/stop_gate.py": "66c0d6cfcbfd7025e4c01250ecc3522d3d5f5dc811dc698a80ae415ff94ce8da",
     ".agents/skills/adversarial-referee/SKILL.md": "3efa39bee07c6e1951990413d949ab7cfebbde5b9d8f0ef08cab8a5bf8f03c44",
     ".agents/skills/adversarial-referee/references/referee_rubric.md": "997058e0581f46f4aac25602a9b7b68d0874a837aa645f488205423fb8b59cb5",
@@ -15,12 +15,13 @@
     ".agents/skills/proof-discovery-audit/SKILL.md": "b812f5f3dff5031e910a508472a398f345a534f3a5a196e7bacfa459bb53cd41",
     ".agents/skills/proof-discovery-audit/references/probability_rigor_checklist.md": "2db5066daaa93bbc014d809d6545f6d277d308de166ef28a01d4e5e15e8e7b7f",
     ".agents/skills/referee-revision-response/SKILL.md": "9fdf5cdeee8ea2f83e7da7f1ce95edc409449a2fc2d31ac0d59bfef823d00223",
-    "AGENTS.md": "487880e3c363c71cf61a0276771c15640976392027070b1bc3a3f2be5b6401f3",
+    "AGENTS.md": "2cbd2cc7029057f796103e8f330b5b79cfa20a6467e8094a80e7b1b6c927e9b7",
+    "HARNESS_CHANGELOG.md": "f48878a7f90027a377622121a980e835daca8481eb5447efa0cda1ca5028db26",
     "shared/scripts/attribution_audit.py": "b4060a082f03bfb68ec124de587f7419eb18cd0f791a8ae146f9272437d4dedf",
     "shared/scripts/build_latex.py": "ad5a983d741f0030511ca93fe86ac7bbdd11268ddd133963fdcec1932d4ac616",
     "shared/scripts/check_citations.py": "ab3ef869c79984b462bff25e663a93164d93cba17bec184e524dc57e9ecc3e89",
     "shared/scripts/claims_audit.py": "52eaa43bcd23db69b72bb02cc3da885993556d8971527354e977d142d16a6a89",
-    "shared/scripts/integrity.py": "f411e8ef65626f4461c9a9097de07069870ee84d0ca67bcbff96a000563809e1",
+    "shared/scripts/integrity.py": "d77e24c3f99ef814dcf183aa45623acc717264a8aaf15e55bfcab35e84bbcea1",
     "shared/scripts/lean_audit.py": "4344465545a9248666f2b4ae912afe6d602fd79bfff18666ea8b29abd70483b9",
     "shared/scripts/new_idea.py": "e182e84e05eb8ae6a22700c4966948f3f783bb7786e8b5530e8dc9de6de9fcac",
     "shared/scripts/new_paper.py": "ccf89bab69f95e94a154ede5fddf7824b366dc5c6c0042020d382e00cb646cdf",
@@ -43,12 +44,12 @@
     "shared/templates/paper_template/docs/research_log.md": "cc5fd1097b52ae1bdab30333acb6fe25f7078ed24451b2ac8d9777a8543fb0a5",
     "shared/templates/paper_template/literature/references.bib": "bfe5752942c770f7c8051624d491e649879e4fe79fd74f0967897e5675471439",
     "shared/templates/paper_template/manuscript/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "shared/templates/paper_template/manuscript/main.tex": "0af84f0ea36abba09c171bf17b65b3103e65d84635fff5f2d9d58536b42383bd",
+    "shared/templates/paper_template/manuscript/main.tex": "ea75edd3430d38feb932ae6605aa062f286abf43b62990214f1a077bfb09ac09",
     "shared/templates/paper_template/manuscript/preamble.tex": "3403f301a08b4b522f88ad6b119d94a5b576f3dffa698b7165595c876bba3c32",
     "shared/templates/paper_template/manuscript/sections/01_intro.tex": "982899f906644d9a6d50b695113ac9c67801093cdf323baad24367471d46b5bf",
     "shared/templates/paper_template/manuscript/sections/02_setup.tex": "3861405244d62fb1a02a06c2e7d89802ef15b9d8c1fac259e34b0416bc12ca2b",
     "shared/templates/paper_template/manuscript/sections/03_main_results.tex": "4c9a3558ecb81785393aa5efe418d32c8203f43258c2f688c6a18f46747954b4",
     "shared/templates/paper_template/manuscript/sections/04_proofs.tex": "7ed3bc7cb26df1a36a862b3f23781364129550a28a52391532812d326671955b"
   },
-  "generated_at": "2026-12-14T00:48:27+00:00"
+  "generated_at": "2026-12-14T13:28:54+00:00"
 }

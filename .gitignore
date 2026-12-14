@@ -35,3 +35,4 @@ Thumbs.db
 _inbox/
 test_reports/
 referee_pack/
+.agents/hook_payloads.jsonl

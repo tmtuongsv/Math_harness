@@ -72,3 +72,7 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 - Keep `Math_harness` strictly for mathematical research and verification (original `.tex` manuscripts, Python/R verification scripts, Lean 4 proofs, bibliography, and referee reports).
 - Perform all **public reproducibility releases** (GitHub/Zenodo: `README.md`, `LICENSE`, `CITATION.cff`, clean Lean/R code) and **submission packaging** (arXiv `.tar.gz`, journal templates such as `VMSTA/`, `cover_letter`, `.zip`/`.tar.gz` archives) inside `/mnt/data/publicPapers/<slug>/`.
 - Place journal and arXiv submission artifacts inside `/mnt/data/publicPapers/<slug>/submission/` and ensure `submission/` is listed in `/mnt/data/publicPapers/<slug>/.gitignore` so submission files are never accidentally pushed to the public GitHub/Zenodo repository. `release_gate.py --paper <slug> --export` stages that folder (with the `.gitignore` line) only after every gate passes; README, LICENSE and CITATION.cff remain a human decision.
+
+## 7. Harness Changelog
+
+- Read `HARNESS_CHANGELOG.md` once: it lists what changed in the verification tooling (context hashes, per-claim referee freshness, `run_py_check.py`, Stop-hook retries, integrity manifest, `release_gate.py`) and the one-time migration steps for existing papers.

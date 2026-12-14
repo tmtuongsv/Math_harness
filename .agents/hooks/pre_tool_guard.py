@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook: ask before the agent edits harness infrastructure or hand-edits verification state.
 
-Protected (decision ``ask``):
+Protected (decision ``force_ask`` — always prompts even with cached "Always Allow"):
   * ``shared/templates/``, ``shared/scripts/``, ``.agents/`` and the root ``AGENTS.md`` (the verification
     tooling and policy) - only once papers exist, so initial setup stays frictionless;
   * ``papers/*/.harness_state.json`` and ``papers/*/literature/bib_verification.json``: these record what the
@@ -76,7 +76,7 @@ def main() -> int:
 
     if resolved is not None and resolved.name in STATE_FILES and "papers" in resolved.parts:
         return respond(
-            "ask",
+            "force_ask",
             f"'{resolved.name}' records what the verification scripts checked and must not be edited by hand. "
             "Re-run the script that owns it (build_latex / lean_audit / verify_bib / run_py_check) instead.",
         )
@@ -91,7 +91,7 @@ def main() -> int:
         has_papers = papers_dir.exists() and any(p.is_dir() for p in papers_dir.iterdir())
         if has_papers:
             return respond(
-                "ask",
+                "force_ask",
                 f"Target '{target_path}' is inside protected harness path '{matched}'. Confirm you intend to modify "
                 "the harness infrastructure (not a paper under papers/); afterwards the Stop hook will require the "
                 "user to approve the change via integrity.py --update.",

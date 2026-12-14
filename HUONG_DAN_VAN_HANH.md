@@ -225,3 +225,16 @@ Khi nhận được báo cáo phản biện thật từ tạp chí sau khi nộp
 3. **Dọn bài mẫu kiểm thử (nếu có):** Nếu bạn đã tạo bài mẫu kiểm thử `papers/2026-smoke-test/` trong Pha 4, bạn có thể giữ làm tham khảo hoặc xóa bất cứ lúc nào bằng cách xóa `papers/2026-smoke-test/` cùng `~/lean_workspace/Papers/Y2026SmokeTest*`.
 4. **Dịch sang tiếng Việt khi cần:** Khi bản `.tex` tiếng Anh đã ổn định, chỉ cần yêu cầu agent dịch từng mục hoặc toàn bài sang tiếng Việt vào một thư mục ghi chú riêng (không ghi đè nguồn `.tex` tiếng Anh).
 5. **Mở rộng sang Thống kê sau này:** Khi bắt đầu nghiên cứu Thống kê toán hoặc ứng dụng, chỉ cần bổ sung thêm các kỹ năng như `mc-simulation-rigor` (mô phỏng Monte Carlo, MCSE) và `real-data-reproducibility` vào `.agents/skills/` mà không cần thay đổi cấu trúc hiện tại.
+
+---
+
+## 6. Lưu ý khi chuyển `Math_harness` sang máy Linux khác
+
+Toàn bộ script lõi trong `shared/scripts/` và `.agents/hooks/` đều dùng đường dẫn tương đối theo gốc repo (`REPO_ROOT`) hoặc tương đối theo thư mục `$HOME` (`~`), nên việc chép `Math_harness/` sang máy Linux mới rất đơn giản. Chỉ cần lưu ý **3 đường dẫn ngoài repo**:
+
+1. **Môi trường Python (`~/.venv/bin/python`):** Đã dùng `~` nên chỉ cần tạo lại môi trường ảo tại `~/.venv` trên máy mới (cài các gói khai báo trong `pyproject.toml`) là toàn bộ hook và script chạy ngay.
+2. **Thư mục Lean 4 dùng chung (`~/lean_workspace/`):** Đã dùng `~` nên chỉ cần khởi tạo lại `~/lean_workspace/` (Lean `v4.36.0` + `mathlib4` tag `v4.36.0`, chạy `lake exe cache get`) và chép các module bài báo trong `~/lean_workspace/Papers/` sang máy mới.
+3. **Thư mục phát hành công khai (`publicPapers/`):**
+   - Hiện là **đường dẫn tuyệt đối duy nhất trong code**: [release_gate.py](shared/scripts/release_gate.py) mặc định đọc biến môi trường `HARNESS_PUBLIC_ROOT`, nếu không đặt thì rơi về `/mnt/data/publicPapers`.
+   - **Không nên đưa `publicPapers/` vào bên trong `Math_harness/`** để tránh lồng hai kho git (`nested git repos`) và tránh đẩy nhầm tài liệu nội bộ/nháp lên repo công khai; nên đặt **ngang hàng** với `Math_harness/` (ví dụ `../publicPapers`).
+   - Khi chuyển sang máy Linux mới không có `/mnt/data`, chỉ cần đặt biến môi trường `export HARNESS_PUBLIC_ROOT="<đường-dẫn-tới>/publicPapers"` hoặc cập nhật mặc định trong `shared/scripts/release_gate.py` sang `REPO_ROOT.parent / "publicPapers"` (rồi chạy `integrity.py --update`).

@@ -27,6 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = REPO_ROOT / ".agents" / "integrity.json"
 INCLUDE = (
     "AGENTS.md",
+    "HARNESS_CHANGELOG.md",
     ".agents/hooks.json",
     ".agents/hooks/*.py",
     ".agents/skills/**/*",
