@@ -54,6 +54,12 @@ from notation_audit import parse_macros
 
 
 DEFAULT_PREFIXES = ("thm", "lem", "prop", "cor", "conj", "claim")
+ASSUMPTION_PREFIXES = ("ass", "hyp", "cond", "assump")
+NONVAC_RE = re.compile(r"<!--\s*nonvacuity:start\s*-->(.*?)<!--\s*nonvacuity:end\s*-->", re.S)
+ABLATION_RE = re.compile(r"<!--\s*ablation:start\s*-->(.*?)<!--\s*ablation:end\s*-->", re.S)
+ABSTRACT_LEAN_LINT_RE = re.compile(r"(?i)formally[- ]verified|machine[- ]checked|formali[sz]ed|\bLean\b")
+VALID_VERDICTS = {"needed", "redundant", "unknown"}
+BIB_KEY_RE = re.compile(r"@\w+\s*\{\s*([^,\s]+)")
 CLAIM_ENVS = (
     "theorem",
     "thm",
@@ -136,12 +142,12 @@ def extract_claim_statements(paper_dir: Path, prefixes: tuple[str, ...]) -> dict
             for lm in LABEL_RE.finditer(body):
                 lbl = lm.group(1).strip()
                 if lbl.split(":", 1)[0] in prefixes:
-                    found[lbl] = {"hash": h, "env": env, "file": rel}
+                    found[lbl] = {"hash": h, "env": env, "file": rel, "body": body}
         # Fallback: record any claim label that appeared outside standard environments
         for lm in LABEL_RE.finditer(clean):
             lbl = lm.group(1).strip()
             if lbl.split(":", 1)[0] in prefixes and lbl not in found:
-                found[lbl] = {"hash": None, "env": None, "file": rel}
+                found[lbl] = {"hash": None, "env": None, "file": rel, "body": ""}
     return found
 
 
@@ -415,31 +421,15 @@ def _fmt_row(cells: list[str]) -> str:
     return "| " + " | ".join(cells) + " |"
 
 
-def sync_ledger_hashes(
-    paper_dir: Path,
-    prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
-    force: bool = False,
-) -> dict:
-    """Add ``Statement hash`` / ``Context hash`` columns if absent and populate empty cells (all if ``force``)."""
-    proof_map = paper_dir / "docs" / "proof_map.md"
-    if not proof_map.exists():
-        return {"ok": False, "error": f"missing {proof_map}"}
-    text = proof_map.read_text(encoding="utf-8")
-    m = LEDGER_RE.search(text)
-    if not m:
-        return {"ok": False, "error": "no claims-ledger block found"}
-
-    stmts = extract_claim_statements(paper_dir, prefixes)
-    ctxs = extract_claim_contexts(paper_dir, prefixes)
-    current = {
-        lbl: {
-            "statement hash": (stmts.get(lbl) or {}).get("hash"),
-            "context hash": (ctxs.get(lbl) or {}).get("ctx"),
-        }
-        for lbl in set(stmts) | set(ctxs)
-    }
-
-    block = m.group(1)
+def _sync_table_block(
+    block: str,
+    current: dict[str, dict[str, str | None]],
+    key_col_names: tuple[str, ...],
+    insert_before_names: tuple[str, ...],
+    force: bool,
+    tag_prefix: str = "",
+) -> tuple[str, list[str], list[str], list[str]]:
+    """Sync ``Statement hash`` and ``Context hash`` columns inside a markdown table block."""
     out_lines: list[str] = []
     header: list[str] | None = None
     inserts: list[tuple[int, str]] = []
@@ -455,7 +445,11 @@ def sync_ledger_hashes(
         if header is None:
             header = [c.lower() for c in cells]
             if "statement hash" not in header:
-                idx = header.index("status") if "status" in header else len(header)
+                idx = len(header)
+                for cand in insert_before_names:
+                    if cand in header:
+                        idx = header.index(cand)
+                        break
                 inserts.append((idx, "Statement hash"))
                 header.insert(idx, "statement hash")
             if "context hash" not in header:
@@ -476,7 +470,11 @@ def sync_ledger_hashes(
             cells.append("—")
         for idx, _title in inserts:
             cells.insert(idx, "—")
-        lbl_idx = header.index("label") if "label" in header else 0
+        lbl_idx = 0
+        for kn in key_col_names:
+            if kn in header:
+                lbl_idx = header.index(kn)
+                break
         lbl = _cell(cells[lbl_idx])
         for name in MANAGED_COLUMNS:
             ci = header.index(name)
@@ -488,20 +486,76 @@ def sync_ledger_hashes(
             short = name.split()[0]
             if not rec_clean:
                 cells[ci] = f"`{curv}`"
-                updated.append(f"{lbl}.{short}={curv}")
+                updated.append(f"{tag_prefix}{lbl}.{short}={curv}")
             elif rec_clean != curv:
                 if force:
                     cells[ci] = f"`{curv}`"
-                    updated.append(f"{lbl}.{short}:{rec_clean}->{curv}")
+                    updated.append(f"{tag_prefix}{lbl}.{short}:{rec_clean}->{curv}")
                 else:
-                    skipped_mismatch.append(f"{lbl} ({name}: recorded {rec_clean} != current {curv})")
+                    skipped_mismatch.append(f"{tag_prefix}{lbl} ({name}: recorded {rec_clean} != current {curv})")
         out_lines.append(_fmt_row(cells))
 
     new_block = "\n".join(out_lines)
     if block.endswith("\n") and not new_block.endswith("\n"):
         new_block += "\n"
+    return new_block, updated, skipped_mismatch, [t for _i, t in inserts]
+
+
+def sync_ledger_hashes(
+    paper_dir: Path,
+    prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
+    force: bool = False,
+) -> dict:
+    """Add ``Statement hash`` / ``Context hash`` columns if absent and populate empty cells (all if ``force``).
+
+    Syncs both ``docs/proof_map.md`` (claims ledger) and ``docs/hypotheses.md`` (tables A and B, if present).
+    """
+    proof_map = paper_dir / "docs" / "proof_map.md"
+    if not proof_map.exists():
+        return {"ok": False, "error": f"missing {proof_map}"}
+    text = proof_map.read_text(encoding="utf-8")
+    m = LEDGER_RE.search(text)
+    if not m:
+        return {"ok": False, "error": "no claims-ledger block found"}
+
+    stmts = extract_claim_statements(paper_dir, prefixes)
+    ctxs = extract_claim_contexts(paper_dir, prefixes)
+    current = {
+        lbl: {
+            "statement hash": (stmts.get(lbl) or {}).get("hash"),
+            "context hash": (ctxs.get(lbl) or {}).get("ctx"),
+        }
+        for lbl in set(stmts) | set(ctxs)
+    }
+
+    new_block, updated, skipped_mismatch, added_columns = _sync_table_block(
+        m.group(1), current, ("label",), ("status",), force
+    )
     proof_map.write_text(text[: m.start(1)] + new_block + text[m.end(1) :], encoding="utf-8", newline="\n")
-    return {"ok": True, "updated": updated, "skipped_mismatch": skipped_mismatch, "added_columns": [t for _i, t in inserts]}
+
+    hyp_path = paper_dir / "docs" / "hypotheses.md"
+    if hyp_path.exists():
+        htext = hyp_path.read_text(encoding="utf-8")
+        changed_hyp = False
+        for regex, before_cols, pfx in (
+            (NONVAC_RE, ("evidence",), "hyp:nonvac:"),
+            (ABLATION_RE, ("verdict", "evidence"), "hyp:ablation:"),
+        ):
+            hm = regex.search(htext)
+            if hm:
+                nb, u2, sm2, ac2 = _sync_table_block(
+                    hm.group(1), current, ("claim", "label"), before_cols, force, tag_prefix=pfx
+                )
+                if nb != hm.group(1):
+                    htext = htext[: hm.start(1)] + nb + htext[hm.end(1) :]
+                    changed_hyp = True
+                updated.extend(u2)
+                skipped_mismatch.extend(sm2)
+                added_columns.extend(ac2)
+        if changed_hyp:
+            hyp_path.write_text(htext, encoding="utf-8", newline="\n")
+
+    return {"ok": True, "updated": updated, "skipped_mismatch": skipped_mismatch, "added_columns": added_columns}
 
 
 def _collect_lean_pins(paper_dir: Path) -> dict[str, str]:
@@ -733,8 +787,10 @@ def audit_claims(
             (errors if strict else warnings).append(msg)
 
     claimed: dict[str, list[str]] = {}
+    abstract_raw = ""
     if main_tex.exists():
         regions = claim_regions(expand_inputs(main_tex))
+        abstract_raw = regions.get("abstract", "")
         if "abstract" not in regions:
             warnings.append("no abstract environment found")
         for region, body in regions.items():
@@ -758,6 +814,22 @@ def audit_claims(
     else:
         errors.append(f"missing {main_tex}")
 
+    abstract_claims = set(claimed.get("abstract") or [])
+    required_claims = abstract_claims | {lbl for lbl, r in ledger.items() if "lean-t3" in r["status"]}
+    r_lean = {
+        lbl
+        for lbl, r in ledger.items()
+        if "lean-t3" in r["status"] or (lbl in abstract_claims and bool(r.get("lean")))
+    }
+
+    hyp_res = audit_hypotheses(paper_dir, required_claims, statements, contexts, strict=strict)
+    errors.extend(hyp_res["errors"])
+    warnings.extend(hyp_res["warnings"])
+
+    signoff_res = audit_signoffs(paper_dir, ledger, r_lean, statements, contexts, abstract_raw, strict=strict)
+    errors.extend(signoff_res["errors"])
+    warnings.extend(signoff_res["warnings"])
+
     return {
         "paper": str(paper_dir),
         "tex_claim_labels": sorted(tex_labels),
@@ -766,11 +838,552 @@ def audit_claims(
         "fingerprints": dict(sorted(cur_fps.items())),
         "ledger_rows": len(rows),
         "claimed_in": claimed,
+        "required_claims": sorted(required_claims),
+        "r_lean": sorted(r_lean),
+        "hypotheses_exists": hyp_res["exists"],
+        "signoffs": {
+            "valid": signoff_res["valid"],
+            "required": signoff_res["required"],
+            "details": signoff_res["details"],
+        },
         "strict": strict,
         "errors": errors,
         "warnings": warnings,
         "ok": not errors,
     }
+
+
+def _parse_md_table(block: str) -> list[dict]:
+    """Parse a markdown table into a list of lowercase-keyed dicts."""
+    rows: list[dict] = []
+    header: list[str] | None = None
+    for line in block.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", stripped.strip("|"))]
+        if header is None:
+            header = [c.lower() for c in cells]
+            continue
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        while len(cells) < len(header):
+            cells.append("")
+        rows.append({header[i]: cells[i] for i in range(len(header))})
+    return rows
+
+
+def parse_hypotheses(text: str) -> tuple[list[dict], list[dict], list[str]]:
+    """Parse Table A (nonvacuity) and Table B (ablation) from ``docs/hypotheses.md``."""
+    errs: list[str] = []
+    m_a = NONVAC_RE.search(text)
+    m_b = ABLATION_RE.search(text)
+    table_a: list[dict] = []
+    table_b: list[dict] = []
+    if not m_a:
+        errs.append("docs/hypotheses.md is missing `<!-- nonvacuity:start -->` ... `<!-- nonvacuity:end -->`")
+    else:
+        for raw in _parse_md_table(m_a.group(1)):
+            claim = _cell(raw.get("claim") or raw.get("label") or "")
+            if not claim or claim.lower() in EMPTY_CELL:
+                continue
+            ev = _cell(raw.get("evidence", ""))
+            sh = _cell(raw.get("statement hash", ""))
+            ch = _cell(raw.get("context hash", ""))
+            table_a.append(
+                {
+                    "claim": claim,
+                    "statement_hash": "" if sh.lower() in EMPTY_CELL else sh.lower(),
+                    "context_hash": "" if ch.lower() in EMPTY_CELL else ch.lower(),
+                    "evidence": "" if ev.lower() in EMPTY_CELL else ev,
+                    "notes": raw.get("notes", "").strip(),
+                }
+            )
+    if not m_b:
+        errs.append("docs/hypotheses.md is missing `<!-- ablation:start -->` ... `<!-- ablation:end -->`")
+    else:
+        for raw in _parse_md_table(m_b.group(1)):
+            claim = _cell(raw.get("claim") or raw.get("label") or "")
+            hyp = _cell(raw.get("hypothesis", ""))
+            if (not claim or claim.lower() in EMPTY_CELL) and (not hyp or hyp.lower() in EMPTY_CELL):
+                continue
+            sh = _cell(raw.get("statement hash", ""))
+            ch = _cell(raw.get("context hash", ""))
+            ev = _cell(raw.get("evidence", ""))
+            dec = _cell(raw.get("decision", ""))
+            table_b.append(
+                {
+                    "claim": claim,
+                    "hypothesis": hyp,
+                    "statement_hash": "" if sh.lower() in EMPTY_CELL else sh.lower(),
+                    "context_hash": "" if ch.lower() in EMPTY_CELL else ch.lower(),
+                    "verdict": _cell(raw.get("verdict", "")).lower(),
+                    "evidence": "" if ev.lower() in EMPTY_CELL else ev,
+                    "decision": "" if dec.lower() in EMPTY_CELL else dec,
+                    "notes": raw.get("notes", "").strip(),
+                }
+            )
+    return table_a, table_b, errs
+
+
+def _all_tex_labels(paper_dir: Path) -> set[str]:
+    labels: set[str] = set()
+    manuscript = paper_dir / "manuscript"
+    if not manuscript.exists():
+        return labels
+    for tf in sorted(manuscript.rglob("*.tex")):
+        clean = strip_tex_comments(tf.read_text(encoding="utf-8", errors="ignore"))
+        for m in LABEL_RE.finditer(clean):
+            labels.add(m.group(1).strip())
+    return labels
+
+
+def _statement_assumption_refs(body: str) -> list[str]:
+    refs: list[str] = []
+    seen: set[str] = set()
+    for lbl in _ref_labels(body):
+        if lbl.split(":", 1)[0] in ASSUMPTION_PREFIXES and lbl not in seen:
+            seen.add(lbl)
+            refs.append(lbl)
+    return refs
+
+
+def _bib_keys(paper_dir: Path) -> set[str]:
+    bib = paper_dir / "literature" / "references.bib"
+    if not bib.exists():
+        return set()
+    return {m.group(1).strip() for m in BIB_KEY_RE.finditer(bib.read_text(encoding="utf-8", errors="ignore"))}
+
+
+def _attribution_keys(paper_dir: Path) -> set[str]:
+    lit = paper_dir / "docs" / "lit_matrix.md"
+    if not lit.exists():
+        return set()
+    try:
+        from attribution_audit import parse_ledger as parse_attr_ledger
+
+        arows, _aerrs = parse_attr_ledger(lit.read_text(encoding="utf-8", errors="ignore"))
+        return {r["key"] for r in arows if r.get("key")}
+    except Exception:
+        return set()
+
+
+def _check_evidence(
+    paper_dir: Path,
+    lbl: str,
+    tag: str,
+    evidence: str,
+    cur_hash: str | None,
+    strict: bool,
+    allowed_kinds: tuple[str, ...],
+    state_cache: dict,
+    bib_keys: set[str],
+    attr_keys: set[str],
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    """Validate an Evidence cell (`py:`, `lean:`, `n/a:`, `cite:`) for rules H6–H11, H14, H16."""
+    if ":" not in evidence:
+        errors.append(
+            f"{tag}: invalid Evidence '{evidence}' (expected prefix in {', '.join(k + ':' for k in allowed_kinds)})"
+        )
+        return
+    kind, val = evidence.split(":", 1)
+    kind = kind.strip().lower()
+    val = val.strip()
+    if kind not in allowed_kinds:
+        errors.append(
+            f"{tag}: invalid Evidence kind '{kind}:' (allowed: {', '.join(k + ':' for k in allowed_kinds)})"
+        )
+        return
+    if kind == "n/a":
+        if len(val) < 20:
+            errors.append(f"{tag}: `n/a:` reason must be at least 20 characters (got {len(val)})")
+        return
+    if kind == "cite":
+        if val not in bib_keys:
+            errors.append(f"{tag}: `cite:{val}` not found in literature/references.bib")
+        if val not in attr_keys:
+            errors.append(
+                f"{tag}: `cite:{val}` has no row in docs/lit_matrix.md attribution ledger "
+                f"(add it and run `attribution_audit.py --paper {paper_dir.name}`)"
+            )
+        return
+    if kind == "py":
+        from paper_state import script_hash
+
+        sp = paper_dir / val
+        if not sp.exists():
+            errors.append(f"{tag}: evidence script '{val}' does not exist (paths are relative to the paper dir)")
+            return
+        py_checks = state_cache.get("py_checks") or {}
+        rec = py_checks.get(val) or py_checks.get(Path(val).as_posix())
+        cur_sh = script_hash(sp)
+        if rec and rec.get("hash") == cur_sh and not rec.get("ok"):
+            errors.append(
+                f"{tag}: evidence script '{val}' FAILED on its last run (exit {rec.get('exit_code')}); "
+                f"fix it and re-run `shared/scripts/run_py_check.py --paper {paper_dir.name} --script {val}`"
+            )
+        elif not rec or rec.get("hash") != cur_sh:
+            msg = (
+                f"{tag}: evidence script '{val}' has no passing run matching its current content "
+                f"(run `shared/scripts/run_py_check.py --paper {paper_dir.name} --script {val}`)"
+            )
+            (errors if strict else warnings).append(msg)
+        if cur_hash:
+            pins = extract_hash_pins(sp.read_text(encoding="utf-8", errors="ignore"))
+            if lbl in pins:
+                if pins[lbl] != cur_hash:
+                    errors.append(
+                        f"{tag}: evidence script '{val}' pinned hash `{pins[lbl]}` != current `{cur_hash}` (STALE)"
+                    )
+            else:
+                msg = f"{tag}: evidence script '{val}' does not pin `# claim-hash: {lbl}={cur_hash}`"
+                (errors if strict else warnings).append(msg)
+        return
+    if kind == "lean":
+        from paper_state import lean_hash
+
+        rec_axioms = state_cache.get("lean_axioms")
+        if rec_axioms is None:
+            errors.append(
+                f"{tag}: `lean:{val}` requires a recorded Lean axiom audit "
+                f"(run `shared/scripts/lean_audit.py --paper {paper_dir.name} --build`)"
+            )
+        elif state_cache.get("lean_axioms_hash") != lean_hash(paper_dir):
+            errors.append(
+                f"{tag}: recorded Lean axiom audit is stale for `lean:{val}`; "
+                f"re-run `shared/scripts/lean_audit.py --paper {paper_dir.name} --build`"
+            )
+        else:
+            probs = lean_claim_problems([{"label": lbl, "lean": [val], "status": ["lean-t2"]}], rec_axioms)
+            for p in probs:
+                errors.append(f"{tag}: {p}")
+
+
+def audit_hypotheses(
+    paper_dir: Path,
+    required_claims: set[str],
+    statements: dict[str, dict],
+    contexts: dict[str, dict],
+    strict: bool = False,
+) -> dict:
+    """Audit ``docs/hypotheses.md`` (non-vacuity Table A and hypothesis ablation Table B, H1–H16)."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    hyp_path = paper_dir / "docs" / "hypotheses.md"
+
+    all_labels = _all_tex_labels(paper_dir)
+    stmt_assumps: dict[str, list[str]] = {}
+    for lbl, info in statements.items():
+        refs = _statement_assumption_refs(info.get("body", ""))
+        stmt_assumps[lbl] = refs
+        # H4: referenced ass:* label missing from .tex
+        for h in refs:
+            if h not in all_labels:
+                errors.append(
+                    f"`{lbl}` references assumption label `{h}` which does not exist in manuscript/*.tex"
+                )
+
+    if not hyp_path.exists():
+        if required_claims:
+            msg = (
+                f"docs/hypotheses.md is missing for required claim(s) {', '.join(sorted(required_claims))} "
+                f"(create docs/hypotheses.md or run `shared/scripts/claims_audit.py --paper {paper_dir.name} --suggest-hypotheses`)"
+            )
+            (errors if strict else warnings).append(msg)
+        return {"exists": False, "table_a": [], "table_b": [], "errors": errors, "warnings": warnings}
+
+    table_a, table_b, parse_errs = parse_hypotheses(hyp_path.read_text(encoding="utf-8"))
+    errors.extend(parse_errs)
+
+    from paper_state import load_state
+
+    state_cache = load_state(paper_dir)
+    bib_keys = _bib_keys(paper_dir)
+    attr_keys = _attribution_keys(paper_dir)
+
+    a_by_claim: dict[str, dict] = {}
+    for row in table_a:
+        lbl = row["claim"]
+        tag = f"hypotheses[nonvacuity] `{lbl}`"
+        a_by_claim[lbl] = row
+        cur_hash = (statements.get(lbl) or {}).get("hash")
+        cur_ctx = (contexts.get(lbl) or {}).get("ctx")
+        # H15: statement/context hash freshness
+        if cur_hash:
+            if not row["statement_hash"]:
+                msg = f"{tag}: missing Statement hash (run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes`)"
+                (errors if strict else warnings).append(msg)
+            elif row["statement_hash"] != cur_hash:
+                errors.append(
+                    f"{tag}: STALE Statement hash (`{row['statement_hash']}` != current `{cur_hash}`); "
+                    f"re-verify then run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes --force-sync`"
+                )
+        if cur_ctx:
+            if not row["context_hash"]:
+                msg = f"{tag}: missing Context hash (run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes`)"
+                (errors if strict else warnings).append(msg)
+            elif row["context_hash"] != cur_ctx:
+                errors.append(
+                    f"{tag}: STALE Context hash (`{row['context_hash']}` != current `{cur_ctx}`); "
+                    f"re-verify then run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes --force-sync`"
+                )
+        if not row["evidence"]:
+            errors.append(f"{tag}: empty Evidence (expected `lean:...`, `py:...`, or `n/a:...`)")
+        else:
+            _check_evidence(
+                paper_dir, lbl, tag, row["evidence"], cur_hash, strict,
+                ("lean", "py", "n/a"), state_cache, bib_keys, attr_keys, errors, warnings,
+            )
+
+    # H2: every required claim needs a Table A row
+    for lbl in sorted(required_claims):
+        if lbl not in a_by_claim:
+            msg = f"hypotheses[nonvacuity]: required claim `{lbl}` has no non-vacuity row in docs/hypotheses.md"
+            (errors if strict else warnings).append(msg)
+
+    b_seen: set[tuple[str, str]] = set()
+    for row in table_b:
+        lbl = row["claim"]
+        hyp = row["hypothesis"]
+        tag = f"hypotheses[ablation] `{lbl}` / `{hyp}`"
+        b_seen.add((lbl, hyp))
+        cur_hash = (statements.get(lbl) or {}).get("hash")
+        cur_ctx = (contexts.get(lbl) or {}).get("ctx")
+        # H15
+        if cur_hash:
+            if not row["statement_hash"]:
+                msg = f"{tag}: missing Statement hash (run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes`)"
+                (errors if strict else warnings).append(msg)
+            elif row["statement_hash"] != cur_hash:
+                errors.append(
+                    f"{tag}: STALE Statement hash (`{row['statement_hash']}` != current `{cur_hash}`); "
+                    f"re-verify then run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes --force-sync`"
+                )
+        if cur_ctx:
+            if not row["context_hash"]:
+                msg = f"{tag}: missing Context hash (run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes`)"
+                (errors if strict else warnings).append(msg)
+            elif row["context_hash"] != cur_ctx:
+                errors.append(
+                    f"{tag}: STALE Context hash (`{row['context_hash']}` != current `{cur_ctx}`); "
+                    f"re-verify then run `shared/scripts/claims_audit.py --paper {paper_dir.name} --sync-hashes --force-sync`"
+                )
+
+        verdict = row["verdict"]
+        dec = row["decision"]
+        dec_low = dec.lower()
+        ev = row["evidence"]
+        is_inline = hyp.startswith("inline:")
+        in_stmt = hyp in stmt_assumps.get(lbl, [])
+
+        # H16: valid Verdict
+        if verdict not in VALID_VERDICTS:
+            errors.append(f"{tag}: invalid Verdict '{verdict}' (allowed: needed, redundant, unknown)")
+            continue
+
+        # H5: hypothesis no longer in statement and Decision != drop/dropped
+        if not is_inline and not in_stmt and dec_low not in {"drop", "dropped"}:
+            warnings.append(
+                f"{tag}: hypothesis `{hyp}` is no longer referenced in `{lbl}`'s statement (mark Decision as `drop` or remove row)"
+            )
+
+        if verdict == "needed":
+            if not ev:
+                errors.append(f"{tag}: Verdict is `needed` but Evidence is empty (provide `py:`, `lean:`, or `cite:`)")
+            else:
+                _check_evidence(
+                    paper_dir, lbl, tag, ev, cur_hash, strict,
+                    ("py", "lean", "cite"), state_cache, bib_keys, attr_keys, errors, warnings,
+                )
+        elif verdict == "redundant":
+            if dec_low in {"drop", "dropped"}:
+                # H13: marked drop but still present in statement
+                if not is_inline and in_stmt:
+                    errors.append(
+                        f"{tag}: Verdict is `redundant` with Decision `{dec}`, but `{hyp}` is still referenced in `{lbl}`'s statement"
+                    )
+            elif dec_low.startswith("keep:"):
+                reason = dec.split(":", 1)[1].strip()
+                if len(reason) < 20:
+                    errors.append(f"{tag}: `keep:` reason must be at least 20 characters (got {len(reason)})")
+            else:
+                errors.append(
+                    f"{tag}: Verdict is `redundant` so Decision must be `drop` or `keep:<reason >= 20 chars>` (got '{dec or '—'}')"
+                )
+        elif verdict == "unknown":
+            msg = f"{tag}: Verdict is `unknown` (determine whether `{hyp}` is needed or redundant before submission)"
+            (errors if (strict and lbl in required_claims) else warnings).append(msg)
+
+    # H3: every assumption ref in statement of a required claim must have a Table B row
+    for lbl in sorted(required_claims):
+        for hyp in stmt_assumps.get(lbl, []):
+            if (lbl, hyp) not in b_seen:
+                msg = (
+                    f"hypotheses[ablation]: required claim `{lbl}` references `{hyp}` in its statement with no row in docs/hypotheses.md "
+                    f"(run `shared/scripts/claims_audit.py --paper {paper_dir.name} --suggest-hypotheses`)"
+                )
+                (errors if strict else warnings).append(msg)
+
+    return {"exists": True, "table_a": table_a, "table_b": table_b, "errors": errors, "warnings": warnings}
+
+
+def load_human_signoffs(paper_dir: Path) -> dict[str, dict]:
+    p = paper_dir / "docs" / "human_signoff.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return data.get("signoffs") or {}
+    except Exception:
+        return {}
+
+
+def audit_signoffs(
+    paper_dir: Path,
+    ledger: dict[str, dict],
+    r_lean: set[str],
+    statements: dict[str, dict],
+    contexts: dict[str, dict],
+    abstract_raw: str,
+    strict: bool = False,
+) -> dict:
+    """Check human signoffs (S1–S4) and abstract formal-verification lint."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    signoffs = load_human_signoffs(paper_dir)
+    details: list[dict] = []
+    valid_count = 0
+
+    # S4: signoff for a label no longer in ledger
+    for lbl in sorted(signoffs):
+        if lbl not in ledger:
+            warnings.append(
+                f"human_signoff.json has a signoff for `{lbl}` which is no longer in the claims ledger "
+                f"(run `shared/scripts/signoff.py --paper {paper_dir.name} --revoke {lbl}`)"
+            )
+
+    if r_lean:
+        from lean_statement import lean_statement_hash
+        from paper_state import DEFAULT_LEAN_ROOT, lean_module
+
+        mod = lean_module(paper_dir)
+        for lbl in sorted(r_lean):
+            r = ledger.get(lbl) or {}
+            syms = r.get("lean") or []
+            cur_sh = (statements.get(lbl) or {}).get("hash")
+            cur_ch = (contexts.get(lbl) or {}).get("ctx")
+            cur_lh: str | None = None
+            lh_errs: list[str] = []
+            if not mod:
+                lh_errs = ["no Lean module declared in paper AGENTS.md"]
+            elif not syms:
+                lh_errs = [f"`{lbl}` has no Lean symbol in the claims ledger"]
+            else:
+                cur_lh, lh_errs = lean_statement_hash(mod, syms, DEFAULT_LEAN_ROOT)
+
+            rec = signoffs.get(lbl)
+            status = "missing"
+            if lh_errs:
+                status = "lean-error"
+                msg = (
+                    f"signoff `{lbl}`: cannot compute lean_statement_hash ({'; '.join(lh_errs)}); "
+                    "fix Lean symbol/module before signing"
+                )
+                (errors if strict else warnings).append(msg)
+            elif rec is None:
+                status = "missing"
+                msg = (
+                    f"signoff `{lbl}`: missing human signoff for Lean statement "
+                    f"(run `shared/scripts/signoff.py --paper {paper_dir.name} --label {lbl}` in an interactive terminal)"
+                )
+                (errors if strict else warnings).append(msg)
+            else:
+                mismatches: list[str] = []
+                if cur_sh and rec.get("statement_hash") != cur_sh:
+                    mismatches.append(f"statement_hash {rec.get('statement_hash')} != {cur_sh}")
+                if cur_ch and rec.get("context_hash") != cur_ch:
+                    mismatches.append(f"context_hash {rec.get('context_hash')} != {cur_ch}")
+                if cur_lh and rec.get("lean_statement_hash") != cur_lh:
+                    mismatches.append(f"lean_statement_hash {rec.get('lean_statement_hash')} != {cur_lh}")
+                if mismatches:
+                    status = "stale"
+                    msg = (
+                        f"signoff `{lbl}`: STALE human signoff ({'; '.join(mismatches)}); "
+                        f"re-sign with `shared/scripts/signoff.py --paper {paper_dir.name} --label {lbl}`"
+                    )
+                    (errors if strict else warnings).append(msg)
+                else:
+                    status = "valid"
+                    valid_count += 1
+
+            details.append(
+                {
+                    "label": lbl,
+                    "status": status,
+                    "signer": (rec or {}).get("signer"),
+                    "signed_at": (rec or {}).get("signed_at"),
+                }
+            )
+
+        # Abstract lint (Section 4.5)
+        if abstract_raw and ABSTRACT_LEAN_LINT_RE.search(strip_tex_comments(abstract_raw)):
+            unsigned = [d["label"] for d in details if d["status"] != "valid"]
+            if unsigned:
+                msg = (
+                    f"Abstract claims formal verification / Lean, but claim(s) {', '.join(unsigned)} "
+                    f"lack a valid human signoff (run `shared/scripts/signoff.py --paper {paper_dir.name} --label <label>`)"
+                )
+                (errors if strict else warnings).append(msg)
+
+    return {
+        "valid": valid_count,
+        "required": len(r_lean),
+        "details": details,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def suggest_hypotheses_markdown(paper_dir: Path, prefixes: tuple[str, ...] = DEFAULT_PREFIXES) -> str:
+    """Return a starter Table A + Table B markdown snippet for required claims in ``paper_dir``."""
+    proof_map = paper_dir / "docs" / "proof_map.md"
+    main_tex = paper_dir / "manuscript" / "main.tex"
+    rows, _errs, _hh = parse_ledger(proof_map.read_text(encoding="utf-8")) if proof_map.exists() else ([], [], False)
+    ledger = {r["label"]: r for r in rows}
+    statements = extract_claim_statements(paper_dir, prefixes)
+    contexts = extract_claim_contexts(paper_dir, prefixes)
+    abstract_claims: set[str] = set()
+    if main_tex.exists():
+        regions = claim_regions(expand_inputs(main_tex))
+        if "abstract" in regions:
+            abstract_claims = referenced_claims(regions["abstract"], prefixes)
+    req = sorted(abstract_claims | {lbl for lbl, r in ledger.items() if "lean-t3" in r["status"]})
+
+    lines = [
+        "<!-- nonvacuity:start -->",
+        "| Claim | Statement hash | Context hash | Evidence | Notes |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for lbl in req:
+        sh = (statements.get(lbl) or {}).get("hash") or "—"
+        ch = (contexts.get(lbl) or {}).get("ctx") or "—"
+        lines.append(f"| `{lbl}` | `{sh}` | `{ch}` | — | |")
+    lines += [
+        "<!-- nonvacuity:end -->",
+        "",
+        "<!-- ablation:start -->",
+        "| Claim | Hypothesis | Statement hash | Context hash | Verdict | Evidence | Decision | Notes |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for lbl in req:
+        sh = (statements.get(lbl) or {}).get("hash") or "—"
+        ch = (contexts.get(lbl) or {}).get("ctx") or "—"
+        for hyp in _statement_assumption_refs((statements.get(lbl) or {}).get("body", "")):
+            lines.append(f"| `{lbl}` | `{hyp}` | `{sh}` | `{ch}` | unknown | — | — | |")
+    lines.append("<!-- ablation:end -->")
+    return "\n".join(lines)
 
 
 def main() -> int:
@@ -780,11 +1393,16 @@ def main() -> int:
     parser.add_argument("--strict", action="store_true", help="Pre-submission mode: require hashes, pins, and backed `proved`")
     parser.add_argument("--sync-hashes", action="store_true", help="Add Statement hash column and fill empty hashes")
     parser.add_argument("--force-sync", action="store_true", help="With --sync-hashes, also overwrite mismatched hashes")
+    parser.add_argument("--suggest-hypotheses", action="store_true", help="Print a starter docs/hypotheses.md table for required claims")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     paper_dir = resolve_paper_dir(args.paper)
     prefixes = tuple(p.strip() for p in args.prefixes.split(",") if p.strip())
+
+    if args.suggest_hypotheses:
+        print(suggest_hypotheses_markdown(paper_dir, prefixes))
+        return 0
 
     if args.sync_hashes:
         sres = sync_ledger_hashes(paper_dir, prefixes, force=args.force_sync)

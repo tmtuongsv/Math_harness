@@ -62,6 +62,12 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
   `~/.venv/bin/python shared/scripts/paper_state.py --paper <slug> --stamp-referee --models "A=...,B=...,C=...,Editor=...,Blind=..."`.
 - Commit git milestones locally after clean builds and after each resolved referee round (never push unless requested).
 
+## 4e. Hypotheses & Human Signoff (v3)
+
+- **`docs/hypotheses.md` (Non-vacuity & ablation):** For every required claim (in the abstract `% claims:` or `lean-t3`), maintain Table A (`<!-- nonvacuity:start -->` ... `<!-- nonvacuity:end -->` with `lean:<named_theorem>`, `py:<script>`, or `n/a:<reason >= 20 chars>`) and Table B (`<!-- ablation:start -->` ... `<!-- ablation:end -->` with one row per assumption `\ref{ass:|hyp:|cond:|assump:...}` or `inline:<name>`, `Verdict` in `needed`/`redundant`/`unknown`, and matching evidence or `Decision`). In Lean, always use a **named** theorem (`theorem nonvac_<label>`) rather than an anonymous `example` so `#print axioms` records it. Sync hashes with `claims_audit.py --paper <slug> --sync-hashes`.
+- **Human signoff (`docs/human_signoff.json` & `shared/scripts/signoff.py`):** Every claim in `R_lean` (`lean-t3`, or an abstract claim with a non-empty `Lean symbol`) requires a human signoff matching its `(statement_hash, context_hash, lean_statement_hash)`. **Agents must never run `signoff.py` to sign on the user's behalf or hand-edit `human_signoff.json`** (TTY is enforced with exit code 3 and `pre_tool_guard.py` guards `human_signoff.json`).
+- **Abstract formal-verification lint:** Never write "formally verified", "machine-checked", "formalized", or "Lean" in the abstract until every `R_lean` claim carries a valid human signoff (enforced under `--strict` / `release_gate.py`).
+
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
@@ -75,4 +81,4 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 
 ## 7. Harness Changelog
 
-- Read `HARNESS_CHANGELOG.md` once: it lists what changed in the verification tooling (context hashes, per-claim referee freshness, `run_py_check.py`, Stop-hook retries, integrity manifest, `release_gate.py`) and the one-time migration steps for existing papers.
+- Read `HARNESS_CHANGELOG.md` once: it lists what changed in the verification tooling (v2: context hashes, per-claim referee freshness, `run_py_check.py`, Stop-hook retries, integrity manifest, `release_gate.py`; v3: `docs/hypotheses.md` non-vacuity/ablation, `lean_statement.py`, interactive `signoff.py`, abstract formal-verification lint) and the one-time migration steps for existing papers.

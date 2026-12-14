@@ -25,7 +25,7 @@ PROTECTED = (
     (".agents", REPO_ROOT / ".agents"),
     ("AGENTS.md", REPO_ROOT / "AGENTS.md"),
 )
-STATE_FILES = {".harness_state.json", "bib_verification.json"}
+STATE_FILES = {".harness_state.json", "bib_verification.json", "human_signoff.json"}
 
 
 def resolve_target(raw: str, cwd: str | None) -> Path:

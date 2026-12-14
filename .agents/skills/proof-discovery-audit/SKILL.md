@@ -23,5 +23,9 @@ Stress-test mathematical claims computationally and logically before formalizing
    - **Adversarial optimization:** Frame each inequality $\mathrm{LHS}(x) \le C \cdot \mathrm{RHS}(x)$ as maximizing the ratio $\mathrm{LHS}(x)/\mathrm{RHS}(x)$ using `scipy.optimize.differential_evolution` or `minimize` over parameterized families of distributions (atomic 2–5 point mixtures, skewed atoms, near-degenerate variances, heavy-tailed Student-$t$/Pareto, dependent couplings).
    - **Property-based testing:** Use `hypothesis` (if installed in `~/.venv`, or install via `pip install hypothesis`) to shrink failing discrete distributions or random-index sequences to minimal counterexamples.
    - **Boundary regimes:** Explicitly probe degenerate laws, non-Feller geometric variance growth ($B_{m+1}^2 / B_m^2 \to c > 1$), singular covariance matrices, and stopping times.
-4. **Measure-theoretic audit:** Check every step against [references/probability_rigor_checklist.md](./references/probability_rigor_checklist.md).
-5. **Log dead ends:** Record both verified steps and failed hypotheses/counterexamples in `papers/<slug>/docs/research_log.md` so future turns do not repeat dead ends.
+4. **Non-vacuity & hypothesis ablation (`docs/hypotheses.md`):**
+   - **Non-vacuity (Table A):** For every claim in the abstract `% claims:` or `lean-t3`, construct an explicit witness satisfying all hypotheses simultaneously (`py:code/python/nonvac_<name>.py`, named `lean:<Module>.nonvac_<name>`, or `n/a:<reason >= 20 chars>`).
+   - **Hypothesis ablation (Table B):** For each assumption referenced in the claim statement (`\ref{ass:*}`, `hyp:*`, `cond:*`, `assump:*`, or `inline:<name>`), either provide a counterexample when dropped (`needed` with `py:code/python/cex_<name>.py`, `lean:<symbol>`, or `cite:<bibkey>`) or mark `redundant` (`drop` or `keep:<reason >= 20 chars>`).
+   - Pin `# claim-hash: <label>=<hash>` in every `py:` script, record passing runs via `run_py_check.py`, and run `claims_audit.py --paper <slug> --sync-hashes`.
+5. **Measure-theoretic audit:** Check every step against [references/probability_rigor_checklist.md](./references/probability_rigor_checklist.md).
+6. **Log dead ends:** Record both verified steps and failed hypotheses/counterexamples in `papers/<slug>/docs/research_log.md` so future turns do not repeat dead ends.

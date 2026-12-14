@@ -203,7 +203,8 @@ Khi nhận được báo cáo phản biện thật từ tạp chí sau khi nộp
 | Kiểm tra trích dẫn & môi trường LaTeX | `~/.venv/bin/python shared/scripts/check_citations.py --paper "<paper>"` |
 | Biên dịch PDF LaTeX + BibTeX | `~/.venv/bin/python shared/scripts/build_latex.py --paper "<paper>"` |
 | Kiểm tra Lean (`sorry`, axioms, build) | `~/.venv/bin/python shared/scripts/lean_audit.py --paper "<paper>" --build` |
-| Kiểm tra sổ theo dõi kết quả (claims ledger) | `~/.venv/bin/python shared/scripts/claims_audit.py --paper "<paper>"` |
+| Kiểm tra sổ theo dõi kết quả (claims ledger) | `~/.venv/bin/python shared/scripts/claims_audit.py --paper "<paper>"` (thêm `--suggest-hypotheses` để in khung `docs/hypotheses.md`) |
+| Ký xác nhận phát biểu Lean (người dùng chạy trên terminal thật) | `~/.venv/bin/python shared/scripts/signoff.py --paper "<paper>" --label "<label>"` (hoặc `--list` / `--revoke <label>`) |
 | Xác thực tài liệu tham khảo (Crossref, arXiv, zbMATH) | `~/.venv/bin/python shared/scripts/verify_bib.py --paper "<paper>"` |
 | Kiểm tra gán nguồn định lý (attribution ledger) | `~/.venv/bin/python shared/scripts/attribution_audit.py --paper "<paper>"` |
 | Chạy script kiểm Python và ghi kết quả (cần cho `py-checked`) | `~/.venv/bin/python shared/scripts/run_py_check.py --paper "<paper>" --script code/python/<file>.py` |
@@ -225,6 +226,7 @@ Khi nhận được báo cáo phản biện thật từ tạp chí sau khi nộp
 3. **Dọn bài mẫu kiểm thử (nếu có):** Nếu bạn đã tạo bài mẫu kiểm thử `papers/2026-smoke-test/` trong Pha 4, bạn có thể giữ làm tham khảo hoặc xóa bất cứ lúc nào bằng cách xóa `papers/2026-smoke-test/` cùng `~/lean_workspace/Papers/Y2026SmokeTest*`.
 4. **Dịch sang tiếng Việt khi cần:** Khi bản `.tex` tiếng Anh đã ổn định, chỉ cần yêu cầu agent dịch từng mục hoặc toàn bài sang tiếng Việt vào một thư mục ghi chú riêng (không ghi đè nguồn `.tex` tiếng Anh).
 5. **Mở rộng sang Thống kê sau này:** Khi bắt đầu nghiên cứu Thống kê toán hoặc ứng dụng, chỉ cần bổ sung thêm các kỹ năng như `mc-simulation-rigor` (mô phỏng Monte Carlo, MCSE) và `real-data-reproducibility` vào `.agents/skills/` mà không cần thay đổi cấu trúc hiện tại.
+6. **Việc cần làm trước khi tuyên bố `formally verified` (v3):** Trước khi ghi *"formally verified"*, *"machine-checked"* hoặc *"Lean"* trong abstract, cần hoàn tất `docs/hypotheses.md` (bảng không rỗng & bảng cắt giả thiết) và **chính người dùng** mở terminal thật chạy `~/.venv/bin/python shared/scripts/signoff.py --paper "<paper>" --label "<label>"` để đọc đối chiếu `.tex`–Lean và gõ mã xác nhận 8 ký tự cho mọi claim thuộc `R_lean` (agent không thể tự ký).
 
 ---
 

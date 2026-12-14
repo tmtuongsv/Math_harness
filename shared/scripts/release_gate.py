@@ -55,6 +55,10 @@ def gate(paper_dir: Path) -> list[str]:
 
     claims = audit_claims(paper_dir, strict=True)
     problems += [f"claims (strict): {e}" for e in claims["errors"]]
+    if claims.get("required_claims") and not claims.get("hypotheses_exists"):
+        hyp_msg = "hypotheses: docs/hypotheses.md is missing for required claims"
+        if not any("hypotheses.md" in p for p in problems):
+            problems.append(hyp_msg)
 
     att = audit_attributions(paper_dir)
     problems += [f"attribution: {e}" for e in att["errors"]]
@@ -113,6 +117,16 @@ def main() -> int:
     args = ap.parse_args()
 
     paper_dir = resolve_paper_dir(args.paper)
+    from claims_audit import audit_claims
+
+    claims_preview = audit_claims(paper_dir, strict=True)
+    sinfo = claims_preview.get("signoffs") or {"valid": 0, "required": 0, "details": []}
+    if sinfo["details"]:
+        print(f"Human signoffs ({sinfo['valid']}/{sinfo['required']}):")
+        for d in sinfo["details"]:
+            who = f" signer={d['signer']} signed_at={d['signed_at']}" if d.get("signer") else ""
+            print(f"  - {d['label']}: {d['status']}{who}")
+
     problems = gate(paper_dir)
     if problems:
         print(f"Release gate FAILED for {paper_dir.name} ({len(problems)} problem(s)):")

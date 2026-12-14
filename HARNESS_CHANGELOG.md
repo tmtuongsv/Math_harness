@@ -33,3 +33,26 @@ It does not replace `AGENTS.md`; the rules there stay authoritative.
 - The integrity manifest is tamper-evident, not tamper-proof.
 - `run_py_check.py` proves a script ran and could fail, not that it tests the right thing.
 - Referee-report checks are structural; they cannot judge the quality of the review.
+
+---
+
+## v3 — what changed
+
+| Area | New behaviour | What you must do differently |
+| :--- | :--- | :--- |
+| Non-vacuity & ablation (`docs/hypotheses.md`) | Two machine-checked tables: Table A (`nonvacuity`: `lean:<named_theorem>`, `py:<script>`, `n/a:<reason >= 20 chars>`) and Table B (`ablation`: per-hypothesis `needed`/`redundant`/`unknown` with counterexample or `drop`/`keep:<reason >= 20 chars>`). Required for claims in abstract `% claims:` or `lean-t3` (warnings in normal mode, errors in `--strict`). | Create `docs/hypotheses.md` (use `claims_audit.py --paper <slug> --suggest-hypotheses` for a starter Table B), name Lean non-vacuity witnesses `theorem nonvac_<label>` (never anonymous `example`), pin `# claim-hash:` in `py:` scripts, run `run_py_check.py`, and run `claims_audit.py --sync-hashes`. |
+| Lean statement hash (`lean_statement.py`) | Hashes theorem/lemma type signatures (excluding proof bodies) plus all module/`SharedProb` definitions and `variable`/`universe`/`open`/`set_option` context lines. | Proof-only edits in Lean do not invalidate human signoffs, while changing a signature, `def`, or `variable` does. |
+| Human signoff (`signoff.py`, `docs/human_signoff.json`) | Every `R_lean` claim (`lean-t3` or abstract claim with a `Lean symbol`) requires a human signoff matching `(statement_hash, context_hash, lean_statement_hash)`. `signoff.py` refuses non-TTY with exit code 3; `human_signoff.json` is committed and guarded by `pre_tool_guard.py`. | **Never** sign on the user's behalf or hand-edit `human_signoff.json`. Ask the user to run `shared/scripts/signoff.py --paper <slug> --label <label>` in a real terminal. |
+| Abstract formal-verification lint | If the abstract mentions "formally verified" / "machine-checked" / "formalized" / "Lean" while any `R_lean` claim lacks a valid signoff, `claims_audit --strict` fails. | Do not claim formal verification in the abstract until all `R_lean` signoffs are valid. |
+| Status & release gate | `paper_state.py --status` shows `signoffs=<valid>/<required>`; `release_gate.py` prints signoff statuses and checks `docs/hypotheses.md` when required claims exist. | Check `paper_state.py --status` and `release_gate.py --paper <slug>` before submission. |
+
+### Migration checklist for existing papers (v3)
+
+1. When you next touch a paper, create `docs/hypotheses.md` (you can run `claims_audit.py --paper <slug> --suggest-hypotheses` to seed Table A/B).
+2. Run `claims_audit.py --paper <slug> --sync-hashes` to fill `Statement hash` and `Context hash` in both `proof_map.md` and `hypotheses.md`.
+3. For any claim in `R_lean`, the user runs `~/.venv/bin/python shared/scripts/signoff.py --paper <slug> --label <label>` in an interactive terminal.
+
+### Known limits (v3)
+
+- `docs/hypotheses.md` checks that evidence exists, ran, and matches current hashes — it cannot judge whether a counterexample or non-vacuity witness is mathematically strong.
+- `lean_statement.py` uses a column-0 regex/bracket heuristic, not a full Lean 4 parser; custom macros or notations outside the module/`SharedProb` may fall outside the hash.

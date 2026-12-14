@@ -222,6 +222,15 @@ def freshness(paper_dir: Path) -> dict:
     mh = manuscript_hash(paper_dir)
     lh = lean_hash(paper_dir)
     rh = referee_hash(paper_dir)
+    signoffs_str = "0/0"
+    try:
+        from claims_audit import audit_claims
+
+        ca = audit_claims(paper_dir, strict=False)
+        so = ca.get("signoffs") or {}
+        signoffs_str = f"{so.get('valid', 0)}/{so.get('required', 0)}"
+    except Exception:
+        signoffs_str = "?/?"
     return {
         "paper": paper_dir.name,
         "manuscript_hash": mh,
@@ -233,6 +242,7 @@ def freshness(paper_dir: Path) -> dict:
         "referee_hash": rh,
         "referee_fresh": rh is not None and rh == mh,
         "referee_claims_changed": _referee_claims_changed(paper_dir, rh, mh),
+        "signoffs": signoffs_str,
     }
 
 
@@ -355,7 +365,8 @@ def main() -> int:
                 ref += f"({r['referee_claims_changed']} claims changed)"
             print(
                 f"{r['paper']:32s} manuscript={r['manuscript_hash']} latex={'fresh' if r['latex_fresh'] else 'STALE'} "
-                f"lean={lean} referee={ref}" + (f" lean_problems={len(r['lean_problems'])}" if r["lean_problems"] else "")
+                f"lean={lean} referee={ref} signoffs={r.get('signoffs', '0/0')}"
+                + (f" lean_problems={len(r['lean_problems'])}" if r["lean_problems"] else "")
             )
     return 0
 
