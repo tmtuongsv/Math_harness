@@ -41,20 +41,8 @@ def parse_log(log_path: Path) -> dict:
 
 
 def update_last_check(paper_dir: Path, ok: bool, summary: dict) -> None:
+    """Per-paper state only; the global ``.last_check.json`` no longer carries LaTeX fields (nothing read them)."""
     record_latex(paper_dir, ok, summary)
-    if not LAST_CHECK_PATH.parent.exists():
-        return
-    data: dict = {}
-    if LAST_CHECK_PATH.exists():
-        try:
-            data = json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            data = {}
-    data["needs_latex_build"] = not ok
-    data["last_latex_paper"] = str(paper_dir)
-    data["last_latex_ok"] = ok
-    data["last_latex_summary"] = summary
-    LAST_CHECK_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8", newline="\n")
 
 
 def main() -> int:

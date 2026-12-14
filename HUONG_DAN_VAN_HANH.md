@@ -11,8 +11,8 @@ Do phân vùng `/mnt/data` sử dụng định dạng `exfat` (không hỗ trợ
 1. **Vùng nghiên cứu và bản thảo (`Math_harness/`):**
    - [AGENTS.md](AGENTS.md): Bộ luật cốt lõi chi phối hành vi của AI agent (tách ngôn ngữ Anh cho LaTeX và Việt cho nhật ký, kỷ luật chứng minh xác suất, cấm bịa trích dẫn, quy ước Python/R/Lean).
    - [SPEC.md](SPEC.md): Đặc tả kỹ thuật gốc của toàn hệ thống.
-   - [.agents/](.agents/): Chứa 8 kỹ năng chuyên môn (`skills/`) và 3 cổng kiểm tra tự động ([hooks.json](.agents/hooks.json)).
-   - [shared/](shared/): Chứa 10 công cụ dòng lệnh dùng chung (`scripts/`) và khuôn mẫu chuẩn cho ý tưởng mới (`templates/idea_template/`) cùng bài báo mới (`templates/paper_template/`).
+   - [.agents/](.agents/): Chứa 8 kỹ năng chuyên môn (`skills/`), 3 hook tự động ([hooks.json](.agents/hooks.json)) và bản kê toàn vẹn `integrity.json`.
+   - [shared/](shared/): Chứa 14 công cụ dòng lệnh dùng chung (`scripts/`) và khuôn mẫu chuẩn cho ý tưởng mới (`templates/idea_template/`) cùng bài báo mới (`templates/paper_template/`).
    - `ideas/` *(tự tạo khi chạy `new_idea.py`)*: Lưu trữ bền vững từng phiên brainstorm ý tưởng ở Bước 0 (`ideas/<yyyy-slug>/`), gồm `brief.md`, `brainstorm_log.md`, `experiments/` và `blueprint.md`.
    - `papers/` *(tự tạo khi chạy `new_paper.py`)*: Mỗi bài báo là một thư mục độc lập (`papers/<yyyy-slug>/`), không lẫn ký hiệu hay trích dẫn giữa các bài.
    - `00_nhật ký làm việc/` *(tự tạo khi vận hành phiên)*: Nhật ký xuyên phiên giúp khôi phục ngữ cảnh nhanh mà không tốn nhiều token.
@@ -39,16 +39,16 @@ Bạn không cần nhớ tên kỹ năng để gọi thủ công — chỉ cần
 | `proof-discovery-audit` | Tách bổ đề, kiểm tra giải tích bằng `SymPy`, săn phản ví dụ bằng `Python`, rà checklist độ đo | Khi xây dựng chứng minh mới, kiểm tra bất đẳng thức hoặc tìm lỗ hổng |
 | `lean-3tier-verifier` | Kiểm chứng Lean 4 theo 3 cấp độ trong `~/lean_workspace/` | Khi formal hóa định nghĩa, phát biểu định lý hoặc chứng minh bổ đề |
 | `latex-paper-authoring` | Soạn LaTeX tiếng Anh theo `docs/notation.md`, nhúng hình R/Python, biên dịch PDF sạch lỗi | Khi viết bài, sửa chứng minh, thêm hình hoặc xuất PDF |
-| `adversarial-referee` | Tạo hội đồng 3 phản biện độc lập (Logic, Phản ví dụ, Ký hiệu/Trích dẫn) | Khi hoàn thành chứng minh lớn hoặc chuẩn bị hoàn thiện bản thảo |
+| `adversarial-referee` | Tạo hội đồng gồm 3 phản biện độc lập (Logic, Phản ví dụ, Ký hiệu/Trích dẫn), 1 biên tập viên và bước dựng lại chứng minh "mù" | Khi hoàn thành chứng minh lớn hoặc chuẩn bị hoàn thiện bản thảo |
 | `referee-revision-response` | Tổ chức vòng chỉnh sửa theo báo cáo phản biện tạp chí, chạy kiểm chứng lại và soạn thư trả lời point-by-point | Khi nhận báo cáo phản biện thật từ tạp chí và cần viết rebuttal / bản thảo sửa lại |
 
 ### 2.2. Ba cổng kiểm soát tự động (`.agents/hooks.json`)
 
 Hệ thống hooks chạy ngầm tự động theo vòng đời của agent:
 
-1. **Bảo vệ khuôn mẫu (`PreToolUse` — [pre_tool_guard.py](.agents/hooks/pre_tool_guard.py)):** Nếu đã có bài báo trong `papers/` mà agent định sửa vào `shared/templates/`, hệ thống sẽ hỏi xác nhận để tránh làm hỏng mẫu gốc.
-2. **Kiểm tra ngay sau khi sửa (`PostToolUse` — [post_edit_verify.py](.agents/hooks/post_edit_verify.py)):** Mỗi khi sửa tệp `.tex` hoặc `.bib`, hook tự động kiểm tra sự khớp nhau giữa `\cite{...}` và `references.bib`, kiểm tra cân bằng `\begin{...}`/`\end{...}`, rồi lưu trạng thái vào `.agents/.last_check.json`.
-3. **Cổng nhắc trước khi kết thúc lượt (`Stop` — [stop_gate.py](.agents/hooks/stop_gate.py)):** Nếu bản thảo `.tex` vừa sửa vẫn còn lỗi citation hoặc chưa biên dịch lại bằng `build_latex.py`, hook sẽ yêu cầu agent biên dịch và xử lý sạch trước khi bàn giao.
+1. **Bảo vệ hạ tầng (`PreToolUse` — [pre_tool_guard.py](.agents/hooks/pre_tool_guard.py)):** Nếu đã có bài báo trong `papers/` mà agent định sửa `shared/templates/`, `shared/scripts/`, `.agents/` hoặc `AGENTS.md` (đường dẫn được chuẩn hóa nên đường dẫn tương đối cũng bị bắt), hệ thống hỏi xác nhận. Việc tự sửa tay `.harness_state.json` hoặc `bib_verification.json` cũng bị hỏi, vì hai tệp này do script ghi.
+2. **Kiểm tra ngay sau khi sửa (`PostToolUse` — [post_edit_verify.py](.agents/hooks/post_edit_verify.py)):** Mỗi khi sửa tệp `.tex` hoặc `.bib`, hook kiểm tra sự khớp giữa `\cite{...}` và `references.bib`, cân bằng `\begin{...}`/`\end{...}`; sửa `.lean` cũng được ghi nhận. Bài vừa sửa được đăng ký vào danh sách `active_papers` trong `.agents/.last_check.json`.
+3. **Cổng nhắc trước khi kết thúc lượt (`Stop` — [stop_gate.py](.agents/hooks/stop_gate.py)):** Hook kiểm tra (theo thứ tự) tính toàn vẹn của hạ tầng so với `integrity.json`, rồi với từng bài đang làm việc: citation/môi trường LaTeX, độ mới của bản dịch LaTeX, độ mới và kết quả audit Lean, claims ledger, attribution ledger và xác thực tài liệu tham khảo (offline). Một lỗi được chặn tối đa `HARNESS_STOP_MAX_BLOCKS` lần liên tiếp (mặc định 3); sau đó hook cho dừng nhưng ghi lỗi vào `stop_gate_unresolved` để agent phải báo rõ cho bạn là còn tồn đọng.
 
 ---
 
@@ -145,12 +145,12 @@ Trong `docs/proof_map.md` có một bảng máy đọc được, nằm giữa `<
 
 - Abstract khai báo các kết quả nó công bố bằng một dòng comment `% claims: thm:a, lem:b`.
 - Abstract và phần mở đầu chỉ được công bố kết quả có trạng thái `proved`, `lean-t3` hoặc `cited`.
-- Mỗi dòng có cột `Statement hash` (12 ký tự SHA-256 của phát biểu `.tex` đã chuẩn hóa); sửa định lý trong `.tex` sẽ báo `STALE` ngay. Script kiểm và tệp Lean gắn hash bằng dòng comment `claim-hash: <label>=<hash>`.
-- `py-checked` phải kèm script tồn tại thật; `lean-t*` phải kèm tên Lean; `cited` phải kèm nguồn ngoài.
+- Mỗi dòng có cột `Statement hash` (12 ký tự SHA-256 của phát biểu `.tex` đã chuẩn hóa) và `Context hash` (các môi trường `definition`/`assumption`/..., đoạn nằm giữa `% ctx:start` và `% ctx:end`, cùng các macro mà định lý dùng). Sửa định lý hoặc giả thiết/định nghĩa/macro liên quan sẽ báo `STALE` ngay. Script kiểm và tệp Lean gắn hash bằng dòng comment `claim-hash: <label>=<hash>`.
+- `py-checked` chỉ có giá trị sau khi chạy `run_py_check.py` thành công với đúng nội dung script hiện tại (script không có `assert`/`raise`/`exit` bị từ chối); `lean-t2`/`lean-t3` phải có symbol xuất hiện trong kết quả `#print axioms` đã ghi và không phụ thuộc `sorryAx`. `py-checked` phải kèm script tồn tại thật; `lean-t*` phải kèm tên Lean; `cited` phải kèm nguồn ngoài.
 
 ```bash
 ~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>"
-# Điền cột Statement hash còn trống (không ghi đè hash lệch trừ khi thêm --force-sync):
+# Thêm và điền các cột Statement hash / Context hash còn trống (không ghi đè hash lệch trừ khi thêm --force-sync):
 ~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>" --sync-hashes
 # Chế độ nghiêm ngặt trước khi nộp (buộc có hash, pin trong script/Lean, và `proved` có `lean-t3` hoặc `referee-reviewed` mới):
 ~/.venv/bin/python shared/scripts/claims_audit.py --paper "<yyyy-ten-bai-bao>" --strict
@@ -169,9 +169,23 @@ Trong `docs/proof_map.md` có một bảng máy đọc được, nằm giữa `<
 ~/.venv/bin/python shared/scripts/build_latex.py --paper "<yyyy-ten-bai-bao>"
 ```
 
-### Bước 6: Phản biện nội bộ độc lập
+### Bước 6: Phản biện nội bộ độc lập & phản biện chéo bằng model ngoài
 
-Khi bản thảo tương đối hoàn chỉnh, hãy yêu cầu agent *"Chạy phản biện nội bộ (`adversarial-referee`) cho bài báo `<yyyy-ten-bai-bao>`"*. Ba tác nhân phản biện độc lập sẽ kiểm tra chéo từ góc độ logic chứng minh, phản ví dụ, và đồng bộ ký hiệu/trích dẫn, sau đó xuất báo cáo tại `docs/referee_report.md` theo mức độ `Major / Minor / Typo`.
+Khi bản thảo tương đối hoàn chỉnh, bạn có 2 cách triển khai `adversarial-referee`:
+
+1. **Chạy trực tiếp trong harness:** Yêu cầu agent *"Chạy phản biện nội bộ (`adversarial-referee`) cho bài báo `<yyyy-ten-bai-bao>`"*. Ba tác nhân phản biện độc lập sẽ kiểm tra chéo từ góc độ logic chứng minh, phản ví dụ, và đồng bộ ký hiệu/trích dẫn; thêm biên tập viên đánh giá tính mới và bước dựng lại chứng minh "mù". Báo cáo cuối được xuất tại `docs/referee_report.md` theo mức độ `Major / Minor / Typo`.
+2. **Xuất gói sang model/agent khác họ (khuyến nghị để tránh điểm mù chung):**
+
+```bash
+# Xuất 2 gói tự chứa vào papers/<slug>/docs/referee_pack/ (thêm --include-lean nếu muốn kiểm luôn Lean):
+~/.venv/bin/python shared/scripts/referee_pack.py --paper "<yyyy-ten-bai-bao>" --export
+
+# Sau khi gửi 01_full_review_pack.md và 02_blind_reconstruction_pack.md cho model ngoài và lưu câu trả lời:
+~/.venv/bin/python shared/scripts/referee_pack.py --paper "<yyyy-ten-bai-bao>" --import \
+  --review <path/to/full_review.md> --blind <path/to/blind_notes.md>
+```
+
+Lệnh `--import` tự đối chiếu `manuscript_hash` để cảnh báo nếu bản thảo đã đổi giữa chừng, kiểm tra đủ 4 tiêu đề rubric rồi lưu vào `docs/referee_report.md` để agent trong harness xử lý từng lỗi `Major` (`M1, M2, ...`), chạy lại toàn bộ audit và đóng dấu `--stamp-referee --models "..."`.
 
 ### Bước 7: Xử lý phản biện tạp chí và viết thư trả lời (`referee-revision-response`)
 
@@ -192,8 +206,12 @@ Khi nhận được báo cáo phản biện thật từ tạp chí sau khi nộp
 | Kiểm tra sổ theo dõi kết quả (claims ledger) | `~/.venv/bin/python shared/scripts/claims_audit.py --paper "<paper>"` |
 | Xác thực tài liệu tham khảo (Crossref, arXiv, zbMATH) | `~/.venv/bin/python shared/scripts/verify_bib.py --paper "<paper>"` |
 | Kiểm tra gán nguồn định lý (attribution ledger) | `~/.venv/bin/python shared/scripts/attribution_audit.py --paper "<paper>"` |
+| Chạy script kiểm Python và ghi kết quả (cần cho `py-checked`) | `~/.venv/bin/python shared/scripts/run_py_check.py --paper "<paper>" --script code/python/<file>.py` |
+| Cổng trước khi nộp bài (chạy toàn bộ audit nghiêm ngặt) | `~/.venv/bin/python shared/scripts/release_gate.py --paper "<paper>"` (thêm `--export` để dựng thư mục `publicPapers/<slug>/`) |
+| Duyệt thay đổi hạ tầng harness sau khi đã xem xét | `~/.venv/bin/python shared/scripts/integrity.py --update` |
 | Xem trạng thái hash tất cả bài báo | `~/.venv/bin/python shared/scripts/paper_state.py --status` |
 | Đóng dấu hash bản thảo vào `referee_report.md` | `~/.venv/bin/python shared/scripts/paper_state.py --paper "<paper>" --stamp-referee --models "..."` |
+| Xuất gói phản biện cho model ngoài / nhập báo cáo về | `~/.venv/bin/python shared/scripts/referee_pack.py --paper "<paper>" --export` (và `--import --review ... --blind ...`) |
 | Kiểm tra macro & tính nhất quán ký hiệu (`notation.md`) | `~/.venv/bin/python shared/scripts/notation_audit.py --paper "<paper>"` |
 | Chạy script Python (`sympy`, `numpy`...) | `~/.venv/bin/python papers/<paper>/code/python/<script>.py` |
 | Chạy script R vẽ đồ thị (`ggplot2`) | `Rscript papers/<paper>/code/r/<script>.R` |

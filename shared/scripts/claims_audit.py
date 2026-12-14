@@ -4,9 +4,9 @@
 Ledger format (inside ``docs/proof_map.md``)::
 
     <!-- claims-ledger:start -->
-    | Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes |
-    | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-    | `thm:main` | theorem | `a1b2c3d4e5f6` | proved, py-checked, lean-t3 | `code/python/check_main.py` | `Papers.X.main` | — | |
+    | Label | Kind | Statement hash | Context hash | Status | Check script | Lean symbol | External sources | Notes |
+    | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+    | `thm:main` | theorem | `a1b2c3d4e5f6` | `0f9e8d7c6b5a` | proved, py-checked, lean-t3 | `code/python/check_main.py` | `Papers.X.main` | — | |
     <!-- claims-ledger:end -->
 
 Status tokens (comma separated, see STATUS_TOKENS). A claim is *established* when it carries
@@ -23,9 +23,21 @@ Statement hash binding:
   * Under ``--strict`` (pre-submission gate), ``proved`` claims must also carry ``lean-t3`` or a
     fresh (non-stale) ``referee-reviewed`` stamp on the current manuscript hash.
 
+Context hash binding (new):
+  * The statement hash only covers the body of the claim environment, so it cannot see a changed
+    ``assumption``/``definition`` environment, a redefined macro, or text marked ``% ctx:start`` ...
+    ``% ctx:end``. The ``Context hash`` column hashes (a) every definitional environment of the manuscript
+    (definition, assumption, hypothesis, condition, notation, convention, setting, setup, ctx-marked regions)
+    and (b) the macros the claim uses (transitively). A mismatch is STALE (error).
+  * Each claim also has a dependency-closed *fingerprint* (statement + context + its proof + everything it
+    ``\\ref``s, transitively). ``paper_state.py --stamp-referee`` snapshots all fingerprints into the report,
+    so ``referee-reviewed`` goes stale only for claims whose fingerprint actually changed (a typo elsewhere
+    no longer invalidates the whole review). Reports stamped before this change fall back to the global
+    manuscript hash.
+
 CLI helpers:
-  * ``--sync-hashes``: add the ``Statement hash`` column if absent and fill empty hashes (never
-    overwrites mismatched hashes unless ``--force-sync`` is also passed).
+  * ``--sync-hashes``: add the ``Statement hash`` / ``Context hash`` columns if absent and fill empty hashes
+    (never overwrites mismatched hashes unless ``--force-sync`` is also passed).
   * ``--strict``: enforce statement hash column, script/Lean hash pins, and backed ``proved`` claims.
 """
 
@@ -38,6 +50,7 @@ import re
 from pathlib import Path
 
 from check_citations import resolve_paper_dir, strip_tex_comments
+from notation_audit import parse_macros
 
 
 DEFAULT_PREFIXES = ("thm", "lem", "prop", "cor", "conj", "claim")
@@ -75,6 +88,8 @@ STATUS_TOKENS = {
     "referee-reviewed": "survived an adversarial-referee round on the current manuscript hash",
 }
 ESTABLISHED = {"proved", "lean-t3", "cited"}
+LEAN_PROVED = {"lean-t2", "lean-t3"}
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 LEDGER_RE = re.compile(r"<!--\s*claims-ledger:start\s*-->(.*?)<!--\s*claims-ledger:end\s*-->", re.S)
 LABEL_RE = re.compile(r"\\label\{([^}]+)\}")
@@ -161,11 +176,14 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str], bool]:
             continue
         raw_hash = _cell(row.get("statement hash", ""))
         rec_hash = "" if raw_hash.lower() in EMPTY_CELL else raw_hash.lower()
+        raw_ctx = _cell(row.get("context hash", ""))
         rows.append(
             {
                 "label": label,
                 "kind": _cell(row.get("kind", "")),
                 "statement_hash": rec_hash,
+                "context_hash": "" if raw_ctx.lower() in EMPTY_CELL else raw_ctx.lower(),
+                "ctx_col": "context hash" in header,
                 "status": [t.lower() for t in _split_list(row.get("status", ""))],
                 "scripts": _split_list(row.get("check script", "")),
                 "lean": _split_list(row.get("lean symbol", "")),
@@ -181,6 +199,39 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str], bool]:
             if col not in header:
                 errors.append(f"claims ledger table is missing column '{col}'")
     return rows, errors, has_hash_col
+
+
+def lean_claim_problems(rows: list[dict], axioms: dict[str, list[str]]) -> list[str]:
+    """Check every lean-t2 / lean-t3 ledger row against ``#print axioms`` results.
+
+    ``rows`` come from :func:`parse_ledger` (so escaped pipes, missing trailing cells and several comma
+    separated symbols are handled exactly as in the rest of the audit). Each named symbol must appear in the
+    axiom output and may depend on the standard axioms only (so no ``sorryAx``).
+    """
+    problems: list[str] = []
+    for r in rows:
+        toks = LEAN_PROVED & set(r["status"])
+        if not toks:
+            continue
+        tag = "/".join(sorted(toks))
+        if not r["lean"]:
+            problems.append(f"claim `{r['label']}` has {tag} status but no Lean symbol in the ledger")
+            continue
+        for sym in r["lean"]:
+            matched = [d for d in axioms if d == sym or d.endswith("." + sym)]
+            if not matched:
+                problems.append(
+                    f"claim `{r['label']}` ({tag}) names Lean symbol `{sym}`, which is absent from the "
+                    "`#print axioms` output (add it to CoreLemmas.lean / AxiomAudit.lean)"
+                )
+                continue
+            for decl in matched:
+                bad = [a for a in axioms[decl] if a not in STANDARD_AXIOMS]
+                if bad:
+                    problems.append(
+                        f"claim `{r['label']}` ({tag}) symbol `{decl}` depends on non-standard axioms: {', '.join(bad)}"
+                    )
+    return problems
 
 
 def expand_inputs(path: Path, seen: set[Path] | None = None) -> str:
@@ -235,12 +286,141 @@ def referenced_claims(region_raw: str, prefixes: tuple[str, ...]) -> set[str]:
     return labels
 
 
+DEFN_ENVS = (
+    "definition", "defn", "assumption", "assump", "hypothesis", "condition",
+    "notation", "convention", "setting", "setup", "ctxregion",
+)
+DEFN_ENV_RE = re.compile(r"\\begin\{(" + "|".join(DEFN_ENVS) + r")\*?\}(.*?)\\end\{\1\*?\}", re.S)
+CTX_MARK_RE = re.compile(r"%[ \t]*ctx:start\b(.*?)%[ \t]*ctx:end\b", re.S)
+PROOF_RE = re.compile(r"\\begin\{proof\}(?:\[([^\]]*)\])?(.*?)\\end\{proof\}", re.S)
+DEF_MACRO_RE = re.compile(r"\\def\s*(\\[A-Za-z]+)\s*\{((?:[^{}]|\{[^{}]*\})*)\}")
+CS_RE = re.compile(r"\\[A-Za-z]+")
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"\s+", " ", strip_tex_comments(s)).strip()
+
+
+def _sha(*parts: str, n: int = 12) -> str:
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(p.encode("utf-8"))
+        h.update(b"\x1f")
+    return h.hexdigest()[:n]
+
+
+def macro_table(clean: str) -> dict[str, str]:
+    macros = parse_macros(clean)
+    for m in DEF_MACRO_RE.finditer(clean):
+        macros[m.group(1)] = m.group(2).strip()
+    return macros
+
+
+def macro_closure(text: str, macros: dict[str, str]) -> list[tuple[str, str]]:
+    """Macros used by ``text``, transitively through their own expansions (sorted, deterministic)."""
+    seen: dict[str, str] = {}
+    todo = [t for t in CS_RE.findall(text) if t in macros]
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen[name] = macros[name]
+        todo.extend(t for t in CS_RE.findall(macros[name]) if t in macros)
+    return sorted(seen.items())
+
+
+def context_hash(text: str, macros: dict[str, str], defn_blocks: list[str]) -> str:
+    payload = json.dumps({"defs": defn_blocks, "macros": macro_closure(text, macros)}, ensure_ascii=False, sort_keys=True)
+    return _sha(payload)
+
+
+def _ref_labels(text: str) -> list[str]:
+    return [lbl.strip() for rm in REF_RE.finditer(text) for lbl in rm.group(1).split(",") if lbl.strip()]
+
+
+def extract_claim_contexts(paper_dir: Path, prefixes: tuple[str, ...] = DEFAULT_PREFIXES) -> dict[str, dict]:
+    """Per claim label: statement hash, context hash, proof hash, direct deps and dependency-closed fingerprint.
+
+    Works on the ``\\input``-expanded manuscript so definitions/macros anywhere (preamble, setup section) count.
+    The proof of a claim is a ``proof`` environment whose optional argument ``\\ref``s the claim, or (failing
+    that) the ``proof`` environment that directly follows the claim environment.
+    """
+    main_tex = paper_dir / "manuscript" / "main.tex"
+    if not main_tex.exists():
+        return {}
+    raw = CTX_MARK_RE.sub(lambda m: "\\begin{ctxregion}" + m.group(1) + "\\end{ctxregion}", expand_inputs(main_tex))
+    clean = strip_tex_comments(raw)
+    macros = macro_table(clean)
+    defn_blocks = [f"{m.group(1)}:{_squash(m.group(2))}" for m in DEFN_ENV_RE.finditer(clean)]
+
+    claims: dict[str, dict] = {}
+    spans: list[tuple[int, int, list[str]]] = []
+    for m in CLAIM_ENV_RE.finditer(clean):
+        body = m.group(2)
+        labels = [lm.group(1).strip() for lm in LABEL_RE.finditer(body) if lm.group(1).strip().split(":", 1)[0] in prefixes]
+        for lbl in labels:
+            claims[lbl] = {"body": body, "proofs": []}
+        if labels:
+            spans.append((m.start(), m.end(), labels))
+
+    for pm in PROOF_RE.finditer(clean):
+        opt, pbody = pm.group(1) or "", pm.group(2)
+        targets = [lbl for lbl in _ref_labels(opt) if lbl in claims]
+        if not targets:
+            for _s, e, labels in spans:
+                if e <= pm.start() and not LABEL_RE.sub("", clean[e : pm.start()]).strip():
+                    targets = labels
+                    break
+        for t in targets:
+            claims[t]["proofs"].append(f"{_squash(opt)}|{_squash(pbody)}")
+
+    result: dict[str, dict] = {}
+    for lbl, c in claims.items():
+        body, proof = c["body"], "\n".join(c["proofs"])
+        stmt_text = normalize_statement(body)
+        stmt = statement_hash(body)
+        ctx = context_hash(stmt_text, macros, defn_blocks)
+        ctx_full = context_hash(stmt_text + " " + proof, macros, defn_blocks)
+        deps = sorted({d for d in _ref_labels(body) + _ref_labels(proof) if d in claims and d != lbl})
+        result[lbl] = {
+            "stmt": stmt,
+            "ctx": ctx,
+            "proof": _sha(proof) if proof else None,
+            "deps": deps,
+            "_own": _sha(stmt, ctx_full, proof),
+        }
+    for lbl, rec in result.items():
+        seen: set[str] = set()
+        stack = list(rec["deps"])
+        while stack:
+            d = stack.pop()
+            if d in seen or d not in result:
+                continue
+            seen.add(d)
+            stack.extend(result[d]["deps"])
+        rec["fp"] = _sha(rec["_own"], *[f"{d}:{result[d]['_own']}" for d in sorted(seen)])
+    for rec in result.values():
+        rec.pop("_own")
+    return result
+
+
+def claim_fingerprints(paper_dir: Path, prefixes: tuple[str, ...] = DEFAULT_PREFIXES) -> dict[str, str]:
+    return {lbl: rec["fp"] for lbl, rec in extract_claim_contexts(paper_dir, prefixes).items()}
+
+
+MANAGED_COLUMNS = ("statement hash", "context hash")
+
+
+def _fmt_row(cells: list[str]) -> str:
+    return "| " + " | ".join(cells) + " |"
+
+
 def sync_ledger_hashes(
     paper_dir: Path,
     prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
     force: bool = False,
 ) -> dict:
-    """Add ``Statement hash`` column if absent and populate empty hashes (or all if ``force=True``)."""
+    """Add ``Statement hash`` / ``Context hash`` columns if absent and populate empty cells (all if ``force``)."""
     proof_map = paper_dir / "docs" / "proof_map.md"
     if not proof_map.exists():
         return {"ok": False, "error": f"missing {proof_map}"}
@@ -250,16 +430,23 @@ def sync_ledger_hashes(
         return {"ok": False, "error": "no claims-ledger block found"}
 
     stmts = extract_claim_statements(paper_dir, prefixes)
+    ctxs = extract_claim_contexts(paper_dir, prefixes)
+    current = {
+        lbl: {
+            "statement hash": (stmts.get(lbl) or {}).get("hash"),
+            "context hash": (ctxs.get(lbl) or {}).get("ctx"),
+        }
+        for lbl in set(stmts) | set(ctxs)
+    }
+
     block = m.group(1)
-    lines = block.splitlines()
     out_lines: list[str] = []
     header: list[str] | None = None
-    hash_idx: int | None = None
-    insert_at: int | None = None
+    inserts: list[tuple[int, str]] = []
     updated: list[str] = []
     skipped_mismatch: list[str] = []
 
-    for line in lines:
+    for line in block.splitlines():
         stripped = line.strip()
         if not stripped.startswith("|"):
             out_lines.append(line)
@@ -267,55 +454,54 @@ def sync_ledger_hashes(
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", stripped.strip("|"))]
         if header is None:
             header = [c.lower() for c in cells]
-            if "statement hash" in header:
-                hash_idx = header.index("statement hash")
-                out_lines.append(line)
-            else:
-                insert_at = header.index("status") if "status" in header else len(cells)
-                cells.insert(insert_at, "Statement hash")
-                out_lines.append("| " + " | ".join(cells) + " |")
+            if "statement hash" not in header:
+                idx = header.index("status") if "status" in header else len(header)
+                inserts.append((idx, "Statement hash"))
+                header.insert(idx, "statement hash")
+            if "context hash" not in header:
+                idx = header.index("statement hash") + 1
+                inserts.append((idx, "Context hash"))
+                header.insert(idx, "context hash")
+            for idx, title in inserts:
+                cells.insert(idx, title)
+            out_lines.append(_fmt_row(cells))
             continue
         if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
-            if insert_at is not None:
-                cells.insert(insert_at, ":---")
-                out_lines.append("| " + " | ".join(cells) + " |")
-            else:
-                out_lines.append(line)
+            for idx, _title in inserts:
+                cells.insert(idx, ":---")
+            out_lines.append(_fmt_row(cells))
             continue
 
+        while len(cells) < len(header) - len(inserts):
+            cells.append("—")
+        for idx, _title in inserts:
+            cells.insert(idx, "—")
         lbl_idx = header.index("label") if "label" in header else 0
-        lbl = _cell(cells[lbl_idx]) if lbl_idx < len(cells) else ""
-        cur_hash = (stmts.get(lbl) or {}).get("hash")
-        if insert_at is not None:
-            val = f"`{cur_hash}`" if cur_hash else "—"
-            cells.insert(insert_at, val)
-            if cur_hash:
-                updated.append(f"{lbl}={cur_hash}")
-            out_lines.append("| " + " | ".join(cells) + " |")
-        else:
-            assert hash_idx is not None
-            while len(cells) <= hash_idx:
-                cells.append("—")
-            rec = _cell(cells[hash_idx])
+        lbl = _cell(cells[lbl_idx])
+        for name in MANAGED_COLUMNS:
+            ci = header.index(name)
+            curv = (current.get(lbl) or {}).get(name)
+            if not curv:
+                continue
+            rec = _cell(cells[ci])
             rec_clean = "" if rec.lower() in EMPTY_CELL else rec.lower()
-            if cur_hash:
-                if not rec_clean:
-                    cells[hash_idx] = f"`{cur_hash}`"
-                    updated.append(f"{lbl}={cur_hash}")
-                elif rec_clean != cur_hash:
-                    if force:
-                        cells[hash_idx] = f"`{cur_hash}`"
-                        updated.append(f"{lbl}:{rec_clean}->{cur_hash}")
-                    else:
-                        skipped_mismatch.append(f"{lbl} (recorded {rec_clean} != current {cur_hash})")
-            out_lines.append("| " + " | ".join(cells) + " |")
+            short = name.split()[0]
+            if not rec_clean:
+                cells[ci] = f"`{curv}`"
+                updated.append(f"{lbl}.{short}={curv}")
+            elif rec_clean != curv:
+                if force:
+                    cells[ci] = f"`{curv}`"
+                    updated.append(f"{lbl}.{short}:{rec_clean}->{curv}")
+                else:
+                    skipped_mismatch.append(f"{lbl} ({name}: recorded {rec_clean} != current {curv})")
+        out_lines.append(_fmt_row(cells))
 
     new_block = "\n".join(out_lines)
     if block.endswith("\n") and not new_block.endswith("\n"):
         new_block += "\n"
-    new_text = text[: m.start(1)] + new_block + text[m.end(1) :]
-    proof_map.write_text(new_text, encoding="utf-8", newline="\n")
-    return {"ok": True, "updated": updated, "skipped_mismatch": skipped_mismatch}
+    proof_map.write_text(text[: m.start(1)] + new_block + text[m.end(1) :], encoding="utf-8", newline="\n")
+    return {"ok": True, "updated": updated, "skipped_mismatch": skipped_mismatch, "added_columns": [t for _i, t in inserts]}
 
 
 def _collect_lean_pins(paper_dir: Path) -> dict[str, str]:
@@ -352,10 +538,20 @@ def audit_claims(
         errors.append(f"missing {proof_map}")
 
     statements = extract_claim_statements(paper_dir, prefixes)
+    contexts = extract_claim_contexts(paper_dir, prefixes)
+    cur_fps = {lbl: rec["fp"] for lbl, rec in contexts.items()}
     tex_labels: set[str] = set(statements.keys())
+    has_ctx_col = any(r.get("ctx_col") for r in rows)
 
     if proof_map.exists() and not has_hash_col:
         msg = "claims ledger has no 'Statement hash' column (run `claims_audit.py --paper <slug> --sync-hashes`)"
+        (errors if strict else warnings).append(msg)
+
+    if proof_map.exists() and rows and not has_ctx_col:
+        msg = (
+            "claims ledger has no 'Context hash' column, so changed assumptions/definitions/macros cannot be "
+            "detected (run `claims_audit.py --paper <slug> --sync-hashes`)"
+        )
         (errors if strict else warnings).append(msg)
 
     ledger = {}
@@ -372,9 +568,11 @@ def audit_claims(
     lean_pins = _collect_lean_pins(paper_dir)
     referee_fresh = False
     referee_msg: str | None = None
+    referee_snap: dict[str, str] | None = None
     try:
-        from paper_state import manuscript_hash, referee_hash
+        from paper_state import manuscript_hash, referee_claims, referee_hash
 
+        referee_snap = referee_claims(paper_dir)
         rh = referee_hash(paper_dir)
         mh = manuscript_hash(paper_dir)
         if rh is None:
@@ -385,6 +583,18 @@ def audit_claims(
             referee_fresh = True
     except Exception:
         pass
+
+    def referee_ok(lbl: str) -> bool:
+        if referee_snap is not None:  # per-claim snapshot written by --stamp-referee
+            return referee_snap.get(lbl) is not None and referee_snap.get(lbl) == cur_fps.get(lbl)
+        return referee_fresh
+
+    def referee_why(lbl: str) -> str:
+        if referee_snap is not None:
+            if lbl not in referee_snap:
+                return "claim was not part of the stamped referee snapshot"
+            return "statement, context, proof or a dependency of this claim changed since the referee stamp"
+        return referee_msg or "no valid referee stamp"
 
     for lbl, r in sorted(ledger.items()):
         st = r["status"]
@@ -409,6 +619,20 @@ def audit_claims(
                     "statement changed in .tex — re-verify proof/script/Lean before updating hash"
                 )
 
+        cur_ctx = (contexts.get(lbl) or {}).get("ctx")
+        rec_ctx = r.get("context_hash", "")
+        if has_ctx_col and cur_ctx:
+            if not rec_ctx:
+                if set(st) - {"stated", "conjecture"}:
+                    errors.append(f"`{lbl}`: missing Context hash (current `{cur_ctx}`); run `--sync-hashes` after verifying")
+                else:
+                    warnings.append(f"`{lbl}`: empty Context hash (current `{cur_ctx}`)")
+            elif rec_ctx != cur_ctx:
+                errors.append(
+                    f"`{lbl}`: STALE Context hash (`{rec_ctx}` != current `{cur_ctx}`); assumptions, definitions or "
+                    "macros used by this claim changed — re-verify proof/script/Lean, then `--sync-hashes --force-sync`"
+                )
+
         if not st:
             errors.append(f"`{lbl}`: empty status")
         for t in st:
@@ -425,9 +649,15 @@ def audit_claims(
                 if not sp.exists():
                     errors.append(f"`{lbl}`: check script '{s}' does not exist (paths are relative to the paper dir)")
                 else:
-                    rec = py_checks.get(s)
+                    rec = py_checks.get(s) or py_checks.get(Path(s).as_posix())
                     cur_sh = script_hash(sp)
-                    if not rec or not rec.get("ok") or rec.get("hash") != cur_sh:
+                    if rec and rec.get("hash") == cur_sh and not rec.get("ok"):
+                        # an explicit failing run of the *current* script is never acceptable
+                        errors.append(
+                            f"`{lbl}`: check script '{s}' FAILED on its last run (exit {rec.get('exit_code')}); "
+                            "fix the script or the claim and re-run run_py_check.py"
+                        )
+                    elif not rec or rec.get("hash") != cur_sh:
                         msg = (
                             f"`{lbl}`: check script '{s}' has no passing run matching its current content "
                             f"(run `shared/scripts/run_py_check.py --paper {paper_dir.name} --script {s}`)"
@@ -466,14 +696,41 @@ def audit_claims(
                     "(run adversarial-referee / blind reconstruction before submission)"
                 )
                 (errors if strict else warnings).append(msg)
-            elif not referee_fresh:
-                msg = f"`{lbl}`: `proved` + `referee-reviewed` is STALE ({referee_msg})"
+            elif not referee_ok(lbl):
+                msg = f"`{lbl}`: `proved` + `referee-reviewed` is STALE ({referee_why(lbl)})"
                 (errors if strict else warnings).append(msg)
 
-    reviewed_labels = [lbl for lbl, r in sorted(ledger.items()) if "referee-reviewed" in r["status"]]
-    if reviewed_labels and not referee_fresh and referee_msg:
-        msg = f"claims marked `referee-reviewed` are STALE ({referee_msg})"
-        (errors if strict else warnings).append(msg)
+    # lean-t2 / lean-t3 claims must be backed by a fresh `#print axioms` audit recorded by lean_audit.py --build
+    lean_rows = [r for r in rows if LEAN_PROVED & set(r["status"])]
+    if lean_rows:
+        try:
+            from paper_state import lean_hash, load_state
+
+            st_all = load_state(paper_dir)
+            rec_axioms = st_all.get("lean_axioms")
+            if rec_axioms is None:
+                errors.append(
+                    "ledger has lean-t2/lean-t3 claims but no Lean axiom audit is recorded "
+                    f"(run `lean_audit.py --paper {paper_dir.name} --build`)"
+                )
+            elif st_all.get("lean_axioms_hash") != lean_hash(paper_dir):
+                errors.append(
+                    "recorded Lean axiom audit is stale (Lean files changed since it ran); "
+                    f"re-run `lean_audit.py --paper {paper_dir.name} --build`"
+                )
+            else:
+                errors.extend(lean_claim_problems(lean_rows, rec_axioms))
+        except Exception as exc:  # fail closed: a claim of Lean backing we cannot verify is an error
+            errors.append(f"could not verify lean-t2/lean-t3 claims: {exc}")
+
+    for lbl, r in sorted(ledger.items()):
+        if "referee-reviewed" not in r["status"]:
+            continue
+        if "proved" in r["status"] and "lean-t3" not in r["status"]:
+            continue  # already reported above
+        if not referee_ok(lbl) and (referee_snap is not None or referee_msg):
+            msg = f"`{lbl}` is marked `referee-reviewed` but the review is STALE ({referee_why(lbl)})"
+            (errors if strict else warnings).append(msg)
 
     claimed: dict[str, list[str]] = {}
     if main_tex.exists():
@@ -505,6 +762,8 @@ def audit_claims(
         "paper": str(paper_dir),
         "tex_claim_labels": sorted(tex_labels),
         "statement_hashes": {k: v["hash"] for k, v in sorted(statements.items())},
+        "context_hashes": {k: v["ctx"] for k, v in sorted(contexts.items())},
+        "fingerprints": dict(sorted(cur_fps.items())),
         "ledger_rows": len(rows),
         "claimed_in": claimed,
         "strict": strict,

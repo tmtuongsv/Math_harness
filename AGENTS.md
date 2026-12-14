@@ -5,7 +5,7 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 ## 1. Language & Scope Separation
 
 - **Manuscripts & formal docs (`papers/*/manuscript/**/*.tex`, `papers/*/docs/notation.md`, `papers/*/docs/proof_map.md`):** Write in concise, publication-grade **English** (AMS / *Annals of Probability* / *Bernoulli* style). Global Vietnamese typography rules do **not** apply inside English `.tex` or technical English docs.
-- **User communication & worklogs (`00_nhật ký làm việc/`):** Follow the user's Vietnamese language and typography rules.
+- **User communication & worklogs (`00_nhật ký làm việc/`):** Follow the user's Vietnamese language and typography rules. The worklog is the user-facing, cross-session record; per-paper mathematical notes live in `papers/<slug>/docs/research_log.md`.
 - **Single Source of Truth (SSOT):** `.tex` is the sole manuscript source. Never maintain parallel `.qmd` manuscript duplicates; Vietnamese translations are derived only on explicit request after the English draft stabilizes.
 
 ## 2. Anti-Fabrication & Verification Discipline
@@ -33,25 +33,31 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 - **Circuit breaker:** If blocked > 5 consecutive fix attempts on a missing Mathlib API, stop, document the gap in `docs/proof_map.md`, keep Tier 1 `sorry` annotated, and report to the user.
 - **Trust surface:** A tier claim counts only after `~/.venv/bin/python shared/scripts/lean_audit.py --paper <slug> --build` passes. It parses the real `#print axioms` output: only `propext`, `Classical.choice`, `Quot.sound` are allowed (`sorryAx` only below Tier 3); `native_decide` (`Lean.ofReduceBool`), user `axiom`s, `unsafe`, `implemented_by`/`extern` are always rejected. Tier 3 modules must contain an `AxiomAudit.lean` with `#print axioms` for every public theorem.
 - The Stop hook blocks while a Lean edit has no passing `lean_audit.py --build`, or while the last audit reported problems.
+- `lean_audit.py --build` records the real `#print axioms` results (with the Lean hash) in the paper state. Every ledger row marked `lean-t2`/`lean-t3` is checked against them by `claims_audit.py`: each named Lean symbol must appear in the `#print axioms` output (list it in `CoreLemmas.lean` / `AxiomAudit.lean`) and may not depend on `sorryAx` or any non-standard axiom. A ledger edited after the last audit, or Lean files changed after it, make that check an error until `lean_audit.py --build` is re-run.
 
 ## 4b. Claims Ledger
 
-- `papers/<slug>/docs/proof_map.md` contains a machine-readable claims ledger between `<!-- claims-ledger:start -->` and `<!-- claims-ledger:end -->` with columns `Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes`.
+- `papers/<slug>/docs/proof_map.md` contains a machine-readable claims ledger between `<!-- claims-ledger:start -->` and `<!-- claims-ledger:end -->` with columns `Label | Kind | Statement hash | Context hash | Status | Check script | Lean symbol | External sources | Notes`.
 - Status tokens: `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`.
 - Every `\label{thm:|lem:|prop:|cor:|conj:|claim:...}` needs a ledger row with its normalized 12-hex `Statement hash`. Editing a theorem statement in `.tex` invalidates the hash (`STALE` error). Check scripts and Lean files pin the verified hash with `claim-hash: <label>=<hash>`.
+- The `Context hash` covers what the statement hash cannot see: every definitional environment of the manuscript (`definition`, `assumption`, `hypothesis`, `condition`, `notation`, `convention`, `setting`, `setup`), any text wrapped in `% ctx:start` ... `% ctx:end` (use it for standing assumptions written as prose in the setup section), and the macros the claim uses (transitively). Changing any of them marks the row `STALE`; re-verify, then `claims_audit.py --paper <slug> --sync-hashes --force-sync`.
+- `py-checked` only counts after `~/.venv/bin/python shared/scripts/run_py_check.py --paper <slug> --script code/python/<file>.py` recorded a passing run of the *current* script content. A script that contains no `assert`/`raise`/`exit` cannot fail and is refused; a recorded failing run is an error even outside `--strict`.
 - The abstract must declare its claims with a `% claims: thm:a, lem:b` comment; the abstract and introduction may only announce claims whose status contains `proved`, `lean-t3`, or `cited`.
-- Check with `~/.venv/bin/python shared/scripts/claims_audit.py --paper <slug>` (use `--sync-hashes` to populate empty hashes, and `--strict` before submission so `proved` requires `lean-t3` or a fresh `referee-reviewed` stamp); the Stop hook runs the audit on the pending paper.
+- Check with `~/.venv/bin/python shared/scripts/claims_audit.py --paper <slug>` (use `--sync-hashes` to add the hash columns and populate empty cells, and `--strict` before submission so `proved` requires `lean-t3` or a `referee-reviewed` stamp that is still valid for that claim); the Stop hook runs the audit on the pending paper.
 
 ## 4c. Bibliography Verification & Attribution
 
-- Every cited BibTeX entry must be verified by `~/.venv/bin/python shared/scripts/verify_bib.py --paper <slug>` (Crossref / arXiv / DataCite / zbMATH Open; cache in `literature/bib_verification.json`). Accepted statuses: `verified`, `verified-search`, `manual-verified`. `--mark-manual KEY --note "..."` is only allowed after a genuine check of the source.
-- Every theorem-level citation (`\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`) needs a row in the attribution ledger of `docs/lit_matrix.md` (exact statement with page; `Use` = `used` / `comparison` / `background`; for `used`, a hypothesis-by-hypothesis check in our setting). Check with `attribution_audit.py --paper <slug>`.
+- Every cited BibTeX entry must be verified by `~/.venv/bin/python shared/scripts/verify_bib.py --paper <slug>` (Crossref / arXiv / DataCite / zbMATH Open; cache in `literature/bib_verification.json`). The check compares title, the first two authors, year and, when both sides have them, volume and first page (a mismatch is `weak`, because theorem locators depend on pages). Accepted statuses: `verified`, `verified-search`, `manual-verified`. `--mark-manual KEY --note "..."` is only allowed after a genuine check of the source.
+- Every theorem-level citation (`\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`) needs a row in the attribution ledger of `docs/lit_matrix.md` (exact statement with page; `Use` = `used` / `comparison` / `background`; for `used`, a hypothesis-by-hypothesis check in our setting). Check with `attribution_audit.py --paper <slug>` (it also warns about `\cite{key}` placed next to "by the ... theorem" wording with no locator and no ledger row).
 - The Stop hook enforces both (bibliography from the cache only, no network).
 
 ## 4d. Per-Paper Hash State & Adversarial Referee
 
 - Per-paper verification state is stored in `papers/<slug>/.harness_state.json` (git-ignored) and keyed by content hashes via `shared/scripts/paper_state.py`. Any edit to `.tex`, `.bib`, or `.lean` — including edits made via shell commands — invalidates the corresponding hash and triggers the Stop hook without overwriting other papers' state.
 - Check all papers at once with `~/.venv/bin/python shared/scripts/paper_state.py --status`.
+- Every claim has a dependency-closed *fingerprint* (statement + context + its proof + everything it `\ref`s, transitively). `--stamp-referee` stores the fingerprints in the report, so `referee-reviewed` goes stale **per claim** (a typo elsewhere no longer invalidates the review). The stamp refuses a report without non-empty `Overall Verdict` (Accept / Minor Revision / Major Revision / Reject), `Editor Assessment`, `Major Issues` and `Blind Proof Reconstruction` headings or with TODO/TBD placeholders.
+- The Stop hook gates only papers being worked on (git-dirty, edited through the hooks, or with Lean files newer than the last audit) and blocks up to `HARNESS_STOP_MAX_BLOCKS` (default 3) consecutive times for the same problem; after that it allows the stop, logs the problem to `stop_gate_unresolved` in `.agents/.last_check.json`, and you must say in your final message that the check is unresolved.
+- Harness infrastructure (`.agents/`, `shared/scripts/`, `shared/templates/`, this file) is tamper-evident: `.agents/integrity.json` holds its hashes and the Stop hook blocks until the user approves a change (`shared/scripts/integrity.py --update`, only after the user confirms). Never hand-edit `.harness_state.json` or `literature/bib_verification.json`; the scripts own them.
 - After an `adversarial-referee` round (Referees A/B/C + Editor + blind proof reconstruction for main theorems), stamp `docs/referee_report.md` with:
   `~/.venv/bin/python shared/scripts/paper_state.py --paper <slug> --stamp-referee --models "A=...,B=...,C=...,Editor=...,Blind=..."`.
 - Commit git milestones locally after clean builds and after each resolved referee round (never push unless requested).
@@ -59,10 +65,10 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
-- Check custom macros and notation consistency with `~/.venv/bin/python shared/scripts/notation_audit.py --paper <slug>`, and complete the Pre-Submission Checklist in `latex-paper-authoring` (MSC 2020, keywords, AI disclosure, reproducibility) before exporting to `/mnt/data/publicPapers/`. For journal revision rounds, use the `referee-revision-response` skill.
+- Check custom macros and notation consistency with `~/.venv/bin/python shared/scripts/notation_audit.py --paper <slug>`, and complete the Pre-Submission Checklist in `latex-paper-authoring` (MSC 2020, keywords, AI disclosure, reproducibility) before exporting to `/mnt/data/publicPapers/`; `~/.venv/bin/python shared/scripts/release_gate.py --paper <slug>` runs that whole gate. For journal revision rounds, use the `referee-revision-response` skill.
 
 ## 6. Public Release & Submission Separation (`/mnt/data/publicPapers/`)
 
 - Keep `Math_harness` strictly for mathematical research and verification (original `.tex` manuscripts, Python/R verification scripts, Lean 4 proofs, bibliography, and referee reports).
 - Perform all **public reproducibility releases** (GitHub/Zenodo: `README.md`, `LICENSE`, `CITATION.cff`, clean Lean/R code) and **submission packaging** (arXiv `.tar.gz`, journal templates such as `VMSTA/`, `cover_letter`, `.zip`/`.tar.gz` archives) inside `/mnt/data/publicPapers/<slug>/`.
-- Place journal and arXiv submission artifacts inside `/mnt/data/publicPapers/<slug>/submission/` and ensure `submission/` is listed in `/mnt/data/publicPapers/<slug>/.gitignore` so submission files are never accidentally pushed to the public GitHub/Zenodo repository.
+- Place journal and arXiv submission artifacts inside `/mnt/data/publicPapers/<slug>/submission/` and ensure `submission/` is listed in `/mnt/data/publicPapers/<slug>/.gitignore` so submission files are never accidentally pushed to the public GitHub/Zenodo repository. `release_gate.py --paper <slug> --export` stages that folder (with the `.gitignore` line) only after every gate passes; README, LICENSE and CITATION.cff remain a human decision.

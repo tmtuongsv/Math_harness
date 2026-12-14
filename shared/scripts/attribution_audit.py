@@ -114,6 +114,29 @@ def find_specific_citations(paper_dir: Path) -> list[dict]:
     return list(uniq.values())
 
 
+UNLOC_RE = re.compile(
+    r"([^.?!\n]{0,160}\b(?:theorem|lemma|inequality|proposition|corollary)\b[^.?!\n]{0,160}?)" + CITE_CMD + r"\s*\{([^}]*)\}",
+    re.I,
+)
+TRIGGER_RE = re.compile(r"\b(?:by|from|using|via|appl\w+|follows?|according|invok\w+|uses?|used)\b", re.I)
+
+
+def find_unlocated_result_citations(paper_dir: Path, known_keys: set[str]) -> list[dict]:
+    """Heuristic: a ``\\cite{key}`` next to words like "by the ... theorem" but with no locator and no ledger row."""
+    found: dict[tuple[str, str], dict] = {}
+    manuscript = paper_dir / "manuscript"
+    for tf in sorted(manuscript.rglob("*.tex")) if manuscript.exists() else []:
+        text = strip_tex_comments(tf.read_text(encoding="utf-8"))
+        for m in UNLOC_RE.finditer(text):
+            if locator_tokens(m.group(1)) or not TRIGGER_RE.search(m.group(1)):
+                continue
+            for k in m.group(2).split(","):
+                key = k.strip()
+                if key and key not in known_keys:
+                    found.setdefault((key, str(tf)), {"key": key, "where": f"{tf.relative_to(paper_dir)}:{text.count(chr(10), 0, m.start()) + 1}"})
+    return list(found.values())
+
+
 def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
     m = LEDGER_RE.search(text)
     if not m:
@@ -131,10 +154,14 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
             continue
         row = dict(zip(header, cells))
 
-        def col(prefix: str) -> str:
-            for h, v in row.items():
-                if h.startswith(prefix):
-                    return v.strip()
+        def col(name: str, exact: bool = False) -> str:
+            # exact header match first; prefix match only as fallback (so "use" never picks "used in")
+            if name in row:
+                return row[name].strip()
+            if not exact:
+                for h, v in row.items():
+                    if h.startswith(name):
+                        return v.strip()
             return ""
 
         key = col("cite key").strip("`").strip()
@@ -146,7 +173,7 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
                 "locator": col("locator"),
                 "tokens": locator_tokens(col("locator")),
                 "statement": col("exact statement"),
-                "use": col("use").strip("`").lower(),
+                "use": col("use", exact=True).strip("`").lower(),
                 "hypotheses": col("hypotheses"),
                 "used_in": col("used in"),
             }
@@ -199,6 +226,11 @@ def audit_attributions(paper_dir: Path) -> dict:
             errors.append(f"{c['where']}: `{c['key']}` {c['locator']} has no attribution-ledger row")
         else:
             matched_rows.add(hit)
+    for u in find_unlocated_result_citations(paper_dir, {r["key"] for r in rows}):
+        warnings.append(
+            f"{u['where']}: `{u['key']}` is cited next to a theorem/lemma statement without a locator or ledger row; "
+            f"if a specific result is used, cite it as `Theorem X.Y in \\cite{{{u['key']}}}` and add an attribution-ledger row"
+        )
     for i, r in enumerate(rows):
         if i not in matched_rows and r["tokens"]:
             warnings.append(f"ledger row `{r['key']}` {r['locator']} is not cited with that locator in the manuscript")

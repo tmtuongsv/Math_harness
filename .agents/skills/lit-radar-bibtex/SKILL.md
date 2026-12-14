@@ -18,7 +18,7 @@ Ensure every reference and theorem attribution in the paper is backed by real sc
 
 ## Steps
 
-1. Query `literature-search-arxiv` and/or `literature-search-openalex` for key concepts, sharp bounds, and competing methods.
+1. Query `literature-search-arxiv` and/or `literature-search-openalex` for key concepts, sharp bounds, and competing methods. For classical and Russian-school results that these indexes miss, also search zbMATH Open (the same source `verify_bib.py` uses for entries without a DOI) before concluding that no earlier result exists.
 2. Record each relevant paper in `papers/<slug>/docs/lit_matrix.md` with columns:
    `BibTeX Key | Venue / Year | Setting & Assumptions | Main Bound / Theorem | Proof Technique | Gap / Relevance`.
 3. Append verified BibTeX entries into `papers/<slug>/literature/references.bib` using consistent keys (`AuthorYearKeyword`, e.g., `Hoeffding1963Probability`).

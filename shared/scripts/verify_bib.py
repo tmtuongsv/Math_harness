@@ -142,8 +142,8 @@ def bib_surnames(author_field: str) -> list[str]:
     out = []
     for name in re.split(r"\s+and\s+", detex(author_field)):
         name = name.strip()
-        if not name:
-            continue
+        if not name or norm(name) in {"others", "et al", "etal"}:
+            continue  # BibTeX "and others" is a truncation marker, not a surname
         if "," in name:
             last = name.split(",")[0]
         else:
@@ -170,9 +170,30 @@ def authors_match(bib_last: list[str], remote_names: list[str]) -> bool:
     )
 
 
-def entry_hash(fields: dict[str, str]) -> str:
-    keep = {k: fields.get(k, "") for k in ("author", "editor", "title", "year", "doi", "eprint", "journal", "booktitle")}
+CMP_VERSION = 2  # 2: volume / first-page comparison against Crossref
+
+
+def _hash_fields(fields: dict[str, str], keys: tuple[str, ...]) -> str:
+    keep = {k: fields.get(k, "") for k in keys}
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def entry_hash(fields: dict[str, str]) -> str:
+    return _hash_fields(fields, ("author", "editor", "title", "year", "doi", "eprint", "journal", "booktitle", "volume", "pages"))
+
+
+def legacy_entry_hash(fields: dict[str, str]) -> str:
+    """Hash formula before volume/pages were covered; still accepted so existing caches stay valid offline."""
+    return _hash_fields(fields, ("author", "editor", "title", "year", "doi", "eprint", "journal", "booktitle"))
+
+
+def hash_ok(rec: dict, fields: dict[str, str]) -> bool:
+    return rec.get("hash") in (entry_hash(fields), legacy_entry_hash(fields))
+
+
+def _first_int(s: str | None) -> int | None:
+    m = re.search(r"\d+", s or "")
+    return int(m.group()) if m else None
 
 
 # ---------------------------------------------------------------- HTTP helpers
@@ -224,6 +245,8 @@ def _crossref_item(m: dict) -> dict:
         "authors": [f"{a.get('given', '')} {a.get('family', a.get('name', ''))}".strip() for a in m.get("author", []) or m.get("editor", [])],
         "years": sorted(set(years)),
         "venue": " ".join(m.get("container-title") or []),
+        "volume": m.get("volume"),
+        "pages": m.get("page"),
         "ids": {"doi": m.get("DOI")},
     }
 
@@ -332,7 +355,14 @@ def compare(fields: dict[str, str], remote: dict) -> dict:
         y = None
     years = remote.get("years") or []
     dy = min((abs(y - ry) for ry in years), default=None) if y else None
-    return {"title_sim": round(sim, 3), "author_ok": a_ok, "year_delta": dy}
+    loc: list[str] = []
+    vb, vr = _first_int(fields.get("volume")), _first_int(remote.get("volume"))
+    pb, pr = _first_int(fields.get("pages")), _first_int(remote.get("pages"))
+    if vb and vr and vb != vr:
+        loc.append(f"volume {vb} in .bib vs {vr} at {remote.get('source', 'remote')}")
+    if pb and pr and pb != pr:
+        loc.append(f"first page {pb} in .bib vs {pr} at {remote.get('source', 'remote')}")
+    return {"title_sim": round(sim, 3), "author_ok": a_ok, "year_delta": dy, "loc_diff": loc}
 
 
 def classify(cmp: dict, etype: str, by_identifier: bool) -> tuple[str, list[str]]:
@@ -342,11 +372,17 @@ def classify(cmp: dict, etype: str, by_identifier: bool) -> tuple[str, list[str]
     year_ok = dy is None or dy <= year_tol
     if dy and dy <= year_tol:
         notes.append(f"year differs by {dy} (online/print, translation, or edition)")
-    if sim >= 0.9 and a_ok and year_ok:
+    loc = cmp.get("loc_diff") or []
+    if sim >= 0.9 and a_ok and year_ok and not loc:
         return ("verified" if by_identifier else "verified-search"), notes
     if by_identifier and (sim < 0.6 or not a_ok):
         return "mismatch", notes + [f"identifier resolves to a different work (title_sim={sim}, author_ok={a_ok})"]
     if sim >= 0.6 and a_ok:
+        if loc and sim >= 0.9 and year_ok:
+            return "weak", notes + [
+                "title/author/year match but " + "; ".join(loc)
+                + " (theorem locators depend on pages/volume): fix the .bib or record a human check with --mark-manual"
+            ]
         return "weak", notes + [f"partial match (title_sim={sim}, year_delta={dy}); check translation/edition/title"]
     return ("mismatch" if by_identifier else "not-found"), notes + [f"best hit title_sim={sim}, author_ok={a_ok}, year_delta={dy}"]
 
@@ -452,7 +488,7 @@ def offline_problems(paper_dir: Path) -> list[str]:
         rec = cache.get(k)
         if rec is None:
             problems.append(f"`{k}` never verified")
-        elif rec.get("hash") != entry_hash(entries[k]):
+        elif not hash_ok(rec, entries[k]):
             problems.append(f"`{k}` changed since last verification")
         elif rec.get("status") not in GOOD:
             problems.append(f"`{k}` status {rec.get('status')}")
@@ -501,11 +537,12 @@ def main() -> int:
                 continue
             h = entry_hash(f)
             rec = cache.get(k)
-            if rec and rec.get("hash") == h and not args.refresh and rec.get("status") in GOOD | {"weak", "mismatch", "not-found"}:
+            cmp_current = rec is not None and (rec.get("cmp_version") == CMP_VERSION or rec.get("status") == "manual-verified")
+            if rec and hash_ok(rec, f) and cmp_current and not args.refresh and rec.get("status") in GOOD | {"weak", "mismatch", "not-found"}:
                 continue
             res = verify_entry(f)
-            res.update({"hash": h, "checked_at": now})
-            if rec and rec.get("status") == "manual-verified" and rec.get("hash") == h:
+            res.update({"hash": h, "checked_at": now, "cmp_version": CMP_VERSION})
+            if rec and rec.get("status") == "manual-verified" and hash_ok(rec, f):
                 res["status"], res["manual_note"] = "manual-verified", rec.get("manual_note")
             cache[k] = res
         for k in list(cache):
@@ -519,7 +556,7 @@ def main() -> int:
         if k not in entries:
             continue
         rec = cache.get(k) or {"status": "unchecked"}
-        if rec.get("hash") and rec["hash"] != entry_hash(entries[k]):
+        if rec.get("hash") and not hash_ok(rec, entries[k]):
             rec = {**rec, "status": "stale"}
         rows.append((k, rec))
     bad = [k for k, r in rows if k in cited and r.get("status") not in GOOD]

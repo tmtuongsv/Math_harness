@@ -7,6 +7,13 @@ Per-paper state lives in ``papers/<slug>/.harness_state.json`` (keyed by content
     hash mismatch or git dirty status;
   - multiple papers edited in parallel never overwrite each other's state.
 
+Infrastructure gate (before the per-paper gates): the harness files must match ``.agents/integrity.json``
+(see ``shared/scripts/integrity.py``); a changed hook/script/skill/template must be surfaced to the user.
+
+Retries: a failing check blocks up to ``HARNESS_STOP_MAX_BLOCKS`` (default 3) consecutive times for the same
+problem (``continuationActive`` no longer allows an immediate pass). After that the stop is allowed, the problem
+is appended to ``stop_gate_unresolved`` in ``.agents/.last_check.json`` and logged to stderr.
+
 Gates checked per active paper (first failing gate wins):
   1. Citation / environment errors (check_citations.py).
   2. Manuscript content hash differs from last clean build_latex.py run.
@@ -19,9 +26,13 @@ Gates checked per active paper (first failing gate wins):
 
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
 import json
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -29,8 +40,80 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = REPO_ROOT / "shared" / "scripts"
 LAST_CHECK_PATH = REPO_ROOT / ".agents" / ".last_check.json"
 PY = "~/.venv/bin/python"
+MAX_BLOCKS = max(1, int(os.environ.get("HARNESS_STOP_MAX_BLOCKS", "3") or 3))
+RETRY_WINDOW_S = 1800
 
 sys.path.insert(0, str(SCRIPTS_DIR))
+
+
+def load_gstate() -> dict:
+    if LAST_CHECK_PATH.exists():
+        try:
+            return json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def clear_active(gstate: dict, passed: list[Path]) -> None:
+    """Drop papers that passed every gate from the active registry (they are done until edited again)."""
+    if not passed or not LAST_CHECK_PATH.parent.exists():
+        return
+    done = {str(p.resolve()) for p in passed}
+    keep = []
+    for raw in gstate.get("active_papers") or []:
+        try:
+            if str(Path(raw).resolve()) not in done:
+                keep.append(raw)
+        except Exception:
+            keep.append(raw)
+    changed = keep != (gstate.get("active_papers") or [])
+    pend = gstate.get("pending_paper")
+    if pend:
+        try:
+            if str(Path(pend).resolve()) in done:
+                gstate.pop("pending_paper", None)
+                changed = True
+        except Exception:
+            pass
+    if changed:
+        gstate["active_papers"] = keep
+        LAST_CHECK_PATH.write_text(json.dumps(gstate, indent=2), encoding="utf-8", newline="\n")
+
+
+def save_gstate(gstate: dict) -> None:
+    if LAST_CHECK_PATH.parent.exists():
+        LAST_CHECK_PATH.write_text(json.dumps(gstate, indent=2), encoding="utf-8", newline="\n")
+
+
+def gate_decision(key: str, reason: str, payload: dict, gstate: dict) -> str | None:
+    """Count consecutive blocks for the same problem. Returns the text to block with, or None to give up."""
+    now = time.time()
+    blocks = gstate.setdefault("stop_blocks", {})
+    rec = blocks.get(key) or {}
+    continuing = bool(payload.get("continuationActive")) and bool(rec) and now - rec.get("t", 0) < RETRY_WINDOW_S
+    n = rec.get("n", 0) + 1 if continuing else 1
+    if n > MAX_BLOCKS:
+        blocks.pop(key, None)
+        unresolved = gstate.setdefault("stop_gate_unresolved", [])
+        unresolved.append({"key": key, "reason": reason[:600], "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
+        del unresolved[:-20]
+        save_gstate(gstate)
+        print(f"[stop_gate] giving up after {MAX_BLOCKS} attempts; unresolved: {reason}", file=sys.stderr)
+        return None
+    blocks[key] = {"n": n, "t": now}
+    save_gstate(gstate)
+    tail = (
+        f" [stop-gate attempt {n}/{MAX_BLOCKS}"
+        + ("; LAST attempt: if you still cannot fix this, say plainly in your final message that this check is unresolved" if n == MAX_BLOCKS else "")
+        + "]"
+    )
+    return reason + tail
+
+
+def allow() -> int:
+    print("{}")
+    return 0
 
 
 def block(reason: str) -> int:
@@ -38,21 +121,25 @@ def block(reason: str) -> int:
     return 0
 
 
-def git_dirty_papers() -> set[Path]:
-    """Papers with uncommitted changes in manuscript/, literature/, or docs/."""
+def git_dirty_papers() -> set[Path] | None:
+    """Papers with uncommitted changes in manuscript/, literature/, docs/ or code/.
+
+    Returns ``None`` (unknown) when git is unavailable, times out or fails, so the caller can fall back to
+    a conservative selection instead of silently treating every paper as clean.
+    """
     try:
         proc = subprocess.run(
             ["git", "status", "--porcelain", "-uall", "papers"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
-            timeout=3,
+            timeout=15,
             check=False,
         )
         if proc.returncode != 0:
-            return set()
+            return None
     except Exception:
-        return set()
+        return None
     dirty: set[Path] = set()
     papers_root = (REPO_ROOT / "papers").resolve()
     for line in proc.stdout.splitlines():
@@ -60,7 +147,7 @@ def git_dirty_papers() -> set[Path]:
             continue
         rel = line[3:].strip().strip('"')
         parts = Path(rel).parts
-        if len(parts) >= 3 and parts[0] == "papers" and parts[2] in {"manuscript", "literature", "docs"}:
+        if len(parts) >= 3 and parts[0] == "papers" and parts[2] in {"manuscript", "literature", "docs", "code"}:
             cand = papers_root / parts[1]
             if cand.is_dir():
                 dirty.add(cand)
@@ -162,54 +249,89 @@ def main() -> int:
     try:
         payload = json.load(sys.stdin)
     except Exception:
-        print("{}")
-        return 0
-
-    if payload.get("continuationActive"):
-        print("{}")
-        return 0
+        return allow()
 
     if payload.get("terminationReason") not in {None, "", "NO_TOOL_CALL"}:
-        print("{}")
-        return 0
+        return allow()
 
-    from paper_state import paper_dirs, state_path
+    from paper_state import lean_modified_since_check, paper_dirs, state_path
 
+    gstate = load_gstate()
+
+    # 0. Harness infrastructure must match the approved manifest (fail closed if the check itself breaks)
+    try:
+        from integrity import problems as integrity_problems
+
+        ip = integrity_problems()
+    except Exception as exc:
+        ip = [f"integrity check could not run: {exc}"]
+    if ip:
+        shown = "; ".join(ip[:8]) + (f"; ... (+{len(ip) - 8} more)" if len(ip) > 8 else "")
+        reason = (
+            f"Harness infrastructure changed since the last approved manifest: {shown}. Tell the user exactly what "
+            f"changed and why; only after the user confirms, run `{PY} shared/scripts/integrity.py --update`."
+        )
+        text = gate_decision("__integrity__|" + hashlib.sha1(reason.encode()).hexdigest()[:8], reason, payload, gstate)
+        if text is not None:
+            return block(text)
+
+    all_papers = paper_dirs()
+    by_resolved = {p.resolve(): p for p in all_papers}
+
+    active: set[Path] = set()
     dirty = git_dirty_papers()
-    active: set[Path] = set(dirty)
-    if LAST_CHECK_PATH.exists():
-        try:
-            gstate = json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
-            pend = gstate.get("pending_paper")
-            if pend:
-                p_cand = Path(pend).resolve()
-                if p_cand.is_dir() and (p_cand / "manuscript" / "main.tex").exists():
-                    active.add(p_cand)
-        except Exception:
-            pass
-    # Only gate papers currently being worked on (dirty in git or active pending_paper)
-    candidates = [p for p in paper_dirs() if p.resolve() in active]
+    if dirty is None:
+        # git unknown: stay conservative and gate every paper that has recorded verification state
+        active |= {p.resolve() for p in all_papers if state_path(p).exists()}
+    else:
+        active |= {p.resolve() for p in dirty}
 
+    registered = list(gstate.get("active_papers") or [])
+    if gstate.get("pending_paper"):
+        registered.append(gstate["pending_paper"])
+    for raw in registered:
+        try:
+            cand = Path(raw).resolve()
+        except Exception:
+            continue
+        if cand in by_resolved:
+            active.add(cand)
+
+    # Lean sources live outside the repo: catch shell edits via mtimes against the last Lean audit
+    for p in all_papers:
+        if lean_modified_since_check(p):
+            active.add(p.resolve())
+
+    # Only gate papers currently being worked on
+    candidates = [by_resolved[r] for r in sorted(active) if r in by_resolved]
+
+    passed: list[Path] = []
     for pdir in candidates:
         reason = check_paper(pdir)
         if reason:
-            return block(reason)
+            clear_active(gstate, passed)
+            text = gate_decision(f"{pdir.name}|" + hashlib.sha1(reason.encode()).hexdigest()[:8], reason, payload, gstate)
+            return block(text) if text is not None else allow()
+        passed.append(pdir)
+    clear_active(gstate, passed)
 
-    # Fallback: Lean edits outside any paper module (e.g. SharedProb)
-    if LAST_CHECK_PATH.exists():
-        try:
-            gstate = json.loads(LAST_CHECK_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            gstate = {}
-        lean_file = gstate.get("last_lean_file")
-        if gstate.get("needs_lean_build") and lean_file and Path(lean_file).exists():
-            return block(
-                f"Lean file {lean_file} was modified without a passing Lean build + axiom audit. "
-                f"Run `{PY} shared/scripts/lean_audit.py --module <Module> --build`."
-            )
+    # Fallback: Lean edits outside any paper module (e.g. SharedProb) flagged by the post-edit hook
+    gstate = load_gstate()
+    lean_file = gstate.get("last_lean_file")
+    if gstate.get("needs_lean_build") and lean_file and Path(lean_file).exists():
+        stem = Path(lean_file).stem
+        module = f"Papers.{stem}" if Path(lean_file).parent.name == "Papers" else "<Module>"
+        reason = (
+            f"Lean file {lean_file} was modified without a passing Lean build + axiom audit. "
+            f"Run `{PY} shared/scripts/lean_audit.py --module {module} --build`."
+        )
+        text = gate_decision("__lean_flag__|" + hashlib.sha1(reason.encode()).hexdigest()[:8], reason, payload, gstate)
+        return block(text) if text is not None else allow()
 
-    print("{}")
-    return 0
+    if gstate.get("stop_blocks"):
+        gstate["stop_blocks"] = {}
+        save_gstate(gstate)
+    return allow()
 
 
 if __name__ == "__main__":

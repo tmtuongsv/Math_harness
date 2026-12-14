@@ -147,11 +147,60 @@ def record_py_check(paper_dir: Path, script_rel: str, ok: bool, exit_code: int) 
     return update_state(paper_dir, py_checks=py_checks)
 
 
-def record_lean(paper_dir: Path, ok: bool, problems: list[str], lean_root: Path = DEFAULT_LEAN_ROOT) -> None:
+def record_lean(
+    paper_dir: Path,
+    ok: bool,
+    problems: list[str],
+    lean_root: Path = DEFAULT_LEAN_ROOT,
+    axioms: dict[str, list[str]] | None = None,
+) -> None:
+    """Record a Lean audit. ``axioms`` (decl -> axioms from ``#print axioms``) is stored together with the
+    Lean hash it was computed for, so ``claims_audit.py`` can re-check ledger claims without rebuilding."""
     fields: dict = {"lean_last_ok": ok, "lean_problems": problems, "lean_checked_at": now()}
     if ok:
         fields["lean_ok_hash"] = lean_hash(paper_dir, lean_root)
+    if axioms is not None:
+        fields["lean_axioms"] = axioms
+        fields["lean_axioms_hash"] = lean_hash(paper_dir, lean_root)
     update_state(paper_dir, **fields)
+
+
+def lean_modified_since_check(paper_dir: Path, lean_root: Path = DEFAULT_LEAN_ROOT, slack: float = 3.0) -> bool:
+    """True if any Lean file of the paper (incl. SharedProb) is newer than the last Lean audit.
+
+    Lean sources live outside the git repo, so ``git status`` cannot see them; mtimes catch edits made
+    through the shell or other tools. ``slack`` covers exFAT's 2-second timestamp granularity.
+    """
+    checked = load_state(paper_dir).get("lean_checked_at")
+    module = lean_module(paper_dir)
+    if not checked or not module:
+        return False
+    try:
+        t0 = dt.datetime.fromisoformat(checked).timestamp()
+    except ValueError:
+        return False
+    try:
+        return any(f.stat().st_mtime > t0 + slack for f in lean_files(module, lean_root))
+    except OSError:
+        return True
+
+
+REFEREE_CLAIMS_RE = re.compile(r"<!--\s*referee-claims:\s*(\{.*?\})\s*-->", re.S)
+
+
+def referee_claims(paper_dir: Path) -> dict[str, str] | None:
+    """Per-claim fingerprint snapshot stored by ``--stamp-referee`` (``None`` for legacy reports)."""
+    rep = paper_dir / "docs" / "referee_report.md"
+    if not rep.exists():
+        return None
+    m = REFEREE_CLAIMS_RE.search(rep.read_text(encoding="utf-8"))
+    if not m:
+        return None
+    try:
+        data = json.loads(m.group(1))
+    except ValueError:
+        return None
+    return {str(k): str(v) for k, v in data.items()} if isinstance(data, dict) else None
 
 
 def referee_hash(paper_dir: Path) -> str | None:
@@ -183,7 +232,60 @@ def freshness(paper_dir: Path) -> dict:
         "lean_problems": st.get("lean_problems") or [],
         "referee_hash": rh,
         "referee_fresh": rh is not None and rh == mh,
+        "referee_claims_changed": _referee_claims_changed(paper_dir, rh, mh),
     }
+
+
+def _referee_claims_changed(paper_dir: Path, rh: str | None, mh: str) -> int | None:
+    """Number of claims whose fingerprint differs from the stamped snapshot (None: legacy or fresh)."""
+    if rh is None or rh == mh:
+        return None
+    snap = referee_claims(paper_dir)
+    if snap is None:
+        return None
+    try:
+        from claims_audit import claim_fingerprints
+
+        cur = claim_fingerprints(paper_dir)
+    except Exception:
+        return None
+    return sum(1 for k, v in snap.items() if cur.get(k) != v) + sum(1 for k in cur if k not in snap)
+
+
+REFEREE_SECTIONS = {
+    "Overall Verdict": (r"overall\s+verdict", 6),
+    "Editor Assessment": (r"editor\s+assessment", 30),
+    "Major Issues": (r"major\s+issues", 8),  # "None found." is a legitimate body
+    "Blind Proof Reconstruction": (r"blind\s+proof\s+reconstruction", 30),
+}
+REFEREE_VERDICTS = ("accept", "minor revision", "major revision", "reject")
+PLACEHOLDER_RE = re.compile(r"\b(?:TODO|TBD|FIXME)\b|^\s*\.\.\.\s*$", re.I | re.M)
+
+
+def referee_report_problems(text: str) -> list[str]:
+    """Structural check of docs/referee_report.md against references/referee_rubric.md.
+
+    Each required section must exist as a Markdown heading, have a non-trivial body and no TODO/TBD
+    placeholder; the verdict must be one of the four allowed values. It cannot judge the *quality* of the
+    review, only that the rubric was actually filled in.
+    """
+    body_text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    heads = list(re.finditer(r"^#{1,6}\s+(.*)$", body_text, re.M))
+    problems: list[str] = []
+    for name, (pat, min_chars) in REFEREE_SECTIONS.items():
+        idx = next((i for i, m in enumerate(heads) if re.search(pat, m.group(1), re.I)), None)
+        if idx is None:
+            problems.append(f"missing section heading '{name}'")
+            continue
+        end = heads[idx + 1].start() if idx + 1 < len(heads) else len(body_text)
+        sec = body_text[heads[idx].end():end]
+        if PLACEHOLDER_RE.search(sec):
+            problems.append(f"section '{name}' still contains a TODO/TBD placeholder")
+        if len(re.sub(r"[\s`*_>|\-]", "", sec)) < min_chars:
+            problems.append(f"section '{name}' is empty or too short (< {min_chars} characters)")
+        if name == "Overall Verdict" and not any(v in sec.lower() for v in REFEREE_VERDICTS):
+            problems.append("Overall Verdict must be one of: Accept / Minor Revision / Major Revision / Reject")
+    return problems
 
 
 def stamp_referee(paper_dir: Path, models: str | None) -> str:
@@ -191,22 +293,27 @@ def stamp_referee(paper_dir: Path, models: str | None) -> str:
     if not rep.exists():
         raise SystemExit(f"{rep} does not exist; write the report first.")
     text = rep.read_text(encoding="utf-8")
-    # Basic rubric presence check so empty/placeholder reports cannot be stamped
-    missing_sections = [
-        sec for sec in ("Major", "Editor", "Blind")
-        if not re.search(rf"\b{sec}\b", text, re.I)
-    ]
-    if missing_sections:
+    problems = referee_report_problems(text)
+    if problems:
         raise SystemExit(
-            f"{rep} is missing required adversarial-referee sections ({', '.join(missing_sections)}); "
-            "complete the referee report before stamping."
+            f"{rep} does not satisfy the adversarial-referee rubric; complete the report before stamping:\n  - "
+            + "\n  - ".join(problems)
         )
     mh = manuscript_hash(paper_dir)
     line = f"<!-- manuscript-hash: {mh} -->"
     meta = f"<!-- referee-stamped-at: {now()} -->"
     if models:
         meta += f"\n<!-- referee-models: {models} -->"
+    try:
+        from claims_audit import claim_fingerprints
+
+        fps = claim_fingerprints(paper_dir)
+    except Exception:
+        fps = {}
+    if fps:
+        meta += "\n<!-- referee-claims: " + json.dumps(fps, sort_keys=True) + " -->"
     text = REFEREE_HASH_RE.sub("", text)
+    text = REFEREE_CLAIMS_RE.sub("", text)
     text = re.sub(r"<!--\s*referee-(?:stamped-at|models):[^>]*-->\n?", "", text)
     text = line + "\n" + meta + "\n" + text.lstrip("\n")
     rep.write_text(text, encoding="utf-8", newline="\n")
@@ -244,6 +351,8 @@ def main() -> int:
         for r in rows:
             lean = "n/a" if r["lean_hash"] is None else ("fresh" if r["lean_fresh"] else "STALE")
             ref = "none" if r["referee_hash"] is None else ("fresh" if r["referee_fresh"] else "stale")
+            if r.get("referee_claims_changed") is not None:
+                ref += f"({r['referee_claims_changed']} claims changed)"
             print(
                 f"{r['paper']:32s} manuscript={r['manuscript_hash']} latex={'fresh' if r['latex_fresh'] else 'STALE'} "
                 f"lean={lean} referee={ref}" + (f" lean_problems={len(r['lean_problems'])}" if r["lean_problems"] else "")

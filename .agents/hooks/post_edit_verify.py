@@ -29,6 +29,15 @@ def save_global_state(state: dict) -> None:
     LAST_CHECK_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8", newline="\n")
 
 
+def register_active(gstate: dict, paper_dir: Path) -> None:
+    """Add a paper to the multi-valued active registry that the Stop hook gates on (most recent last)."""
+    key = str(paper_dir)
+    active = [p for p in (gstate.get("active_papers") or []) if p != key]
+    active.append(key)
+    gstate["active_papers"] = active
+    gstate["pending_paper"] = key  # legacy single-slot field kept for older hooks
+
+
 def find_paper_root(file_path: Path) -> Path | None:
     papers_root = (REPO_ROOT / "papers").resolve()
     try:
@@ -100,10 +109,7 @@ def main() -> int:
                 citation_check_ok=cit_ok,
                 citation_errors=cit_errors,
             )
-            gstate["needs_latex_build"] = True
-            gstate["pending_paper"] = str(paper_dir)
-            gstate["citation_check_ok"] = cit_ok
-            gstate["citation_errors"] = cit_errors
+            register_active(gstate, paper_dir)
             save_global_state(gstate)
     elif suffix == ".lean":
         from paper_state import update_state
@@ -111,6 +117,7 @@ def main() -> int:
         paper_dir = find_paper_for_lean(target_path)
         if paper_dir is not None and paper_dir.exists():
             update_state(paper_dir, last_lean_file=str(target_path))
+            register_active(gstate, paper_dir)
         gstate["needs_lean_build"] = True
         gstate["last_lean_file"] = str(target_path)
         save_global_state(gstate)

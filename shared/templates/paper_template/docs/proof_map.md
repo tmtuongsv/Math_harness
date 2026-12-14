@@ -11,13 +11,14 @@ Status tokens (comma separated): `stated`, `conjecture`, `sketch`, `proved`, `ci
 
 - Only `proved` / `lean-t3` / `cited` claims may be announced in the abstract or introduction (via `\ref{...}` or a `% claims: thm:a, lem:b` comment inside the abstract).
 - `Statement hash` is the 12-hex SHA-256 of the normalized `.tex` claim body (populate empty hashes with `claims_audit.py --paper <slug> --sync-hashes`). Editing the theorem statement in `.tex` marks the row `STALE` until re-verified.
-- `py-checked` requires an existing script in *Check script* (path relative to the paper dir) pinning `# claim-hash: <label>=<hash>`; `lean-t*` requires a *Lean symbol* (and `-- claim-hash: <label>=<hash>` in Lean); `cited` requires *External sources* (BibTeX key + theorem/page).
+- `Context hash` covers the definitional environments (`definition`, `assumption`, `hypothesis`, `condition`, `notation`, `convention`, `setting`, `setup`), text wrapped in `% ctx:start` ... `% ctx:end`, and the macros the claim uses; changing any of them marks the row `STALE`.
+- `py-checked` requires an existing script in *Check script* (path relative to the paper dir) pinning `# claim-hash: <label>=<hash>` and a recorded passing run (`run_py_check.py --paper <slug> --script <path>`); `lean-t*` requires a *Lean symbol* (and `-- claim-hash: <label>=<hash>` in Lean); `cited` requires *External sources* (BibTeX key + theorem/page).
 - Before submission, run `claims_audit.py --paper <slug> --strict` (requires `proved` claims to carry `lean-t3` or a fresh `referee-reviewed` stamp).
 
 <!-- claims-ledger:start -->
-| Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `thm:main` | theorem | — | stated | — | — | — | |
+| Label | Kind | Statement hash | Context hash | Status | Check script | Lean symbol | External sources | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `thm:main` | theorem | — | — | stated | — | — | — | |
 <!-- claims-ledger:end -->
 
 ## Detailed proof map (human-readable)

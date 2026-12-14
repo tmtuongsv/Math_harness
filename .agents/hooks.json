@@ -32,7 +32,7 @@
       {
         "type": "command",
         "command": "~/.venv/bin/python ./hooks/stop_gate.py",
-        "timeout": 10
+        "timeout": 30
       }
     ]
   }

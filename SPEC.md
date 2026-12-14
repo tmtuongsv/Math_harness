@@ -29,9 +29,9 @@ Xây dựng một **harness dùng chung cho nhiều bài báo**, phục vụ tr�
 - **Thứ tự ưu tiên nạp cấu hình:** Workspace (`.agents/` và `AGENTS.md` phân cấp từ thư mục làm việc đi ngược lên gốc) ghi đè cấu hình toàn cục tại `~/.gemini/config/`.
 - **Dung hòa với Rules toàn cục hiện có:** Máy đang bật sẵn 3 quy tắc trong `~/.gemini/config/rules/` (`vietnamese-typography-style.md`, `quarto-render-pdf.md`, `cross-platform-compatibility.md`). Do đó, `Math_harness/AGENTS.md` cần **khai báo phân tách phạm vi rõ ràng**: chuẩn tiếng Việt áp dụng cho nhật ký (`00_nhật ký làm việc/`) và trao đổi tiếng Việt, còn mọi tệp `.tex` trong `papers/*/manuscript/` tuân theo chuẩn tiếng Anh học thuật (AMS).
 - **Contract thực tế của `hooks.json`:**
-  - `PreToolUse`: Có thể trả về `{"decision": "allow" | "deny" | "ask"}` để chặn hoặc cảnh báo trước khi chạy lệnh/ghi tệp.
-  - `PostToolUse`: Chỉ nhận `{}` trên `stdout`, phù hợp để **chạy kiểm tra nhanh và ghi trạng thái vào tệp log/JSON cục bộ** (`.agents/.last_check.json`).
-  - `Stop`: Kiểm tra `.agents/.last_check.json` và trả `{"decision": "continue", "reason": "..."}` nếu còn lỗi biên dịch hoặc lỗi trích dẫn chưa xử lý (bắt buộc kiểm tra `continuationActive` để tránh lặp vô hạn).
+  - `PreToolUse`: Có thể trả về `{"decision": "allow" | "deny" | "ask"}` để chặn hoặc yêu cầu xác nhận trước khi sửa hạ tầng harness hoặc các tệp trạng thái kiểm chứng.
+  - `PostToolUse`: Chỉ nhận `{}` trên `stdout`, phù hợp để **chạy kiểm tra nhanh, đăng ký bài đang làm việc vào `.agents/.last_check.json` (`active_papers`) và ghi trạng thái riêng vào `papers/<slug>/.harness_state.json`**.
+  - `Stop`: Kiểm tra tính toàn vẹn hạ tầng (`.agents/integrity.json`) và toàn bộ các cổng kiểm chứng cho từng bài đang làm việc; trả `{"decision": "continue", "reason": "..."}` nếu còn lỗi, chặn tối đa `HARNESS_STOP_MAX_BLOCKS` lần liên tiếp (mặc định 3) cho cùng một lỗi trước khi cho dừng và ghi vào `stop_gate_unresolved`.
 - **Tái sử dụng kỹ năng sẵn có:** Hệ thống đã có sẵn `literature-search-arxiv`, `literature-search-openalex`, `run-workflow`, và `session-worklog-manager` (dùng thư mục `00_nhật ký làm việc/`).
 
 ### 2.2. Chuẩn hóa công cụ và môi trường thực thi
@@ -64,18 +64,19 @@ Math_harness/                         # Workspace nghiên cứu gốc
 ├── pyproject.toml                    # Khai báo phụ thuộc Python tham chiếu cho ~/.venv
 ├── .agents/
 │   ├── hooks.json                    # PreToolUse, PostToolUse, Stop hooks
+│   ├── integrity.json                # Bản kê SHA-256 chống sửa lén hạ tầng harness (do integrity.py quản lý)
 │   ├── hooks/
-│   │   ├── pre_tool_guard.py         # Bảo vệ shared/templates/ khi đang soạn bài báo
-│   │   ├── post_edit_verify.py       # Kiểm tra nhanh .tex/.bib/.lean sau khi sửa, ghi .last_check.json
-│   │   └── stop_gate.py              # Nhắc hoàn tất nếu còn lỗi build/citation/audit (kiểm tra continuationActive)
+│   │   ├── pre_tool_guard.py         # Hỏi xác nhận khi sửa hạ tầng harness hoặc sửa tay state kiểm chứng
+│   │   ├── post_edit_verify.py       # Kiểm tra nhanh .tex/.bib/.lean sau khi sửa, đăng ký active_papers
+│   │   └── stop_gate.py              # Kiểm tra integrity + 6 cổng cho từng bài đang làm việc (tối đa 3 lần/lỗi)
 │   └── skills/
 │       ├── idea-brainstorm/          # Skill 0: Brainstorm đa agent tương tác theo vòng, lưu tại ideas/
 │       ├── paper-bootstrap/          # Skill 1: Khởi tạo bài báo mới từ template hoặc từ ideas/<slug>/
-│       ├── lit-radar-bibtex/         # Skill 2: Tổng quan tài liệu thật + quản lý references.bib
-│       ├── proof-discovery-audit/    # Skill 3: Khám phá chứng minh, kiểm tra SymPy & săn phản ví dụ (Python/R)
+│       ├── lit-radar-bibtex/         # Skill 2: Tổng quan tài liệu thật + quản lý references.bib & attribution
+│       ├── proof-discovery-audit/    # Skill 3: Khám phá chứng minh, SymPy/mpmath.iv, run_py_check & săn phản ví dụ
 │       ├── lean-3tier-verifier/      # Skill 4: Quy trình kiểm chứng Lean 4 theo 3 cấp độ trên ~/lean_workspace/
 │       ├── latex-paper-authoring/    # Skill 5: Soạn thảo & biên dịch LaTeX tiếng Anh chuẩn tạp chí
-│       ├── adversarial-referee/      # Skill 6: Phản biện độc lập đa góc nhìn qua subagent/workflow
+│       ├── adversarial-referee/      # Skill 6: Phản biện độc lập (3 phản biện + Editor + Blind Reconstruction)
 │       └── referee-revision-response/# Skill 7: Xử lý phản biện tạp chí & viết thư trả lời point-by-point
 ├── shared/
 │   ├── scripts/
@@ -83,19 +84,24 @@ Math_harness/                         # Workspace nghiên cứu gốc
 │   │   ├── new_paper.py              # CLI tạo thư mục bài báo mới (hỗ trợ --from-idea) + đăng ký module Lean
 │   │   ├── build_latex.py            # Trình biên dịch & phân tích log pdflatex/bibtex đa nền tảng
 │   │   ├── check_citations.py        # Đối chiếu \cite{} trong .tex với entries trong .bib
-│   │   ├── lean_audit.py             # Đếm sorry, kiểm tra #print axioms và tổng hợp trạng thái Lean 3 cấp
-│   │   ├── verify_bib.py             # Xác thực metadata BibTeX qua Crossref/arXiv/DataCite/zbMATH
+│   │   ├── lean_audit.py             # Đếm sorry, kiểm tra #print axioms, lưu axioms vào state & đối chiếu ledger
+│   │   ├── verify_bib.py             # Xác thực metadata BibTeX (title/tác giả/năm/volume/trang) qua Crossref/arXiv/DataCite/zbMATH
 │   │   ├── attribution_audit.py      # Kiểm tra bảng gán nguồn định lý (attribution ledger) trong docs/lit_matrix.md
-│   │   ├── claims_audit.py           # Kiểm tra sổ theo dõi kết quả (claims ledger) trong docs/proof_map.md
-│   │   ├── paper_state.py            # Quản lý trạng thái hash theo từng bài báo & đóng dấu referee_report.md
-│   │   └── notation_audit.py         # Kiểm tra macro tùy biến & đồng bộ ký hiệu với docs/notation.md
+│   │   ├── claims_audit.py           # Kiểm tra claims ledger (Statement/Context hash, py_checks, Lean axioms, per-claim referee)
+│   │   ├── run_py_check.py           # Chạy script kiểm Python (bắt buộc có assert/raise/exit, timeout) & ghi hash vào state
+│   │   ├── paper_state.py            # Quản lý trạng thái hash theo từng bài báo & đóng dấu referee_report.md (per-claim)
+│   │   ├── notation_audit.py         # Kiểm tra macro tùy biến & đồng bộ ký hiệu với docs/notation.md
+│   │   ├── integrity.py              # Quản lý & kiểm tra bản kê SHA-256 .agents/integrity.json chống sửa lén hạ tầng
+│   │   ├── referee_pack.py           # Xuất gói phản biện tự chứa (full + blind) cho model ngoài & nhập báo cáo về
+│   │   └── release_gate.py           # Cổng tổng kiểm tra trước khi nộp bài (--strict + metadata) & --export sang publicPapers/
 │   └── templates/
 │       ├── idea_template/            # Khuôn mẫu cho ideas/<yyyy-slug>/ (brief, brainstorm_log, blueprint, experiments)
 │       └── paper_template/
 │           ├── AGENTS.md             # Quy ước riêng + ánh xạ module Lean (không dùng symlink vì exfat)
 │           ├── docs/
+│           │   ├── lit_matrix.md     # Ma trận tài liệu & bảng gán nguồn định lý (attribution ledger)
 │           │   ├── notation.md       # Từ điển ký hiệu của bài báo
-│           │   ├── proof_map.md      # Sơ đồ phụ thuộc Định lý / Bổ đề và cấp độ Lean mục tiêu
+│           │   ├── proof_map.md      # Claims ledger (Statement/Context hash) & sơ đồ phụ thuộc Định lý / Bổ đề
 │           │   └── research_log.md   # Nhật ký thử nghiệm giả thuyết (nhánh đúng & ngõ cụt)
 │           ├── literature/
 │           │   └── references.bib    # Kho trích dẫn đã xác thực
@@ -168,18 +174,18 @@ Khai báo ngắn gọn ngữ cảnh cục bộ:
 
 - **Kích hoạt:** Khi tổng quan tài liệu, tìm định lý tham chiếu, hoặc kiểm tra trích dẫn.
 - **Quy trình:**
-  1. Dùng `literature-search-arxiv` và `literature-search-openalex` truy vấn các bài báo liên quan.
-  2. Lập bảng tổng hợp tại `docs/lit_matrix.md` với các cột: *Paper / Key | Setting & Assumptions | Main Bound/Theorem | Proof Technique | Gap / Relevance*.
+  1. Dùng `literature-search-arxiv` và `literature-search-openalex` truy vấn các bài báo liên quan; với các kết quả cổ điển hoặc trường phái Nga không có DOI, tra cứu thêm trên zbMATH Open.
+  2. Lập bảng tổng hợp và bảng gán nguồn định lý (attribution ledger) tại `docs/lit_matrix.md` (gồm cột *Exact statement (page)*, *Use* = `used`/`comparison`/`background`, và kiểm tra từng giả thiết khi `Use = used`).
   3. Sinh BibTeX chuẩn xác vào `literature/references.bib` với quy ước citation key thống nhất (ví dụ: `AuthorYearKeyword`).
-  4. Chạy `check_citations.py` để bảo đảm không có key trùng lặp hoặc thiếu trường bắt buộc (`author`, `title`, `year`).
+  4. Chạy `verify_bib.py --paper <slug>` (đối chiếu title, 2 tác giả đầu, năm, `volume`, và trang đầu qua Crossref/arXiv/DataCite/zbMATH; cache tại `literature/bib_verification.json`) và `attribution_audit.py --paper <slug>` (kiểm khớp locator và cảnh báo trích dẫn định lý thiếu locator).
 
 ### Skill 3: `proof-discovery-audit`
 
 - **Kích hoạt:** Khi xây dựng ý tưởng chứng minh mới, kiểm tra một bất đẳng thức, hoặc nghi ngờ một bước suy luận.
 - **Quy trình 4 bước:**
   1. **Phân rã (Lemma Decomposition):** Tách định lý lớn thành cây bổ đề trong `docs/proof_map.md`.
-  2. **Kiểm tra giải tích/đại số (Python SymPy):** Kiểm chứng mọi bước rút gọn, đạo hàm, khai triển Taylor, biến đổi Laplace/Fourier, hằng số trong bất đẳng thức.
-  3. **Săn phản ví dụ (Counterexample Hunting):** Viết script Python trong `code/python/` sinh ngẫu nhiên cấu hình biên (phân phối suy biến, đuôi nặng Pareto/Cauchy, biến phụ thuộc mạnh, ma trận suy biến) để thử xem kết luận có bị vi phạm khi bỏ bớt một giả thiết hay không.
+  2. **Kiểm tra giải tích/đại số & số học khoảng (Python):** Dùng `sympy` và `fractions.Fraction` cho đẳng thức/đạo hàm/Taylor, và `mpmath.iv` (interval arithmetic) cho mọi hằng số tường minh. Mỗi script phải có câu lệnh có thể thất bại (`assert`/`raise`/`exit`), ghim `# claim-hash: <label>=<hash>`, và chạy qua `~/.venv/bin/python shared/scripts/run_py_check.py --paper <slug> --script code/python/<file>.py` để ghi nhận kết quả theo hash nội dung (trạng thái `py-checked` chỉ hợp lệ khi có bản ghi đạt của đúng nội dung hiện tại).
+  3. **Săn phản ví dụ đối kháng (Adversarial Counterexample Hunting):** Dùng tối ưu hóa (`scipy.optimize.differential_evolution` / `minimize`) và kiểm thử dựa trên tính chất (`hypothesis`) trên họ phân phối biên (hỗn hợp nguyên tử, đuôi nặng Pareto/Student-$t$, phương sai gần suy biến, ghép nối phụ thuộc) để thử phá bất đẳng thức và kiểm tra tính cần thiết của từng giả thiết.
   4. **Kiểm tra điều kiện biên xác suất:** Rà soát checklist đổi thứ tự giới hạn, đo được tích (`Measurable` trên tích không gian), và ghi nhận nhánh thất bại vào `docs/research_log.md` để không lặp lại ngõ cụt.
 
 ### Skill 4: `lean-3tier-verifier` (Trọng tâm lý thuyết xác suất)
@@ -197,26 +203,31 @@ Khai báo ngắn gọn ngữ cảnh cục bộ:
 | **Cấp 3: Full Formalization** | Formal hóa toàn bộ chuỗi từ `Definitions` $\to$ `Lemmas` $\to$ `MainTheorem`. | `lean_audit.py` xác nhận **0 `sorry`** trên toàn bộ module mục tiêu và `#print axioms` sạch. | Khi đề tài nằm tốt trong phạm vi Mathlib hoặc cần công bố kèm artifact Lean hoàn chỉnh. |
 
 - **Quy tắc chống kẹt vòng lặp (Circuit Breaker):** Nếu một bổ đề trong Lean bị kẹt quá **5 vòng sửa lỗi liên tiếp** do thiếu API trong Mathlib (gap thư viện nền), agent phải dừng lại, ghi rõ phần còn thiếu vào `docs/proof_map.md`, giữ nguyên phát biểu ở Cấp 1 (`sorry` có chú thích lý do), và báo người dùng quyết định có tự xây bổ đề nền hay chuyển sang kiểm chứng bằng Python/phản biện.
+- **Đồng bộ `#print axioms` với claims ledger:** `lean_audit.py --paper <slug> --build` ghi kết quả `#print axioms` (kèm hash mã nguồn Lean) vào `.harness_state.json`. Cả `lean_audit.py` và `claims_audit.py` đều đối chiếu từng dòng `lean-t2`/`lean-t3` trong `docs/proof_map.md` với bản ghi này: mọi symbol khai báo phải có mặt trong đầu ra `#print axioms` và không phụ thuộc `sorryAx` hay tiên đề ngoài chuẩn.
 
 ### Skill 5: `latex-paper-authoring`
 
 - **Kích hoạt:** Khi soạn thảo, chỉnh sửa, đồng bộ ký hiệu hoặc biên dịch bản thảo trong `manuscript/`.
 - **Quy trình:**
-  1. Đọc `docs/notation.md` trước khi viết bất kỳ section mới nào để giữ nhất quán ký hiệu (`\mathbb{E}`, `\mathbb{P}`, `\mathrm{Var}`, `\xrightarrow{d}`, `\xrightarrow{p}`, quy ước vector/tập hợp).
+  1. Đọc `docs/notation.md` trước khi viết bất kỳ section mới nào để giữ nhất quán ký hiệu (`\mathbb{E}`, `\mathbb{P}`, `\mathrm{Var}`, `\xrightarrow{d}`, `\xrightarrow{p}`, quy ước vector/tập hợp). Các giả thiết nền viết dưới dạng văn xuôi (ngoài môi trường `assumption`/`definition`) cần bọc trong `% ctx:start` ... `% ctx:end` để cột `Context hash` trong claims ledger phát hiện được khi thay đổi.
   2. Tổ chức bản thảo theo các tệp con trong `manuscript/sections/` (`01_intro.tex`, `02_setup.tex`, `03_main_results.tex`, `04_examples.tex`, `05_proofs.tex` hoặc Appendix).
   3. Mọi hình vẽ từ R/Python được xuất ra `manuscript/figures/` và nhúng bằng đường dẫn tương đối (`figures/...`).
   4. Biên dịch bằng `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (chạy `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` với `-interaction=nonstopmode -halt-on-error`), kiểm tra log để chắc chắn **0 error, 0 undefined citations, 0 undefined references**.
+  5. Trước khi xuất bản/nộp bài, hoàn tất Pre-Submission Checklist (`\subjclass[2020]{...}`, `\keywords{...}`, tuyên bố AI disclosure, khả năng tái lập) và chạy cổng tổng kiểm tra `~/.venv/bin/python shared/scripts/release_gate.py --paper <slug>` (thêm `--export` để dựng thư mục nộp bài cách ly tại `/mnt/data/publicPapers/<slug>/`).
 
 ### Skill 6: `adversarial-referee`
 
 - **Kích hoạt:** Khi hoàn thành một chứng minh lớn hoặc trước khi coi bản thảo là hoàn chỉnh.
 - **Kiến trúc thực thi (Context Isolation):**
   - Không tự phản biện trong cùng luồng hội thoại đã viết chứng minh (để tránh thiên kiến xác nhận).
-  - Dùng `run_workflow` (hoặc `invoke_subagent`) khởi tạo **3 phản biện viên độc lập song song**:
-    1. **Rigorous Proof Referee:** Đọc từng dòng `manuscript/` và `docs/proof_map.md` để tìm bước nhảy logic, lỗ hổng hội tụ, thiếu giả thiết.
-    2. **Assumptions & Counterexample Referee:** Thử phá giả thiết định lý bằng script Python tìm phản ví dụ ở biên, kiểm tra xem giả thiết có bị dư thừa hoặc mâu thuẫn không.
-    3. **Notation & Presentation Referee:** Đối chiếu chéo giữa `docs/notation.md`, `main.tex`, `references.bib`, và trạng thái `lean_audit.py`.
-  - Tổng hợp thành `docs/referee_report.md` phân loại `Major / Minor / Typo` và chỉ coi là qua vòng khi mọi lỗi `Major` đã được xử lý và kiểm chứng lại.
+  - Dùng `run_workflow` (hoặc `invoke_subagent`) khởi tạo **hội đồng phản biện độc lập** gồm:
+    1. **Referee A (Rigorous Proof Referee):** Đọc từng dòng `manuscript/` và `docs/proof_map.md` để tìm bước nhảy logic, lỗ hổng hội tụ, thiếu giả thiết.
+    2. **Referee B (Assumptions & Counterexample Referee):** Thử phá giả thiết định lý bằng script Python tìm phản ví dụ ở biên, kiểm tra xem giả thiết có bị dư thừa hoặc mâu thuẫn không.
+    3. **Referee C (Notation, Citation & Lean Sync Referee):** Đối chiếu chéo giữa `docs/notation.md`, `main.tex`, `references.bib`, và trạng thái `lean_audit.py`.
+    4. **Editor Assessment:** Đánh giá tính mới, mức độ phù hợp tạp chí, và kiểm tra xem kết quả chính có phải hệ quả trực tiếp của tài liệu trước hay không.
+    5. **Blind Proof Reconstruction:** Subagent tách biệt chỉ được cung cấp định nghĩa (`02_setup.tex`) và phát biểu định lý (không có `04_proofs.tex`) để thử tự dựng lại chứng minh nhằm phơi bày các giả thiết ẩn hoặc bước nhảy bị lướt qua.
+  - Tổng hợp thành `docs/referee_report.md` phân loại `Major / Minor / Typo` và đóng dấu bằng `paper_state.py --paper <slug> --stamp-referee --models "..."`. Lệnh đóng dấu kiểm tra đủ 4 tiêu đề rubric (`Overall Verdict`, `Editor Assessment`, `Major Issues`, `Blind Proof Reconstruction`, không có `TODO`/`TBD`) và lưu snapshot fingerprint theo từng claim (`<!-- referee-claims: {...} -->`) để phát hiện stale ở mức từng định lý thay vì làm hỏng toàn bộ báo cáo khi sửa lỗi chính tả bên ngoài.
+  - Hỗ trợ phản biện chéo bằng model ngoài qua `shared/scripts/referee_pack.py`: `--export` tạo gói tự chứa `01_full_review_pack.md` (đánh số dòng, kèm trạng thái kiểm chứng & ledgers) và `02_blind_reconstruction_pack.md` (tự động cắt toàn bộ `\begin{proof}`); `--import` đối chiếu `manuscript_hash`, kiểm rubric và gộp kết quả vào `docs/referee_report.md`.
 
 ### Skill 7: `referee-revision-response` (Xử lý phản biện tạp chí & thư trả lời)
 
@@ -230,18 +241,29 @@ Khai báo ngắn gọn ngữ cảnh cục bộ:
 
 ---
 
-## 6. Đặc tả Hooks tự động (`.agents/hooks.json`)
+## 6. Đặc tả Hooks tự động, Toàn vẹn hạ tầng & Cổng phát hành
+
+### 6.1. Ba Hooks tự động (`.agents/hooks.json`)
 
 Thiết kế tuân thủ chính xác các event được Antigravity hỗ trợ:
 
 1. **`PreToolUse` (`pre_tool_guard.py`):**
    - Matcher: `write_file|edit_file`.
-   - Mục đích: Cảnh báo/yêu cầu xác nhận (`"decision": "ask"`) nếu agent sửa vào `shared/templates/` khi đang làm việc trong `papers/*`, tránh làm hỏng khuôn mẫu chung khi đang viết một bài báo cụ thể.
+   - Mục đích: Chuẩn hóa đường dẫn về tuyệt đối (chống đường dẫn tương đối và `..`), rồi yêu cầu xác nhận (`"decision": "ask"`) nếu agent sửa hạ tầng harness (`shared/templates/`, `shared/scripts/`, `.agents/`, `AGENTS.md` gốc — khi `papers/` đã có bài) hoặc tự sửa tay tệp trạng thái kiểm chứng (`papers/*/.harness_state.json`, `papers/*/literature/bib_verification.json`).
 2. **`PostToolUse` (`post_edit_verify.py`):**
    - Matcher: `write_file|edit_file`.
-   - Mục đích: Khi tệp vừa sửa là `.tex` hoặc `.bib` trong `papers/*/`, tự động chạy `check_citations.py` (kiểm tra nhanh `\cite{}` với `.bib` và cân bằng `\begin{...}`/`\end{...}`); khi sửa `.lean`, ghi nhận module cần chạy `lake build`. Ghi kết quả vào `.agents/.last_check.json` và xuất `{}` ra `stdout`.
-3. **`Stop` (`stop_gate.py`):**
-   - Mục đích: Đọc `.agents/.last_check.json`. Nếu phát hiện bản thảo `.tex` vừa chỉnh sửa vẫn còn lỗi citation chưa khớp hoặc chưa biên dịch lại lần cuối (và `continuationActive == false`), trả về `{"decision": "continue", "reason": "..."}` để nhắc agent chạy `build_latex.py` và vá lỗi trước khi bàn giao.
+   - Mục đích: Khi tệp vừa sửa là `.tex` hoặc `.bib` trong `papers/*/`, tự động chạy `check_citations.py` (đối chiếu `\cite{}` với `.bib` và cân bằng `\begin{...}`/`\end{...}`) và ghi vào `papers/<slug>/.harness_state.json`; khi sửa `.lean`, ghi nhận tệp Lean tương ứng. Đăng ký bài vừa sửa vào danh sách đa bài `active_papers` trong `.agents/.last_check.json` và xuất `{}` ra `stdout`.
+3. **`Stop` (`stop_gate.py`, timeout 30s):**
+   - **Bước 0 (Toàn vẹn hạ tầng):** Đối chiếu các tệp hạ tầng hiện tại với bản kê `.agents/integrity.json` (`integrity.py`); nếu có thay đổi chưa được duyệt, chặn và yêu cầu báo rõ cho người dùng trước khi chạy `integrity.py --update`.
+   - **Chọn bài đang làm việc:** Gộp 3 nguồn: bài có thay đổi git ở `manuscript/`, `literature/`, `docs/`, `code/` (`git status` timeout 15s; nếu git lỗi/timeout thì rơi về chế độ bảo thủ quét mọi bài có `.harness_state.json`), danh sách `active_papers` từ hook, và các bài có tệp Lean (gồm cả `SharedProb`) mới hơn lần audit gần nhất (`lean_modified_since_check`).
+   - **6 cổng theo từng bài:** (1) Citation/môi trường LaTeX, (2) độ mới của `build_latex.py`, (3) độ mới và kết quả `lean_audit.py --build`, (4) `claims_audit.py` (gồm `Statement hash`, `Context hash`, `py_checks`, và Lean axioms), (5) `attribution_audit.py`, và (6) `verify_bib.py --offline`. Bài vượt qua cả 6 cổng được gỡ khỏi `active_papers`.
+   - **Ngân sách chặn liên tiếp:** Chặn tối đa `HARNESS_STOP_MAX_BLOCKS` lần (mặc định 3) cho cùng một lỗi (không còn cho qua ngay ở lượt `continuationActive`); quá giới hạn mới cho dừng, ghi vào `stop_gate_unresolved` và yêu cầu agent báo rõ phần tồn đọng.
+
+### 6.2. Các cơ chế kiểm chứng nâng cao & Tách vùng phát hành
+
+- **Claims Ledger (`Statement hash`, `Context hash`, per-claim fingerprint):** Mỗi dòng định lý/bổ đề trong `docs/proof_map.md` gắn 2 mã băm 12 ký tự: `Statement hash` (thân định lý) và `Context hash` (mọi môi trường định nghĩa/giả thiết, vùng `% ctx:start` ... `% ctx:end`, và bao đóng bắc cầu các macro được dùng). Ngoài ra mỗi claim có một *fingerprint* đóng theo phụ thuộc (statement + context + chứng minh + mọi định lý `\ref` bắc cầu) để `referee-reviewed` chỉ bị stale cục bộ khi phần liên quan thay đổi.
+- **Chống sửa lén hạ tầng (`shared/scripts/integrity.py` + `.agents/integrity.json`):** Cơ chế *tamper-evident* (phát hiện thay đổi trái phép) lưu SHA-256 của toàn bộ hooks, scripts, skills, templates và `AGENTS.md` gốc. Mọi chỉnh sửa hạ tầng (kể cả qua shell command mà `PreToolUse` không bắt được) đều bị `stop_gate.py` phát hiện và chỉ thông qua sau khi người dùng xác nhận bằng `integrity.py --update`.
+- **Tách vùng phát hành công khai & nộp bài (`/mnt/data/publicPapers/<slug>/`):** `Math_harness/` chỉ giữ mã nghiên cứu và kiểm chứng; toàn bộ gói tái lập công khai (GitHub/Zenodo) và hồ sơ nộp bài (`submission/`, được đưa vào `.gitignore` của repo công khai) đặt tại `/mnt/data/publicPapers/<slug>/`. Cổng `shared/scripts/release_gate.py --paper <slug> [--export]` tự động chạy toàn bộ audit nghiêm ngặt + kiểm metadata trước khi dựng thư mục nộp bài.
 
 ---
 
@@ -263,7 +285,7 @@ Nhờ tách `Core` khỏi `Domain Skills`, khi bạn mở rộng sang Thống k�
 2. **Pha 2 — Dựng khung Harness cốt lõi & Shared Mathlib:**
    - Khởi tạo `git`, tạo `.gitignore`, `pyproject.toml`, `AGENTS.md`, `00_nhật ký làm việc/`.
    - Khởi tạo `~/lean_workspace/` với `leanprover/lean4:v4.36.0` và `mathlib4` tag `v4.36.0` (`lake exe cache get`).
-   - Tạo `shared/scripts/` (10 công cụ CLI) và `shared/templates/` (`idea_template/`, `paper_template/`).
+   - Tạo `shared/scripts/` (14 công cụ CLI) và `shared/templates/` (`idea_template/`, `paper_template/`).
 3. **Pha 3 — Cài đặt 8 Skills & Hooks:**
    - Tạo `.agents/skills/*/SKILL.md` (cùng scripts/references đi kèm) và `.agents/hooks.json`.
 4. **Pha 4 — Kiểm thử đầu cuối (End-to-end Smoke Test):**

@@ -22,8 +22,23 @@ Evaluate the manuscript with strict journal-referee standards using isolated con
 2. **Blind Proof Reconstruction (Main Theorems & Critical Lemmas):** For the headline theorem(s) and any non-Lean-formalized core lemma, spawn an isolated subagent given **only** the definitions (`02_setup.tex`) and theorem statement(s) (**without** `04_proofs.tex`). Ask it to attempt a proof or identify where a hidden hypothesis or nontrivial step is required. Compare its sticking points against `04_proofs.tex` to expose hand-waved steps.
 3. Aggregate all findings into `papers/<slug>/docs/referee_report.md` categorized as `Major`, `Minor`, or `Typo`, including the **Editor Assessment** and **Blind Reconstruction Notes** sections.
 4. Address every `Major` issue, re-run `build_latex.py`, `lean_audit.py --build`, `claims_audit.py`, `attribution_audit.py`, and `verify_bib.py --offline`.
-5. **Stamp the report with the current manuscript hash** so staleness is machine-detectable:
+5. **Stamp the report** so staleness is machine-detectable. The stamp refuses a report without non-empty `Overall Verdict` (Accept / Minor Revision / Major Revision / Reject), `Editor Assessment`, `Major Issues` and `Blind Proof Reconstruction` headings, or with TODO/TBD placeholders. It stores the current manuscript hash and a per-claim fingerprint snapshot (statement, context, proof and dependencies):
    ```bash
    ~/.venv/bin/python shared/scripts/paper_state.py --paper "<slug>" --stamp-referee --models "A=<model>,B=<model>,C=<model>,Editor=<model>,Blind=<model>"
    ```
-   Add `referee-reviewed` to a claims-ledger row in `docs/proof_map.md` only for claims actually examined in this round. If the manuscript is edited later, `paper_state.py --status` and `claims_audit.py` will flag the report as `stale`.
+   Add `referee-reviewed` to a claims-ledger row in `docs/proof_map.md` only for claims actually examined in this round. If a claim (or its context, proof or a lemma it depends on) is edited later, `claims_audit.py` flags that claim's review as `stale`; `paper_state.py --status` shows how many claims changed since the stamp.
+
+## Cross-Model / External Refereeing (`referee_pack.py`)
+
+When you want an external model family (e.g., Claude, GPT, o3, DeepSeek in another UI or CLI) to review the draft without sharing context with the authoring agent:
+
+1. **Export self-contained packs** (line-numbered manuscript + ledgers + verification status in `01_full_review_pack.md`, and a proof-stripped `02_blind_reconstruction_pack.md` + PDF if built):
+   ```bash
+   ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --export [--include-lean]
+   ```
+2. Send `01_full_review_pack.md` to one or more external models and `02_blind_reconstruction_pack.md` to an isolated session; save their Markdown replies.
+3. **Import and validate** the external report(s) into `docs/referee_report.md` (checks `manuscript_hash` consistency and required rubric headings):
+   ```bash
+   ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --import --review <full_review.md> --blind <blind_notes.md>
+   ```
+4. Address all `Major` issues (`M1, M2, ...`), re-run the full audit suite, and stamp `docs/referee_report.md` with the exact external model names (`--models "A=...,Blind=..."`).
