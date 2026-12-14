@@ -13,6 +13,8 @@
         2026
       ],
       "venue": "Electronic Journal of Probability",
+      "volume": "31",
+      "pages": "1-19",
       "ids": {
         "doi": "10.1214/26-ejp1491"
       }
@@ -20,12 +22,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "8b448d2056d9c28b",
-    "checked_at": "2026-12-13T13:40:53+00:00"
+    "hash": "6c7d567ab2ba9bb5",
+    "checked_at": "2026-12-14T13:02:09+00:00",
+    "cmp_version": 2
   },
   "mattner2024": {
     "status": "verified",
@@ -40,6 +44,8 @@
         2024
       ],
       "venue": "Theory of Probability and Mathematical Statistics",
+      "volume": "111",
+      "pages": "45-122",
       "ids": {
         "doi": "10.1090/tpms/1217"
       }
@@ -47,12 +53,78 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "a47be414088f3749",
-    "checked_at": "2026-12-13T13:04:14+00:00"
+    "hash": "2d93ba52b6bd6158",
+    "checked_at": "2026-12-14T13:02:09+00:00",
+    "cmp_version": 2
+  },
+  "ross2011": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Fundamentals of Stein’s method",
+      "authors": [
+        "Nathan Ross"
+      ],
+      "years": [
+        2011
+      ],
+      "venue": "Probability Surveys",
+      "volume": "8",
+      "pages": "210-293",
+      "ids": {
+        "doi": "10.1214/11-ps182"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "78b37ef3889a7f8a",
+    "checked_at": "2026-12-14T12:29:58+00:00",
+    "cmp_version": 2
+  },
+  "rotar1978": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Non-Classical Estimates of the Rate of Convergence in the Multi-Dimensional Central Limit Theorem. I",
+      "authors": [
+        "V. I. Rotar’"
+      ],
+      "years": [
+        1978,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "22",
+      "pages": "755-772",
+      "ids": {
+        "doi": "10.1137/1122088"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "83138f6cf24e9aef",
+    "checked_at": "2026-12-14T12:29:58+00:00",
+    "cmp_version": 2
   },
   "zhilova2020": {
     "status": "verified",
@@ -67,6 +139,8 @@
         2020
       ],
       "venue": "The Annals of Statistics",
+      "volume": "48",
+      "pages": "1922-1939",
       "ids": {
         "doi": "10.1214/18-aos1802"
       }
@@ -74,11 +148,45 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "2845b37dbacabff1",
-    "checked_at": "2026-12-13T13:04:14+00:00"
+    "hash": "a6eafb57a5d14f4e",
+    "checked_at": "2026-12-14T12:29:58+00:00",
+    "cmp_version": 2
+  },
+  "zolotarev1997": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Modern Theory of Summation of Random Variables",
+      "authors": [
+        "Vladimir M. Zolotarev"
+      ],
+      "years": [
+        1997,
+        2011
+      ],
+      "venue": "",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1515/9783110936537"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "81692bc012d6ba1c",
+    "checked_at": "2026-12-14T12:29:58+00:00",
+    "cmp_version": 2
   }
 }

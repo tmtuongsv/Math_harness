@@ -5,6 +5,23 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-14 20:28] Hoàn thiện kiểm chứng thực tế harness v2, cấu hình thông tin tác giả và đưa `2026-sharp-rotar-exponents` qua `release_gate`
+
+- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [HARNESS_CHANGELOG.md](file:///mnt/data/Harness/Math_harness/HARNESS_CHANGELOG.md), [pre_tool_guard.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/pre_tool_guard.py), [integrity.py](file:///mnt/data/Harness/Math_harness/shared/scripts/integrity.py), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md), [main.tex](file:///mnt/data/Harness/Math_harness/shared/templates/paper_template/manuscript/main.tex), [main.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/main.tex), [04_proofs.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/04_proofs.tex), [verify_rotar_upper.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_upper.py), [referee_report.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/referee_report.md), [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026SharpRotarExponents/CoreLemmas.lean)
+- **Mục tiêu phiên:** Gộp chọn lọc phần còn thiếu của bản vá v2, kiểm chứng thực tế các hook trên Antigravity runtime (Bước 6), chạy bộ test đã cô lập (`27/27` và `53/53`), chuyển đổi và phản biện chéo đa họ mô hình cho bài `2026-sharp-rotar-exponents`, lưu thông tin tác giả mặc định và đẩy lên GitHub.
+- **Nội dung đã hoàn thành:**
+
+  - Gộp chọn lọc `HARNESS_CHANGELOG.md`, mục 7 của `AGENTS.md`, `INCLUDE` trong `integrity.py`, `.agents/hook_payloads.jsonl` trong `.gitignore`; nâng `pre_tool_guard.py` từ `ask` sang `force_ask`; bổ sung Mục 6 hướng dẫn chuyển máy Linux vào `HUONG_DAN_VAN_HANH.md` và dọn sạch `tmp/`.
+  - Kiểm chứng thực tế trên Antigravity runtime: xác nhận `Stop` hook + `integrity.py` và bộ đếm `continuationActive` (`attempt 1/3 -> 2/3 -> 3/3 -> nhả stop`) khớp 100%, xác nhận payload `PreToolUse` dùng đúng `toolCall.name` (`edit_file`/`write_file`) và `toolCall.args.Path`; bộ test mới đạt **27/27** và **53/53**.
+  - Áp harness v2 và chạy phản biện chéo 3 họ mô hình độc lập (**Gemini** 5 tác nhân, **Claude Sonnet 5.5**, **ChatGPT / GPT-6**) cho `2026-sharp-rotar-exponents`: sửa lỗi cắt đuôi $\kappa_m \to \tilde{\kappa}_m$, thay chứng minh gãy Case 2 của `thm:w1_upper` bằng chứng minh tự chứa (Cantelli $u=1/x$ + cận giải tích $\frac{1}{2}+\frac{1}{4\pi}$ + `lem:triangle_weight` 4 trường hợp + cắt mượt $(1-x^2/\rho^2)_+$ cho $C_{W_1} \approx 2.6394 \le \sqrt{8}$), chuẩn hóa minimax trên $(0, 1]$ với $c_1, c_3$ đồng nhất, hạ `thm:k_block_phase` thành `conj:k_block_phase`, thêm bảng so sánh Rotar–Zolotarev–Ross (`Table 1`), bổ sung `verify_rotar_upper.py` (`10/10 ALL PASS`), cập nhật 5 bổ đề đại số trong `CoreLemmas.lean` (`sorry=0`), và xác thực `6/6` mục BibTeX qua Crossref.
+  - Lưu thông tin tác giả mặc định (`Tran Manh Tuong`, `Faculty of Data Science, University of Finance - Marketing, Ho Chi Minh City, Vietnam`, `tmtuong@ufm.edu.vn`) vào `papers/2026-sharp-rotar-exponents/manuscript/main.tex` và `shared/templates/paper_template/manuscript/main.tex`, chốt `.agents/integrity.json` (50 tệp) và đạt **`Release gate PASSED`** cho `2026-sharp-rotar-exponents` (hash `0a5edde07d9fed7a`, `latex=fresh lean=fresh referee=fresh`).
+
+- **Tồn đọng & Bước tiếp theo:**
+
+  - Khi sẵn sàng nộp hoặc phát hành công khai `2026-sharp-rotar-exponents`, chạy `release_gate.py --paper 2026-sharp-rotar-exponents --export` để dựng gói trong `/mnt/data/publicPapers/2026-sharp-rotar-exponents/`.
+  - Khi mở lại các bài cũ (`2026-random-rotar-trotter`, `2026-stochastic-darcy-reflected-sdes`), chạy `claims_audit.py --paper <slug> --sync-hashes` để chuyển sang v2.
+
 ## [2026-12-14 07:49] Nâng cấp harness v2 toàn diện, đồng bộ `SPEC.md` và bổ sung `referee_pack.py` cho phản biện đa họ mô hình
 
 - **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)

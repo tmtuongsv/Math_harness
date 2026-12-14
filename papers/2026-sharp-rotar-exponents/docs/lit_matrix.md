@@ -1,10 +1,15 @@
-# Literature Matrix — Sharp Non-Asymptotic Exponents and Unified Random Rotar Central Limit Theorems
+# Literature Matrix — Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional
 
-Every row must correspond to a verified entry in `literature/references.bib`.
+Every row corresponds to a verified entry in `literature/references.bib`.
 
 | BibTeX Key | Venue / Year | Setting & Assumptions | Main Bound / Theorem | Proof Technique | Gap / Relevance |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | — | — |
+| `rotar1978` | Theory Probab. Appl. 22(4), 1978 | Independent non-Feller summands without finite third moments | Non-classical CLT rates via truncated difference pseudomoments | Smoothing + truncated pseudomoment decomposition | Origin of truncated Rotar functionals; does not isolate exact single-variable $(\Delta, W_1, \kappa_1)$ minimax exponents |
+| `zolotarev1997` | De Gruyter, 1997 | General summation of independent RVs under ideal metrics $\zeta_s$ | Systematic theory of probability metrics and pseudomoments | Ideal metric regularity and smoothing | Foundational framework for $\zeta_s$ and difference pseudomoments |
+| `ross2011` | Probab. Surv. 8, 2011 | General normal approximation via Stein's method | Classical smoothing bound $d_K(X, Z) \le \sqrt{2\|\varphi\|_\infty W_1(X, Z)}$ | Monotonicity of $F_X$ + Lipschitzness of $\Phi$ | Background comparison; our Theorem~\ref{thm:w1_upper} extends monotonicity smoothing to the $x^2$-weighted functional $\kappa_1$ |
+| `mattner2024` | Theory Probab. Math. Statist., 2024 | i.i.d. sums with Zolotarev-close summands ($\zeta_1, \zeta_3$) | Sharper Berry--Esseen constants for i.i.d. sums | Convolution inequality | Related pseudomoment CLT rate for i.i.d. sums; complementary to our $m=1$ interpolation exponents under $\kappa_1$ |
+| `bobkov2026` | Electron. J. Probab., 2026 | Multivariate $\mathbb{R}^d$ Zolotarev distances | Quantitative Cram\'er--Wold theorem bounding $\mathbb{R}^d$ metrics via 1D projections | Fourier / spherical harmonic analysis | Background on Zolotarev metrics in high dimensions |
+| `zhilova2020` | Ann. Statist. 48(4), 2020 | High-dimensional independent sub-Gaussian vectors | Nonclassical Berry--Esseen bounds over Euclidean balls & bootstrap accuracy | Higher-order moment matching + Gaussian comparison | Background on nonclassical Berry--Esseen bounds in a distinct sub-Gaussian regime |
 
 Every BibTeX entry must pass `~/.venv/bin/python shared/scripts/verify_bib.py --paper <slug>` (Crossref / arXiv / zbMATH Open); results are cached in `literature/bib_verification.json`.
 
@@ -12,12 +17,8 @@ Every BibTeX entry must pass `~/.venv/bin/python shared/scripts/verify_bib.py --
 
 Checked by `shared/scripts/attribution_audit.py`. One row per external result cited with a locator (`\cite[Thm~X]{key}`, `Theorem~X in~\cite{key}`, ...).
 
-- `Use`: `used` (invoked in our proofs), `comparison` (we compare with / improve on it), `background` (pointer only).
-- *Exact statement (page)* is mandatory for `used` and `comparison`; quote the source, do not paraphrase from memory.
-- For `used`: *Hypotheses checked in our setting* must state, hypothesis by hypothesis, why each holds for our objects, and *Used in* must give our label or section.
-- Escape literal pipes inside cells as `\|`.
-
 <!-- attribution-ledger:start -->
 | Cite key | Locator | Exact statement (page) | Use | Hypotheses checked in our setting | Used in |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `ross2011` | Prop. 1.2(2) | If $Z$ has Lebesgue density bounded by $C$, then $d_K(W, Z) \le \sqrt{2 C\, d_W(W, Z)}$ (Probab. Surv. 8, 2011, pp. 210--293) | comparison | $Z = \mathcal{N}(0, 1)$, $C = \varphi(0) = (2\pi)^{-1/2}$; $W$ any real-valued RV | Section 1 (Introduction); Remark on $\nu_2$ |
 <!-- attribution-ledger:end -->

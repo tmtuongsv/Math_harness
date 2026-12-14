@@ -1,11 +1,27 @@
 \section{Introduction}
 \label{sec:intro}
 
-We investigate sharp non-asymptotic convergence rates in the Kolmogorov distance $\Delta$ and the Wasserstein-1 distance $W_1$ for independent arrays and random sums under the truncated Rotar functional $\kappa_m$. Recent advances in Berry--Esseen theory for Zolotarev-close summands~\cite{mattner2024}, quantitative Cram\'er--Wold theorems~\cite{bobkov2026}, and nonclassical bootstrap accuracy~\cite{zhilova2020} rely on i.i.d.\ structures or finite third moments. By contrast, our truncated $\kappa_m$ framework operates under finite second moments alone and extends to non-Feller arrays.
+Non-classical estimates in the central limit theorem, whose right-hand sides account for the closeness of the summands to normality, were developed by Rotar'~\cite{rotar1978} and, through difference pseudomoments and ideal probability metrics, by Zolotarev~\cite{zolotarev1997}. The functional $\kappa_1$ introduced below is a truncated one-dimensional functional of this type; we do not claim that it coincides with a specific functional in~\cite{rotar1978}. Recent quantitative developments include~\cite{mattner2024,bobkov2026,zhilova2020}, while the comparison of Kolmogorov and Wasserstein-1 distances through the boundedness of the Gaussian density is standard in Stein's method, see~\cite[Prop.~1.2(2)]{ross2011}.
 
-Our main contributions are threefold:
+In this note, we determine the exact non-asymptotic interpolation exponents relating the Kolmogorov distance $\Delta(X, Z)$ and the Wasserstein-1 distance $W_1(X, Z)$ to the truncated Rotar functional $\kappa_1(X)$ for arbitrary standardized random variables $X$ under finite second moments alone. Our main results are twofold:
 \begin{enumerate}
-    \item Theorem~\ref{thm:sharp_lower} establishes exact minimax lower bounds $(\alpha^*, \beta^*) = (1/4, 1/2)$ via local variance-matched surgery $Y_r$.
-    \item Theorem~\ref{thm:w1_upper} proves the sharp $W_1$ upper bound of order $\kappa_1^{1/2}$ at $m=1$ and its conditional extension to $m \ge 2$.
-    \item We also outline a quantized $k$-block phase transition $\Delta(S_m/B_m, Z) \le C(c_0)\kappa_m^{\min(k/4, 1)}$ as a target extension in Section~\ref{sec:main_results}.
+    \item Theorem~\ref{thm:w1_upper} proves the explicit non-asymptotic upper bounds $\Delta(X, Z) \le (36\varphi(0)^3)^{1/4}\kappa_1(X)^{1/4}$ and $W_1(X, Z) \le \sqrt{8}\,\kappa_1(X)^{1/2}$ for every standardized random variable $X$ (via Lemma~\ref{lem:triangle_weight} and smooth truncation).
+    \item Theorem~\ref{thm:sharp_lower} constructs a local variance-matched Gaussian surgery $Y_r$ attaining matching lower bounds of orders $\kappa_1^{1/4}$ and $\kappa_1^{1/2}$, proving that the minimax exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ are unimprovable.
 \end{enumerate}
+
+In Section~\ref{sec:main_results}, we also record a remark on lifting these bounds to independent sums $S_m/B_m$ ($m \ge 2$) and formulate an open conjecture on a $k$-block phase transition under the collective-scale Rotar functional $\tilde{\kappa}_m$. Table~\ref{tab:comparison} summarizes how our single-variable interpolation exponents compare with classical distance and pseudomoment bounds.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of single-variable normal-approximation distance bounds on $\mathcal{S}_2$.}
+\label{tab:comparison}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference / Result & Controlling functional & Metric bound & Sharpness of exponent \\
+\midrule
+Ross~\cite[Prop.~1.2(2)]{ross2011} & $W_1(X, Z)$ (weight $1$) & $\Delta \le \sqrt{2\varphi(0)\,W_1}$ & $1/2$ (unimprovable) \\
+Pseudomoment $\nu_2$ (Remark) & $\nu_2(X)$ (weight $|x|$) & $\Delta \lesssim \nu_2^{1/3}$, $W_1 \lesssim \nu_2^{2/3}$ & $1/3,\ 2/3$ (order-1 zero) \\
+Theorems~\ref{thm:w1_upper}--\ref{thm:sharp_lower} & $\kappa_1(X)$ (weight $w(x)$) & $\Delta \lesssim \kappa_1^{1/4}$, $W_1 \le C_{W_1}\kappa_1^{1/2}$ & $1/4,\ 1/2$ (minimax exact) \\
+\bottomrule
+\end{tabular}
+\end{table}

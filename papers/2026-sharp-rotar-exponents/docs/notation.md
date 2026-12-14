@@ -1,10 +1,31 @@
-# Notation Dictionary — Sharp Non-Asymptotic Exponents and Unified Random Rotar Central Limit Theorems
+# Notation Dictionary — Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional
 
 Keep all mathematical notation in `manuscript/` and `docs/` strictly synchronized with this table.
 
 | Symbol | Meaning | Type / Space | Notes |
 | :--- | :--- | :--- | :--- |
-| $(\Omega, \mathcal{F}, \mathbb{P})$ | Underlying probability space | Measure space with $\mathbb{P}(\Omega) = 1$ | Default ambient space |
-| $\mathbb{E}[\cdot]$ | Expectation with respect to $\mathbb{P}$ | Linear functional on $L^1(\mathbb{P})$ | Always verify integrability |
-| $\mathrm{Var}(\cdot)$ | Variance | $\mathbb{R}_{\ge 0}$ | Requires $L^2(\mathbb{P})$ |
-| $\xrightarrow{a.s.},\ \xrightarrow{p},\ \xrightarrow{d}$ | Almost sure, in probability, in distribution | Modes of convergence | State explicitly in results |
+| $(\Omega, \mathcal{F}, \mathbb{P})$ | Underlying probability space | Probability space | Ambient space |
+| $\mathbb{E}[\cdot],\ \operatorname{Var}(\cdot)$ | Expectation and variance | Linear / quadratic functionals | Requires $L^1$ / $L^2(\mathbb{P})$ |
+| $\mathcal{S}_2$ | Class of standardized real RVs ($\mathbb{E}[X]=0, \operatorname{Var}(X)=1$) | Set of RVs | Domain of Theorems 3.1--3.2 |
+| $Z,\ \Phi,\ \varphi$ | Standard Gaussian $\mathcal{N}(0,1)$, its CDF, and its density | RV, $\mathbb{R}\to[0,1]$, $\mathbb{R}\to\mathbb{R}_{>0}$ | $L := \varphi(0) = (2\pi)^{-1/2}$ |
+| $F_X(x)$ | Distribution function $\mathbb{P}(X \le x)$ | $\mathbb{R} \to [0,1]$ | Right-continuous, non-decreasing |
+| $\Delta(X, Z),\ d_K$ | Kolmogorov distance $\sup_{x\in\mathbb{R}}\|F_X(x)-\Phi(x)\|$ | $[0, 1]$ | $d_K$ used as scalar shorthand in proofs |
+| $W_1(X, Z)$ | Wasserstein-1 distance $\int_{\mathbb{R}} \|F_X(x)-\Phi(x)\|\,dx$ | $\mathbb{R}_{\ge 0}$ | Finite for $X \in \mathcal{S}_2$ |
+| $w(x)$ | Weight $x^2\mathbf{1}_{\{\|x\|\le 1\}} + \|x\|\mathbf{1}_{\{\|x\|>1\}}$ | $\mathbb{R} \to \mathbb{R}_{\ge 0}$ | Kernel of $\kappa_1$ and Lemma 4.1 |
+| $\kappa_1(X)$ | Truncated Rotar functional $\int_{\mathbb{R}} w(x)\|F_X(x)-\Phi(x)\|\,dx$ | $[0, 1]$ | Satisfies $\kappa_1(X) \le 1$ on $\mathcal{S}_2$ |
+| $X_j,\ \sigma_j^2,\ S_m,\ B_m^2$ | Independent summands, variances, sum, total variance | RVs and $\mathbb{R}_{>0}$ | Used for $m \ge 1$ setup and Conjecture 3.3 |
+| $\theta_j,\ \theta_{\max},\ \Theta_b$ | Variance shares $\sigma_j^2/B_m^2$, maximum share, block share | $(0, 1]$ | $\sum_{j=1}^m \theta_j = 1$ |
+| $\tilde{\kappa}_m$ | Collective-scale truncated Rotar functional | $\mathbb{R}_{\ge 0}$ | Cutoff at $\|u\| = \theta_j^{-1/2}$; equals $\kappa_1$ when $m=1$ |
+| $Y_r,\ \sigma_r,\ p_0,\ \xi$ | Local variance-matched surgery, atom level, mass $\mathbb{P}(\|Z\|\le 2r)$, Rademacher RV | RV, $\mathbb{R}_{>0}$, $(0,1)$, $\{-1,+1\}$ | $r \in (0, 1/4)$, $\xi \perp Z$ |
+| $A,\ C_{W_1}$ | Constants $A = 12^{1/3}(36\varphi(0)^3)^{1/6}$, $C_{W_1} = 1 + \frac{2}{3\sqrt{3}}A^{3/2}$ | $\mathbb{R}_{>0}$ | $A \approx 2.6276$, $C_{W_1} \approx 2.6394 < \sqrt{8}$ |
+| $\lambda,\ \rho,\ \delta$ | Tail-fraction parameter, smooth-cutoff radius, sup-approximation gap | $[0,1]$, $\mathbb{R}_{>0}$, $(0, d_K)$ | Local variables in Proof of Theorem 3.1 |
+| $I(x_0, a)$ | $\int_0^a (a-t)\,w(x_0+t)\,dt$ | $\mathbb{R}_{\ge 0}$ | Lemma 4.1 |
+| $a,\ a_\delta$ | $d_K/L$ and $(d_K-\delta)/L$ | $(0, 3/2)$ | Proof of Theorem 3.1, Step 1 |
+| $c,\ u,\ v,\ s$ | Local parameters in Lemma 4.1 ($c=-x_0/a$; $u=-1-x_0$, $v=a-u$; $s=1-x_0$) | $\mathbb{R}$ | Lemma 4.1 only |
+| $J_C,\ J_D$ | Lower-bound integrals in Cases 3 and 4 of Lemma 4.1 | $\mathbb{R}_{\ge 0}$ | Lemma 4.1 only |
+| $\eta$ | Level in the minimax statement | $(0, 1]$ | Theorem 3.2 |
+| $c_1,\dots,c_4$ | Universal constants of Theorem 3.2 | $\mathbb{R}_{>0}$ | $c_1=\varphi_*/5$, $c_2=(36\varphi(0)^3)^{1/4}$, $c_3=\varphi_*^2/(75\varphi(0))$, $c_4=C_{W_1}$ |
+| $C_\kappa,\ \varphi_*$ | $\frac{64}{3}\varphi(0)$ and $\varphi(2/5)$ | $\mathbb{R}_{>0}$ | Uniform bounds on $(0, 1/5]$, Proof of Theorem 3.2 |
+| $C_0,\ C_*(c_0)$ | Comparison constant (Remark 3.2); conjecture constant | $\mathbb{R}_{>0}$ | Remark 3.2; Conjecture 3.3 |
+| $c_0,\ k$ | Block-share lower bound; number of blocks | $(0,1/k]$, $\mathbb{N}$ | Assumption (A) |
+| $\nu_s$ | Difference pseudomoment $\int_{\mathbb{R}} \|x\|^{s-1}\|F_X(x)-\Phi(x)\|\,dx$ | $\mathbb{R}_{\ge 0}$ | Remark on $\nu_2$ |

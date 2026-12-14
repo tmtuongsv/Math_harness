@@ -1,4 +1,4 @@
-# Proof Map & Lean Verification Plan — Sharp Non-Asymptotic Exponents and Unified Random Rotar Central Limit Theorems
+# Proof Map & Lean Verification Plan — Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional
 
 Lean module: `Papers.Y2026SharpRotarExponents` (`~/lean_workspace/Papers/Y2026SharpRotarExponents`)  
 Default paper tier: **Tier 2**
@@ -9,24 +9,20 @@ Checked by `shared/scripts/claims_audit.py` and the Stop hook. Every `\label{thm
 
 Status tokens (comma separated): `stated`, `conjecture`, `sketch`, `proved`, `cited`, `py-checked`, `lean-t1`, `lean-t2`, `lean-t3`, `referee-reviewed`.
 
-- Only `proved` / `lean-t3` / `cited` claims may be announced in the abstract or introduction (via `\ref{...}` or a `% claims: thm:a, lem:b` comment inside the abstract).
-- `Statement hash` is the 12-hex SHA-256 of the normalized `.tex` claim body (populate empty hashes with `claims_audit.py --paper <slug> --sync-hashes`). Editing the theorem statement in `.tex` marks the row `STALE` until re-verified.
-- `py-checked` requires an existing script in *Check script* (path relative to the paper dir) pinning `# claim-hash: <label>=<hash>`; `lean-t*` requires a *Lean symbol* (and `-- claim-hash: <label>=<hash>` in Lean); `cited` requires *External sources* (BibTeX key + theorem/page).
-- Before submission, run `claims_audit.py --paper <slug> --strict` (requires `proved` claims to carry `lean-t3` or a fresh `referee-reviewed` stamp).
-
 <!-- claims-ledger:start -->
-| Label | Kind | Statement hash | Status | Check script | Lean symbol | External sources | Notes | Stmt hash |
+| Label | Kind | Statement hash | Context hash | Status | Check script | Lean symbol | External sources | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `thm:sharp_lower` | theorem | `75c6dc0c831f` | proved, py-checked | `code/python/verify_rotar_surgery.py` | — | — | Local variance-matched surgery $Y_r$ | 75c6dc0c831f |
-| `thm:w1_upper` | theorem | `0dde59c83561` | proved | — | — | — | $m=1$ proved in 5 lines; conditional on $\kappa_1(S_m/B_m) \le C\kappa_m$ for $m \ge 2$ | 0dde59c83561 |
-| `thm:k_block_phase` | theorem | `94cb976c9b06` | sketch | — | — | — | $k$-block Bergström expansion; $R_k$ jump-smooth decomposition sketched |  |
+| `lem:triangle_weight` | lemma | `a73497a6d569` | `55f636220909` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_upper.py` | — | — | 4-case elementary proof of $\int_0^a (a-t)w(x_0+t)\,dt \ge a^4/36$ for $a \in (0, 3/2)$ |
+| `thm:w1_upper` | theorem | `496d806187ba` | `55f636220909` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_upper.py` | — | — | Exact $\Delta \le (36\varphi(0)^3)^{1/4}\kappa_1^{1/4}$ and $W_1 \le C_{W_1}\kappa_1^{1/2} \le \sqrt{8}\kappa_1^{1/2}$ on $\mathcal{S}_2$ |
+| `thm:sharp_lower` | theorem | `7af983c8ec7b` | `55f636220909` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_surgery.py` | — | — | Local variance-matched surgery $Y_r$ and minimax order on $\mathcal{S}_2$ (also checked in `verify_rotar_upper.py`) |
+| `conj:k_block_phase` | conjecture | `beae2c159957` | `55f636220909` | conjecture | — | — | — | Open $k$-block quantized phase transition under collective-scale $\tilde{\kappa}_m$ |
 <!-- claims-ledger:end -->
 
 ## Detailed proof map (human-readable)
 
-> Core inequalities and quantitative technical lemmas default to **Tier 2** (zero `sorry` in `CoreLemmas.lean`), falling back to Tier 1 only if a documented Mathlib API gap triggers the Circuit Breaker. Every `lean-t*` result must pass an independent blind **Lean-to-English back-translation** before pinning `-- claim-hash: <label>=<hash>`.
-
 | Result ID | LaTeX Label | Short Statement | Lean Tier Target (1/2/3) | Lean File / Symbol | Back-translated? | Status | Notes / Mathlib Gaps |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Theorem 1` | `thm:main` | Main theorem | Tier 2 | `Statements.lean` | Pending | Pending | — |
-| `Lemma 1` | `lem:core` | Core inequality / technical lemma | Tier 2 | `CoreLemmas.lean` | Pending | Pending | — |
+| `Lemma 4.1` | `lem:triangle_weight` | Weighted-triangle boundary-crossing bound ($\ge a^4/36$ for $a < 3/2$) | Tier 2 | Algebraic case 1 in `CoreLemmas.lean` | Pending | Proved (LaTeX); numerically checked by `verify_rotar_upper.py` | Analytic integral/derivative cases not yet formalized in Lean |
+| `Theorem 3.1` | `thm:w1_upper` | Sharp $\Delta \lesssim \kappa_1^{1/4}$ and $W_1 \le C_{W_1}\kappa_1^{1/2}$ on $\mathcal{S}_2$ | Tier 2 | Algebraic split in `CoreLemmas.lean` | Pending | Proved (LaTeX); numerically checked by `verify_rotar_upper.py` | Self-contained Cantelli + Lemma 4.1 + smooth cutoff $(1-x^2/\rho^2)_+$ |
+| `Theorem 3.2` | `thm:sharp_lower` | Exact minimax lower bounds via surgery $Y_r$ on $\mathcal{S}_2$ | Tier 2 | Algebraic variance/scale in `CoreLemmas.lean` | Pending | Proved (LaTeX); numerically checked by `verify_rotar_surgery.py` and `verify_rotar_upper.py` | Uniform constants verified on $(0, 1/5]$ |
+| `Conjecture 3.3` | `conj:k_block_phase` | $k$-block phase transition under $\tilde{\kappa}_m$ | Tier 1 | — | N/A | Conjecture | Non-Feller $S=\{1,\dots,k\}$ convolution open |

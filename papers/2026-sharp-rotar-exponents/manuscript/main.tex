@@ -2,9 +2,13 @@
 
 \input{preamble}
 
-\title{Sharp Non-Asymptotic Exponents and Unified Random Rotar Central Limit Theorems}
-\author{Author Name}
+\title{Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional}
+\author{Tran Manh Tuong}
+\address{Faculty of Data Science, University of Finance - Marketing, Ho Chi Minh City, Vietnam}
+\email{tmtuong@ufm.edu.vn}
 \date{\today}
+\subjclass[2020]{60E15; 60F05}
+\keywords{Truncated Rotar functional; difference pseudomoments; Kolmogorov distance; Wasserstein-1 distance; sharp interpolation exponents}
 
 \begin{document}
 
@@ -12,13 +16,16 @@
 
 \begin{abstract}
 % claims: thm:sharp_lower, thm:w1_upper
-We establish exact minimax convergence exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ in the Kolmogorov and Wasserstein-1 metrics under the truncated Rotar functional via local variance-matched surgery, and prove a sharp $W_1$ upper bound of order $\kappa_1^{1/2}$ (with a structural extension to $m \ge 2$).
+We establish exact non-asymptotic interpolation exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ between the Kolmogorov distance $\Delta(X, Z)$, the Wasserstein-1 distance $W_1(X, Z)$, and the truncated Rotar functional $\kappa_1(X)$ over all standardized random variables $X$ with finite second moments. Upper bounds $\Delta(X, Z) \le (36\varphi(0)^3)^{1/4}\kappa_1(X)^{1/4}$ and $W_1(X, Z) \le \sqrt{8}\,\kappa_1(X)^{1/2}$ are proved via monotonicity of distribution functions, an explicit boundary-crossing lemma, and smooth truncation. Matching lower bounds are attained by a local variance-matched Gaussian surgery $Y_r$, yielding the minimax order $\sup\{\Delta(X, Z) : \kappa_1(X) \le \eta\} \asymp \eta^{1/4}$ and $\sup\{W_1(X, Z) : \kappa_1(X) \le \eta\} \asymp \eta^{1/2}$ for $\eta \in (0, 1]$.
 \end{abstract}
 
 \input{sections/01_intro}
 \input{sections/02_setup}
 \input{sections/03_main_results}
 \input{sections/04_proofs}
+
+\section*{AI-Assistance and Verification Disclosure}
+AI-assisted tools were used during manuscript preparation for LaTeX editing, numerical sanity-check scripts, and independent adversarial peer-review checks. We distinguish three separate layers of verification: (i) all mathematical statements and proofs in this manuscript are established analytically by hand and verified by the author(s); (ii) accompanying Python scripts (\texttt{verify\_rotar\_upper.py}, \texttt{verify\_rotar\_surgery.py}) provide supporting numerical checks rather than proofs; and (iii) an accompanying Lean~4 module provides a \emph{partial algebraic formalization of five selected algebraic lemmas} (variance preservation, scaling reduction, two-region splitting, and the polynomial identity/lower bound for Case~1 of Lemma~\ref{lem:triangle_weight}), rather than a complete formalization of Theorems~\ref{thm:w1_upper} and~\ref{thm:sharp_lower}.
 
 \bibliographystyle{plain}
 \bibliography{../literature/references}

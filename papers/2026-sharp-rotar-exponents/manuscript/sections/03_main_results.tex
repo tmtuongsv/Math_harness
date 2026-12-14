@@ -1,24 +1,54 @@
 \section{Main Results}
 \label{sec:main_results}
 
+For $r \in (0, 1/4)$, define the \emph{local variance-matched Gaussian surgery} $Y_r$ on an enlarged probability space carrying $Z \sim \mathcal{N}(0,1)$ and an independent symmetric Rademacher variable $\xi \in \{-1, +1\}$ ($\mathbb{P}(\xi = \pm 1) = 1/2$) by
+\[
+Y_r := Z\,\mathbf{1}_{\{|Z| > 2r\}} + \sigma_r \xi\,\mathbf{1}_{\{|Z| \le 2r\}}, \qquad \sigma_r^2 := \mathbb{E}[Z^2 \mid |Z| \le 2r].
+\]
+
+\begin{theorem}[Sharp Kolmogorov and $W_1$ Upper Bounds]
+\label{thm:w1_upper}
+For every standardized random variable $X \in \mathcal{S}_2$,
+\[
+\Delta(X, Z) \le (36\,\varphi(0)^3)^{1/4}\,\kappa_1(X)^{1/4}, \qquad W_1(X, Z) \le C_{W_1}\,\kappa_1(X)^{1/2} \le \sqrt{8}\,\kappa_1(X)^{1/2},
+\]
+where $C_{W_1} := 1 + \frac{2}{3\sqrt{3}}\,A^{3/2} \approx 2.6394$ with $A := 12^{1/3}(36\,\varphi(0)^3)^{1/6} \approx 2.6276$. (Here ``sharp'' refers to the exponents $1/4$ and $1/2$, not the numerical prefactors.)
+\end{theorem}
+
 \begin{theorem}[Exact Minimax Lower Bounds]
 \label{thm:sharp_lower}
-In the general Rotar class under `(A1)`, the minimax exponents $\alpha^* = 1/4$ for $\Delta$ and $\beta^* = 1/2$ for $W_1$ are exact and unimprovable: for every small $r \in (0, 1/4)$, the local variance-matched surgery $Y_r$ satisfies $\mathbb{E}[Y_r] = 0$, $\operatorname{Var}(Y_r) = 1$, $\kappa_1(Y_r) = \Theta(r^4)$, while
+For every $r \in (0, 1/4)$, the local variance-matched surgery $Y_r$ belongs to $\mathcal{S}_2$ ($\mathbb{E}[Y_r] = 0$, $\operatorname{Var}(Y_r) = 1$) and satisfies as $r \to 0^+$:
 \[
-\Delta(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/4}\big), \qquad W_1(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/2}\big).
+\kappa_1(Y_r) = \Theta(r^4), \qquad \Delta(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/4}\big), \qquad W_1(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/2}\big).
+\]
+Combined with Theorem~\ref{thm:w1_upper}, there exist universal constants $0 < c_1 \le c_2$ and $0 < c_3 \le c_4$ such that for all $\eta \in (0, 1]$,
+\[
+c_1 \eta^{1/4} \le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} \Delta(X, Z) \le c_2 \eta^{1/4},
+\qquad
+c_3 \eta^{1/2} \le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} W_1(X, Z) \le c_4 \eta^{1/2}.
 \]
 \end{theorem}
 
-\begin{theorem}[Sharp $W_1$ Upper Bound]
-\label{thm:w1_upper}
-Under (A1), for $m = 1$ we have $W_1(X_1/\sigma_1, Z) \le \sqrt{8}\,\kappa_1(X_1/\sigma_1)^{1/2}$. More generally, for $m \ge 2$, whenever the structural comparison $\kappa_1(S_m/B_m) \le C \kappa_m$ holds, we have $W_1(S_m/B_m, Z) \le \sqrt{8C}\,\kappa_m^{1/2}$.
-\end{theorem}
+\begin{remark}[Relation to the second difference pseudomoment]
+For $s > 0$ the difference pseudomoment is $\nu_s(X) := \int_{\mathbb{R}} |x|^{s-1}|F_X(x) - \Phi(x)|\,dx$. By Section~\ref{sec:setup}, $\kappa_1 \le \nu_2 \le 1$ on $\mathcal{S}_2$, so Theorem~\ref{thm:w1_upper} also bounds $\Delta$ and $W_1$ in terms of $\nu_2$. The weight $w$ vanishes to second order at the origin, whereas $|x|$ vanishes to first order; this degeneracy is what produces the exponents $1/4$ and $1/2$ (the same argument with the weight $|x|$ gives $1/3$ and $2/3$).
+\end{remark}
 
-\begin{theorem}[$k$-Block Quantized Phase Transition]
-\label{thm:k_block_phase}
-Under `(A1)` and `(A2)`, there exists a constant $C(c_0) > 0$ (satisfying $C(c_0) = \Omega(c_0^{-3/2})$ as $c_0 \to 0$) such that
+\begin{remark}[Conditional lift to independent sums $m \ge 2$]
+\label{rem:lift}
+For independent summands with finite variances, $S_m/B_m \in \mathcal{S}_2$, so Theorem~\ref{thm:w1_upper} yields $\Delta(S_m/B_m, Z) \le (36\varphi(0)^3 C_0)^{1/4}\tilde{\kappa}_m^{1/4}$ and $W_1(S_m/B_m, Z) \le \sqrt{8 C_0}\,\tilde{\kappa}_m^{1/2}$ on any class of arrays on which a \emph{universal} comparison $\kappa_1(S_m/B_m) \le C_0\tilde{\kappa}_m$ holds, with $C_0 > 0$ independent of $m$ and of the summand laws. For $m = 1$ the comparison holds with $C_0 = 1$; we do not know whether it holds on any non-trivial class with $m \ge 2$, so this remark is an implication, not a result about general sums.
+
+Even when the comparison holds, the exponent $1/4$ is generally not sharp for sums. For i.i.d.\ Rademacher summands, $\theta_j = 1/m$ and
 \[
-\Delta(S_m / B_m, Z) \le C(c_0)\,\kappa_m^{\min(k/4, 1)}.
+\tilde{\kappa}_m = m^{-1/2}\int_{|u| \le \sqrt{m}} u^2|F_R(u) - \Phi(u)|\,du + \int_{|u| > \sqrt{m}} |u|\,|F_R(u) - \Phi(u)|\,du,
 \]
-In particular, for $k \ge 4$ (e.g.\ $\theta_{\max} \le 1/4$ with $c_0 = 1/7$), the rate saturates at the linear order $\mathcal{O}(\kappa_m)$ even in non-Feller regimes.
-\end{theorem}
+where $F_R$ is the Rademacher distribution function. Here $c_R := \int_{\mathbb{R}} u^2|F_R - \Phi|\,du < \infty$ and the second integral is $\mathcal{O}(e^{-m/2})$, so $\sqrt{m}\,\tilde{\kappa}_m \to c_R \approx 0.558$. On the other hand, $S_m/\sqrt{m}$ has an atom of mass $\sim \sqrt{2/(\pi m)}$ (at $0$ for even $m$, at $\pm m^{-1/2}$ for odd $m$; Stirling), so $\Delta(S_m/\sqrt{m}, Z) \ge \frac{1}{2}\cdot\text{atom} \gtrsim m^{-1/2}$, while the classical Berry--Esseen theorem gives $\Delta \lesssim m^{-1/2}$. Hence $\Delta \asymp m^{-1/2}$ whereas $\tilde{\kappa}_m^{1/4} \asymp m^{-1/8}$.
+\end{remark}
+
+\begin{conjecture}[$k$-Block Quantized Phase Transition under $\tilde{\kappa}_m$]
+\label{conj:k_block_phase}
+Under (A), there exists a constant $C_*(c_0) > 0$ depending only on $c_0$ such that
+\[
+\Delta(S_m / B_m, Z) \le C_*(c_0)\,\tilde{\kappa}_m^{\min(k/4, 1)}.
+\]
+In particular, for $k \ge 4$, the Kolmogorov rate saturates at the linear order $\mathcal{O}(\tilde{\kappa}_m)$ even without asymptotic infinitesimality (non-Feller regimes).
+\end{conjecture}

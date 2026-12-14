@@ -1,4 +1,5 @@
 """Numerical verification of local variance-matched surgery Y_r (k=1..4)."""
+# claim-hash: thm:sharp_lower=7af983c8ec7b
 import numpy as np
 from scipy.stats import norm
 from scipy.integrate import quad
@@ -30,6 +31,11 @@ def verify_yr(r: float = 0.02):
     print(f"r={r}: Var(Y_r)={total_var:.8f}, sigma_r/r={sigma_r/r:.4f}, "
           f"kappa_1={kappa_1:.3e}, Delta/k1^(1/4)={delta/kappa_1**0.25:.4f}, "
           f"W1/k1^(1/2)={w1/kappa_1**0.5:.4f}")
+    assert abs(total_var - 1.0) < 1e-10, f"Unit variance failed: {total_var}"
+    assert abs(sigma_r / r - np.sqrt(4.0 / 3.0)) < 1e-2, f"Unexpected sigma_r/r: {sigma_r/r}"
+    assert kappa_1 > 0.0, f"Non-positive kappa_1: {kappa_1}"
+    assert delta / (kappa_1 ** 0.25) > 0.45, f"Kolmogorov ratio too small: {delta / kappa_1**0.25}"
+    assert w1 / (kappa_1 ** 0.5) > 0.80, f"Wasserstein ratio too small: {w1 / kappa_1**0.5}"
 
 if __name__ == "__main__":
     for r_val in [0.05, 0.02]:
