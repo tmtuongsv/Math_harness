@@ -29,6 +29,26 @@ c_3 \eta^{1/2} \le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}}
 \]
 \end{theorem}
 
+\begin{theorem}[Multi-Summand and $k$-Block Kolmogorov Bounds under $\tilde{\kappa}_m$]
+\label{thm:k_block_es}
+Let $X_1, \dots, X_m$ ($m \ge 1$) be independent mean-zero random variables with finite positive variances $\sigma_j^2 \in (0, \infty)$.
+\begin{enumerate}
+    \item[(i)] \emph{Universal multi-summand bound ($k = 1$):} Without any Feller or third-moment assumption,
+    \[
+    \Delta(S_m / B_m, Z) \le C_1\,\tilde{\kappa}_m^{1/4}, \qquad C_1 := \frac{7}{3\pi} + \frac{24}{\pi\sqrt{2\pi}} \approx 3.7904.
+    \]
+    Combined with Theorem~\ref{thm:sharp_lower} ($m = 1$), the exponent $\alpha^* = 1/4$ is minimax exact across all independent arrays under $\tilde{\kappa}_m$.
+    \item[(ii)] \emph{$k$-block non-Feller improvement ($k \ge 2$):} Under Assumption~(A) (a $k$-block variance partition with $\Theta_b \ge c_0 > 0$),
+    \[
+    \Delta(S_m / B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^{\frac{k}{3k+1}},
+    \]
+    where
+    \[
+    C(k, c_0) := \frac{3^k - 2^k - 1}{2}\left(\frac{1}{\sqrt{2\pi}\,c_0^{3/2}} + \frac{4}{\pi c_0}\right) + \frac{2}{\pi k^k}\left(\frac{1}{6k} + \frac{2^{2k-1}}{2k}\right) + \frac{24}{\pi\sqrt{2\pi}}.
+    \]
+\end{enumerate}
+\end{theorem}
+
 \begin{remark}[Relation to the second difference pseudomoment]
 For $s > 0$ the difference pseudomoment is $\nu_s(X) := \int_{\mathbb{R}} |x|^{s-1}|F_X(x) - \Phi(x)|\,dx$. By Section~\ref{sec:setup}, $\kappa_1 \le \nu_2 \le 1$ on $\mathcal{S}_2$, so Theorem~\ref{thm:w1_upper} also bounds $\Delta$ and $W_1$ in terms of $\nu_2$. The weight $w$ vanishes to second order at the origin, whereas $|x|$ vanishes to first order; this degeneracy is what produces the exponents $1/4$ and $1/2$ (the same argument with the weight $|x|$ gives $1/3$ and $2/3$).
 \end{remark}

@@ -5,6 +5,25 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-14 20:41] Bổ sung định lý $m \ge 2$ (`thm:k_block_es`) cho `2026-sharp-rotar-exponents` và xuất gói phản biện ngoài
+
+- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
+- **Tệp liên quan:** [main.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/main.tex), [01_intro.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/01_intro.tex), [03_main_results.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/03_main_results.tex), [04_proofs.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/04_proofs.tex), [references.bib](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/literature/references.bib), [lit_matrix.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/lit_matrix.md), [notation.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/notation.md), [proof_map.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/proof_map.md), [verify_rotar_sums.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_sums.py)
+- **Mục tiêu phiên:** Mở rộng bài `2026-sharp-rotar-exponents` từ kết quả 1 biến ($m=1$) sang định lý thật cho tổng độc lập $m \ge 1$ và $k$-block dưới $\tilde{\kappa}_m$, kiểm chứng số và chuẩn bị sẵn gói phản biện ngoài cho ngày mai.
+- **Nội dung đã hoàn thành:**
+
+  - Triển khai hoàn chỉnh **HARNESS v3** theo kế hoạch (`HARNESS_V3_PLAN.md`): thêm [lean_statement.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_statement.py) (băm chữ ký phát biểu + định nghĩa + ngữ cảnh Lean, bỏ thân chứng minh), [signoff.py](file:///mnt/data/Harness/Math_harness/shared/scripts/signoff.py) (ký xác nhận tương tác bắt buộc TTY mã `3`, mã xác nhận 8 ký tự), mở rộng [claims_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/claims_audit.py) với `docs/hypotheses.md` (Bảng A không rỗng, Bảng B cắt giả thiết `H1`–`H16`, `--sync-hashes`, `--suggest-hypotheses`), kiểm chữ ký `S1`–`S4` và lint văn phong abstract, cập nhật [release_gate.py](file:///mnt/data/Harness/Math_harness/shared/scripts/release_gate.py), [paper_state.py](file:///mnt/data/Harness/Math_harness/shared/scripts/paper_state.py) (`signoffs=`), [pre_tool_guard.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/pre_tool_guard.py) (`human_signoff.json`), khuôn mẫu `docs/hypotheses.md`, `AGENTS.md`, `HARNESS_CHANGELOG.md`, `HUONG_DAN_VAN_HANH.md`, và 4 skill. Chốt `.agents/integrity.json` (53 tệp) và chạy hồi quy đạt **`158/158 passed`** (`verify_patches.py` 27/27, `verify_patches_2.py` 53/53, `verify_patches_3.py` 78/78).
+  - Bổ sung và chứng minh tự chứa **Theorem 3.3 (`thm:k_block_es`)** qua tích phân từng phần hàm đặc trưng + bất đẳng thức làm trơn Esseen (`esseen1945`, Ch. II, Thm. 2a): (i) $\Delta(S_m/B_m, Z) \le C_1\,\tilde{\kappa}_m^{1/4}$ ($C_1 \approx 3.7904$) cho mọi mảng độc lập $m \ge 1$ không cần Feller hay moment bậc 3 (chốt mũ $1/4$ minimax exact trên toàn bộ lớp mảng độc lập); (ii) $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^{k/(3k+1)}$ cho $k \ge 2$ dưới giả thiết phân khối `(A)`.
+  - Thêm `esseen1945` (DOI `10.1007/bf02392223`) vào `references.bib` và attribution ledger trong `lit_matrix.md`; cập nhật `Table 1`, `notation.md`, `proof_map.md` (Statement hash `d88c6d306706`).
+  - Viết [verify_rotar_sums.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_sums.py) kiểm chứng đẳng thức tích phân từng phần CF ($2.03\times 10^{-15}$), hằng số $C_1, C(k, c_0)$, mảng Rademacher $m=4,16,64$ và mảng phi-Feller 2 khối $(Y_{0.05}+Z')/\sqrt{2}$: **6/6 `ALL PASS`** (`run_py_check.py`).
+  - Toàn bộ cổng audit đều **PASSED** (`build_latex.py` 0 lỗi, `verify_bib.py` 7/7 verified, `claims_audit.py` PASSED, `attribution_audit.py` PASSED 2/2). Trạng thái: `manuscript=683facf0a75285b7 | latex=fresh | lean=fresh | referee=stale(1 claims changed)`.
+  - Xuất sẵn gói phản biện ngoài mới (`683facf0a75285b7`) tại `papers/2026-sharp-rotar-exponents/docs/referee_pack/` (`01_full_review_pack.md`, `02_blind_reconstruction_pack.md`, `2026-sharp-rotar-exponents.pdf`).
+
+- **Tồn đọng & Bước tiếp theo (ngày mai):**
+
+  - Gửi `01_full_review_pack.md` và `02_blind_reconstruction_pack.md` (2 chat tách biệt) sang model ngoài (Claude / ChatGPT) để phản biện định lý mới `thm:k_block_es`.
+  - Nhập báo cáo bằng `referee_pack.py --import`, xử lý góp ý (nếu có), gắn `referee-reviewed` cho `thm:k_block_es`, chốt `release_gate.py`, commit và push lên `origin/main`.
+
 ## [2026-12-14 20:28] Hoàn thiện kiểm chứng thực tế harness v2, cấu hình thông tin tác giả và đưa `2026-sharp-rotar-exponents` qua `release_gate`
 
 - **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)

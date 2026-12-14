@@ -123,6 +123,54 @@ Given $\eta \in (0, 1]$, we proceed in four steps:
 \end{enumerate}
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:k_block_es}]
+If $\tilde{\kappa}_m \ge 1$, both bounds hold trivially since $\Delta(S_m/B_m, Z) \le 1 < C_1 \le C(k, c_0)$ and $\tilde{\kappa}_m^{\frac{k}{3k+1}} \ge 1$. Assume henceforth that $\tilde{\kappa}_m \in (0, 1)$.
+
+\emph{Step 1 (Characteristic-function difference bound per summand):} For each $1 \le j \le m$, set $Y_j := X_j / B_m$, let $Z_j \sim \mathcal{N}(0, \theta_j)$ have CDF $\Phi_{\theta_j}(x) := \Phi(x/\sqrt{\theta_j})$, and put $D_j(x) := F_{Y_j}(x) - \Phi_{\theta_j}(x)$. Changing variables $x = \sqrt{\theta_j}\,u$ in the definition of $\tilde{\kappa}_m$ yields $\tilde{\kappa}_m = \sum_{j=1}^m \tilde{\kappa}_{m,j}$, where
+\[
+\tilde{\kappa}_{m,j} := \int_{|x| \le 1} x^2 |D_j(x)|\,dx + \int_{|x| > 1} |x|\,|D_j(x)|\,dx = \int_{\mathbb{R}} w(x)\,|D_j(x)|\,dx.
+\]
+Because $\mathbb{E}[Y_j^2] = \theta_j = \mathbb{E}[Z_j^2] < \infty$, Tonelli's theorem gives $\int_{\mathbb{R}} |x|\,|D_j(x)|\,dx \le \frac{1}{2}(\mathbb{E}[Y_j^2] + \mathbb{E}[Z_j^2]) = \theta_j < \infty$, and moment matching gives $\int_{\mathbb{R}} D_j(x)\,dx = \mathbb{E}[Z_j] - \mathbb{E}[Y_j] = 0$ and $\int_{\mathbb{R}} x D_j(x)\,dx = \frac{1}{2}(\mathbb{E}[Z_j^2] - \mathbb{E}[Y_j^2]) = 0$. Integrating by parts (justified by Fubini's theorem since $D_j, x D_j \in L^1(\mathbb{R})$) gives, for every $t \in \mathbb{R}$,
+\[
+\varphi_{Y_j}(t) - e^{-\theta_j t^2/2} = \int_{\mathbb{R}} e^{itx}\,dD_j(x) = -it \int_{\mathbb{R}} e^{itx} D_j(x)\,dx = -it \int_{\mathbb{R}} \big(e^{itx} - 1 - itx\big)\,D_j(x)\,dx.
+\]
+Using the elementary bound $|e^{iu} - 1 - iu| \le \min\big(\frac{1}{2}u^2,\, 2|u|\big)$ for all $u \in \mathbb{R}$ (on $|x| \le 1$ with $\frac{1}{2}(tx)^2$, and on $|x| > 1$ with $2|tx|$), we obtain
+\[
+|\varphi_{Y_j}(t) - e^{-\theta_j t^2/2}| \le \frac{|t|^3}{2}\int_{|x|\le 1} x^2|D_j(x)|\,dx + 2t^2 \int_{|x|>1} |x|\,|D_j(x)|\,dx \le \Big(\frac{|t|^3}{2} + 2t^2\Big)\tilde{\kappa}_{m,j}.
+\]
+
+\emph{Step 2 (Blockwise telescoping and multilinear expansion):} Let $I_1, \dots, I_k$ be a partition of $\{1, \dots, m\}$ with $\Theta_b = \sum_{j \in I_b} \theta_j \ge c_0$ (for $k = 1$, take $I_1 = \{1, \dots, m\}$ and $c_0 = 1$). Set $U_b := \sum_{j \in I_b} Y_j$, $\tilde{\kappa}_{m,b} := \sum_{j \in I_b} \tilde{\kappa}_{m,j}$, and $\delta_b(t) := \varphi_{U_b}(t) - e^{-\Theta_b t^2/2}$. Since $|\varphi_{Y_j}(t)| \le 1$ and $e^{-\theta_j t^2/2} \le 1$, standard telescoping over $j \in I_b$ yields
+\[
+|\delta_b(t)| \le \sum_{j \in I_b} |\varphi_{Y_j}(t) - e^{-\theta_j t^2/2}| \le \Big(\frac{|t|^3}{2} + 2t^2\Big)\tilde{\kappa}_{m,b}, \qquad |\delta_b(t)| \le 2.
+\]
+By independence of the blocks $U_1, \dots, U_k$ and $\sum_{b=1}^k \Theta_b = 1$, the multilinear identity reads
+\[
+\varphi_{S_m/B_m}(t) - e^{-t^2/2} = \sum_{\emptyset \ne S \subsetneq \{1,\dots,k\}} \Big(\prod_{b \notin S} e^{-\Theta_b t^2/2}\Big)\Big(\prod_{b \in S} \delta_b(t)\Big) + \prod_{b=1}^k \delta_b(t).
+\]
+
+\emph{Step 3 (Esseen smoothing):} By Esseen's smoothing inequality~\cite[Ch.~II, Thm.~2a]{esseen1945} applied to $F = F_{S_m/B_m}$ and $G = \Phi$ (with $\sup_x \Phi'(x) = \varphi(0) = (2\pi)^{-1/2}$), for every $T > 0$,
+\[
+\Delta(S_m/B_m, Z) \le \frac{1}{\pi}\int_{-T}^{T} \frac{|\varphi_{S_m/B_m}(t) - e^{-t^2/2}|}{|t|}\,dt + \frac{24}{\pi\sqrt{2\pi}\,T}.
+\]
+For $k = 1$, the sum over $S \subsetneq \{1\}$ is empty, so choosing $T := \tilde{\kappa}_m^{-1/4} > 1$ gives
+\[
+\Delta(S_m/B_m, Z) \le \frac{2}{\pi}\tilde{\kappa}_m \int_0^T \Big(\frac{t^2}{2} + 2t\Big)\,dt + \frac{24}{\pi\sqrt{2\pi}\,T} = \frac{T^3\tilde{\kappa}_m}{3\pi} + \frac{2 T^2\tilde{\kappa}_m}{\pi} + \frac{24}{\pi\sqrt{2\pi}\,T} \le C_1\,\tilde{\kappa}_m^{1/4},
+\]
+since $T^3\tilde{\kappa}_m = \tilde{\kappa}_m^{1/4}$ and $T^2\tilde{\kappa}_m = \tilde{\kappa}_m^{1/2} < \tilde{\kappa}_m^{1/4}$. This proves~(i).
+
+For $k \ge 2$, each proper nonempty subset $S \subsetneq \{1, \dots, k\}$ omits at least one block $b_1 \notin S$ (so $\prod_{b \notin S} e^{-\Theta_b t^2/2} \le e^{-c_0 t^2/2}$) and contains at least one block $b_0 \in S$ (bounded by $(\frac{1}{2}|t|^3 + 2t^2)\tilde{\kappa}_m$, while the remaining $|S|-1$ factors satisfy $|\delta_b(t)| \le 2$). Since $\sum_{r=1}^{k-1} \binom{k}{r} 2^{r-1} = (3^k - 2^k - 1)/2$ and $\frac{2}{\pi}\int_0^\infty (\frac{t^2}{2} + 2t)e^{-c_0 t^2/2}\,dt = (2\pi)^{-1/2}c_0^{-3/2} + 4(\pi c_0)^{-1}$, the total contribution of all $S \subsetneq \{1, \dots, k\}$ to the Esseen integral is at most
+\[
+\frac{3^k - 2^k - 1}{2}\left(\frac{1}{\sqrt{2\pi}\,c_0^{3/2}} + \frac{4}{\pi c_0}\right)\tilde{\kappa}_m
+\le \frac{3^k - 2^k - 1}{2}\left(\frac{1}{\sqrt{2\pi}\,c_0^{3/2}} + \frac{4}{\pi c_0}\right)\tilde{\kappa}_m^{\frac{k}{3k+1}}.
+\]
+For the remaining term $S = \{1, \dots, k\}$, AM--GM gives $\prod_{b=1}^k \tilde{\kappa}_{m,b} \le (\tilde{\kappa}_m/k)^k$, and convexity gives $(\frac{1}{2}t^3 + 2t^2)^k \le 2^{k-1}(2^{-k}t^{3k} + 2^k t^{2k}) = \frac{1}{2}t^{3k} + 2^{2k-1}t^{2k}$ for $t \ge 0$. Hence
+\[
+\frac{1}{\pi}\int_{-T}^{T} \frac{\prod_{b=1}^k |\delta_b(t)|}{|t|}\,dt
+\le \frac{2}{\pi}\left(\frac{\tilde{\kappa}_m}{k}\right)^k \left(\frac{T^{3k}}{6k} + \frac{2^{2k-1}T^{2k}}{2k}\right).
+\]
+Choosing $T := \tilde{\kappa}_m^{-\frac{k}{3k+1}} > 1$ yields $T^{3k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k}{3k+1}}$, $T^{2k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k(k+1)}{3k+1}} \le \tilde{\kappa}_m^{\frac{k}{3k+1}}$, and $T^{-1} = \tilde{\kappa}_m^{\frac{k}{3k+1}}$. Combining all terms proves~(ii).
+\end{proof}
+
 \begin{remark}[Collective scale and obstacles for Conjecture~\ref{conj:k_block_phase}]
 Using the individual-scale sum $\sum_{j=1}^m \theta_j^{3/2}\kappa_1(X_j/\sigma_j)$ in place of $\tilde{\kappa}_m$ fails for $m \ge 2$: since $\kappa_1 \le 1$ universally, the individual-scale sum is bounded by $\theta_{\max}^{1/2}$, whereas i.i.d.\ three-point arrays $\mathbb{P}(X_j = \pm\sqrt{m}) = (2m)^{-1}$, $\mathbb{P}(X_j = 0) = 1 - m^{-1}$ satisfy $\Delta(S_m/\sqrt{m}, Z) \ge \frac{1}{2}(1 - m^{-1})^m \to (2e)^{-1}$ while $\theta_{\max}^{1/2} = m^{-1/2} \to 0$. In this same example $\tilde{\kappa}_m$ remains bounded away from $0$ (numerically $\tilde{\kappa}_m \approx 0.35\text{--}0.37$ for $25 \le m \le 1000$, tending to $1/3$), confirming that $\tilde{\kappa}_m$ captures the non-Gaussian limit missed by individual-scale truncation. Even under $\tilde{\kappa}_m$, establishing Conjecture~\ref{conj:k_block_phase} without a $\log(1/\tilde{\kappa}_m)$ factor in non-Feller regimes requires controlling the fully unsmoothed $k$-fold convolution term $*_{b=1}^k (\nu_b - \gamma_b)$ beyond naive Esseen smoothing.
 \end{remark}

@@ -29,3 +29,7 @@ Keep all mathematical notation in `manuscript/` and `docs/` strictly synchronize
 | $C_0,\ C_*(c_0)$ | Comparison constant (Remark 3.2); conjecture constant | $\mathbb{R}_{>0}$ | Remark 3.2; Conjecture 3.3 |
 | $c_0,\ k$ | Block-share lower bound; number of blocks | $(0,1/k]$, $\mathbb{N}$ | Assumption (A) |
 | $\nu_s$ | Difference pseudomoment $\int_{\mathbb{R}} \|x\|^{s-1}\|F_X(x)-\Phi(x)\|\,dx$ | $\mathbb{R}_{\ge 0}$ | Remark on $\nu_2$ |
+| $Y_j,\ \Phi_{\theta_j},\ D_j$ | Scaled summand $X_j/B_m$, $\mathcal{N}(0,\theta_j)$ CDF, discrepancy $F_{Y_j}-\Phi_{\theta_j}$ | RV, $\mathbb{R}\to[0,1]$, $\mathbb{R}\to[-1,1]$ | Proof of Theorem 3.3 |
+| $\tilde{\kappa}_{m,j},\ \tilde{\kappa}_{m,b}$ | Summand and block contributions to $\tilde{\kappa}_m$ | $\mathbb{R}_{\ge 0}$ | $\sum_j \tilde{\kappa}_{m,j} = \sum_b \tilde{\kappa}_{m,b} = \tilde{\kappa}_m$ |
+| $U_b,\ \varphi_{U_b},\ \delta_b(t)$ | Block sum $\sum_{j\in I_b} Y_j$, its CF, and $\varphi_{U_b}(t)-e^{-\Theta_b t^2/2}$ | RV, $\mathbb{R}\to\mathbb{C}$ | Proof of Theorem 3.3 |
+| $C_1,\ C(k, c_0)$ | Explicit constants in Theorem 3.3 | $\mathbb{R}_{>0}$ | $C_1 = \frac{7}{3\pi} + \frac{24}{\pi\sqrt{2\pi}} \approx 3.7904$ |

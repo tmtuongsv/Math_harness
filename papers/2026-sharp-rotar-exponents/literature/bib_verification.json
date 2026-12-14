@@ -31,6 +31,38 @@
     "checked_at": "2026-12-14T13:02:09+00:00",
     "cmp_version": 2
   },
+  "esseen1945": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Fourier analysis of distribution functions. A mathematical study of the Laplace-Gaussian law",
+      "authors": [
+        "Carl-Gustav Esseen"
+      ],
+      "years": [
+        1945,
+        2006
+      ],
+      "venue": "Acta Mathematica",
+      "volume": "77",
+      "pages": "1-125",
+      "ids": {
+        "doi": "10.1007/bf02392223"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "b3406b304206ce9f",
+    "checked_at": "2026-12-14T13:36:17+00:00",
+    "cmp_version": 2
+  },
   "mattner2024": {
     "status": "verified",
     "method": "crossref",
