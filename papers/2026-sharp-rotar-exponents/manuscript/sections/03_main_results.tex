@@ -9,24 +9,25 @@ Y_r := Z\,\mathbf{1}_{\{|Z| > 2r\}} + \sigma_r \xi\,\mathbf{1}_{\{|Z| \le 2r\}},
 \begin{theorem}[Sharp Kolmogorov and $W_1$ Upper Bounds]
 \label{thm:w1_upper}
 For every standardized random variable $X \in \mathcal{S}_2$,
-\[
-\Delta(X, Z) \le (36\,\varphi(0)^3)^{1/4}\,\kappa_1(X)^{1/4}, \qquad W_1(X, Z) \le C_{W_1}\,\kappa_1(X)^{1/2} \le \sqrt{8}\,\kappa_1(X)^{1/2},
-\]
+\begin{align*}
+\Delta(X, Z) &\le (36\,\varphi(0)^3)^{1/4}\,\kappa_1(X)^{1/4}, \\
+W_1(X, Z) &\le C_{W_1}\,\kappa_1(X)^{1/2} \le \sqrt{8}\,\kappa_1(X)^{1/2},
+\end{align*}
 where $C_{W_1} := 1 + \frac{2}{3\sqrt{3}}\,A^{3/2} \approx 2.6394$ with $A := 12^{1/3}(36\,\varphi(0)^3)^{1/6} \approx 2.6276$. (Here ``sharp'' refers to the exponents $1/4$ and $1/2$, not the numerical prefactors.)
 \end{theorem}
 
 \begin{theorem}[Exact Minimax Lower Bounds]
 \label{thm:sharp_lower}
 For every $r \in (0, 1/4)$, the local variance-matched surgery $Y_r$ belongs to $\mathcal{S}_2$ ($\mathbb{E}[Y_r] = 0$, $\operatorname{Var}(Y_r) = 1$) and satisfies as $r \to 0^+$:
-\[
-\kappa_1(Y_r) = \Theta(r^4), \qquad \Delta(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/4}\big), \qquad W_1(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/2}\big).
-\]
+\begin{gather*}
+\kappa_1(Y_r) = \Theta(r^4), \\
+\Delta(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/4}\big), \qquad W_1(Y_r, Z) = \Theta\big(\kappa_1(Y_r)^{1/2}\big).
+\end{gather*}
 Combined with Theorem~\ref{thm:w1_upper}, there exist universal constants $0 < c_1 \le c_2$ and $0 < c_3 \le c_4$ such that for all $\eta \in (0, 1]$,
-\[
-c_1 \eta^{1/4} \le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} \Delta(X, Z) \le c_2 \eta^{1/4},
-\qquad
-c_3 \eta^{1/2} \le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} W_1(X, Z) \le c_4 \eta^{1/2}.
-\]
+\begin{align*}
+c_1 \eta^{1/4} &\le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} \Delta(X, Z) \le c_2 \eta^{1/4}, \\
+c_3 \eta^{1/2} &\le \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} W_1(X, Z) \le c_4 \eta^{1/2}.
+\end{align*}
 \end{theorem}
 
 \begin{theorem}[Multi-Summand and $k$-Block Kolmogorov Bounds under $\tilde{\kappa}_m$]

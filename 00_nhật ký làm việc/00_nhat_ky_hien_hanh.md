@@ -17,7 +17,7 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
   - Thêm `esseen1945` (DOI `10.1007/bf02392223`) vào `references.bib` và attribution ledger trong `lit_matrix.md`; cập nhật `Table 1`, `notation.md`, `proof_map.md` (Statement hash `d88c6d306706`).
   - Viết [verify_rotar_sums.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_sums.py) kiểm chứng đẳng thức tích phân từng phần CF ($2.03\times 10^{-15}$), hằng số $C_1, C(k, c_0)$, mảng Rademacher $m=4,16,64$ và mảng phi-Feller 2 khối $(Y_{0.05}+Z')/\sqrt{2}$: **6/6 `ALL PASS`** (`run_py_check.py`).
   - Toàn bộ cổng audit đều **PASSED** (`build_latex.py` 0 lỗi, `verify_bib.py` 7/7 verified, `claims_audit.py` PASSED, `attribution_audit.py` PASSED 2/2). Trạng thái: `manuscript=683facf0a75285b7 | latex=fresh | lean=fresh | referee=stale(1 claims changed)`.
-  - Xuất sẵn gói phản biện ngoài mới (`683facf0a75285b7`) tại `papers/2026-sharp-rotar-exponents/docs/referee_pack/` (`01_full_review_pack.md`, `02_blind_reconstruction_pack.md`, `2026-sharp-rotar-exponents.pdf`).
+  - Xuất sẵn gói phản biện ngoài mới (`f3126a20d81c31db`) tại `papers/2026-sharp-rotar-exponents/docs/referee_pack/` (`01_full_review_pack.md`, `02_blind_reconstruction_pack.md`, `2026-sharp-rotar-exponents.pdf`) sau khi hoàn thiện [hypotheses.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/hypotheses.md) chuẩn HARNESS v3 (0 cảnh báo) và xử lý tràn lề LaTeX (`Overfull \hbox` giảm từ `22` xuống `1`).
 
 - **Tồn đọng & Bước tiếp theo (ngày mai):**
 

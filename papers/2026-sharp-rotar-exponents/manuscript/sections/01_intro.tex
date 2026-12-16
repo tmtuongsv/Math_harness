@@ -5,7 +5,7 @@ Non-classical estimates in the central limit theorem, whose right-hand sides acc
 
 In this paper, we determine the exact non-asymptotic interpolation exponents relating the Kolmogorov distance $\Delta(X, Z)$ and the Wasserstein-1 distance $W_1(X, Z)$ to the truncated Rotar functional $\kappa_1(X)$ for standardized random variables under finite second moments alone, and prove non-asymptotic Kolmogorov bounds for arbitrary independent sums $S_m/B_m$ ($m \ge 1$) under the collective-scale functional $\tilde{\kappa}_m$. Our main results are threefold:
 \begin{enumerate}
-    \item Theorem~\ref{thm:w1_upper} proves the explicit non-asymptotic upper bounds $\Delta(X, Z) \le (36\varphi(0)^3)^{1/4}\kappa_1(X)^{1/4}$ and $W_1(X, Z) \le \sqrt{8}\,\kappa_1(X)^{1/2}$ for every standardized random variable $X$ (via Lemma~\ref{lem:triangle_weight} and smooth truncation).
+    \item Theorem~\ref{thm:w1_upper} proves the sharp non-asymptotic upper bounds $\Delta(X, Z) \le (36\varphi(0)^3)^{1/4}\allowbreak\kappa_1(X)^{1/4}$ and $W_1(X, Z) \le \sqrt{8}\,\kappa_1(X)^{1/2}$ for every standardized random variable $X$ (via Lemma~\ref{lem:triangle_weight} and smooth truncation).
     \item Theorem~\ref{thm:sharp_lower} constructs a local variance-matched Gaussian surgery $Y_r$ attaining matching lower bounds of orders $\kappa_1^{1/4}$ and $\kappa_1^{1/2}$, proving that the minimax exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ are unimprovable.
     \item Theorem~\ref{thm:k_block_es} extends the Kolmogorov bound to arbitrary independent sums $S_m/B_m$ ($m \ge 1$) under $\tilde{\kappa}_m$ without third moments or asymptotic infinitesimality: $\Delta(S_m/B_m, Z) \le C_1\,\tilde{\kappa}_m^{1/4}$ universally, and $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^{k/(3k+1)}$ under a $k$-block variance partition~(A).
 \end{enumerate}
@@ -14,6 +14,8 @@ In Section~\ref{sec:main_results}, we also record a conditional remark on $W_1$ 
 
 \begin{table}[ht]
 \centering
+\small
+\setlength{\tabcolsep}{4pt}
 \caption{Comparison of normal-approximation distance bounds under finite second moments.}
 \label{tab:comparison}
 \begin{tabular}{@{}llll@{}}
@@ -21,9 +23,9 @@ In Section~\ref{sec:main_results}, we also record a conditional remark on $W_1$ 
 Reference / Result & Functional & Metric bound & Exponent \\
 \midrule
 Ross~\cite[Prop.~1.2(2)]{ross2011} & $W_1(X, Z)$ & $\Delta \le \sqrt{2\varphi(0)\,W_1}$ & $1/2$ ($m=1$) \\
-Pseudomoment $\nu_2$ & $\nu_2(X)$ & $\Delta \lesssim \nu_2^{1/3}$, $W_1 \lesssim \nu_2^{2/3}$ & $1/3,\ 2/3$ ($m=1$) \\
-Theorems~\ref{thm:w1_upper}--\ref{thm:sharp_lower} & $\kappa_1(X)$ & $\Delta \lesssim \kappa_1^{1/4}$, $W_1 \le C_{W_1}\kappa_1^{1/2}$ & $1/4,\ 1/2$ (exact) \\
-Theorem~\ref{thm:k_block_es} ($k \ge 1$) & $\tilde{\kappa}_m$ & $\Delta(S_m/B_m, Z) \le C(k,c_0)\tilde{\kappa}_m^{k/(3k+1)}$ & $1/4 \to 1/3$ ($m \ge 1$) \\
+Pseudomoment $\nu_2$ & $\nu_2(X)$ & $\Delta \lesssim \nu_2^{1/3}$, $W_1 \lesssim \nu_2^{2/3}$ & $1/3, 2/3$ ($m=1$) \\
+Thms.~\ref{thm:w1_upper}--\ref{thm:sharp_lower} & $\kappa_1(X)$ & $\Delta \lesssim \kappa_1^{1/4}$, $W_1 \le C_{W_1}\kappa_1^{1/2}$ & $1/4, 1/2$ (exact) \\
+Thm.~\ref{thm:k_block_es} ($k \ge 1$) & $\tilde{\kappa}_m$ & $\Delta \le C(k,c_0)\tilde{\kappa}_m^{k/(3k+1)}$ & $1/4 \to 1/3$ ($m \ge 1$) \\
 \bottomrule
 \end{tabular}
 \end{table}

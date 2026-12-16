@@ -64,10 +64,10 @@ d_K \le (36 L^3)^{1/4}\,\kappa_1^{1/4} = (36\,\varphi(0)^3)^{1/4}\,\kappa_1^{1/4
 \int_{|x| \le 1} g(x)\,dx \le d_K \int_{-\rho}^{\rho}\Big(1 - \frac{x^2}{\rho^2}\Big)\,dx + \frac{\kappa_{1,\le 1}}{\rho^2} = \frac{4}{3}\rho\,d_K + \frac{\kappa_{1,\le 1}}{\rho^2}.
 \]
 Choosing $\rho := \big(\frac{3\kappa_{1,\le 1}}{2 d_K}\big)^{1/3}$ (with the bound trivial if $\kappa_{1,\le 1} = 0$) and substituting Step~1 gives
-\[
-\int_{|x| \le 1} g(x)\,dx \le 12^{1/3} d_K^{2/3}\kappa_{1,\le 1}^{1/3} \le A(1 - \lambda)^{1/3}\kappa_1^{1/2},
-\qquad A := 12^{1/3}(36 L^3)^{1/6} \approx 2.6276.
-\]
+\begin{align*}
+\int_{|x| \le 1} g(x)\,dx &\le 12^{1/3} d_K^{2/3}\kappa_{1,\le 1}^{1/3} \le A(1 - \lambda)^{1/3}\kappa_1^{1/2}, \\
+A &:= 12^{1/3}(36 L^3)^{1/6} \approx 2.6276.
+\end{align*}
 On $\{|x| > 1\}$, since $\kappa_1 \le 1$, we have $\int_{|x| > 1} g(x)\,dx \le \kappa_{1,>1} = \lambda\kappa_1 \le \lambda\kappa_1^{1/2}$. Summing both regions and maximizing $h(\lambda) := A(1 - \lambda)^{1/3} + \lambda$ over $\lambda \in [0, 1]$ (stationary point $1 - \lambda = (A/3)^{3/2}$) gives
 \[
 W_1(X, Z) \le \max_{\lambda \in [0, 1]} h(\lambda)\,\kappa_1^{1/2} = \Big(1 + \frac{2}{3\sqrt{3}}\,A^{3/2}\Big)\kappa_1^{1/2} = C_{W_1}\,\kappa_1^{1/2} \le \sqrt{8}\,\kappa_1^{1/2},
@@ -83,13 +83,15 @@ Fix $r \in (0, 1/4)$ and set $p_0 := \mathbb{P}(|Z| \le 2r) = 2\Phi(2r) - 1 > 0$
 As $r \to 0^+$, expanding $\varphi(x) = \varphi(0) + \mathcal{O}(x^2)$ yields $p_0 = 4\varphi(0)r + \mathcal{O}(r^3)$ and $\sigma_r^2 = \frac{4}{3}r^2 + \mathcal{O}(r^4)$, hence $\sigma_r = \frac{2}{\sqrt{3}}r + \mathcal{O}(r^3)$.
 
 By symmetry of $Z$ and $\xi$, $\mathbb{E}[Y_r] = 0$. By independence of $\xi$ and $Z$,
-\[
-\operatorname{Var}(Y_r) = p_0 \sigma_r^2 + \int_{|x| > 2r} x^2 \varphi(x)\,dx = \int_{-2r}^{2r} x^2 \varphi(x)\,dx + \int_{|x| > 2r} x^2 \varphi(x)\,dx = \mathbb{E}[Z^2] = 1,
-\]
+\begin{align*}
+\operatorname{Var}(Y_r) &= p_0 \sigma_r^2 + \int_{|x| > 2r} x^2 \varphi(x)\,dx \\
+&= \int_{-2r}^{2r} x^2 \varphi(x)\,dx + \int_{|x| > 2r} x^2 \varphi(x)\,dx = \mathbb{E}[Z^2] = 1,
+\end{align*}
 so $Y_r \in \mathcal{S}_2$. Since $F_{Y_r}(x) = \Phi(x)$ for all $|x| \ge 2r$ and $2r < 1/2 < 1$, the difference $|F_{Y_r}(x) - \Phi(x)|$ is supported on $[-2r, 2r]$, where $|F_{Y_r}(x) - \Phi(x)| \le p_0 = \Theta(r)$ and $x^2 \le 4r^2$. Integrating over $[-2r, 2r]$ gives
-\[
-\kappa_1(Y_r) \le \int_{-2r}^{2r} x^2 p_0\,dx = \frac{16}{3} p_0 r^3 = \mathcal{O}(r^4), \qquad \Delta(Y_r, Z) \le p_0 = \mathcal{O}(r), \qquad W_1(Y_r, Z) \le 4r p_0 = \mathcal{O}(r^2).
-\]
+\begin{gather*}
+\kappa_1(Y_r) \le \int_{-2r}^{2r} x^2 p_0\,dx = \frac{16}{3} p_0 r^3 = \mathcal{O}(r^4), \\
+\Delta(Y_r, Z) \le p_0 = \mathcal{O}(r), \qquad W_1(Y_r, Z) \le 4r p_0 = \mathcal{O}(r^2).
+\end{gather*}
 For the matching lower bounds, since $\sigma_r / r \to 2/\sqrt{3} < 3/2$, for all sufficiently small $r > 0$ the interval $[\sigma_r, 3r/2] \subset (0, 2r)$ has length $\Theta(r)$; on this interval $F_{Y_r}(x) = \Phi(2r)$ and $\Phi(x) \le \Phi(3r/2)$, so $|F_{Y_r}(x) - \Phi(x)| \ge \Phi(2r) - \Phi(3r/2) \ge \varphi(2r)\frac{r}{2} = \Omega(r)$ and $x^2 \ge \sigma_r^2 = \Omega(r^2)$, giving $\kappa_1(Y_r) = \Omega(r^4)$ and hence $\kappa_1(Y_r) = \Theta(r^4)$. At $x = \sigma_r$, $F_{Y_r}$ has a jump of size $p_0/2$ while $\Phi$ is continuous, so
 \[
 \Delta(Y_r, Z) \ge \frac{1}{2}\big(F_{Y_r}(\sigma_r) - F_{Y_r}(\sigma_r^-)\big) = \frac{p_0}{4} = \Omega(r),
@@ -124,20 +126,22 @@ Given $\eta \in (0, 1]$, we proceed in four steps:
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:k_block_es}]
-If $\tilde{\kappa}_m \ge 1$, both bounds hold trivially since $\Delta(S_m/B_m, Z) \le 1 < C_1 \le C(k, c_0)$ and $\tilde{\kappa}_m^{\frac{k}{3k+1}} \ge 1$. Assume henceforth that $\tilde{\kappa}_m \in (0, 1)$.
+When $\tilde{\kappa}_m \ge 1$, both inequalities are immediate: we have $\Delta(S_m/B_m, Z) \le 1$, $\tilde{\kappa}_m^{k/(3k+1)} \ge 1$, and $1 < C_1 \le C(k, c_0)$. Assume henceforth that $\tilde{\kappa}_m \in (0, 1)$.
 
 \emph{Step 1 (Characteristic-function difference bound per summand):} For each $1 \le j \le m$, set $Y_j := X_j / B_m$, let $Z_j \sim \mathcal{N}(0, \theta_j)$ have CDF $\Phi_{\theta_j}(x) := \Phi(x/\sqrt{\theta_j})$, and put $D_j(x) := F_{Y_j}(x) - \Phi_{\theta_j}(x)$. Changing variables $x = \sqrt{\theta_j}\,u$ in the definition of $\tilde{\kappa}_m$ yields $\tilde{\kappa}_m = \sum_{j=1}^m \tilde{\kappa}_{m,j}$, where
 \[
 \tilde{\kappa}_{m,j} := \int_{|x| \le 1} x^2 |D_j(x)|\,dx + \int_{|x| > 1} |x|\,|D_j(x)|\,dx = \int_{\mathbb{R}} w(x)\,|D_j(x)|\,dx.
 \]
 Because $\mathbb{E}[Y_j^2] = \theta_j = \mathbb{E}[Z_j^2] < \infty$, Tonelli's theorem gives $\int_{\mathbb{R}} |x|\,|D_j(x)|\,dx \le \frac{1}{2}(\mathbb{E}[Y_j^2] + \mathbb{E}[Z_j^2]) = \theta_j < \infty$, and moment matching gives $\int_{\mathbb{R}} D_j(x)\,dx = \mathbb{E}[Z_j] - \mathbb{E}[Y_j] = 0$ and $\int_{\mathbb{R}} x D_j(x)\,dx = \frac{1}{2}(\mathbb{E}[Z_j^2] - \mathbb{E}[Y_j^2]) = 0$. Integrating by parts (justified by Fubini's theorem since $D_j, x D_j \in L^1(\mathbb{R})$) gives, for every $t \in \mathbb{R}$,
-\[
-\varphi_{Y_j}(t) - e^{-\theta_j t^2/2} = \int_{\mathbb{R}} e^{itx}\,dD_j(x) = -it \int_{\mathbb{R}} e^{itx} D_j(x)\,dx = -it \int_{\mathbb{R}} \big(e^{itx} - 1 - itx\big)\,D_j(x)\,dx.
-\]
+\begin{align*}
+\varphi_{Y_j}(t) - e^{-\theta_j t^2/2} &= \int_{\mathbb{R}} e^{itx}\,dD_j(x) = -it \int_{\mathbb{R}} e^{itx} D_j(x)\,dx \\
+&= -it \int_{\mathbb{R}} \big(e^{itx} - 1 - itx\big)\,D_j(x)\,dx.
+\end{align*}
 Using the elementary bound $|e^{iu} - 1 - iu| \le \min\big(\frac{1}{2}u^2,\, 2|u|\big)$ for all $u \in \mathbb{R}$ (on $|x| \le 1$ with $\frac{1}{2}(tx)^2$, and on $|x| > 1$ with $2|tx|$), we obtain
-\[
-|\varphi_{Y_j}(t) - e^{-\theta_j t^2/2}| \le \frac{|t|^3}{2}\int_{|x|\le 1} x^2|D_j(x)|\,dx + 2t^2 \int_{|x|>1} |x|\,|D_j(x)|\,dx \le \Big(\frac{|t|^3}{2} + 2t^2\Big)\tilde{\kappa}_{m,j}.
-\]
+\begin{align*}
+|\varphi_{Y_j}(t) - e^{-\theta_j t^2/2}| &\le \frac{|t|^3}{2}\int_{|x|\le 1} x^2|D_j(x)|\,dx + 2t^2 \int_{|x|>1} |x|\,|D_j(x)|\,dx \\
+&\le \Big(\frac{|t|^3}{2} + 2t^2\Big)\tilde{\kappa}_{m,j}.
+\end{align*}
 
 \emph{Step 2 (Blockwise telescoping and multilinear expansion):} Let $I_1, \dots, I_k$ be a partition of $\{1, \dots, m\}$ with $\Theta_b = \sum_{j \in I_b} \theta_j \ge c_0$ (for $k = 1$, take $I_1 = \{1, \dots, m\}$ and $c_0 = 1$). Set $U_b := \sum_{j \in I_b} Y_j$, $\tilde{\kappa}_{m,b} := \sum_{j \in I_b} \tilde{\kappa}_{m,j}$, and $\delta_b(t) := \varphi_{U_b}(t) - e^{-\Theta_b t^2/2}$. Since $|\varphi_{Y_j}(t)| \le 1$ and $e^{-\theta_j t^2/2} \le 1$, standard telescoping over $j \in I_b$ yields
 \[
@@ -153,16 +157,17 @@ By independence of the blocks $U_1, \dots, U_k$ and $\sum_{b=1}^k \Theta_b = 1$,
 \Delta(S_m/B_m, Z) \le \frac{1}{\pi}\int_{-T}^{T} \frac{|\varphi_{S_m/B_m}(t) - e^{-t^2/2}|}{|t|}\,dt + \frac{24}{\pi\sqrt{2\pi}\,T}.
 \]
 For $k = 1$, the sum over $S \subsetneq \{1\}$ is empty, so choosing $T := \tilde{\kappa}_m^{-1/4} > 1$ gives
-\[
-\Delta(S_m/B_m, Z) \le \frac{2}{\pi}\tilde{\kappa}_m \int_0^T \Big(\frac{t^2}{2} + 2t\Big)\,dt + \frac{24}{\pi\sqrt{2\pi}\,T} = \frac{T^3\tilde{\kappa}_m}{3\pi} + \frac{2 T^2\tilde{\kappa}_m}{\pi} + \frac{24}{\pi\sqrt{2\pi}\,T} \le C_1\,\tilde{\kappa}_m^{1/4},
-\]
+\begin{align*}
+\Delta(S_m/B_m, Z) &\le \frac{2}{\pi}\tilde{\kappa}_m \int_0^T \Big(\frac{t^2}{2} + 2t\Big)\,dt + \frac{24}{\pi\sqrt{2\pi}\,T} \\
+&= \frac{T^3\tilde{\kappa}_m}{3\pi} + \frac{2 T^2\tilde{\kappa}_m}{\pi} + \frac{24}{\pi\sqrt{2\pi}\,T} \le C_1\,\tilde{\kappa}_m^{1/4},
+\end{align*}
 since $T^3\tilde{\kappa}_m = \tilde{\kappa}_m^{1/4}$ and $T^2\tilde{\kappa}_m = \tilde{\kappa}_m^{1/2} < \tilde{\kappa}_m^{1/4}$. This proves~(i).
 
 For $k \ge 2$, each proper nonempty subset $S \subsetneq \{1, \dots, k\}$ omits at least one block $b_1 \notin S$ (so $\prod_{b \notin S} e^{-\Theta_b t^2/2} \le e^{-c_0 t^2/2}$) and contains at least one block $b_0 \in S$ (bounded by $(\frac{1}{2}|t|^3 + 2t^2)\tilde{\kappa}_m$, while the remaining $|S|-1$ factors satisfy $|\delta_b(t)| \le 2$). Since $\sum_{r=1}^{k-1} \binom{k}{r} 2^{r-1} = (3^k - 2^k - 1)/2$ and $\frac{2}{\pi}\int_0^\infty (\frac{t^2}{2} + 2t)e^{-c_0 t^2/2}\,dt = (2\pi)^{-1/2}c_0^{-3/2} + 4(\pi c_0)^{-1}$, the total contribution of all $S \subsetneq \{1, \dots, k\}$ to the Esseen integral is at most
-\[
-\frac{3^k - 2^k - 1}{2}\left(\frac{1}{\sqrt{2\pi}\,c_0^{3/2}} + \frac{4}{\pi c_0}\right)\tilde{\kappa}_m
+\begin{align*}
+\frac{3^k - 2^k - 1}{2}\left(\frac{1}{\sqrt{2\pi}\,c_0^{3/2}} + \frac{4}{\pi c_0}\right)\tilde{\kappa}_m \\
 \le \frac{3^k - 2^k - 1}{2}\left(\frac{1}{\sqrt{2\pi}\,c_0^{3/2}} + \frac{4}{\pi c_0}\right)\tilde{\kappa}_m^{\frac{k}{3k+1}}.
-\]
+\end{align*}
 For the remaining term $S = \{1, \dots, k\}$, AM--GM gives $\prod_{b=1}^k \tilde{\kappa}_{m,b} \le (\tilde{\kappa}_m/k)^k$, and convexity gives $(\frac{1}{2}t^3 + 2t^2)^k \le 2^{k-1}(2^{-k}t^{3k} + 2^k t^{2k}) = \frac{1}{2}t^{3k} + 2^{2k-1}t^{2k}$ for $t \ge 0$. Hence
 \[
 \frac{1}{\pi}\int_{-T}^{T} \frac{\prod_{b=1}^k |\delta_b(t)|}{|t|}\,dt

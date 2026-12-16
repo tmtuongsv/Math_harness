@@ -12,11 +12,11 @@ Status tokens (comma separated): `stated`, `conjecture`, `sketch`, `proved`, `ci
 <!-- claims-ledger:start -->
 | Label | Kind | Statement hash | Context hash | Status | Check script | Lean symbol | External sources | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `lem:triangle_weight` | lemma | `a73497a6d569` | `55f636220909` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_upper.py` | — | — | 4-case elementary proof of $\int_0^a (a-t)w(x_0+t)\,dt \ge a^4/36$ for $a \in (0, 3/2)$ |
-| `thm:w1_upper` | theorem | `496d806187ba` | `55f636220909` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_upper.py` | — | — | Exact $\Delta \le (36\varphi(0)^3)^{1/4}\kappa_1^{1/4}$ and $W_1 \le C_{W_1}\kappa_1^{1/2} \le \sqrt{8}\kappa_1^{1/2}$ on $\mathcal{S}_2$ |
-| `thm:sharp_lower` | theorem | `7af983c8ec7b` | `55f636220909` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_surgery.py` | — | — | Local variance-matched surgery $Y_r$ and minimax order on $\mathcal{S}_2$ (also checked in `verify_rotar_upper.py`) |
-| `thm:k_block_es` | theorem | `d88c6d306706` | `55f636220909` | proved, py-checked | `code/python/verify_rotar_sums.py` | — | `esseen1945` [Ch. II, Thm. 2a] | Universal $m\ge 1$ bound $C_1\tilde{\kappa}_m^{1/4}$ and $k$-block bound $C(k,c_0)\tilde{\kappa}_m^{k/(3k+1)}$ under (A) |
-| `conj:k_block_phase` | conjecture | `beae2c159957` | `55f636220909` | conjecture | — | — | — | Open $k$-block quantized phase transition under collective-scale $\tilde{\kappa}_m$ |
+| `lem:triangle_weight` | lemma | `a73497a6d569` | `b920bdd19630` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_upper.py` | — | — | 4-case elementary proof of $\int_0^a (a-t)w(x_0+t)\,dt \ge a^4/36$ for $a \in (0, 3/2)$ |
+| `thm:w1_upper` | theorem | `fe6adcfae70c` | `b920bdd19630` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_upper.py` | — | — | Exact $\Delta \le (36\varphi(0)^3)^{1/4}\kappa_1^{1/4}$ and $W_1 \le C_{W_1}\kappa_1^{1/2} \le \sqrt{8}\kappa_1^{1/2}$ on $\mathcal{S}_2$ |
+| `thm:sharp_lower` | theorem | `8d85377416ea` | `b920bdd19630` | proved, py-checked, referee-reviewed | `code/python/verify_rotar_surgery.py` | — | — | Local variance-matched surgery $Y_r$ and minimax order on $\mathcal{S}_2$ (also checked in `verify_rotar_upper.py`) |
+| `thm:k_block_es` | theorem | `d88c6d306706` | `b920bdd19630` | proved, py-checked | `code/python/verify_rotar_sums.py` | — | `esseen1945` [Ch. II, Thm. 2a] | Universal $m\ge 1$ bound $C_1\tilde{\kappa}_m^{1/4}$ and $k$-block bound $C(k,c_0)\tilde{\kappa}_m^{k/(3k+1)}$ under (A) |
+| `conj:k_block_phase` | conjecture | `beae2c159957` | `b920bdd19630` | conjecture | — | — | — | Open $k$-block quantized phase transition under collective-scale $\tilde{\kappa}_m$ |
 <!-- claims-ledger:end -->
 
 ## Detailed proof map (human-readable)

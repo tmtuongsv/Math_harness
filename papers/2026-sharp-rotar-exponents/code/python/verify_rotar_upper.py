@@ -3,7 +3,7 @@
 (patch m3), and the uniform constants of Theorem 3.2 (patch m1).
 Exit code 0 = all checks PASS."""
 # claim-hash: lem:triangle_weight=a73497a6d569
-# claim-hash: thm:w1_upper=496d806187ba
+# claim-hash: thm:w1_upper=fe6adcfae70c
 import sys
 import numpy as np
 from scipy.stats import norm
