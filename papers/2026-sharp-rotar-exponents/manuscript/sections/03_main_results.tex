@@ -16,7 +16,7 @@ W_1(X, Z) &\le C_{W_1}\,\kappa_1(X)^{1/2} \le \sqrt{8}\,\kappa_1(X)^{1/2},
 where $C_{W_1} := 1 + \frac{2}{3\sqrt{3}}\,A^{3/2} \approx 2.6394$ with $A := 12^{1/3}(36\,\varphi(0)^3)^{1/6} \approx 2.6276$. (Here ``sharp'' refers to the exponents $1/4$ and $1/2$, not the numerical prefactors.)
 \end{theorem}
 
-\begin{theorem}[Exact Minimax Lower Bounds]
+\begin{theorem}[Minimax-Order Lower Bounds]
 \label{thm:sharp_lower}
 For every $r \in (0, 1/5]$, the local variance-matched surgery $Y_r$ belongs to $\mathcal{S}_2$ ($\mathbb{E}[Y_r] = 0$, $\operatorname{Var}(Y_r) = 1$) and satisfies as $r \to 0^+$:
 \begin{gather*}
@@ -67,6 +67,7 @@ Consequently, for fixed $k \ge 1$ and $c_0 = 1/k$, no inequality of the form $\D
 \end{proposition}
 
 \begin{remark}[Relation to the second difference pseudomoment]
+\label{rem:nu2}
 For $s > 0$ the difference pseudomoment is $\nu_s(X) := \int_{\mathbb{R}} |x|^{s-1}|F_X(x) - \Phi(x)|\,dx$. By Section~\ref{sec:setup}, $\kappa_1 \le \nu_2 \le 1$ on $\mathcal{S}_2$, so inserting $\kappa_1 \le \nu_2$ into Theorem~\ref{thm:w1_upper} yields $\Delta \lesssim \nu_2^{1/4}$ and $W_1 \lesssim \nu_2^{1/2}$. However, those exponents are suboptimal in $\nu_2$: the weight $w$ vanishes to second order at the origin, whereas $|x|$ vanishes only to first order. Indeed, repeating Step~1 of Theorem~\ref{thm:w1_upper} with weight $|x|$ gives $\nu_2 \ge L\int_0^a (a-t)|x_0+t|\,dt = L a^3 \int_0^1 (1-u)|u-c|\,du \ge \frac{2-\sqrt{2}}{6} L a^3$ (attained at $c = 1 - 1/\sqrt{2}$), hence $\Delta \le \big(\frac{6\varphi(0)^2}{2-\sqrt{2}}\big)^{1/3}\nu_2^{1/3} \approx 1.177\,\nu_2^{1/3}$; similarly, using $1 \le (1 - |x|/\rho)_+ + |x|/\rho$ gives $W_1 \le \rho\Delta + \nu_2/\rho$ and (for $\Delta > 0$, the case $\Delta = 0$ being trivial) optimizing at $\rho = (\nu_2/\Delta)^{1/2}$ yields $W_1 \le 2\,\Delta^{1/2}\nu_2^{1/2} \lesssim \nu_2^{2/3}$. More generally, weights behaving like $|x|^p$ near $0$ lead to exponents $\big(\frac{1}{p+2}, \frac{2}{p+2}\big)$, recovering $(1/2, 1)$ for $p=0$ (Ross~\cite[Prop.~1.2(2)]{ross2011}), $(1/3, 2/3)$ for $p=1$ ($\nu_2$), and $(1/4, 1/2)$ for $p=2$ ($\kappa_1$).
 \end{remark}
 

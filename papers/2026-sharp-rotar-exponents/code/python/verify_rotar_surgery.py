@@ -1,5 +1,5 @@
 """Numerical verification of local variance-matched surgery Y_r (k=1..4)."""
-# claim-hash: thm:sharp_lower=d2e86297aa6d
+# claim-hash: thm:sharp_lower=97aa3962500f
 # claim-hash: thm:k_block_es=50b2243f317d
 import numpy as np
 from scipy.stats import norm

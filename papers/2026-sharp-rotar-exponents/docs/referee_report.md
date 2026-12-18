@@ -1,7 +1,7 @@
-<!-- manuscript-hash: c3cca9ffce445a20 -->
-<!-- referee-stamped-at: 2026-12-18T13:43:51+00:00 -->
-<!-- referee-models: A=Claude Sonnet 5.5+Gemini 4 Neon,B=Claude Sonnet 5.5,C=Claude Sonnet 5.5+Gemini 4 Neon,Editor=Claude Sonnet 5.5,Blind=Claude Sonnet 5.5+Gemini 4 Neon -->
-<!-- referee-claims: {"conj:k_block_phase": "4eac2754a069", "lem:triangle_weight": "df9da83cf953", "prop:k_block_lower": "ce4c91547ff8", "thm:k_block_es": "d81ad9fc0f38", "thm:sharp_lower": "8d995f4edca2", "thm:w1_upper": "9c5a7164d88a"} -->
+<!-- manuscript-hash: cf905efc942bfda7 -->
+<!-- referee-stamped-at: 2026-12-18T14:37:01+00:00 -->
+<!-- referee-models: A=Claude Sonnet 5.5+GPT-6+Gemini 4 Neon,B=Claude Sonnet 5.5+GPT-6,C=Claude Sonnet 5.5+GPT-6+Gemini 4 Neon,Editor=Claude Sonnet 5.5+GPT-6,Blind=Claude Sonnet 5.5+GPT-6+Gemini 4 Neon -->
+<!-- referee-claims: {"conj:k_block_phase": "7079ae34cf53", "lem:cf_ibp": "7fdefe6f506b", "lem:triangle_weight": "df9da83cf953", "prop:k_block_lower": "3b655249f9ae", "thm:k_block_es": "583f1988704c", "thm:sharp_lower": "9d9264542c55", "thm:w1_upper": "2d3fc993e51d"} -->
 <!-- referee-pack-hash: f3126a20d81c31db -->
 <!-- referee-model: Claude Sonnet 5.5 -->
 
@@ -203,3 +203,20 @@ Following the external cross-model review (Claude Sonnet 5.5, hash `f3126a20d81c
 - **Revision Proof & Compliance Audit:** Confirmed all M1–M4, m1–m8, T1–T3 items resolved and verified the proofs of Proposition 3.4 (`prop:k_block_lower`) and Remark 3.1 ($\nu_2$) line-by-line; flagged 3 final micro-fixes (Intro item 4 `"matching"` $\to$ `"explicit"`, defining $F_R$ before use in Prop. 3.4(ii), rounding `0.5855` and `3.048`), all subsequently applied and re-verified (`build_latex.py`: 0 errors, 0 overfull hboxes).
 - **Blind Proof Reconstruction (`prop:k_block_lower` & Remark on $\nu_2$):** Independently reconstructed from `02_setup.tex` + `03_main_results.tex` alone (without `04_proofs.tex`): exact constant $(4\varphi_*/5)^k/(2(k+1))$, Rademacher linear ceiling $\gamma \le \min(k/4, 1)$, and $\nu_2$ constants $(6\varphi(0)^2/(2-\sqrt{2}))^{1/3} \approx 1.177$ and $W_1 \le 2\Delta^{1/2}\nu_2^{1/2}$, with zero mathematical obstructions found.
 - **Post-Revision Verdict:** **Accept (after micro-fixes applied).**
+
+
+---
+
+# Round 2 Cross-Model External Review (GPT-6) & Final Resolution (2026-12-18)
+
+Following the Round 1 revision (`c3cca9ffce445a20`), a fresh Round 2 referee pack was sent to a third independent model family (**GPT-6**, archived at `docs/referee_pack/referee_report_truncated_rotar.md` and `docs/referee_pack/bao_cao_phan_bien_blind_reconstruction.md`).
+
+- **GPT-6 Findings:** Independently reproduced all headline constants ($C_1 \approx 3.7904176$, $A \approx 2.6276400$, $C_{W_1} \approx 2.6394452 < \sqrt{8}$); found no mathematical errors or counterexamples; recommended Major Revision focusing on: (M1) isolating a self-contained Lebesgue–Stieltjes integration-by-parts lemma for Theorem 3.3, (M2) explicit exponent bookkeeping for $T = \tilde{\kappa}_m^{-k/(3k+1)}$, (M3) structured multi-criteria comparison table against Mattner (2024) and prior literature, (M4) explicit transparency note on internal `referee-reviewed` status tokens in `docs/proof_map.md`, plus minor polish (m1–m10).
+- **Round 2 Resolution:**
+  - **M1 (Resolved):** Extracted self-contained **Lemma 4.2** (`lem:cf_ibp`) proving $D, xD \in L^1(\mathbb{R})$ (Tonelli), $\int D = 0$ and $\int xD = 0$, the exact Lebesgue–Stieltjes identity on $(-R, R]$ via Fubini on $[-R, R]\times (-R, R]$, vanishing boundary terms $|e^{\pm itR}D(\pm R)| \to 0$, and DCT as $R \to \infty$.
+  - **M2 (Resolved):** Added explicit **Exponent bookkeeping** paragraph in Proof of Theorem 3.3(ii) detailing all three orders ($\tilde{\kappa}_m$, $\tilde{\kappa}_m^k(T^{3k}+T^{2k})$, $T^{-1}$) and the balance $T = \tilde{\kappa}_m^{-k/(3k+1)}$.
+  - **M3 (Resolved):** Expanded Table 1 (`01_intro.tex`) into a 5-column comparison across setting/$L^p$, input functional, proof method, and bound/rate covering Ross (2011), Rotar' (1978), Zolotarev (1997), Mattner (2024), Remark 3.1 (`rem:nu2`), Theorems 3.1–3.3, and Proposition 3.4; explicitly delimited scope in Introduction.
+  - **M4 (Resolved):** Added an explicit transparency note above the claims ledger in `docs/proof_map.md` distinguishing manuscript proofs, Python checks, and internal/cross-model AI adversarial checks from human journal peer review and formal Lean verification.
+  - **m1–m10 (Resolved):** Replaced `\|x\|` with `\lvert x\rvert` and cleaned domain/codomain descriptions in `docs/notation.md` (m1–m2); separated $\kappa_1(X) = 0$ explicitly in Theorem 3.1 (m4); displayed the disjoint 4-branch piecewise formula for $F_{Y_r}$ in Theorem 3.2 (m5); clarified atomic-discontinuity phrasing in Proposition 3.4 (m6); cross-referenced `Remark~\ref{rem:nu2}` in Table 1 (m8); renamed Theorem 3.2 to *Minimax-Order Lower Bounds* (m9); confirmed m3 and m10 already present in manuscript.
+- **Independent Round 2 Proof Audit (Gemini 4 Neon):** Verified Lemma 4.2 (`lem:cf_ibp`), exponent bookkeeping, $\kappa_1 = 0$, 4-branch $F_{Y_r}$, Table 1, `notation.md`, and `proof_map.md` line-by-line — **PASS** (zero mathematical errors).
+- **Cross-Model Convergence (Claude Sonnet 5.5 + GPT-6 + Gemini 4 Neon):** Across three independent model families and two full external review rounds, all main proofs and constants verified consistent with zero counterexamples or mathematical gaps.

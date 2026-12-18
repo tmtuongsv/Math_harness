@@ -37,7 +37,7 @@ We consider four exhaustive cases for the interval $[x_0, x_0 + a]$ (noting $a <
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:w1_upper}]
-Let $X \in \mathcal{S}_2$, and set $g(x) := |F_X(x) - \Phi(x)|$, $d_K := \Delta(X, Z)$, $\kappa_1 := \kappa_1(X)$, and $L := \varphi(0) = (2\pi)^{-1/2}$. If $d_K = 0$, then $F_X \equiv \Phi$ and both bounds are trivial; assume $d_K > 0$.
+Let $X \in \mathcal{S}_2$, and set $g(x) := |F_X(x) - \Phi(x)|$, $d_K := \Delta(X, Z)$, $\kappa_1 := \kappa_1(X)$, and $L := \varphi(0) = (2\pi)^{-1/2}$. If $\kappa_1 = 0$, then $w(x)g(x) = 0$ almost everywhere; since $w(x) > 0$ for all $x \ne 0$, it follows that $F_X = \Phi$ almost everywhere and hence everywhere by right-continuity of $F_X$ and continuity of $\Phi$, giving $d_K = W_1(X, Z) = 0$. Similarly, if $d_K = 0$ then $F_X \equiv \Phi$ and both bounds are trivial. Assume henceforth that $d_K > 0$ and $\kappa_1 > 0$.
 
 \emph{Step 1 (Cantelli bound and Kolmogorov upper bound):} For $x > 0$ and $u \ge 0$, Markov's inequality applied to $(X + u)^2$ gives $\mathbb{P}(X \ge x) \le \mathbb{E}[(X + u)^2]/(x + u)^2 = (1 + u^2)/(x + u)^2$, and choosing $u = 1/x$ yields $\mathbb{P}(X \ge x) \le (1 + x^2)^{-1}$ (Cantelli's inequality). Applying this to $-X$, for every $x \ge 0$ we have $1 - F_X(x) \le (1 + x^2)^{-1}$ and $F_X(-x) \le (1 + x^2)^{-1}$ (the case $x = 0$ is trivial). Consequently, for $x \ge 0$,
 \[
@@ -88,7 +88,17 @@ By symmetry of $Z$ and $\xi$, $\mathbb{E}[Y_r] = 0$. By independence of $\xi$ an
 \operatorname{Var}(Y_r) &= p_0 \sigma_r^2 + \int_{|x| > 2r} x^2 \varphi(x)\,dx \\
 &= \int_{-2r}^{2r} x^2 \varphi(x)\,dx + \int_{|x| > 2r} x^2 \varphi(x)\,dx = \mathbb{E}[Z^2] = 1,
 \end{align*}
-so $Y_r \in \mathcal{S}_2$. Since $F_{Y_r}(x) = \Phi(x)$ for all $|x| \ge 2r$ and $2r < 1/2 < 1$, the difference $|F_{Y_r}(x) - \Phi(x)|$ is supported on $[-2r, 2r]$, where $|F_{Y_r}(x) - \Phi(x)| \le p_0 = \Theta(r)$ and $x^2 \le 4r^2$. Integrating over $[-2r, 2r]$ gives
+so $Y_r \in \mathcal{S}_2$. Since $0 < \sigma_r < 2r$ and $Y_r$ removes all Gaussian mass from $(-2r, 2r)$ while placing two atoms of mass $p_0/2$ at $\pm\sigma_r$ (noting $\Phi(-2r) + p_0/2 = 1/2$ and $\Phi(-2r) + p_0 = \Phi(2r)$), its distribution function has the explicit piecewise form
+\[
+F_{Y_r}(x) =
+\begin{cases}
+\Phi(x), & |x| \ge 2r,\\
+\Phi(-2r), & x \in (-2r, -\sigma_r),\\
+1/2, & x \in [-\sigma_r, \sigma_r),\\
+\Phi(2r), & x \in [\sigma_r, 2r).
+\end{cases}
+\]
+In particular, since $2r \le 2/5 < 1$, the difference $|F_{Y_r}(x) - \Phi(x)|$ is supported on $[-2r, 2r]$, where $|F_{Y_r}(x) - \Phi(x)| \le p_0 = \Theta(r)$ and $x^2 \le 4r^2$. Integrating over $[-2r, 2r]$ gives
 \begin{gather*}
 \kappa_1(Y_r) \le \int_{-2r}^{2r} x^2 p_0\,dx = \frac{16}{3} p_0 r^3 = \mathcal{O}(r^4), \\
 \Delta(Y_r, Z) \le p_0 = \mathcal{O}(r), \qquad W_1(Y_r, Z) \le 4r p_0 = \mathcal{O}(r^2).
@@ -97,7 +107,7 @@ For the matching lower bounds, since $\sigma_r / r \to 2/\sqrt{3} < 3/2$, for al
 \[
 \Delta(Y_r, Z) \ge \frac{1}{2}\big(F_{Y_r}(\sigma_r) - F_{Y_r}(\sigma_r^-)\big) = \frac{p_0}{4} = \Omega(r),
 \]
-whence $\Delta(Y_r, Z) = \Theta(r) = \Theta(\kappa_1(Y_r)^{1/4})$. On $[\sigma_r/2, \sigma_r)$, because the surgery removes all probability mass from $(-2r, 2r)$ and places an atom of mass $p_0/2$ at $-\sigma_r$ (and another at $+\sigma_r$), we have $F_{Y_r}(x) = \Phi(-2r) + p_0/2 = (1 - p_0)/2 + p_0/2 = 1/2 = \Phi(0)$ throughout $[-\sigma_r, \sigma_r)$. Hence $\Phi(x) - F_{Y_r}(x) = \Phi(x) - \Phi(0) \ge \varphi(2r)\sigma_r/2 = \Omega(r)$ over $[\sigma_r/2, \sigma_r)$ (an interval of length $\sigma_r/2 = \Omega(r)$), giving $W_1(Y_r, Z) = \Omega(r^2)$ and hence $W_1(Y_r, Z) = \Theta(r^2) = \Theta(\kappa_1(Y_r)^{1/2})$.
+whence $\Delta(Y_r, Z) = \Theta(r) = \Theta(\kappa_1(Y_r)^{1/4})$. On $[\sigma_r/2, \sigma_r) \subset [-\sigma_r, \sigma_r)$, the piecewise formula above gives $F_{Y_r}(x) = 1/2 = \Phi(0)$, so $\Phi(x) - F_{Y_r}(x) = \Phi(x) - \Phi(0) \ge \varphi(2r)\sigma_r/2 = \Omega(r)$ over $[\sigma_r/2, \sigma_r)$ (an interval of length $\sigma_r/2 = \Omega(r)$), giving $W_1(Y_r, Z) = \Omega(r^2)$ and hence $W_1(Y_r, Z) = \Theta(r^2) = \Theta(\kappa_1(Y_r)^{1/2})$.
 
 Finally, we make the lower bounds uniform in $\eta$. All of the following hold for \emph{every} $r \in (0, 1/5]$ (so $2r \le 2/5$), not only as $r \to 0^+$. Since $\varphi$ is decreasing on $[0, 2r]$,
 \[
@@ -126,6 +136,49 @@ Given $\eta \in (0, 1]$, we proceed in four steps:
 \end{enumerate}
 \end{proof}
 
+\begin{lemma}[Second-moment CF integration by parts]
+\label{lem:cf_ibp}
+Let $Y$ be a real-valued random variable with $\mathbb{E}[Y] = 0$ and $\operatorname{Var}(Y) = \theta \in (0, \infty)$, let $Z_\theta \sim \mathcal{N}(0, \theta)$ have CDF $\Phi_\theta(x) := \Phi(x/\sqrt{\theta})$, and put $D(x) := F_Y(x) - \Phi_\theta(x)$. Then:
+\begin{enumerate}
+    \item[(i)] $D, x D \in L^1(\mathbb{R})$, with $\int_{\mathbb{R}} |D(x)|\,dx \le 2\sqrt{\theta}$ and $\int_{\mathbb{R}} |x|\,|D(x)|\,dx \le \theta$;
+    \item[(ii)] $\int_{\mathbb{R}} D(x)\,dx = 0$ and $\int_{\mathbb{R}} x D(x)\,dx = 0$;
+    \item[(iii)] for every $t \in \mathbb{R}$,
+    \[
+    \varphi_Y(t) - e^{-\theta t^2/2} = -it \int_{\mathbb{R}} \big(e^{itx} - 1 - itx\big)\,D(x)\,dx,
+    \]
+    and consequently
+    \[
+    |\varphi_Y(t) - e^{-\theta t^2/2}| \le \Big(\frac{|t|^3}{2} + 2t^2\Big)\int_{\mathbb{R}} w(x)\,|D(x)|\,dx.
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $x > 0$, $D(x) = \mathbb{P}(Z_\theta > x) - \mathbb{P}(Y > x)$, so $|D(x)| \le \mathbb{P}(Y > x) + \mathbb{P}(Z_\theta > x)$; for $x < 0$, $D(x) = \mathbb{P}(Y \le x) - \mathbb{P}(Z_\theta \le x)$, so $|D(x)| \le \mathbb{P}(Y \le x) + \mathbb{P}(Z_\theta \le x)$. Applying Tonelli's theorem to each nonnegative tail integral yields
+\begin{align*}
+\int_{\mathbb{R}} |D(x)|\,dx &\le \mathbb{E}|Y| + \mathbb{E}|Z_\theta| \le 2\sqrt{\theta} < \infty, \\
+\int_{\mathbb{R}} |x|\,|D(x)|\,dx &\le \frac{1}{2}\big(\mathbb{E}[Y^2] + \mathbb{E}[Z_\theta^2]\big) = \theta < \infty,
+\end{align*}
+proving~(i). Because all four half-line tail integrals are finite, splitting $\mathbb{R}$ at $0$ and applying Tonelli's theorem separately to each nonnegative term gives
+\begin{align*}
+\int_{\mathbb{R}} D(x)\,dx &= \big(\mathbb{E}[Z_\theta^+] - \mathbb{E}[Y^+]\big) + \big(\mathbb{E}[Y^-] - \mathbb{E}[Z_\theta^-]\big) = \mathbb{E}[Z_\theta] - \mathbb{E}[Y] = 0, \\
+\int_{\mathbb{R}} x D(x)\,dx &= \frac{1}{2}\big(\mathbb{E}[(Z_\theta^+)^2] - \mathbb{E}[(Y^+)^2]\big) + \frac{1}{2}\big(\mathbb{E}[(Z_\theta^-)^2] - \mathbb{E}[(Y^-)^2]\big) \\
+&= \frac{1}{2}\big(\mathbb{E}[Z_\theta^2] - \mathbb{E}[Y^2]\big) = 0,
+\end{align*}
+proving~(ii).
+
+For~(iii), fix $t \in \mathbb{R}$ and $R > 0$. Writing $\mu_D := \mathbb{P}_Y - \mathbb{P}_{Z_\theta}$ (a finite signed Borel measure of total variation at most $2$) and noting $D(x) = D(-R) + \mu_D((-R, x])$ for $x \in [-R, R]$, Fubini's theorem on $[-R, R] \times (-R, R]$ gives the Lebesgue--Stieltjes integration-by-parts identity
+\[
+\int_{(-R, R]} e^{itx}\,dD(x) = e^{itR}D(R) - e^{-itR}D(-R) - it \int_{-R}^{R} e^{itx}D(x)\,dx.
+\]
+Letting $R \to \infty$, the left-hand side converges to $\int_{\mathbb{R}} e^{itx}\,dD(x) = \varphi_Y(t) - e^{-\theta t^2/2}$ by the dominated convergence theorem (as $|e^{itx}| = 1$ and $|\mu_D|(\mathbb{R}) \le 2$); the boundary terms satisfy $|e^{\pm itR}D(\pm R)| = |D(\pm R)| \to 0$ because $F_Y$ and $\Phi_\theta$ are proper CDFs; and by the dominated convergence theorem, $\int_{-R}^R e^{itx}D(x)\,dx \to \int_{\mathbb{R}} e^{itx}D(x)\,dx$ since $|e^{itx}D(x)| = |D(x)| \in L^1(\mathbb{R})$. Subtracting $1 + itx$ inside the integral is valid by~(i)--(ii), giving the displayed identity. Finally, using the elementary bound $|e^{iu} - 1 - iu| \le \min\big(\frac{1}{2}u^2,\, 2|u|\big)$ on $\{|x| \le 1\}$ (with $\frac{1}{2}(tx)^2$) and on $\{|x| > 1\}$ (with $2|tx|$) yields
+\begin{align*}
+|\varphi_Y(t) - e^{-\theta t^2/2}|
+&\le \frac{|t|^3}{2}\int_{|x|\le 1} x^2|D(x)|\,dx + 2t^2 \int_{|x|>1} |x|\,|D(x)|\,dx \\
+&\le \Big(\frac{|t|^3}{2} + 2t^2\Big)\int_{\mathbb{R}} w(x)\,|D(x)|\,dx. \qedhere
+\end{align*}
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:k_block_es}]
 If $\tilde{\kappa}_m = 0$, then each $F_{X_j/\sigma_j}$ agrees with $\Phi$ almost everywhere (hence everywhere by right-continuity), so $S_m/B_m \sim \mathcal{N}(0, 1)$ and $\Delta(S_m/B_m, Z) = 0$. When $\tilde{\kappa}_m \ge 1$, both inequalities are immediate because $\Delta(S_m/B_m, Z) \le 1$, $\tilde{\kappa}_m^{k/(3k+1)} \ge 1$, and every term of $C(k, c_0)$ is nonnegative with $\frac{24}{\pi\sqrt{2\pi}} \approx 3.048 > 1$ (so $C(k, c_0) \ge 1$ and $C_1 > 1$). Assume henceforth that $\tilde{\kappa}_m \in (0, 1)$.
 
@@ -133,16 +186,10 @@ If $\tilde{\kappa}_m = 0$, then each $F_{X_j/\sigma_j}$ agrees with $\Phi$ almos
 \[
 \tilde{\kappa}_{m,j} := \int_{|x| \le 1} x^2 |D_j(x)|\,dx + \int_{|x| > 1} |x|\,|D_j(x)|\,dx = \int_{\mathbb{R}} w(x)\,|D_j(x)|\,dx.
 \]
-Because $\mathbb{E}[Y_j^2] = \theta_j = \mathbb{E}[Z_j^2] < \infty$, Tonelli's theorem gives $\int_{\mathbb{R}} |x|\,|D_j(x)|\,dx \le \frac{1}{2}(\mathbb{E}[Y_j^2] + \mathbb{E}[Z_j^2]) = \theta_j < \infty$, and moment matching gives $\int_{\mathbb{R}} D_j(x)\,dx = \mathbb{E}[Z_j] - \mathbb{E}[Y_j] = 0$ and $\int_{\mathbb{R}} x D_j(x)\,dx = \frac{1}{2}(\mathbb{E}[Z_j^2] - \mathbb{E}[Y_j^2]) = 0$. Integrating by parts (justified by Lebesgue--Stieltjes integration by parts, since $D_j$ is right-continuous of bounded variation with $D_j(\pm\infty) = 0$ and $D_j \in L^1(\mathbb{R})$) gives, for every $t \in \mathbb{R}$,
-\begin{align*}
-\varphi_{Y_j}(t) - e^{-\theta_j t^2/2} &= \int_{\mathbb{R}} e^{itx}\,dD_j(x) = -it \int_{\mathbb{R}} e^{itx} D_j(x)\,dx \\
-&= -it \int_{\mathbb{R}} \big(e^{itx} - 1 - itx\big)\,D_j(x)\,dx.
-\end{align*}
-Using the elementary bound $|e^{iu} - 1 - iu| \le \min\big(\frac{1}{2}u^2,\, 2|u|\big)$ for all $u \in \mathbb{R}$ (on $|x| \le 1$ with $\frac{1}{2}(tx)^2$, and on $|x| > 1$ with $2|tx|$), we obtain
-\begin{align*}
-|\varphi_{Y_j}(t) - e^{-\theta_j t^2/2}| &\le \frac{|t|^3}{2}\int_{|x|\le 1} x^2|D_j(x)|\,dx + 2t^2 \int_{|x|>1} |x|\,|D_j(x)|\,dx \\
-&\le \Big(\frac{|t|^3}{2} + 2t^2\Big)\tilde{\kappa}_{m,j}.
-\end{align*}
+Since $\mathbb{E}[Y_j] = 0$ and $\operatorname{Var}(Y_j) = \theta_j \in (0, \infty)$, Lemma~\ref{lem:cf_ibp}(iii) directly yields, for every $t \in \mathbb{R}$,
+\[
+|\varphi_{Y_j}(t) - e^{-\theta_j t^2/2}| \le \Big(\frac{|t|^3}{2} + 2t^2\Big)\tilde{\kappa}_{m,j}.
+\]
 
 \emph{Step 2 (Blockwise telescoping and multilinear expansion):} Let $I_1, \dots, I_k$ be a partition of $\{1, \dots, m\}$ with $\Theta_b = \sum_{j \in I_b} \theta_j \ge c_0$ (for $k = 1$, take $I_1 = \{1, \dots, m\}$ and $c_0 = 1$). Set $U_b := \sum_{j \in I_b} Y_j$, $\tilde{\kappa}_{m,b} := \sum_{j \in I_b} \tilde{\kappa}_{m,j}$, and $\delta_b(t) := \varphi_{U_b}(t) - e^{-\Theta_b t^2/2}$. Since $|\varphi_{Y_j}(t)| \le 1$ and $e^{-\theta_j t^2/2} \le 1$, standard telescoping over $j \in I_b$ yields
 \[
@@ -174,7 +221,13 @@ For the remaining term $S = \{1, \dots, k\}$, AM--GM gives $\prod_{b=1}^k \tilde
 \frac{1}{\pi}\int_{-T}^{T} \frac{\prod_{b=1}^k |\delta_b(t)|}{|t|}\,dt
 \le \frac{2}{\pi}\left(\frac{\tilde{\kappa}_m}{k}\right)^k \left(\frac{T^{3k}}{6k} + \frac{2^{2k-1}T^{2k}}{2k}\right).
 \]
-Choosing $T := \tilde{\kappa}_m^{-\frac{k}{3k+1}} > 1$ yields $T^{3k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k}{3k+1}}$, $T^{2k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k(k+1)}{3k+1}} \le \tilde{\kappa}_m^{\frac{k}{3k+1}}$, and $T^{-1} = \tilde{\kappa}_m^{\frac{k}{3k+1}}$. Combining all terms proves~(ii) for $k \ge 2$, while $C(1, c_0) = C_1$ recovers~(i) when $k = 1$.
+\emph{Exponent bookkeeping:} Collecting all three contributions to the Esseen bound gives terms of orders $\tilde{\kappa}_m$ (proper subsets $S \subsetneq \{1,\dots,k\}$, damped uniformly by $e^{-c_0 t^2/2}$), $\tilde{\kappa}_m^k T^{3k} + \tilde{\kappa}_m^k T^{2k}$ (the undamped full subset $S = \{1,\dots,k\}$), and $T^{-1}$ (the Esseen tail). Balancing the dominant undamped term $\tilde{\kappa}_m^k T^{3k}$ against the tail $T^{-1}$ solves $\tilde{\kappa}_m^k T^{3k} = T^{-1}$, yielding the cutoff $T := \tilde{\kappa}_m^{-\frac{k}{3k+1}} > 1$. Under this choice,
+\[
+T^{3k}\tilde{\kappa}_m^k = T^{-1} = \tilde{\kappa}_m^{\frac{k}{3k+1}}, \qquad
+T^{2k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k(k+1)}{3k+1}} \le \tilde{\kappa}_m^{\frac{k}{3k+1}}, \qquad
+\tilde{\kappa}_m \le \tilde{\kappa}_m^{\frac{k}{3k+1}},
+\]
+since $\tilde{\kappa}_m \in (0, 1)$ and $\frac{k}{3k+1} < \frac{k(k+1)}{3k+1}$ as well as $\frac{k}{3k+1} < 1$. Combining all terms proves~(ii) for $k \ge 2$, while $C(1, c_0) = C_1$ recovers~(i) when $k = 1$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:k_block_lower}]
@@ -193,7 +246,7 @@ Let $E := \bigcap_{b=1}^k \{|Z_b| \le 2r\}$, so $\mathbb{P}(E) = p_0^k$ with $p_
 \[
 \mathbb{P}\big(S_k/\sqrt{k} = x^*\big) \ge \mathbb{P}\Big(E \cap \Big\{\sum_{b=1}^k \xi_b = j\Big\}\Big) = p_0^k\,\binom{k}{(k+j)/2} 2^{-k} \ge \frac{p_0^k}{k+1}.
 \]
-Because $\Phi$ is continuous at $x^*$, the triangle inequality gives
+Because $\Phi$ is continuous at $x^*$, this atomic discontinuity directly yields a lower bound on the Kolmogorov distance via the triangle inequality:
 \begin{align*}
 2\,\Delta(S_k/\sqrt{k}, Z)
 &\ge |F_{S_k/\sqrt{k}}(x^*) - \Phi(x^*)| + |F_{S_k/\sqrt{k}}(x^{*-}) - \Phi(x^*)| \\

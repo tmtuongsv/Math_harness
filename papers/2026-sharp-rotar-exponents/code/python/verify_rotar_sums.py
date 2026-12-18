@@ -3,6 +3,7 @@
 (prop:k_block_lower), and the nu_2 remark: multi-summand (m >= 1) and k-block
 Kolmogorov upper/lower bounds under tilde_kappa_m.
 """
+# claim-hash: lem:cf_ibp=4f42bdc2f029
 # claim-hash: thm:k_block_es=50b2243f317d
 # claim-hash: prop:k_block_lower=cd7bc0afa019
 import math
