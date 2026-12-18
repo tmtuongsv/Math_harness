@@ -33,7 +33,7 @@ _Last synced: `2026-12-18T14:52:20+00:00` | Manuscript hash: `cf905efc942bfda7` 
 ## Tier 2 — Human Author & Submission Milestones
 
 <!-- checklist-human:start -->
-- [ ] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand.
+- [x] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand.
 - [ ] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: )_
 - [ ] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-sharp-rotar-exponents --export` to `/mnt/data/publicPapers/2026-sharp-rotar-exponents/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
 - [ ] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: )_
