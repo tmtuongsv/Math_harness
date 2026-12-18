@@ -1,21 +1,22 @@
 \section{Introduction}
 \label{sec:intro}
 
-Non-classical estimates in the central limit theorem, whose right-hand sides account for the closeness of the summands to normality, were developed by Rotar'~\cite{rotar1978} and, through difference pseudomoments and ideal probability metrics, by Zolotarev~\cite{zolotarev1997}. The functional $\kappa_1$ introduced below is a truncated one-dimensional functional of this type; we do not claim that it coincides with a specific functional in~\cite{rotar1978}. Recent quantitative developments include~\cite{mattner2024,bobkov2026,zhilova2020}, while the comparison of Kolmogorov and Wasserstein-1 distances through the boundedness of the Gaussian density is standard in Stein's method, see~\cite[Prop.~1.2(2)]{ross2011}.
+Non-classical estimates in the central limit theorem, whose right-hand sides account for the closeness of the summands to normality, were developed in the multidimensional setting by Rotar'~\cite{rotar1978} and systematically through difference pseudomoments and ideal probability metrics by Zolotarev~\cite{zolotarev1997}. The one-dimensional functional $\kappa_1$ studied below is a truncated Rotar-type functional (hereafter called the \emph{truncated Rotar functional}) tailored to finite second moments; we do not claim that it coincides with a specific functional in~\cite{rotar1978}. In the i.i.d.\ setting, Mattner~\cite{mattner2024} recently established a homogeneous degree-$1$ convolution inequality for Kolmogorov distances in terms of Wasserstein and Zolotarev $\zeta$-distances, yielding sharper Berry--Esseen bounds when summands are Zolotarev-close to normal. Other recent directions include quantitative Cram\'er--Wold bounds for multivariate Zolotarev distances~\cite{bobkov2026} and nonclassical Berry--Esseen inequalities for high-dimensional sub-Gaussian vectors~\cite{zhilova2020}, while the comparison of Kolmogorov and Wasserstein-1 distances through the boundedness of the Gaussian density is standard in Stein's method, see~\cite[Prop.~1.2(2)]{ross2011}. By contrast, the present paper requires only finite second moments, allows arbitrary non-i.i.d.\ and non-Feller independent arrays, and works directly with the truncated $L^2$-level functional $\kappa_1$ and its collective-scale extension $\tilde{\kappa}_m$.
 
-In this paper, we determine the exact non-asymptotic interpolation exponents relating the Kolmogorov distance $\Delta(X, Z)$ and the Wasserstein-1 distance $W_1(X, Z)$ to the truncated Rotar functional $\kappa_1(X)$ for standardized random variables under finite second moments alone, and prove non-asymptotic Kolmogorov bounds for arbitrary independent sums $S_m/B_m$ ($m \ge 1$) under the collective-scale functional $\tilde{\kappa}_m$. Our main results are threefold:
+In this paper, we determine the exact non-asymptotic comparison exponents relating the Kolmogorov distance $\Delta(X, Z)$ and the Wasserstein-1 distance $W_1(X, Z)$ to $\kappa_1(X)$ for standardized random variables under finite second moments alone, and prove non-asymptotic Kolmogorov upper and lower bounds for arbitrary independent sums $S_m/B_m$ ($m \ge 1$) under $\tilde{\kappa}_m$. Our main results are fourfold:
 \begin{enumerate}
-    \item Theorem~\ref{thm:w1_upper} proves the sharp non-asymptotic upper bounds $\Delta(X, Z) \le (36\varphi(0)^3)^{1/4}\allowbreak\kappa_1(X)^{1/4}$ and $W_1(X, Z) \le \sqrt{8}\,\kappa_1(X)^{1/2}$ for every standardized random variable $X$ (via Lemma~\ref{lem:triangle_weight} and smooth truncation).
+    \item Theorem~\ref{thm:w1_upper} proves the sharp upper bounds $\Delta(X, Z) \le (36\varphi(0)^3)^{1/4}\allowbreak\kappa_1(X)^{1/4}$ and $W_1(X, Z) \le \sqrt{8}\,\kappa_1(X)^{1/2}$ for every standardized random variable $X$ (via Lemma~\ref{lem:triangle_weight} and smooth truncation).
     \item Theorem~\ref{thm:sharp_lower} constructs a local variance-matched Gaussian surgery $Y_r$ attaining matching lower bounds of orders $\kappa_1^{1/4}$ and $\kappa_1^{1/2}$, proving that the minimax exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ are unimprovable.
-    \item Theorem~\ref{thm:k_block_es} extends the Kolmogorov bound to arbitrary independent sums $S_m/B_m$ ($m \ge 1$) under $\tilde{\kappa}_m$ without third moments or asymptotic infinitesimality: $\Delta(S_m/B_m, Z) \le C_1\,\tilde{\kappa}_m^{1/4}$ universally, and $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^{k/(3k+1)}$ under a $k$-block variance partition~(A).
+    \item Theorem~\ref{thm:k_block_es} extends the Kolmogorov upper bound to arbitrary independent sums $S_m/B_m$ ($m \ge 1$) under $\tilde{\kappa}_m$ without third moments or asymptotic infinitesimality: $\Delta(S_m/B_m, Z) \le C_1\,\tilde{\kappa}_m^{1/4}$ universally, and $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^{k/(3k+1)}$ under a $k$-block variance partition~(A).
+    \item Proposition~\ref{prop:k_block_lower} establishes explicit $k$-block lower bounds using $k$-fold copies of $Y_r$ and $k$-block Rademacher arrays, proving that no uniform bound of the form $C(k, c_0)\,\tilde{\kappa}_m^\gamma$ can hold under~(A) with $\gamma > \min(k/4, 1)$.
 \end{enumerate}
 
-In Section~\ref{sec:main_results}, we also record a conditional remark on $W_1$ for independent sums and formulate an open conjecture on whether the $k$-block exponent improves further to $\min(k/4, 1)$ under $\tilde{\kappa}_m$. Table~\ref{tab:comparison} summarizes how our bounds compare with classical distance and pseudomoment estimates.
+In Section~\ref{sec:main_results}, we also record a conditional remark on $W_1$ for independent sums and formulate an open conjecture on whether the $k$-block exponent improves from $k/(3k+1)$ to the upper ceiling $\min(k/4, 1)$ under $\tilde{\kappa}_m$. Table~\ref{tab:comparison} summarizes how our bounds compare with classical distance and pseudomoment estimates.
 
 \begin{table}[ht]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \caption{Comparison of normal-approximation distance bounds under finite second moments.}
 \label{tab:comparison}
 \begin{tabular}{@{}llll@{}}
@@ -25,7 +26,8 @@ Reference / Result & Functional & Metric bound & Exponent \\
 Ross~\cite[Prop.~1.2(2)]{ross2011} & $W_1(X, Z)$ & $\Delta \le \sqrt{2\varphi(0)\,W_1}$ & $1/2$ ($m=1$) \\
 Pseudomoment $\nu_2$ & $\nu_2(X)$ & $\Delta \lesssim \nu_2^{1/3}$, $W_1 \lesssim \nu_2^{2/3}$ & $1/3, 2/3$ ($m=1$) \\
 Thms.~\ref{thm:w1_upper}--\ref{thm:sharp_lower} & $\kappa_1(X)$ & $\Delta \lesssim \kappa_1^{1/4}$, $W_1 \le C_{W_1}\kappa_1^{1/2}$ & $1/4, 1/2$ (exact) \\
-Thm.~\ref{thm:k_block_es} ($k \ge 1$) & $\tilde{\kappa}_m$ & $\Delta \le C(k,c_0)\tilde{\kappa}_m^{k/(3k+1)}$ & $1/4 \to 1/3$ ($m \ge 1$) \\
+Thm.~\ref{thm:k_block_es} (fixed $k \ge 1$) & $\tilde{\kappa}_m$ & $\Delta \le C(k,c_0)\tilde{\kappa}_m^{k/(3k+1)}$ & $k/(3k+1) \in [\frac{1}{4}, \frac{1}{3})$ \\
+Prop.~\ref{prop:k_block_lower} (fixed $k \ge 1$) & $\tilde{\kappa}_m$ & Lower bound under~(A) & $\gamma \le \min(k/4, 1)$ \\
 \bottomrule
 \end{tabular}
 \end{table}

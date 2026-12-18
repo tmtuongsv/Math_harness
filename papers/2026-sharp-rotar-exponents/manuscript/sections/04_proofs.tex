@@ -47,8 +47,9 @@ and symmetrically for $x \le 0$. For $x \in [0, 1]$, using $(1 + x^2)^{-1} \le 1
 \[
 d_K \le \frac{1}{2} + \frac{1}{4\pi} \approx 0.5796,
 \qquad
-a := \frac{d_K}{L} \le \sqrt{2\pi}\Big(\frac{1}{2} + \frac{1}{4\pi}\Big) \approx 1.4528 < \frac{3}{2}.
+a := \frac{d_K}{L} \le \sqrt{2\pi}\Big(\frac{1}{2} + \frac{1}{4\pi}\Big) \approx 1.4528 < \frac{3}{2},
 \]
+which verifies the hypothesis $a < 3/2$ of Lemma~\ref{lem:triangle_weight} (the exact threshold at which the Case~1 minimizer $[-a/3, 2a/3]$ remains inside $[-1, 1]$).
 
 For any $\delta \in (0, d_K)$, choose $x_0 \in \mathbb{R}$ with $|F_X(x_0) - \Phi(x_0)| > d_K - \delta$, and set $a_\delta := (d_K - \delta)/L \in (0, 3/2)$. If $F_X(x_0) > \Phi(x_0)$, monotonicity of $F_X$ and $L$-Lipschitz continuity of $\Phi$ give
 \[
@@ -76,7 +77,7 @@ since $C_{W_1} \approx 2.6394 < 2.8284 \approx \sqrt{8}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp_lower}]
-Fix $r \in (0, 1/4)$ and set $p_0 := \mathbb{P}(|Z| \le 2r) = 2\Phi(2r) - 1 > 0$. By definition,
+Fix $r \in (0, 1/5]$ and set $p_0 := \mathbb{P}(|Z| \le 2r) = 2\Phi(2r) - 1 > 0$. By definition,
 \[
 \sigma_r^2 = \frac{1}{p_0}\int_{-2r}^{2r} x^2 \varphi(x)\,dx \in (0, 4r^2).
 \]
@@ -115,24 +116,24 @@ Given $\eta \in (0, 1]$, we proceed in four steps:
 \begin{enumerate}
     \item \emph{Parameter choice:} Put $r(\eta) := \min\{1/5,\, (\eta / C_\kappa)^{1/4}\} \in (0, 1/5]$.
     \item \emph{Admissibility:} Since $r(\eta) \le 1/5$ and $r(\eta) \le (\eta/C_\kappa)^{1/4}$, the uniform upper bound above gives $\kappa_1(Y_{r(\eta)}) \le C_\kappa r(\eta)^4 \le \eta$, so $Y_{r(\eta)} \in \mathcal{S}_2$ is admissible in the minimax suprema.
-    \item \emph{Role of $C_\kappa^{-1/4} > 1/5$:} Direct evaluation gives $C_\kappa = \frac{64}{3}\varphi(0) \approx 8.5108$, hence $C_\kappa^{-1/4} \approx 0.5854 > 1/5$. Because $\eta \in (0, 1]$ implies $\eta^{1/4} \le 1$, both branches of the minimum satisfy $1/5 \ge \eta^{1/4}/5$ and $(\eta/C_\kappa)^{1/4} = C_\kappa^{-1/4}\eta^{1/4} > \eta^{1/4}/5$, so $r(\eta) \ge \eta^{1/4}/5$ uniformly for all $\eta \in (0, 1]$.
+    \item \emph{Role of $C_\kappa^{-1/4} > 1/5$:} Direct evaluation gives $C_\kappa = \frac{64}{3}\varphi(0) \approx 8.5108$, hence $C_\kappa^{-1/4} \approx 0.5855 > 1/5$. Because $\eta \in (0, 1]$ implies $\eta^{1/4} \le 1$, both branches of the minimum satisfy $1/5 \ge \eta^{1/4}/5$ and $(\eta/C_\kappa)^{1/4} = C_\kappa^{-1/4}\eta^{1/4} > \eta^{1/4}/5$, so $r(\eta) \ge \eta^{1/4}/5$ uniformly for all $\eta \in (0, 1]$.
     \item \emph{Minimax conclusion:} Substituting $r(\eta) \ge \eta^{1/4}/5$ into the uniform lower bounds yields
     \[
     \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} \Delta(X, Z) \ge \tfrac{\varphi_*}{5}\,\eta^{1/4}, \qquad
     \sup_{\substack{X \in \mathcal{S}_2 \\ \kappa_1(X) \le \eta}} W_1(X, Z) \ge \tfrac{\varphi_*^2}{75\,\varphi(0)}\,\eta^{1/2},
     \]
-    so $c_1 = \varphi_*/5 \approx 0.0737$ and $c_3 = \varphi_*^2/(75\varphi(0)) \approx 0.0045$ hold uniformly on $(0, 1]$. Combining these with the upper bounds of Theorem~\ref{thm:w1_upper} ($c_2 = (36\varphi(0)^3)^{1/4}$, $c_4 = C_{W_1}$) confirms that the exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ are minimax exact.
+    so $c_1 = \varphi_*/5 \approx 0.0737$ and $c_3 = \varphi_*^2/(75\varphi(0)) \approx 0.0045$ hold uniformly on $(0, 1]$ (these prefactors are conservative for $\eta > C_\kappa/5^4 \approx 0.0136$, where $r(\eta) = 1/5$ is capped). Combining these with the upper bounds of Theorem~\ref{thm:w1_upper} ($c_2 = (36\varphi(0)^3)^{1/4}$, $c_4 = C_{W_1}$) confirms that the exponents $(\alpha^*, \beta^*) = (1/4, 1/2)$ are minimax exact.
 \end{enumerate}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:k_block_es}]
-When $\tilde{\kappa}_m \ge 1$, both inequalities are immediate: we have $\Delta(S_m/B_m, Z) \le 1$, $\tilde{\kappa}_m^{k/(3k+1)} \ge 1$, and $1 < C_1 \le C(k, c_0)$. Assume henceforth that $\tilde{\kappa}_m \in (0, 1)$.
+If $\tilde{\kappa}_m = 0$, then each $F_{X_j/\sigma_j}$ agrees with $\Phi$ almost everywhere (hence everywhere by right-continuity), so $S_m/B_m \sim \mathcal{N}(0, 1)$ and $\Delta(S_m/B_m, Z) = 0$. When $\tilde{\kappa}_m \ge 1$, both inequalities are immediate because $\Delta(S_m/B_m, Z) \le 1$, $\tilde{\kappa}_m^{k/(3k+1)} \ge 1$, and every term of $C(k, c_0)$ is nonnegative with $\frac{24}{\pi\sqrt{2\pi}} \approx 3.048 > 1$ (so $C(k, c_0) \ge 1$ and $C_1 > 1$). Assume henceforth that $\tilde{\kappa}_m \in (0, 1)$.
 
 \emph{Step 1 (Characteristic-function difference bound per summand):} For each $1 \le j \le m$, set $Y_j := X_j / B_m$, let $Z_j \sim \mathcal{N}(0, \theta_j)$ have CDF $\Phi_{\theta_j}(x) := \Phi(x/\sqrt{\theta_j})$, and put $D_j(x) := F_{Y_j}(x) - \Phi_{\theta_j}(x)$. Changing variables $x = \sqrt{\theta_j}\,u$ in the definition of $\tilde{\kappa}_m$ yields $\tilde{\kappa}_m = \sum_{j=1}^m \tilde{\kappa}_{m,j}$, where
 \[
 \tilde{\kappa}_{m,j} := \int_{|x| \le 1} x^2 |D_j(x)|\,dx + \int_{|x| > 1} |x|\,|D_j(x)|\,dx = \int_{\mathbb{R}} w(x)\,|D_j(x)|\,dx.
 \]
-Because $\mathbb{E}[Y_j^2] = \theta_j = \mathbb{E}[Z_j^2] < \infty$, Tonelli's theorem gives $\int_{\mathbb{R}} |x|\,|D_j(x)|\,dx \le \frac{1}{2}(\mathbb{E}[Y_j^2] + \mathbb{E}[Z_j^2]) = \theta_j < \infty$, and moment matching gives $\int_{\mathbb{R}} D_j(x)\,dx = \mathbb{E}[Z_j] - \mathbb{E}[Y_j] = 0$ and $\int_{\mathbb{R}} x D_j(x)\,dx = \frac{1}{2}(\mathbb{E}[Z_j^2] - \mathbb{E}[Y_j^2]) = 0$. Integrating by parts (justified by Fubini's theorem since $D_j, x D_j \in L^1(\mathbb{R})$) gives, for every $t \in \mathbb{R}$,
+Because $\mathbb{E}[Y_j^2] = \theta_j = \mathbb{E}[Z_j^2] < \infty$, Tonelli's theorem gives $\int_{\mathbb{R}} |x|\,|D_j(x)|\,dx \le \frac{1}{2}(\mathbb{E}[Y_j^2] + \mathbb{E}[Z_j^2]) = \theta_j < \infty$, and moment matching gives $\int_{\mathbb{R}} D_j(x)\,dx = \mathbb{E}[Z_j] - \mathbb{E}[Y_j] = 0$ and $\int_{\mathbb{R}} x D_j(x)\,dx = \frac{1}{2}(\mathbb{E}[Z_j^2] - \mathbb{E}[Y_j^2]) = 0$. Integrating by parts (justified by Lebesgue--Stieltjes integration by parts, since $D_j$ is right-continuous of bounded variation with $D_j(\pm\infty) = 0$ and $D_j \in L^1(\mathbb{R})$) gives, for every $t \in \mathbb{R}$,
 \begin{align*}
 \varphi_{Y_j}(t) - e^{-\theta_j t^2/2} &= \int_{\mathbb{R}} e^{itx}\,dD_j(x) = -it \int_{\mathbb{R}} e^{itx} D_j(x)\,dx \\
 &= -it \int_{\mathbb{R}} \big(e^{itx} - 1 - itx\big)\,D_j(x)\,dx.
@@ -173,9 +174,43 @@ For the remaining term $S = \{1, \dots, k\}$, AM--GM gives $\prod_{b=1}^k \tilde
 \frac{1}{\pi}\int_{-T}^{T} \frac{\prod_{b=1}^k |\delta_b(t)|}{|t|}\,dt
 \le \frac{2}{\pi}\left(\frac{\tilde{\kappa}_m}{k}\right)^k \left(\frac{T^{3k}}{6k} + \frac{2^{2k-1}T^{2k}}{2k}\right).
 \]
-Choosing $T := \tilde{\kappa}_m^{-\frac{k}{3k+1}} > 1$ yields $T^{3k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k}{3k+1}}$, $T^{2k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k(k+1)}{3k+1}} \le \tilde{\kappa}_m^{\frac{k}{3k+1}}$, and $T^{-1} = \tilde{\kappa}_m^{\frac{k}{3k+1}}$. Combining all terms proves~(ii).
+Choosing $T := \tilde{\kappa}_m^{-\frac{k}{3k+1}} > 1$ yields $T^{3k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k}{3k+1}}$, $T^{2k}\tilde{\kappa}_m^k = \tilde{\kappa}_m^{\frac{k(k+1)}{3k+1}} \le \tilde{\kappa}_m^{\frac{k}{3k+1}}$, and $T^{-1} = \tilde{\kappa}_m^{\frac{k}{3k+1}}$. Combining all terms proves~(ii) for $k \ge 2$, while $C(1, c_0) = C_1$ recovers~(i) when $k = 1$.
 \end{proof}
 
-\begin{remark}[Collective scale and obstacles for Conjecture~\ref{conj:k_block_phase}]
-Using the individual-scale sum $\sum_{j=1}^m \theta_j^{3/2}\kappa_1(X_j/\sigma_j)$ in place of $\tilde{\kappa}_m$ fails for $m \ge 2$: since $\kappa_1 \le 1$ universally, the individual-scale sum is bounded by $\theta_{\max}^{1/2}$, whereas i.i.d.\ three-point arrays $\mathbb{P}(X_j = \pm\sqrt{m}) = (2m)^{-1}$, $\mathbb{P}(X_j = 0) = 1 - m^{-1}$ satisfy $\Delta(S_m/\sqrt{m}, Z) \ge \frac{1}{2}(1 - m^{-1})^m \to (2e)^{-1}$ while $\theta_{\max}^{1/2} = m^{-1/2} \to 0$. In this same example $\tilde{\kappa}_m$ remains bounded away from $0$ (numerically $\tilde{\kappa}_m \approx 0.35\text{--}0.37$ for $25 \le m \le 1000$, tending to $1/3$), confirming that $\tilde{\kappa}_m$ captures the non-Gaussian limit missed by individual-scale truncation. Even under $\tilde{\kappa}_m$, establishing Conjecture~\ref{conj:k_block_phase} without a $\log(1/\tilde{\kappa}_m)$ factor in non-Feller regimes requires controlling the fully unsmoothed $k$-fold convolution term $*_{b=1}^k (\nu_b - \gamma_b)$ beyond naive Esseen smoothing.
+\begin{proof}[Proof of Proposition~\ref{prop:k_block_lower}]
+\emph{Part~(i):} Fix $k \ge 1$ and $\eta \in (0, 1]$, and recall $C_\kappa = \frac{64}{3}\varphi(0) \approx 8.5108$ and $\varphi_* = \varphi(2/5)$ from the proof of Theorem~\ref{thm:sharp_lower}. Set
+\[
+r := r(\eta) := \min\big\{1/5,\, (\eta\sqrt{k}/C_\kappa)^{1/4}\big\} \in (0, 1/5],
+\]
+and let $X_1, \dots, X_k$ be independent copies of $Y_r$, constructed on a common probability space from independent pairs $(Z_b, \xi_b)$ ($1 \le b \le k$) with $Z_b \sim \mathcal{N}(0, 1)$ independent of the symmetric Rademacher variable $\xi_b \in \{-1, +1\}$ via $X_b := Z_b\mathbf{1}_{\{|Z_b|>2r\}} + \sigma_r\xi_b\mathbf{1}_{\{|Z_b|\le 2r\}}$. By Theorem~\ref{thm:sharp_lower}, $\mathbb{E}[X_b] = 0$ and $\sigma_b^2 = 1$, so $B_k^2 = k$ and $\theta_b = 1/k$. Taking singleton blocks $I_b := \{b\}$ gives $\Theta_b = 1/k = c_0$, so Assumption~(A) holds.
+
+Since $F_{Y_r}(u) = \Phi(u)$ for $|u| \ge 2r$ and $2r \le 2/5 < 1 \le \sqrt{k} = \theta_b^{-1/2}$, the tail integral over $|u| > \sqrt{k}$ in $\tilde{\kappa}_k$ vanishes and the inner integral coincides with $\kappa_1(Y_r)$. Using the uniform bound $\kappa_1(Y_r) \le C_\kappa r^4$ from the proof of Theorem~\ref{thm:sharp_lower}, we obtain
+\[
+\tilde{\kappa}_k = \sum_{b=1}^k k^{-3/2}\kappa_1(Y_r) = k^{-1/2}\kappa_1(Y_r) \le k^{-1/2} C_\kappa r^4 \le \eta.
+\]
+
+Let $E := \bigcap_{b=1}^k \{|Z_b| \le 2r\}$, so $\mathbb{P}(E) = p_0^k$ with $p_0 := \mathbb{P}(|Z| \le 2r)$. On $E$, $S_k = \sigma_r \sum_{b=1}^k \xi_b$, and the vector $(\xi_1, \dots, \xi_k)$ is independent of $E$. Let $j := 0$ if $k$ is even and $j := 1$ if $k$ is odd, and set $x^* := \sigma_r j/\sqrt{k}$. Since $\sum_{b=1}^k \xi_b$ takes $k + 1$ values $\{-k, -k+2, \dots, k\}$ with mode at $j$ (having probability $\binom{k}{(k+j)/2}2^{-k}$), the maximum of these $k + 1$ probabilities is at least $(k+1)^{-1}$. Therefore the jump of $F_{S_k/\sqrt{k}}$ at $x^*$ satisfies
+\[
+\mathbb{P}\big(S_k/\sqrt{k} = x^*\big) \ge \mathbb{P}\Big(E \cap \Big\{\sum_{b=1}^k \xi_b = j\Big\}\Big) = p_0^k\,\binom{k}{(k+j)/2} 2^{-k} \ge \frac{p_0^k}{k+1}.
+\]
+Because $\Phi$ is continuous at $x^*$, the triangle inequality gives
+\begin{align*}
+2\,\Delta(S_k/\sqrt{k}, Z)
+&\ge |F_{S_k/\sqrt{k}}(x^*) - \Phi(x^*)| + |F_{S_k/\sqrt{k}}(x^{*-}) - \Phi(x^*)| \\
+&\ge \mathbb{P}\big(S_k/\sqrt{k} = x^*\big) \ge \frac{p_0^k}{k+1}.
+\end{align*}
+From the proof of Theorem~\ref{thm:sharp_lower}, $r \le 1/5$ implies $p_0 \ge 4r\varphi(2r) \ge 4\varphi_* r$. Moreover, $r(\eta) \ge \eta^{1/4}/5$: if $r(\eta) = 1/5$ this holds because $\eta \le 1$, while if $r(\eta) = (\eta\sqrt{k}/C_\kappa)^{1/4}$ it holds because $k^{1/8}C_\kappa^{-1/4} \ge C_\kappa^{-1/4} \approx 0.5855 > 1/5$. Combining these estimates yields
+\[
+\Delta(S_k/\sqrt{k}, Z) \ge \frac{(4\varphi_* r(\eta))^k}{2(k+1)} \ge \frac{(4\varphi_*/5)^k}{2(k+1)}\,\eta^{k/4}.
+\]
+
+\emph{Part~(ii) and exponent ceiling:} For any integer $\ell \ge 1$, let $X_1, \dots, X_m$ ($m = k\ell$) be i.i.d.\ symmetric Rademacher random variables, partitioned into $k$ consecutive blocks of size $\ell$. Then $\sigma_j^2 = 1$, $B_m^2 = m$, $\theta_j = 1/m$, and $\Theta_b = \ell/m = 1/k = c_0$, so Assumption~(A) holds. By Remark~\ref{rem:lift}, $\tilde{\kappa}_m = (c_R + o(1))\,m^{-1/2}$ and $\Delta(S_m/B_m, Z) \ge \frac{1}{2}\binom{m}{\lfloor m/2 \rfloor}2^{-m} = (2\pi m)^{-1/2}(1 + o(1))$ as $\ell \to \infty$.
+
+Finally, if $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^\gamma$ held uniformly under~(A) with $c_0 = 1/k$, then part~(i) as $\eta \downarrow 0$ forces $\gamma \le k/4$, while part~(ii) as $\ell \to \infty$ forces $\gamma \le 1$. Hence $\gamma \le \min(k/4, 1)$.
+\end{proof}
+
+\begin{remark}[Collective scale and the Esseen barrier]
+Using the individual-scale sum $\sum_{j=1}^m \theta_j^{3/2}\kappa_1(X_j/\sigma_j)$ in place of $\tilde{\kappa}_m$ fails for $m \ge 2$: since $\kappa_1 \le 1$ universally, the individual-scale sum is bounded by $\theta_{\max}^{1/2}$, whereas i.i.d.\ three-point arrays $\mathbb{P}(X_j = \pm\sqrt{m}) = (2m)^{-1}$, $\mathbb{P}(X_j = 0) = 1 - m^{-1}$ satisfy $\Delta(S_m/\sqrt{m}, Z) \ge \frac{1}{2}(1 - m^{-1})^m \to (2e)^{-1}$ while $\theta_{\max}^{1/2} = m^{-1/2} \to 0$. In this same example $\tilde{\kappa}_m$ remains bounded away from $0$ (numerically $\tilde{\kappa}_m \approx 0.35\text{--}0.37$ for $25 \le m \le 1000$, tending to $1/3$), confirming that $\tilde{\kappa}_m$ captures the non-Gaussian limit missed by individual-scale truncation.
+
+The gap between the proved exponent $k/(3k+1) < 1/3$ in Theorem~\ref{thm:k_block_es}(ii) and the upper ceiling $\min(k/4, 1)$ in Proposition~\ref{prop:k_block_lower} is a limitation of the Fourier smoothing technique rather than of the problem: for $|t| > \tilde{\kappa}_m^{-1/3}$ only the trivial bound $|\delta_b(t)| \le 2$ is available in Step~3, preventing the product $\prod_{b=1}^k |\delta_b(t)|/|t|$ from remaining small past the $1/3$ barrier. Reaching the conjectured exponent $\min(k/4, 1)$ in non-Feller regimes therefore requires controlling the fully unsmoothed $k$-fold convolution $*_{b=1}^k (\nu_b - \gamma_b)$ directly in real space (for instance via convolution inequalities in the spirit of~\cite{mattner2024}) rather than via Esseen smoothing. Notice also that for $k \ge 5$, the symmetric surgery array $Y_r^{\otimes k}$ of Proposition~\ref{prop:k_block_lower}(i) only gives $\tilde{\kappa}_k^{k/4} \ll \tilde{\kappa}_k$, so the linear ceiling $\gamma \le 1$ is witnessed instead by the Rademacher arrays of part~(ii).
 \end{remark}

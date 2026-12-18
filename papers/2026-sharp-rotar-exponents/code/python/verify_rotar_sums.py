@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Numerical verification for Theorem 3.3 (thm:k_block_es):
-multi-summand (m >= 1) and k-block Kolmogorov bounds under the collective-scale
-truncated Rotar functional tilde_kappa_m.
+"""Numerical verification for Theorem 3.3 (thm:k_block_es), Proposition 3.4
+(prop:k_block_lower), and the nu_2 remark: multi-summand (m >= 1) and k-block
+Kolmogorov upper/lower bounds under tilde_kappa_m.
 """
-# claim-hash: thm:k_block_es=d88c6d306706
+# claim-hash: thm:k_block_es=50b2243f317d
+# claim-hash: prop:k_block_lower=cd7bc0afa019
 import math
 import sys
 import numpy as np
@@ -135,6 +136,54 @@ for x in xs_grid:
 b_nf = C_k_c0(2, 0.5) * (tk_nf ** (2.0 / 7.0))
 check("Theorem 3.3(ii) on non-Feller 2-block (Y_0.05 + Z')/sqrt(2)", dk_nf <= b_nf, f"Delta={dk_nf:.3e}, bound={b_nf:.3e}")
 
-assert ok, "One or more Theorem 3.3 numerical checks failed"
+# 6. Proposition 3.4(i) & (ii): k-block atomic lower bound (Y_r^{otimes k}) and Rademacher ceiling
+phi0 = float(norm.pdf(0.0))
+phi_star = float(norm.pdf(0.4))
+C_kappa = (64.0 / 3.0) * phi0
+prop_i_ok = True
+for k in [1, 2, 3, 4, 5]:
+    for eta in [1e-4, 1e-2, 0.1, 1.0]:
+        r_eta = min(0.2, (eta * math.sqrt(k) / C_kappa) ** 0.25)
+        p0_e = float(2.0 * norm.cdf(2.0 * r_eta) - 1.0)
+        m2_e, _ = quad(lambda x: x * x * norm.pdf(x), -2.0 * r_eta, 2.0 * r_eta)
+        sig_e = math.sqrt(m2_e / p0_e)
+
+        def F_Yr_e(u: float, rr: float = r_eta, ss: float = sig_e) -> float:
+            if u < -2.0 * rr:
+                return float(norm.cdf(u))
+            if u < -ss:
+                return float(norm.cdf(-2.0 * rr))
+            if u < ss:
+                return 0.5
+            if u < 2.0 * rr:
+                return float(norm.cdf(2.0 * rr))
+            return float(norm.cdf(u))
+
+        k1_e, _ = quad(lambda u: u * u * abs(F_Yr_e(u) - float(norm.cdf(u))), -2.0 * r_eta, 2.0 * r_eta, points=[-sig_e, sig_e], limit=200)
+        tk_e = k1_e / math.sqrt(k)
+        j_mode = 0 if k % 2 == 0 else 1
+        atom_lb = (p0_e ** k) * math.comb(k, (k + j_mode) // 2) * (0.5 ** k) / 2.0
+        prop_lb = ((4.0 * phi_star / 5.0) ** k) * (eta ** (k / 4.0)) / (2.0 * (k + 1))
+        if not (tk_e <= eta + 1e-15 and atom_lb >= prop_lb - 1e-15):
+            prop_i_ok = False
+check("Proposition 3.4(i) k-block atomic lower bound (k=1..5)", prop_i_ok)
+
+# Proposition 3.4(ii): k-block Rademacher linear ceiling (Delta / tilde_kappa_m bounded below)
+rad_ratios = []
+for m in [12, 24, 48, 96]:
+    tk_r = tilde_kappa_rademacher(m)
+    dk_r = kolmogorov_rademacher(m)
+    rad_ratios.append(dk_r / tk_r)
+check("Proposition 3.4(ii) Rademacher linear ratio Delta/tilde_kappa_m > 0.6", min(rad_ratios) > 0.6, f"min_ratio={min(rad_ratios):.4f}")
+
+# 7. Remark on nu_2: min_c int_0^1 (1-u)|u-c| du = (2 - sqrt(2))/6
+cs = np.linspace(-0.5, 1.5, 401)
+us_nu = np.linspace(0.0, 1.0, 2001)
+vals_nu = [float(np.trapezoid((1.0 - us_nu) * np.abs(us_nu - c_val), us_nu)) for c_val in cs]
+min_nu = min(vals_nu)
+exact_nu = (2.0 - math.sqrt(2.0)) / 6.0
+check("Remark nu_2 triangle constant (2-sqrt(2))/6", abs(min_nu - exact_nu) < 1e-5, f"min={min_nu:.6f}, exact={exact_nu:.6f}")
+
+assert ok, "One or more Theorem 3.3 / Proposition 3.4 numerical checks failed"
 print("ALL PASS")
 sys.exit(0)

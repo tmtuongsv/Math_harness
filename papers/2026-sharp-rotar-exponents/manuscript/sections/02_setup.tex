@@ -9,6 +9,7 @@ Let $\mathcal{S}_2$ denote the class of all standardized real-valued random vari
 \kappa_1(X) &:= \int_{\mathbb{R}} w(x)\,|F_X(x) - \Phi(x)|\,dx \\
 &\phantom{:}= \int_{|x| \le 1} x^2 |F_X(x) - \Phi(x)|\,dx + \int_{|x| > 1} |x|\,|F_X(x) - \Phi(x)|\,dx.
 \end{align*}
+The truncation threshold $|x| = 1$ is a normalization convention tied to unit variance $\operatorname{Var}(X) = 1$; replacing it by any fixed cutoff $R > 0$ alters the numerical prefactors below but leaves the sharp exponents unchanged.
 Using $|F_X(x) - \Phi(x)| \le \mathbb{P}(X > x) + \mathbb{P}(Z > x)$ for $x > 0$ (and $|F_X(x) - \Phi(x)| \le \mathbb{P}(X \le x) + \mathbb{P}(Z \le x)$ for $x < 0$) together with Tonelli's theorem, every $X \in \mathcal{S}_2$ satisfies the universal bound
 \[
 \kappa_1(X) \le \int_{\mathbb{R}} |x|\,|F_X(x) - \Phi(x)|\,dx \le \frac{1}{2}\big(\mathbb{E}[X^2] + \mathbb{E}[Z^2]\big) = 1.
