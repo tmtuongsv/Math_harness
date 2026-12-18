@@ -24,11 +24,13 @@ from check_citations import resolve_paper_dir
 from claims_audit import CLAIM_ENVS, DEFN_ENVS, PROOF_RE
 from paper_state import (
     DEFAULT_LEAN_ROOT,
+    _extract_verdict,
     freshness,
     lean_files,
     lean_module,
     load_state,
     manuscript_hash,
+    record_referee_event,
     referee_report_problems,
 )
 
@@ -375,6 +377,15 @@ def import_reports(
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(merged, encoding="utf-8", newline="\n")
+    model_hdrs = re.findall(r"<!--\s*(?:referee-models?|blind-model):\s*([^>]+?)-->", merged, re.I)
+    record_referee_event(
+        paper_dir,
+        kind="external_import",
+        mh=cur_hash,
+        models="; ".join(m.strip() for m in model_hdrs) or None,
+        verdict=_extract_verdict(merged),
+        source_files=[p.name for p, _ in reviews + blinds],
+    )
     try:
         shown_dest = str(dest.relative_to(paper_dir))
     except ValueError:

@@ -298,6 +298,49 @@ def referee_report_problems(text: str) -> list[str]:
     return problems
 
 
+def record_referee_event(
+    paper_dir: Path,
+    kind: str,
+    mh: str,
+    models: str | None = None,
+    verdict: str | None = None,
+    source_files: list[str] | None = None,
+) -> dict:
+    """Append a referee audit-trail event (``external_import`` or ``stamp``) to .harness_state.json."""
+    st = load_state(paper_dir)
+    hist = list(st.get("referee_history") or [])
+    entry: dict = {
+        "kind": kind,
+        "at": now(),
+        "manuscript_hash": mh,
+    }
+    if models:
+        entry["models"] = models
+    if verdict:
+        entry["verdict"] = verdict
+    if source_files:
+        entry["source_files"] = source_files
+    hist.append(entry)
+    return update_state(paper_dir, referee_history=hist[-50:])
+
+
+def _extract_verdict(text: str) -> str | None:
+    m = re.search(
+        r"(?:Post-Revision\s+Verdict|Overall\s+Verdict)\s*:?\s*\**\s*(Accept|Minor\s+Revision|Major\s+Revision|Reject)",
+        text,
+        re.I,
+    )
+    if m:
+        return re.sub(r"\s+", " ", m.group(1).strip())
+    # Fallback: search first 300 chars after "# Overall Verdict" heading
+    mh = re.search(r"^#{1,6}\s+overall\s+verdict[^\n]*\n(.{1,300})", text, re.I | re.M | re.S)
+    if mh:
+        mv = re.search(r"\b(Accept|Minor\s+Revision|Major\s+Revision|Reject)\b", mh.group(1), re.I)
+        if mv:
+            return re.sub(r"\s+", " ", mv.group(1).strip())
+    return None
+
+
 def stamp_referee(paper_dir: Path, models: str | None) -> str:
     rep = paper_dir / "docs" / "referee_report.md"
     if not rep.exists():
@@ -327,6 +370,7 @@ def stamp_referee(paper_dir: Path, models: str | None) -> str:
     text = re.sub(r"<!--\s*referee-(?:stamped-at|models):[^>]*-->\n?", "", text)
     text = line + "\n" + meta + "\n" + text.lstrip("\n")
     rep.write_text(text, encoding="utf-8", newline="\n")
+    record_referee_event(paper_dir, kind="stamp", mh=mh, models=models, verdict=_extract_verdict(text))
     return mh
 
 
@@ -334,11 +378,37 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Per-paper verification state (content hashes).")
     ap.add_argument("--paper")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--checklist", action="store_true", help="Show 2-tier lifecycle checklist")
     ap.add_argument("--hash", action="store_true")
     ap.add_argument("--stamp-referee", action="store_true")
     ap.add_argument("--models", help='e.g. "A=gemini-pro,B=flash,C=inherit,Editor=pro"')
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+
+    if args.checklist:
+        from checklist import evaluate_checklist, print_report
+
+        if args.paper:
+            from check_citations import resolve_paper_dir
+
+            rep = evaluate_checklist(resolve_paper_dir(args.paper))
+            if args.json:
+                print(json.dumps(rep, indent=2))
+            else:
+                print_report(rep)
+        else:
+            reps = [evaluate_checklist(d) for d in paper_dirs()]
+            if args.json:
+                print(json.dumps(reps, indent=2))
+            else:
+                for r in reps:
+                    fams = ",".join(r["referee_rigor"]["families"]) or "none"
+                    h_str = f"{r['tier2_done']}/{r['tier2_total']}" if r["checklist_exists"] else "uninit"
+                    print(
+                        f"{r['paper']:34s} T1={r['tier1_done']}/{r['tier1_total']} "
+                        f"fams=[{fams}] H={h_str:6s} | NEXT: {r['next_step']}"
+                    )
+        return 0
 
     if args.paper:
         from check_citations import resolve_paper_dir

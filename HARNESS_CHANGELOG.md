@@ -56,3 +56,14 @@ It does not replace `AGENTS.md`; the rules there stay authoritative.
 
 - `docs/hypotheses.md` checks that evidence exists, ran, and matches current hashes — it cannot judge whether a counterexample or non-vacuity witness is mathematically strong.
 - `lean_statement.py` uses a column-0 regex/bracket heuristic, not a full Lean 4 parser; custom macros or notations outside the module/`SharedProb` may fall outside the hash.
+
+
+---
+
+## v3.1 — what changed
+
+| Area | New behaviour | What you must do differently |
+| :--- | :--- | :--- |
+| Two-tier lifecycle checklist (`checklist.py`, `docs/checklist.md`) | Live 10-step Tier 1 machine-verified audit (`T1`–`T10`, never self-ticked) + 6-step Tier 2 human milestones (`H1`–`H6`: author read-through, target venue, `--export`, arXiv, journal submission, post-submission revision) + canonical single `NEXT STEP`. Also accessible via `paper_state.py --checklist` and `checklist.py --all`. | Run `checklist.py --paper <slug> --init --sync` on existing papers (created automatically for new papers via `new_paper.py`). **Never** check off `H1`–`H6` without explicit human confirmation. |
+| Referee history & multi-family rigor (`T9`) | `paper_state.py --stamp-referee` and `referee_pack.py --import` append timestamped entries to `referee_history` in `.harness_state.json`. `checklist.py` checks distinct model families (`claude`, `openai`, `gemini`, `deepseek`, etc.) and flags `WARN` if fewer than 2 independent model families reviewed the paper. | Always pass accurate `--models "..."` when stamping and run cross-model external reviews via `referee_pack.py` on at least 2 distinct model families before submission. |
+| Two-level release gate (`release_gate.py --level submit`) | Default `--level draft` preserves existing strict technical checks and prints a 1-line lifecycle summary; `--level submit` additionally enforces `>= 2` independent model families, clean git tree for `papers/<slug>/`, and human checkbox `H1` checked in `docs/checklist.md`. | Use `release_gate.py --paper <slug> --level submit` before final arXiv/journal export. |

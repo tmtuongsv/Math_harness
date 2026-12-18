@@ -68,6 +68,13 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 - **Human signoff (`docs/human_signoff.json` & `shared/scripts/signoff.py`):** Every claim in `R_lean` (`lean-t3`, or an abstract claim with a non-empty `Lean symbol`) requires a human signoff matching its `(statement_hash, context_hash, lean_statement_hash)`. **Agents must never run `signoff.py` to sign on the user's behalf or hand-edit `human_signoff.json`** (TTY is enforced with exit code 3 and `pre_tool_guard.py` guards `human_signoff.json`).
 - **Abstract formal-verification lint:** Never write "formally verified", "machine-checked", "formalized", or "Lean" in the abstract until every `R_lean` claim carries a valid human signoff (enforced under `--strict` / `release_gate.py`).
 
+## 4f. Two-Tier Lifecycle Checklist (`docs/checklist.md` & `checklist.py`)
+
+- Every paper tracks its end-to-end progress in `docs/checklist.md` via `~/.venv/bin/python shared/scripts/checklist.py --paper <slug> [--init] [--sync]` (or `paper_state.py --paper <slug> --checklist`; use `checklist.py --all` for a workspace dashboard):
+  - **Tier 1 (`T1`–`T10`, machine-verified):** Computed live from disk and `.harness_state.json` (LaTeX, bibliography/attribution, Python checks, Lean axioms, human signoffs, strict claims/hypotheses, notation/metadata, referee stamp, **multi-family referee rigor** requiring `>= 2` independent model families, and git clean tree). Refreshed automatically inside `<!-- checklist-auto:start --> ... <!-- checklist-auto:end -->`.
+  - **Tier 2 (`H1`–`H6`, human-owned):** Author read-through (`H1`), target venue (`H2`), `--export` staging (`H3`), arXiv (`H4`), journal submission (`H5`), and post-submission revisions (`H6`). **Agents must never check off `H1`–`H6` without explicit user confirmation.**
+- `release_gate.py --paper <slug> --level submit` additionally enforces `>= 2` independent referee model families, a clean git tree for `papers/<slug>/`, and human checkbox `H1` checked.
+
 ## 5. LaTeX Build Standard
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
@@ -81,4 +88,4 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 
 ## 7. Harness Changelog
 
-- Read `HARNESS_CHANGELOG.md` once: it lists what changed in the verification tooling (v2: context hashes, per-claim referee freshness, `run_py_check.py`, Stop-hook retries, integrity manifest, `release_gate.py`; v3: `docs/hypotheses.md` non-vacuity/ablation, `lean_statement.py`, interactive `signoff.py`, abstract formal-verification lint) and the one-time migration steps for existing papers.
+- Read `HARNESS_CHANGELOG.md` once: it lists what changed in the verification tooling (v2: context hashes, per-claim referee freshness, `run_py_check.py`, Stop-hook retries, integrity manifest, `release_gate.py`; v3: `docs/hypotheses.md` non-vacuity/ablation, `lean_statement.py`, interactive `signoff.py`, abstract formal-verification lint; v3.1: two-tier lifecycle checklist `checklist.py`, `referee_history`, multi-family referee rigor, `release_gate.py --level submit`) and the one-time migration steps for existing papers.

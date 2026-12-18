@@ -14,6 +14,7 @@ Create a self-contained paper workspace synchronized with the shared `Mathlib` w
 
 1. Confirm with the user (or extract from request):
    - Lowercase hyphenated `slug` (e.g., `martingale-concentration`).
+   - Sequence prefix `xx_` starting from `00` (auto-incremented `00`, `01`, `02`, ... based on existing directories in `papers/`), forming `xx_<year>-<slug>` (e.g., `00_2026-martingale-concentration`).
    - Working `title`.
    - LaTeX `documentclass` (`amsart` default, or `article`).
    - Target default Lean verification tier (`1`, `2`, or `3`; default `1`).

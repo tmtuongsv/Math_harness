@@ -31,8 +31,9 @@ DEFAULT_PUBLIC_ROOT = Path(os.environ.get("HARNESS_PUBLIC_ROOT", "/mnt/data/publ
 AI_RE = re.compile(r"artificial intelligence|\bAI\b|language model|\bLLM", re.I)
 
 
-def gate(paper_dir: Path) -> list[str]:
+def gate(paper_dir: Path, level: str = "draft") -> list[str]:
     from attribution_audit import audit_attributions
+    from checklist import evaluate_checklist
     from claims_audit import audit_claims, expand_inputs
     from notation_audit import audit_notation
     from paper_state import freshness
@@ -79,6 +80,23 @@ def gate(paper_dir: Path) -> list[str]:
         problems.append("metadata: missing \\keywords{...}")
     if not AI_RE.search(text):
         problems.append("metadata: no AI-assistance disclosure statement found in the manuscript")
+
+    if level == "submit":
+        cl = evaluate_checklist(paper_dir)
+        rigor = cl["referee_rigor"]
+        if rigor["family_count"] < 2:
+            problems.append(
+                f"submit-level: multi-family referee check requires >= 2 independent model families "
+                f"(found {rigor['family_count']}: {rigor['families'] or 'none'})"
+            )
+        t10 = next((t for t in cl["tier1"] if t["id"] == "T10"), None)
+        if t10 and t10["status"] == "WARN":
+            problems.append(f"submit-level: git working tree not clean ({t10['detail']})")
+        h1 = next((h for h in cl["tier2"] if h["id"] == "H1"), None)
+        if not cl["checklist_exists"] or h1 is None or not h1["done"]:
+            problems.append(
+                "submit-level: human checkbox H1 (Author read-through) is not checked in docs/checklist.md"
+            )
     return problems
 
 
@@ -112,11 +130,18 @@ def export(paper_dir: Path, root: Path) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pre-submission gate and release staging.")
     ap.add_argument("--paper", required=True)
+    ap.add_argument(
+        "--level",
+        choices=("draft", "submit"),
+        default="draft",
+        help="draft (default: technical audits) or submit (also requires >=2 model families, clean git, and human H1 read-through)",
+    )
     ap.add_argument("--export", action="store_true", help="Stage the public/submission folder if the gate passes")
     ap.add_argument("--root", default=str(DEFAULT_PUBLIC_ROOT), help="Public papers root for --export")
     args = ap.parse_args()
 
     paper_dir = resolve_paper_dir(args.paper)
+    from checklist import evaluate_checklist
     from claims_audit import audit_claims
 
     claims_preview = audit_claims(paper_dir, strict=True)
@@ -127,13 +152,17 @@ def main() -> int:
             who = f" signer={d['signer']} signed_at={d['signed_at']}" if d.get("signer") else ""
             print(f"  - {d['label']}: {d['status']}{who}")
 
-    problems = gate(paper_dir)
+    problems = gate(paper_dir, level=args.level)
     if problems:
-        print(f"Release gate FAILED for {paper_dir.name} ({len(problems)} problem(s)):")
+        print(f"Release gate ({args.level}) FAILED for {paper_dir.name} ({len(problems)} problem(s)):")
         for p in problems:
             print("  -", p)
         return 1
-    print(f"Release gate PASSED for {paper_dir.name}.")
+    cl = evaluate_checklist(paper_dir)
+    fams = ", ".join(cl["referee_rigor"]["families"]) or "none"
+    h_str = f"{cl['tier2_done']}/{cl['tier2_total']}" if cl["checklist_exists"] else "uninit"
+    print(f"Release gate ({args.level}) PASSED for {paper_dir.name}.")
+    print(f"Lifecycle checklist: T1={cl['tier1_done']}/{cl['tier1_total']} | model families=[{fams}] | human={h_str} | NEXT: {cl['next_step']}")
     if args.export:
         dest = export(paper_dir, Path(args.root))
         print(f"Staged {dest} (submission/ is git-ignored there). README/LICENSE/CITATION.cff stay a human decision.")
