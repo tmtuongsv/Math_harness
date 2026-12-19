@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-18T14:52:20+00:00` | Manuscript hash: `cf905efc942bfda7` | Tier 1: `8/9`_
+_Last synced: `2026-12-19T07:33:19+00:00` | Manuscript hash: `cf905efc942bfda7` | Tier 1: `8/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -34,9 +34,9 @@ _Last synced: `2026-12-18T14:52:20+00:00` | Manuscript hash: `cf905efc942bfda7` 
 
 <!-- checklist-human:start -->
 - [x] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand.
-- [ ] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: )_
-- [ ] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-sharp-rotar-exponents --export` to `/mnt/data/publicPapers/2026-sharp-rotar-exponents/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
-- [ ] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: )_
-- [ ] **H5 — Journal submission:** Submitted manuscript to journal. _(Journal / Date / ID: )_
+- [x] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: TPMS / `tpms-l.cls`, 13 pages)_
+- [x] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-sharp-rotar-exponents --export` to `/mnt/data/publicPapers/2026-sharp-rotar-exponents/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
+- [x] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: confirmed by author 2026-12-19)_
+- [x] **H5 — Journal submission:** Submitted manuscript to journal. _(Journal / Date / ID: TPMS, confirmed by author 2026-12-19)_
 - [ ] **H6 — Journal referee revisions:** Completed post-submission referee round(s) or marked N/A. _(Status: )_
 <!-- checklist-human:end -->
