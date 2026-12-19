@@ -69,14 +69,18 @@ def extract_referee_rigor(paper_dir: Path) -> dict:
     rep_text = rep.read_text(encoding="utf-8", errors="ignore") if rep.exists() else ""
 
     families: set[str] = set()
-    # 1. Header metadata comments in docs/referee_report.md
-    for m in re.finditer(r"<!--\s*(?:referee-models?|blind-model):\s*([^>]+?)-->", rep_text, re.I):
-        families.update(detect_model_families(m.group(1)))
+    # 1. Header metadata comments in docs/referee_report.md (ignore placeholders like <YOUR_MODEL_NAME>)
+    for m in re.finditer(r"<!--\s*(?:referee-models?|blind-model):\s*(.+?)\s*-->", rep_text, re.I):
+        val = m.group(1).strip()
+        if "YOUR_MODEL_NAME" not in val and "<" not in val:
+            families.update(detect_model_families(val))
 
-    # 2. Recorded history in .harness_state.json
+    # 2. Recorded history in .harness_state.json (skip forced imports or canary misses)
     history: list[dict] = list(st.get("referee_history") or [])
     for ev in history:
         if isinstance(ev, dict):
+            if str(ev.get("status", "ok")).startswith("forced") or ev.get("canary") == "miss":
+                continue
             if ev.get("models"):
                 families.update(detect_model_families(str(ev["models"])))
             for f in ev.get("families") or []:
@@ -86,11 +90,21 @@ def extract_referee_rigor(paper_dir: Path) -> dict:
     pack_dir = paper_dir / "docs" / "referee_pack"
     external_files = 0
     if pack_dir.exists():
+        pack_names = {
+            "01_full_review_pack.md",
+            "02_blind_reconstruction_pack.md",
+            "02_blind_tier0_pack.md",
+            "03_lean_backtranslation_pack.md",
+        }
         for p in sorted(pack_dir.rglob("*.md")):
-            if p.name in ("01_full_review_pack.md", "02_blind_reconstruction_pack.md"):
+            if p.name in pack_names:
                 continue
             txt = p.read_text(encoding="utf-8", errors="ignore")
-            hdrs = re.findall(r"<!--\s*(?:referee-model|blind-model):\s*([^>]+?)-->", txt, re.I)
+            hdrs = [
+                h.strip()
+                for h in re.findall(r"<!--\s*(?:referee-model|blind-model):\s*(.+?)\s*-->", txt, re.I)
+                if "YOUR_MODEL_NAME" not in h and "<" not in h
+            ]
             if hdrs:
                 external_files += 1
                 for h in hdrs:

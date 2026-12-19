@@ -298,7 +298,38 @@ DEFN_ENVS = (
 )
 DEFN_ENV_RE = re.compile(r"\\begin\{(" + "|".join(DEFN_ENVS) + r")\*?\}(.*?)\\end\{\1\*?\}", re.S)
 CTX_MARK_RE = re.compile(r"%[ \t]*ctx:start\b(.*?)%[ \t]*ctx:end\b", re.S)
-PROOF_RE = re.compile(r"\\begin\{proof\}(?:\[([^\]]*)\])?(.*?)\\end\{proof\}", re.S)
+PROOF_RE = re.compile(r"\\begin\{proof\*?\}(?:\[([^\]]*)\])?(.*?)\\end\{proof\*?\}", re.S)
+_PROOF_TOKEN_RE = re.compile(
+    r"\\(begin|end)\{([A-Za-z*]+)\}(?:\[[^\]]*\])?",
+)
+
+
+def strip_proof_envs(
+    text: str,
+    env_names: tuple[str, ...] = ("proof", "proof*", "pf", "pf*", "proofsketch", "proofsketch*", "myproof", "sketch"),
+    replacement: str = "% [PROOF STRIPPED FOR BLIND RECONSTRUCTION]",
+) -> str:
+    """Remove proof environments with proper nesting depth tracking (handles proof* and custom envs)."""
+    targets = set(env_names)
+    out: list[str] = []
+    pos = 0
+    depth = 0
+    for m in _PROOF_TOKEN_RE.finditer(text):
+        kind, env = m.group(1), m.group(2)
+        if env not in targets:
+            continue
+        if kind == "begin":
+            if depth == 0:
+                out.append(text[pos : m.start()])
+                out.append(replacement)
+            depth += 1
+        elif depth > 0:
+            depth -= 1
+            if depth == 0:
+                pos = m.end()
+    if depth == 0:
+        out.append(text[pos:])
+    return "".join(out)
 DEF_MACRO_RE = re.compile(r"\\def\s*(\\[A-Za-z]+)\s*\{((?:[^{}]|\{[^{}]*\})*)\}")
 CS_RE = re.compile(r"\\[A-Za-z]+")
 

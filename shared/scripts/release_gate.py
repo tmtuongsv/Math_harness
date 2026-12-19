@@ -97,6 +97,39 @@ def gate(paper_dir: Path, level: str = "draft") -> list[str]:
             problems.append(
                 "submit-level: human checkbox H1 (Author read-through) is not checked in docs/checklist.md"
             )
+        # R6: reject if structured referee_findings.json still has open major findings
+        from referee_findings import open_major_findings
+
+        open_maj = open_major_findings(paper_dir)
+        if open_maj:
+            ids = ", ".join(str(x.get("id", "?")) for x in open_maj[:8])
+            problems.append(f"submit-level: {len(open_maj)} open major finding(s) in docs/referee_findings.json ({ids})")
+            # T3: Verdict consistency check against open major findings
+            rep_path = paper_dir / "docs" / "referee_report.md"
+            if rep_path.exists():
+                from paper_state import _extract_verdict
+
+                verdict = (_extract_verdict(rep_path.read_text(encoding="utf-8", errors="ignore")) or "").lower()
+                if verdict in ("accept", "minor revision"):
+                    problems.append(
+                        f"submit-level: verdict '{verdict}' is inconsistent with {len(open_maj)} open major finding(s)"
+                    )
+        # R9: require human novelty signoff record
+        nov_path = paper_dir / "docs" / "novelty_signoff.json"
+        if not nov_path.exists():
+            problems.append(
+                "submit-level: missing docs/novelty_signoff.json (human novelty confirmation: reviewer, date, scope, verdict)"
+            )
+        else:
+            try:
+                import json as _json
+
+                nov = _json.loads(nov_path.read_text(encoding="utf-8"))
+                missing_keys = [k for k in ("reviewer", "date", "scope", "verdict") if not str(nov.get(k, "")).strip()]
+                if missing_keys:
+                    problems.append(f"submit-level: docs/novelty_signoff.json missing field(s): {', '.join(missing_keys)}")
+            except ValueError as e:
+                problems.append(f"submit-level: docs/novelty_signoff.json is invalid JSON: {e}")
     return problems
 
 

@@ -5,6 +5,23 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-19 13:35] Nâng cấp toàn diện phản biện mù hai lớp, phản biện nội bộ và quy trình chứng minh
+
+- **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
+- **Tệp liên quan:** [referee_pack.py](file:///data/Harness/Math_harness/shared/scripts/referee_pack.py), [referee_findings.py](file:///data/Harness/Math_harness/shared/scripts/referee_findings.py), [referee_assurance.py](file:///data/Harness/Math_harness/shared/scripts/referee_assurance.py), [paper_state.py](file:///data/Harness/Math_harness/shared/scripts/paper_state.py), [claims_audit.py](file:///data/Harness/Math_harness/shared/scripts/claims_audit.py), [checklist.py](file:///data/Harness/Math_harness/shared/scripts/checklist.py), [release_gate.py](file:///data/Harness/Math_harness/shared/scripts/release_gate.py), [run_py_check.py](file:///data/Harness/Math_harness/shared/scripts/run_py_check.py), [adversarial-referee/SKILL.md](file:///data/Harness/Math_harness/.agents/skills/adversarial-referee/SKILL.md), [referee_rubric.md](file:///data/Harness/Math_harness/.agents/skills/adversarial-referee/references/referee_rubric.md), [proof-discovery-audit/SKILL.md](file:///data/Harness/Math_harness/.agents/skills/proof-discovery-audit/SKILL.md), [integrity.json](file:///data/Harness/Math_harness/.agents/integrity.json)
+- **Mục tiêu phiên:** Đối chiếu các đợt đánh giá độc lập về thiết kế phản biện mù hai lớp, phản biện nội bộ 6 vai, và quy trình chứng minh `proof-discovery-audit`; triển khai đồng bộ toàn bộ bản vá và nâng cấp kiến trúc cho hạ tầng dùng chung của `Math_harness`.
+- **Nội dung đã hoàn thành:**
+
+  - **Phản biện mù hai lớp (`referee_pack.py`, `claims_audit.py`):** Sửa `PROOF_RE` bắt `proof*` và thêm `strip_proof_envs()` theo dõi độ sâu lồng nhau; tách hẳn thư mục `full/` (chứa PDF) và `blind/`; siết strip (`STRIP_VERSION = "2"`: xóa `%` comment, `\iffalse...\fi`, môi trường `comment`, giữ `% BLIND-KEEP:start...end`, `leak_scan()` cả `notation.md`, sửa `collect_tex_files`); xuất **blind 2 tầng** (`02_blind_tier0_pack.md` + `02_blind_reconstruction_pack.md`) và hỗ trợ `--theorem`; xuất gói **Lean-only** riêng (`03_lean_backtranslation_pack.md`, strip `--`, `/- -/`, `/-- -/` giữ nguyên string literal); thêm `--with-canary` (lưu `canary_key.json` ngoài `blind/`, tự chấm `hit`/`miss` khi `--import`); lưu snapshot `claims: {lbl: {fp, tier}}`, `pack_content_hash`, `canary_id` vào `manifest.json`; khóa `--import` (chặn thiếu/lệch hash, placeholder `<YOUR_MODEL_NAME>`, thiếu `\label{...}`).
+  - **Phản biện nội bộ & bằng chứng (`referee_findings.py`, `referee_assurance.py`, `paper_state.py`, `checklist.py`, `release_gate.py`):** Thêm log sự kiện chuỗi băm `docs/referee_events.jsonl` (cả external `--import` lẫn phiên nội bộ `--record-event`); thêm `referee_findings.py` quản lý finding JSON có cấu trúc (`R6`, ma trận `Role × Claim`, chặn `open major`); thêm `referee_assurance.py` tính mức bảo đảm `L0–L4` (`R3`, hạ trần `L1` khi còn `open_major`, khớp fingerprint từng claim, sửa key `data["signoffs"]`) và điểm rủi ro theo đồ thị `\ref` + top-10 Human Escalation Shortlist (`R8`); siết `checklist.py` (loại `forced*`, `canary="miss"`, sửa regex model header); bổ sung kiểm nhất quán verdict và cổng `docs/novelty_signoff.json` (`R9`) vào `release_gate.py --level submit`; đồng bộ `adversarial-referee/SKILL.md` và `referee_rubric.md`.
+  - **Quy trình chứng minh (`run_py_check.py`, `proof-discovery-audit/SKILL.md`):** Chuyển kiểm `can_fail` sang **AST** (chặn `assert True`, comment/docstring, hàm không gọi); cảnh báo `iv.mpf(<float literal>)` và `broad except`; fail-closed ngoài virtualenv; ghi `interpreter`, `in_venv`, phiên bản `sympy`/`mpmath`/`scipy`/`numpy`/`hypothesis`, và `stdout_tail` vào `.harness_state.json`; bổ sung quy ước `iv.mpf('...')`/`Fraction`, khai báo `point`/`global`, metadata săn phản ví dụ có chứng nhận `mpmath`, và template có cấu trúc cho `docs/research_log.md`.
+  - **Kiểm thử & khóa toàn vẹn:** Đạt `py_compile`, unit test và integration test trên `papers/2026-smoke-test`; cập nhật `.agents/integrity.json` (`57 files`) sau khi người dùng xác nhận.
+
+- **Tồn đọng & Bước tiếp theo:**
+
+  - Tùy chọn: bổ sung **Q1** (sinh macro hằng số tự động từ enclosure JSON vào `manuscript/generated/`) và tự động kiểm tra DAG khai báo vs. `\ref` (**Q6**).
+  - Rà soát và commit riêng phần thay đổi đang tồn trong `papers/2026-random-rotar-trotter/` (cùng dọn `tmp/`).
+
 ## [2026-12-18 23:05] Hoàn tất 2 vòng phản biện ngoài (Claude + GPT-6), HARNESS v3.1 và đóng gói arXiv + TPMS cho `2026-sharp-rotar-exponents`
 
 - **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)

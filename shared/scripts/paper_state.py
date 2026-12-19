@@ -134,16 +134,26 @@ def script_hash(script_path: Path) -> str:
     return hashlib.sha256(script_path.read_bytes()).hexdigest()[:16]
 
 
-def record_py_check(paper_dir: Path, script_rel: str, ok: bool, exit_code: int) -> dict:
+def record_py_check(
+    paper_dir: Path,
+    script_rel: str,
+    ok: bool,
+    exit_code: int,
+    *,
+    meta: dict | None = None,
+) -> dict:
     p = (paper_dir / script_rel).resolve()
     st = load_state(paper_dir)
     py_checks = dict(st.get("py_checks") or {})
-    py_checks[script_rel] = {
+    entry: dict = {
         "ok": ok,
         "exit_code": exit_code,
         "hash": script_hash(p) if p.exists() else None,
         "checked_at": now(),
     }
+    if meta:
+        entry.update(meta)
+    py_checks[script_rel] = entry
     return update_state(paper_dir, py_checks=py_checks)
 
 
@@ -298,6 +308,27 @@ def referee_report_problems(text: str) -> list[str]:
     return problems
 
 
+def _referee_events_path(paper_dir: Path) -> Path:
+    return paper_dir / "docs" / "referee_events.jsonl"
+
+
+def append_referee_event_log(paper_dir: Path, entry: dict) -> dict:
+    """Append a hash-chained event line to ``docs/referee_events.jsonl`` (append-only provenance log)."""
+    log_path = _referee_events_path(paper_dir)
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    prev_hash = "0" * 16
+    if log_path.exists():
+        lines = [ln.strip() for ln in log_path.read_text(encoding="utf-8", errors="ignore").splitlines() if ln.strip()]
+        if lines:
+            prev_hash = hashlib.sha256(lines[-1].encode("utf-8")).hexdigest()[:16]
+    rec = dict(entry)
+    rec["prev"] = prev_hash
+    payload = json.dumps(rec, sort_keys=True, ensure_ascii=False)
+    with log_path.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(payload + "\n")
+    return rec
+
+
 def record_referee_event(
     paper_dir: Path,
     kind: str,
@@ -305,22 +336,42 @@ def record_referee_event(
     models: str | None = None,
     verdict: str | None = None,
     source_files: list[str] | None = None,
+    *,
+    pack_hash: str | None = None,
+    import_hash: str | None = None,
+    strip_version: str | None = None,
+    role: str | None = None,
+    model_families: list[str] | None = None,
+    status: str = "ok",
+    canary: str = "none",
 ) -> dict:
-    """Append a referee audit-trail event (``external_import`` or ``stamp``) to .harness_state.json."""
+    """Append a referee audit-trail event to .harness_state.json and hash-chained docs/referee_events.jsonl."""
     st = load_state(paper_dir)
     hist = list(st.get("referee_history") or [])
     entry: dict = {
         "kind": kind,
         "at": now(),
         "manuscript_hash": mh,
+        "import_hash": import_hash or mh,
+        "status": status,
+        "canary": canary,
     }
+    if pack_hash:
+        entry["pack_hash"] = pack_hash
+    if strip_version:
+        entry["strip_version"] = strip_version
+    if role:
+        entry["role"] = role
     if models:
         entry["models"] = models
+    if model_families:
+        entry["families"] = model_families
     if verdict:
         entry["verdict"] = verdict
     if source_files:
         entry["source_files"] = source_files
     hist.append(entry)
+    append_referee_event_log(paper_dir, entry)
     return update_state(paper_dir, referee_history=hist[-50:])
 
 
@@ -381,6 +432,12 @@ def main() -> int:
     ap.add_argument("--checklist", action="store_true", help="Show 2-tier lifecycle checklist")
     ap.add_argument("--hash", action="store_true")
     ap.add_argument("--stamp-referee", action="store_true")
+    ap.add_argument("--record-event", action="store_true", help="Record an internal referee session event to docs/referee_events.jsonl")
+    ap.add_argument("--role", help="Event role (e.g. A, B, C, Editor, Blind, LeanBlind)")
+    ap.add_argument("--model-id", dest="model_id", help="Exact model ID for --record-event")
+    ap.add_argument("--pack-hash", dest="pack_hash", help="Pack hash read by the session (defaults to current manuscript hash)")
+    ap.add_argument("--session-id", dest="session_id", help="Optional session identifier for --record-event")
+    ap.add_argument("--canary", choices=("none", "hit", "miss"), default="none")
     ap.add_argument("--models", help='e.g. "A=gemini-pro,B=flash,C=inherit,Editor=pro"')
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -416,6 +473,34 @@ def main() -> int:
         paper_dir = resolve_paper_dir(args.paper)
         if args.hash:
             print(manuscript_hash(paper_dir))
+            return 0
+        if args.record_event:
+            if not args.role or not args.model_id:
+                raise SystemExit("--record-event requires both --role and --model-id")
+            if "YOUR_MODEL_NAME" in args.model_id or "<" in args.model_id:
+                raise SystemExit("Refusing placeholder --model-id; pass the real model ID.")
+            mh = manuscript_hash(paper_dir)
+            ph = args.pack_hash or mh
+            fams: list[str] = []
+            try:
+                from checklist import detect_model_families
+
+                fams = detect_model_families(args.model_id)
+            except Exception:
+                pass
+            record_referee_event(
+                paper_dir,
+                kind="internal_session",
+                mh=mh,
+                pack_hash=ph,
+                import_hash=mh,
+                role=args.role,
+                models=f"{args.role}={args.model_id}" + (f" (session={args.session_id})" if args.session_id else ""),
+                model_families=fams or None,
+                status="ok" if ph == mh else "hash_mismatch",
+                canary=args.canary,
+            )
+            print(f"Recorded internal referee event: role={args.role} model={args.model_id} pack_hash={ph} canary={args.canary}")
             return 0
         if args.stamp_referee:
             print(f"Stamped referee report with manuscript hash {stamp_referee(paper_dir, args.models)}")

@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
 """Export self-contained review packs for external/cross-model referees and import their reports back.
 
-Usage:
-    # 1. Export 01_full_review_pack.md + 02_blind_reconstruction_pack.md (+ PDF if built)
-    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export [--out <dir>] [--include-lean]
+Directory layout created by ``--export`` (separates full vs. blind packs so sending ``blind/`` is always safe):
+    <out>/
+      full/
+        01_full_review_pack.md
+        <slug>.pdf                    (if manuscript/main.pdf exists)
+      blind/
+        02_blind_reconstruction_pack.md   (Tier 1: definitions + theorems + lemmas)
+        02_blind_tier0_pack.md            (Tier 0: definitions + headline theorems only)
+        03_lean_backtranslation_pack.md   (if paper has Lean files; docstrings/comments stripped)
+      canary_key.json                     (only with --with-canary; kept OUTSIDE blind/)
+      manifest.json
 
-    # 2. Import external model report(s) into docs/referee_report.md and validate rubric & hash
+Usage:
+    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export [--include-lean] [--with-canary]
+    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export --theorem thm:main
     ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --import \\
-        --review <full_review.md> [--review <second_review.md>] [--blind <blind_notes.md>]
+        --review <full_review.md> [--review <second_review.md>] [--blind <blind_notes.md>] [--canary hit|miss]
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import shutil
@@ -21,7 +32,7 @@ import sys
 from pathlib import Path
 
 from check_citations import resolve_paper_dir
-from claims_audit import CLAIM_ENVS, DEFN_ENVS, PROOF_RE
+from claims_audit import CLAIM_ENVS, DEFN_ENVS, strip_proof_envs
 from paper_state import (
     DEFAULT_LEAN_ROOT,
     _extract_verdict,
@@ -34,11 +45,46 @@ from paper_state import (
     referee_report_problems,
 )
 
-INPUT_RE = re.compile(r"\\(?:input|include)\{([^}]+)\}")
+STRIP_VERSION = "2"
+
+INPUT_RE = re.compile(r"\\(?:input|include|subfile)\{([^}]+)\}")
+COMMENT_RE = re.compile(r"(?m)(?<!\\)%.*$")
+IFFALSE_RE = re.compile(r"\\iffalse\b.*?\\fi\b", re.S)
+COMMENT_ENV_RE = re.compile(r"\\begin\{comment\}.*?\\end\{comment\}", re.S)
+BLIND_KEEP_RE = re.compile(r"%[ \t]*BLIND-KEEP:start\b(.*?)%[ \t]*BLIND-KEEP:end\b", re.S)
 PACK_HASH_RE = re.compile(r"<!--\s*referee-pack-hash:\s*([0-9a-f]{8,64})\s*-->", re.I)
+STRIP_VER_RE = re.compile(r"<!--\s*referee-strip-version:\s*([^\s>]+)\s*-->", re.I)
+# Matches full value including `<YOUR_MODEL_NAME>` so placeholders are caught instead of dropped.
+MODEL_HEADER_RE = re.compile(r"<!--\s*(?:referee-models?|blind-model):\s*(.+?)\s*-->", re.I)
+LABEL_RE = re.compile(r"\\label\{([^}]+)\}")
+CUSTOM_PROOF_ENV_RE = re.compile(r"\\newenvironment\{([A-Za-z*]*proof[A-Za-z*]*)\}", re.I)
+PREAMBLE_DECL_RE = re.compile(
+    r"(?m)^\s*\\(?:newcommand|renewcommand|providecommand|newtheorem|DeclareMathOperator)\b[^\n]*$"
+)
+
+EXTRA_KEEP_ENVS = ("assumption", "condition", "hypothesis", "remark", "example")
+HEADLINE_ENVS = ("theorem", "thm", "corollary", "cor")
+ALL_KEEP_ENVS = tuple(dict.fromkeys(CLAIM_ENVS + DEFN_ENVS + EXTRA_KEEP_ENVS))
+TIER0_KEEP_ENVS = tuple(dict.fromkeys(HEADLINE_ENVS + DEFN_ENVS + ("assumption", "condition", "hypothesis")))
+
 KEEP_ENV_RE = re.compile(
-    r"\\begin\{(" + "|".join(CLAIM_ENVS + DEFN_ENVS) + r")\*?\}(?:\[[^\]]*\])?.*?\\end\{\1\*?\}",
+    r"\\begin\{(" + "|".join(ALL_KEEP_ENVS) + r")\*?\}(?:\[[^\]]*\])?.*?\\end\{\1\*?\}",
     re.S,
+)
+TIER0_KEEP_ENV_RE = re.compile(
+    r"\\begin\{(" + "|".join(TIER0_KEEP_ENVS) + r")\*?\}(?:\[[^\]]*\])?.*?\\end\{\1\*?\}",
+    re.S,
+)
+CLAIM_ONLY_RE = re.compile(
+    r"\\begin\{(" + "|".join(CLAIM_ENVS) + r")\*?\}(?:\[[^\]]*\])?.*?\\end\{\1\*?\}",
+    re.S,
+)
+DEFAULT_PROOF_ENVS = ("proof", "proof*", "pf", "pf*", "proofsketch", "proofsketch*", "myproof", "sketch")
+
+LEAK_RE = re.compile(
+    r"proof\s+(?:sketch|idea|outline|of)|by\s+induction|we\s+now\s+prove"
+    r"|it\s+follows\s+from\s+(?:Lemma|Proposition|Theorem)",
+    re.I,
 )
 
 
@@ -52,32 +98,197 @@ def _number_lines(text: str) -> str:
     return "\n".join(f"{i:>{width}} | {line}" for i, line in enumerate(lines, 1))
 
 
-def collect_tex_files(main_tex: Path, seen: set[Path] | None = None) -> list[Path]:
-    """Return ordered list of .tex files reachable from main.tex via \\input/\\include."""
-    seen = seen or set()
+def collect_tex_files(
+    main_tex: Path,
+    seen: set[Path] | None = None,
+    root: Path | None = None,
+) -> list[Path]:
+    """Return ordered list of .tex files reachable from main.tex via \\input/\\include/\\subfile."""
+    root = root or main_tex.parent
+    seen = seen if seen is not None else set()
     p = main_tex.resolve()
     if p in seen or not p.exists():
         return []
     seen.add(p)
     out = [p]
-    text = p.read_text(encoding="utf-8", errors="ignore")
-    for m in INPUT_RE.finditer(text):
+    raw = p.read_text(encoding="utf-8", errors="ignore")
+    scan = COMMENT_RE.sub("", raw)
+    for m in INPUT_RE.finditer(scan):
         rel = m.group(1).strip()
-        cand = p.parent / (rel if rel.endswith(".tex") else rel + ".tex")
-        if cand.exists():
-            out.extend(collect_tex_files(cand, seen))
+        name = rel if rel.endswith(".tex") else rel + ".tex"
+        cand = next((c for c in (root / name, p.parent / name) if c.exists()), None)
+        if cand is None:
+            print(f"WARNING: {p.name}: \\input{{{rel}}} not found", file=sys.stderr)
+            continue
+        out.extend(collect_tex_files(cand, seen, root))
     return out
 
 
-def strip_proofs_for_blind(path: Path, text: str) -> str:
-    """Strip all proof environments; for files named like *proof*.tex, keep only theorem/definition environments."""
-    cleaned = PROOF_RE.sub("% [PROOF STRIPPED FOR BLIND RECONSTRUCTION]", text)
-    if "proof" in path.stem.lower():
+def _detect_custom_proof_envs(tex_files: list[Path]) -> tuple[str, ...]:
+    extra: list[str] = []
+    for tf in tex_files:
+        txt = tf.read_text(encoding="utf-8", errors="ignore")
+        for m in CUSTOM_PROOF_ENV_RE.finditer(txt):
+            name = m.group(1)
+            extra.append(name)
+            if not name.endswith("*"):
+                extra.append(name + "*")
+    return tuple(dict.fromkeys(DEFAULT_PROOF_ENVS + tuple(extra)))
+
+
+def leak_scan(rel: str, stripped: str) -> list[str]:
+    """Warn about phrases that might leak proof ideas inside blind packs."""
+    hits: list[str] = []
+    for i, line in enumerate(stripped.splitlines(), 1):
+        if line.lstrip().startswith("% ["):
+            continue
+        if LEAK_RE.search(line):
+            msg = f"WARNING: possible proof leak {rel}:{i}: {line.strip()[:80]}"
+            print(msg, file=sys.stderr)
+            hits.append(msg)
+    return hits
+
+
+def strip_proofs_for_blind(
+    path: Path,
+    text: str,
+    *,
+    tier: int = 1,
+    proof_envs: tuple[str, ...] = DEFAULT_PROOF_ENVS,
+    theorem_filter: str | None = None,
+) -> str:
+    """Strip comments, \\iffalse, comment envs, and proof environments with nesting-depth tracking.
+
+    - ``tier=1`` keeps definitions, standing assumptions, remarks, examples, lemmas, and theorems.
+    - ``tier=0`` keeps definitions, assumptions, and headline theorems/corollaries only (strips lemmas).
+    - ``theorem_filter`` keeps definitions plus only the claim environment containing ``\\label{<filter>}``.
+    """
+    kept_blocks: list[str] = []
+
+    def _stash_keep(m: re.Match[str]) -> str:
+        idx = len(kept_blocks)
+        kept_blocks.append(m.group(1).strip())
+        return f"\n@@BLIND_KEEP_SLOT_{idx}@@\n"
+
+    text = BLIND_KEEP_RE.sub(_stash_keep, text)
+    text = COMMENT_ENV_RE.sub("% [COMMENT ENV STRIPPED]", text)
+    text = IFFALSE_RE.sub("% [IFFALSE STRIPPED]", text)
+    text = COMMENT_RE.sub("", text)
+    cleaned = strip_proof_envs(text, env_names=proof_envs)
+
+    # Restore explicitly marked standing-assumption prose blocks
+    for idx, block in enumerate(kept_blocks):
+        cleaned = cleaned.replace(f"@@BLIND_KEEP_SLOT_{idx}@@", block)
+
+    if theorem_filter:
+        env_re = KEEP_ENV_RE
+        kept: list[str] = []
+        for m in env_re.finditer(cleaned):
+            blk = m.group(0)
+            env_name = m.group(1)
+            if env_name in DEFN_ENVS or env_name in ("assumption", "condition", "hypothesis"):
+                kept.append(blk)
+            elif f"\\label{{{theorem_filter}}}" in blk:
+                kept.append(blk)
+        macros = PREAMBLE_DECL_RE.findall(cleaned)
+        parts = macros + kept
+        return "\n\n".join(parts) if parts else "% [NO MATCHING DEFINITIONS OR CLAIM IN FILE]"
+
+    if tier == 0:
+        macros = PREAMBLE_DECL_RE.findall(cleaned)
+        kept = [m.group(0) for m in TIER0_KEEP_ENV_RE.finditer(cleaned)]
+        kept.extend(kept_blocks)
+        if not macros and not kept:
+            return "% [NO DEFINITIONS OR HEADLINE THEOREMS IN FILE]"
+        return "% [TIER 0: LEMMAS AND NON-STATEMENT PROSE STRIPPED]\n\n" + "\n\n".join(macros + kept)
+
+    # Heuristic-free proof-heavy file filter: if stripping proofs removed >0 blocks and file name
+    # suggests proofs/appendix/supplement, retain declarations + statement/definition/assumption envs.
+    stem = path.stem.lower()
+    if any(k in stem for k in ("proof", "appendix", "supplement")):
+        macros = PREAMBLE_DECL_RE.findall(cleaned)
         kept = [m.group(0) for m in KEEP_ENV_RE.finditer(cleaned)]
-        if kept:
-            return "% [NON-STATEMENT PROSE IN PROOF FILE STRIPPED FOR BLIND RECONSTRUCTION]\n\n" + "\n\n".join(kept)
-        return "% [ENTIRE PROOF FILE STRIPPED FOR BLIND RECONSTRUCTION]"
+        kept.extend(kept_blocks)
+        if kept or macros:
+            return "% [NON-STATEMENT PROSE IN PROOF/APPENDIX FILE STRIPPED]\n\n" + "\n\n".join(macros + kept)
+        return "% [ENTIRE PROOF/APPENDIX FILE STRIPPED FOR BLIND RECONSTRUCTION]"
     return cleaned
+
+
+def strip_lean_for_blind(text: str) -> str:
+    """Strip Lean line comments (-- ...), block comments (/- ... -/), and docstrings (/-- ... -/)."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    depth = 0
+    in_str = False
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if depth > 0:
+            if ch == "/" and nxt == "-":
+                depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                depth -= 1
+                i += 2
+            else:
+                i += 1
+            continue
+        if in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+        elif ch == "/" and nxt == "-":
+            depth = 1
+            i += 2
+        elif ch == "-" and nxt == "-":
+            while i < n and text[i] != "\n":
+                i += 1
+        else:
+            out.append(ch)
+            i += 1
+    # Collapse excessive blank lines
+    cleaned = re.sub(r"\n{3,}", "\n\n", "".join(out))
+    return cleaned.strip() + "\n"
+
+
+def _apply_simple_canary(blind_text: str) -> tuple[str, dict | None]:
+    """Mutate one inequality operator inside a claim statement for canary testing (never edits repo files)."""
+    swaps = [
+        (r"\\leq\b", r"\\geq"),
+        (r"\\le\b", r"\\ge"),
+        (r"\\geq\b", r"\\leq"),
+        (r"\\ge\b", r"\\le"),
+    ]
+    for m in CLAIM_ONLY_RE.finditer(blind_text):
+        blk = m.group(0)
+        labels = LABEL_RE.findall(blk)
+        label = labels[0] if labels else "unknown"
+        for pat, repl in swaps:
+            sm = re.search(pat, blk)
+            if sm:
+                orig = sm.group(0)
+                mutated_blk = blk[: sm.start()] + repl.replace("\\\\", "\\") + blk[sm.end() :]
+                new_text = blind_text[: m.start()] + mutated_blk + blind_text[m.end() :]
+                key = {
+                    "label": label,
+                    "mutation": f"{orig} -> {repl.replace('\\\\', '\\')}",
+                    "kind": "inequality_flip",
+                    "created_at": _utc_now(),
+                }
+                return new_text, key
+    return blind_text, None
 
 
 def _verification_snapshot(paper_dir: Path) -> str:
@@ -85,6 +296,7 @@ def _verification_snapshot(paper_dir: Path) -> str:
     st = load_state(paper_dir)
     lines = [
         f"- **Manuscript hash:** `{fr['manuscript_hash']}`",
+        f"- **Strip version:** `{STRIP_VERSION}`",
         f"- **LaTeX build:** `{'fresh' if fr['latex_fresh'] else 'STALE / missing'}`",
     ]
     mod = lean_module(paper_dir)
@@ -127,6 +339,7 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
     parts = [
         f"<!-- referee-pack-paper: {paper_dir.name} -->",
         f"<!-- referee-pack-hash: {mh} -->",
+        f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         f"<!-- referee-pack-generated-at: {now} -->",
         "",
         f"# External Adversarial Referee Pack — `{paper_dir.name}`",
@@ -138,11 +351,11 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
         "1. **Proof Rigor (Referee A):** Check every step line-by-line for logical leaps, quantifier errors, missing measurability/integrability/tightness/positivity conditions, unjustified limit-integral swaps (MCT/Fatou/DCT/Fubini-Tonelli), and wrong constants or bound directions.",
         "2. **Assumptions & Counterexamples (Referee B):** Test whether any hypothesis is missing, contradictory, or redundant; construct explicit edge-case counterexamples (degenerate, heavy-tailed, atomic mixtures, boundary parameters) if any inequality or lemma can be broken.",
         "3. **Notation, Citations & Ledger Sync (Referee C):** Cross-check `docs/notation.md`, `docs/proof_map.md`, `docs/lit_matrix.md`, `literature/references.bib`, and the manuscript for notation drift, unverified theorem attributions, or overclaimed statuses.",
-        "4. **Editor Assessment:** Judge novelty relative to `docs/lit_matrix.md`, check whether the main result is a trivial corollary of known theorems via rescaling, flag any overclaiming in the abstract/introduction, and assess venue fit.",
+        "4. **Editor Assessment:** Judge novelty relative to `docs/lit_matrix.md` (and independently known literature — flag any missing prior work!), check whether the main result is a trivial corollary of known theorems via rescaling, flag any overclaiming in the abstract/introduction, and assess venue fit.",
         "",
         "### Mandatory Output Format",
         "",
-        "Start your reply with the exact metadata comment below (do not modify the hash), followed by the exact Markdown headings so the report can be imported directly back into the author's verification harness:",
+        "Start your reply with the exact metadata comment below (do not modify the hash; replace `<YOUR_MODEL_NAME>` with your exact model name, e.g. `claude-opus-4` or `gpt-5` — do not leave angle brackets):",
         "",
         "```markdown",
         f"<!-- referee-pack-hash: {mh} -->",
@@ -206,7 +419,7 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
         if mod:
             lfiles = [f for f in lean_files(mod, DEFAULT_LEAN_ROOT) if "SharedProb" not in f.parts]
             if lfiles:
-                parts.extend(["## Lean 4 Formalization Sources (for Back-Translation Audit)", ""])
+                parts.extend(["## Lean 4 Formalization Sources (for Alignment Audit)", ""])
                 for lf in lfiles:
                     parts.extend([
                         f"### Lean File: `{lf.name}`",
@@ -220,35 +433,58 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
     return "\n".join(parts).rstrip() + "\n"
 
 
-def build_blind_pack(paper_dir: Path) -> str:
+def build_blind_pack(
+    paper_dir: Path,
+    *,
+    tier: int = 1,
+    theorem_filter: str | None = None,
+) -> str:
     mh = manuscript_hash(paper_dir)
     now = _utc_now()
     main_tex = paper_dir / "manuscript" / "main.tex"
     tex_files = collect_tex_files(main_tex) if main_tex.exists() else []
+    proof_envs = _detect_custom_proof_envs(tex_files)
+
+    tier_label = (
+        f"Tier 0 (Definitions + Headline Theorems only)"
+        if tier == 0
+        else f"Tier 1 (Definitions + Theorems + Lemmas)"
+    )
+    if theorem_filter:
+        tier_label += f" — focused on `{theorem_filter}`"
 
     parts = [
         f"<!-- referee-pack-paper: {paper_dir.name} -->",
         f"<!-- referee-pack-hash: {mh} -->",
+        f"<!-- referee-strip-version: {STRIP_VERSION} -->",
+        f"<!-- referee-blind-tier: {tier} -->",
         f"<!-- referee-pack-generated-at: {now} -->",
         "",
-        f"# Blind Proof Reconstruction Pack — `{paper_dir.name}`",
+        f"# Blind Proof Reconstruction Pack ({tier_label}) — `{paper_dir.name}`",
         "",
         "## Instructions for the Blind Prover",
         "",
-        "All proofs have been stripped from the manuscript below. You are given **only** the definitions, standing assumptions, notation, and theorem/lemma statements.",
-        "For each headline theorem and critical non-trivial lemma:",
-        "1. Attempt to reconstruct a proof outline from scratch.",
-        "2. Explicitly list every **hidden hypothesis, side condition, or non-trivial technical step** you needed (e.g., uniform integrability, measurability, tail decay, positivity, boundary behavior, exact constant).",
-        "3. Flag any statement that looks **false, too strong, or missing a hypothesis**.",
+        "All proofs (and LaTeX comments / `\\iffalse` blocks) have been stripped from the manuscript below.",
+        "You are given **only** the definitions, standing assumptions, notation, and statements.",
+        "For **every** labelled theorem/lemma/proposition/corollary present below:",
+        "1. Reconstruct a proof strategy from scratch.",
+        "2. Explicitly list every **hidden hypothesis, side condition, or non-trivial technical step** required.",
+        "3. Flag any statement that looks **false, too strong, reversed, or missing a hypothesis**.",
         "",
-        "### Mandatory Output Format",
+        "### Mandatory Output Format (include every `\\label{...}`)",
         "",
         "```markdown",
         f"<!-- referee-pack-hash: {mh} -->",
+        f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         "<!-- blind-model: <YOUR_MODEL_NAME> -->",
         "",
         "# Blind Proof Reconstruction Notes",
-        "- **Theorem/Lemma `<label>`:** <Your proof strategy, sticking points, and every hypothesis you had to assume>",
+        "- **Theorem/Lemma `<label>`:**",
+        "  - Strategy: <outline>",
+        "  - Hidden assumptions: <H1, H2, ... or none>",
+        "  - Stuck at: <exact step or none>",
+        "  - Confidence: low / medium / high",
+        "  - Suspected false / too strong: yes/no + reason",
         "```",
         "",
         "---",
@@ -257,12 +493,20 @@ def build_blind_pack(paper_dir: Path) -> str:
 
     notation = _read_optional(paper_dir / "docs" / "notation.md")
     if notation:
+        leak_scan("docs/notation.md", notation)
         parts.extend(["## Notation Dictionary (`docs/notation.md`)", "", "```markdown", notation, "```", ""])
 
     parts.extend(["## Manuscript Statements & Definitions (Proofs Stripped)", ""])
     for tf in tex_files:
         rel = tf.relative_to(paper_dir).as_posix()
-        stripped = strip_proofs_for_blind(tf, tf.read_text(encoding="utf-8", errors="ignore"))
+        stripped = strip_proofs_for_blind(
+            tf,
+            tf.read_text(encoding="utf-8", errors="ignore"),
+            tier=tier,
+            proof_envs=proof_envs,
+            theorem_filter=theorem_filter,
+        )
+        leak_scan(rel, stripped)
         parts.extend([
             f"### File: `{rel}`",
             "",
@@ -275,27 +519,159 @@ def build_blind_pack(paper_dir: Path) -> str:
     return "\n".join(parts).rstrip() + "\n"
 
 
-def export_pack(paper_dir: Path, out_dir: Path, include_lean: bool = False) -> Path:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    mh = manuscript_hash(paper_dir)
-    full_path = out_dir / "01_full_review_pack.md"
-    blind_path = out_dir / "02_blind_reconstruction_pack.md"
-    full_path.write_text(build_full_review_pack(paper_dir, include_lean=include_lean), encoding="utf-8", newline="\n")
-    blind_path.write_text(build_blind_pack(paper_dir), encoding="utf-8", newline="\n")
+def build_lean_blind_pack(paper_dir: Path) -> str | None:
+    """Build a Lean-only blind back-translation pack (docstrings & comments stripped, zero .tex)."""
+    mod = lean_module(paper_dir)
+    if not mod:
+        return None
+    lfiles = [f for f in lean_files(mod, DEFAULT_LEAN_ROOT) if "SharedProb" not in f.parts]
+    if not lfiles:
+        return None
 
-    exported = [full_path.name, blind_path.name]
+    mh = manuscript_hash(paper_dir)
+    now = _utc_now()
+    parts = [
+        f"<!-- referee-pack-paper: {paper_dir.name} -->",
+        f"<!-- referee-pack-hash: {mh} -->",
+        f"<!-- referee-strip-version: {STRIP_VERSION} -->",
+        f"<!-- referee-pack-generated-at: {now} -->",
+        "",
+        f"# Blind Lean-to-English Back-Translation Pack — `{paper_dir.name}`",
+        "",
+        "## Instructions",
+        "",
+        "Do NOT read any `.tex` file. Translate each public Lean declaration below back into precise",
+        "mathematical English strictly from its **formal type signature and definitions** (ignore suggestive names).",
+        "Watch specifically for coercions (`ℕ → ℝ`), junk values (`x / 0 = 0`), hidden typeclass hypotheses,",
+        "filter semantics (`∀ᶠ`), finite vs. σ-finite measures, and `sorry` / non-standard axioms.",
+        "",
+        "### Mandatory Output Format",
+        "",
+        "```markdown",
+        f"<!-- referee-pack-hash: {mh} -->",
+        f"<!-- referee-strip-version: {STRIP_VERSION} -->",
+        "<!-- blind-model: <YOUR_MODEL_NAME> -->",
+        "",
+        "# Blind Lean Back-Translation Notes",
+        "- **Lean declaration `<name>`:**",
+        "  - Quantifiers & domains: ...",
+        "  - Hypotheses (incl. typeclass/implicit): H1, H2, ...",
+        "  - Conclusion (exact inequality, constants, direction): ...",
+        "  - Coercions / junk-value risks: ...",
+        "  - Vacuity witness (concrete instance satisfying all hypotheses): ...",
+        "  - Axioms / sorry: ...",
+        "```",
+        "",
+        "---",
+        "",
+    ]
+    for lf in lfiles:
+        stripped = strip_lean_for_blind(lf.read_text(encoding="utf-8", errors="ignore"))
+        parts.extend([
+            f"### Lean File: `{lf.name}`",
+            "",
+            "```lean",
+            stripped.rstrip(),
+            "```",
+            "",
+        ])
+    return "\n".join(parts).rstrip() + "\n"
+
+
+def export_pack(
+    paper_dir: Path,
+    out_dir: Path,
+    *,
+    include_lean: bool = False,
+    with_canary: bool = False,
+    theorem_filter: str | None = None,
+) -> Path:
+    full_dir = out_dir / "full"
+    blind_dir = out_dir / "blind"
+    full_dir.mkdir(parents=True, exist_ok=True)
+    blind_dir.mkdir(parents=True, exist_ok=True)
+
+    mh = manuscript_hash(paper_dir)
+    manifest_files: list[dict] = []
+
+    full_path = full_dir / "01_full_review_pack.md"
+    full_path.write_text(build_full_review_pack(paper_dir, include_lean=include_lean), encoding="utf-8", newline="\n")
+    manifest_files.append({"path": "full/01_full_review_pack.md", "role": "full"})
+
     pdf = paper_dir / "manuscript" / "main.pdf"
     if pdf.exists():
-        dst_pdf = out_dir / f"{paper_dir.name}.pdf"
+        dst_pdf = full_dir / f"{paper_dir.name}.pdf"
         shutil.copy2(pdf, dst_pdf)
-        exported.append(dst_pdf.name)
+        manifest_files.append({"path": f"full/{dst_pdf.name}", "role": "full"})
+
+    blind_t1 = build_blind_pack(paper_dir, tier=1, theorem_filter=theorem_filter)
+    canary_info: dict | None = None
+    canary_id: str | None = None
+    if with_canary:
+        blind_t1, canary_info = _apply_simple_canary(blind_t1)
+        if canary_info:
+            content_hash = hashlib.sha256(blind_t1.encode("utf-8")).hexdigest()[:16]
+            canary_id = f"canary-{content_hash[:8]}"
+            canary_info["canary_id"] = canary_id
+            canary_info["pack_content_hash"] = content_hash
+            canary_info["pack_hash_sent"] = content_hash
+            (out_dir / "canary_key.json").write_text(
+                json.dumps(canary_info, indent=2) + "\n", encoding="utf-8", newline="\n"
+            )
+
+    blind_path = blind_dir / "02_blind_reconstruction_pack.md"
+    blind_path.write_text(blind_t1, encoding="utf-8", newline="\n")
+    t1_content_hash = hashlib.sha256(blind_t1.encode("utf-8")).hexdigest()[:16]
+    manifest_files.append({
+        "path": "blind/02_blind_reconstruction_pack.md",
+        "role": "blind",
+        "tier": 1,
+        "pack_content_hash": t1_content_hash,
+    })
+
+    blind_t0 = build_blind_pack(paper_dir, tier=0, theorem_filter=theorem_filter)
+    blind_t0_path = blind_dir / "02_blind_tier0_pack.md"
+    blind_t0_path.write_text(blind_t0, encoding="utf-8", newline="\n")
+    manifest_files.append({
+        "path": "blind/02_blind_tier0_pack.md",
+        "role": "blind",
+        "tier": 0,
+        "pack_content_hash": hashlib.sha256(blind_t0.encode("utf-8")).hexdigest()[:16],
+    })
+
+    lean_blind = build_lean_blind_pack(paper_dir)
+    if lean_blind is not None:
+        lb_path = blind_dir / "03_lean_backtranslation_pack.md"
+        lb_path.write_text(lean_blind, encoding="utf-8", newline="\n")
+        manifest_files.append({
+            "path": "blind/03_lean_backtranslation_pack.md",
+            "role": "lean_blind",
+            "pack_content_hash": hashlib.sha256(lean_blind.encode("utf-8")).hexdigest()[:16],
+        })
+
+    # T1: Snapshot per-claim fingerprints in manifest.json (never inside blind/!)
+    claim_snap: dict[str, dict] = {}
+    try:
+        from claims_audit import claim_fingerprints
+
+        t0_labels = set(LABEL_RE.findall(blind_t0))
+        for lbl, fp in sorted(claim_fingerprints(paper_dir).items()):
+            claim_snap[lbl] = {"fp": fp, "tier": 0 if lbl in t0_labels else 1}
+    except Exception:
+        pass
 
     manifest = {
         "paper": paper_dir.name,
         "manuscript_hash": mh,
+        "strip_version": STRIP_VERSION,
         "generated_at": _utc_now(),
         "include_lean": include_lean,
-        "files": exported,
+        "theorem_filter": theorem_filter,
+        "canary_enabled": bool(canary_info),
+        "canary_id": canary_id,
+        "pack_content_hash": t1_content_hash,
+        "claims": claim_snap,
+        "files": manifest_files,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     return out_dir
@@ -306,8 +682,28 @@ def _extract_pack_hash(text: str) -> str | None:
     return m.group(1).lower() if m else None
 
 
+def _extract_strip_version(text: str) -> str | None:
+    m = STRIP_VER_RE.search(text)
+    return m.group(1).strip() if m else None
+
+
+def _extract_model_headers(text: str) -> list[str]:
+    return [m.group(1).strip() for m in MODEL_HEADER_RE.finditer(text)]
+
+
 def _has_blind_heading(text: str) -> bool:
     return bool(re.search(r"^#{1,6}\s+.*blind\s+proof\s+reconstruction", text, re.I | re.M))
+
+
+def _blind_pack_labels(paper_dir: Path) -> set[str]:
+    for cand in (
+        paper_dir / "docs" / "referee_pack" / "blind" / "02_blind_reconstruction_pack.md",
+        paper_dir / "docs" / "referee_pack" / "02_blind_reconstruction_pack.md",
+    ):
+        if cand.exists():
+            txt = cand.read_text(encoding="utf-8", errors="ignore")
+            return set(LABEL_RE.findall(txt))
+    return set()
 
 
 def import_reports(
@@ -316,20 +712,35 @@ def import_reports(
     blind_files: list[Path],
     dest: Path,
     force: bool = False,
+    canary_result: str = "none",
 ) -> int:
     cur_hash = manuscript_hash(paper_dir)
-    warnings: list[str] = []
+    problems: list[str] = []
+    pack_hashes: list[str] = []
+    all_models: list[str] = []
+    strip_versions: list[str] = []
 
     def read_and_check(p: Path) -> str:
         if not p.exists():
             raise SystemExit(f"Input file not found: {p}")
         txt = p.read_text(encoding="utf-8")
         ph = _extract_pack_hash(txt)
-        if ph and ph != cur_hash:
-            warnings.append(
-                f"{p.name}: pack hash `{ph}` differs from current manuscript hash `{cur_hash}` "
-                "(manuscript changed since the pack was exported)"
-            )
+        if ph is None:
+            problems.append(f"{p.name}: missing referee-pack-hash metadata comment")
+        else:
+            pack_hashes.append(ph)
+            if ph != cur_hash.lower():
+                problems.append(
+                    f"{p.name}: pack hash `{ph}` differs from current manuscript hash `{cur_hash}`"
+                )
+        sv = _extract_strip_version(txt)
+        if sv:
+            strip_versions.append(sv)
+        models = _extract_model_headers(txt)
+        if not models or any("YOUR_MODEL_NAME" in m or "<" in m for m in models):
+            problems.append(f"{p.name}: missing or placeholder referee-model/blind-model header")
+        else:
+            all_models.extend(models)
         return txt.strip()
 
     reviews = [(p, read_and_check(p)) for p in review_files]
@@ -338,10 +749,34 @@ def import_reports(
     if not reviews:
         raise SystemExit("At least one --review <file.md> is required for --import.")
 
+    # P6: check that blind notes cover every label in the exported blind pack
+    if blinds:
+        expected_labels = _blind_pack_labels(paper_dir)
+        if expected_labels:
+            notes = "\n".join(txt for _, txt in blinds)
+            missing = sorted(lbl for lbl in expected_labels if lbl not in notes)
+            if missing:
+                problems.append(
+                    f"blind notes missing {len(missing)} label(s) from blind pack: {', '.join(missing[:12])}"
+                )
+
+    if problems and not force:
+        print("Import BLOCKED:", file=sys.stderr)
+        for prob in problems:
+            print(f"  - {prob}", file=sys.stderr)
+        print("Fix the metadata/coverage issues (or pass --force to save as draft).", file=sys.stderr)
+        return 1
+
+    provenance_lines = [
+        f"<!-- import-source: {p.name} pack_hash={_extract_pack_hash(txt) or 'missing'} "
+        f"models={','.join(_extract_model_headers(txt)) or 'missing'} -->"
+        for p, txt in reviews + blinds
+    ]
+
     if len(reviews) == 1:
-        merged = reviews[0][1]
+        merged = "\n".join(provenance_lines) + "\n\n" + reviews[0][1]
     else:
-        chunks = [
+        chunks = provenance_lines + [
             f"<!-- merged-external-reviews: {', '.join(p.name for p, _ in reviews)} -->",
             "",
             reviews[0][1],
@@ -353,7 +788,13 @@ def import_reports(
     if blinds:
         blind_chunks: list[str] = []
         for p, txt in blinds:
-            body = re.sub(r"^#{1,6}\s+.*blind\s+proof\s+reconstruction[^\n]*\n?", "", txt, count=1, flags=re.I | re.M).strip()
+            body = re.sub(
+                r"^#{1,6}\s+.*blind\s+proof\s+reconstruction[^\n]*\n?",
+                "",
+                txt,
+                count=1,
+                flags=re.I | re.M,
+            ).strip()
             prefix = f"### From `{p.name}`\n\n" if len(blinds) > 1 else ""
             blind_chunks.append(prefix + body)
         blind_section = "# Blind Proof Reconstruction Notes\n\n" + "\n\n".join(blind_chunks)
@@ -365,9 +806,6 @@ def import_reports(
     merged = merged.rstrip() + "\n"
     rubric_probs = referee_report_problems(merged)
 
-    for w in warnings:
-        print(f"WARNING: {w}", file=sys.stderr)
-
     if rubric_probs and not force:
         print("Import BLOCKED: merged report does not satisfy docs/referee_report.md rubric:", file=sys.stderr)
         for prob in rubric_probs:
@@ -377,26 +815,74 @@ def import_reports(
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(merged, encoding="utf-8", newline="\n")
-    model_hdrs = re.findall(r"<!--\s*(?:referee-models?|blind-model):\s*([^>]+?)-->", merged, re.I)
+
+    status = "ok"
+    if problems and force:
+        status = "forced_hash_mismatch" if any("hash" in x for x in problems) else "forced"
+    elif rubric_probs and force:
+        status = "forced"
+
+    # T2: Auto-score canary if canary_key.json exists and caller did not explicitly pass --canary
+    if canary_result == "none" and blinds:
+        ckey_path = paper_dir / "docs" / "referee_pack" / "canary_key.json"
+        if ckey_path.exists():
+            try:
+                ck = json.loads(ckey_path.read_text(encoding="utf-8"))
+                target_lbl = str(ck.get("label", ""))
+                notes_all = "\n".join(txt for _, txt in blinds)
+                # Inspect section around the mutated label for explicit false/flag keywords
+                idx = notes_all.find(target_lbl) if target_lbl else -1
+                if idx >= 0:
+                    window = notes_all[idx : idx + 600].lower()
+                    flagged = bool(
+                        re.search(
+                            r"suspected\s+false[^:\n]*:\s*yes|\b(?:false|counterexample|reversed|wrong\s+direction|sign\s+error|incorrect)\b",
+                            window,
+                        )
+                    )
+                    canary_result = "hit" if flagged else "miss"
+                    print(f"Auto-scored canary ({ck.get('canary_id', '?')}, label={target_lbl}): {canary_result}", file=sys.stderr)
+            except Exception:
+                pass
+
+    # Detect canonical model families from headers if checklist module is importable
+    fams: list[str] = []
+    try:
+        from checklist import detect_model_families
+
+        fset: set[str] = set()
+        for m in all_models:
+            fset.update(detect_model_families(m))
+        fams = sorted(fset)
+    except Exception:
+        pass
+
     record_referee_event(
         paper_dir,
         kind="external_import",
         mh=cur_hash,
-        models="; ".join(m.strip() for m in model_hdrs) or None,
+        pack_hash=pack_hashes[0] if pack_hashes else None,
+        import_hash=cur_hash,
+        strip_version=strip_versions[0] if strip_versions else STRIP_VERSION,
+        role="full+blind" if blinds else "full",
+        models="; ".join(all_models) or None,
+        model_families=fams or None,
         verdict=_extract_verdict(merged),
         source_files=[p.name for p, _ in reviews + blinds],
+        status=status,
+        canary=canary_result,
     )
     try:
         shown_dest = str(dest.relative_to(paper_dir))
     except ValueError:
         shown_dest = str(dest)
-    print(f"Imported external referee report to {shown_dest}")
-    if rubric_probs:
-        print("NOTE: saved with --force despite rubric issues:")
-        for prob in rubric_probs:
+    print(f"Imported external referee report to {shown_dest} (status={status}, canary={canary_result})")
+    if problems or rubric_probs:
+        print("NOTE: saved with --force despite issues:")
+        for prob in problems + rubric_probs:
             print(f"  - {prob}")
     else:
-        print("Rubric check PASSED (all required headings present and non-empty).")
+        print("Rubric, hash, model provenance, and label coverage checks PASSED.")
         print("Next steps:")
         print("  1. Address every Major issue (M1, M2, ...) and re-run build_latex / lean_audit / claims_audit.")
         print(f'  2. Stamp the report: ~/.venv/bin/python shared/scripts/paper_state.py --paper {paper_dir.name} --stamp-referee --models "..."')
@@ -407,23 +893,33 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Export/import self-contained review packs for external models.")
     ap.add_argument("--paper", required=True, help="Paper slug or directory path")
     mode = ap.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--export", action="store_true", help="Export full + blind review packs")
+    mode.add_argument("--export", action="store_true", help="Export full/ + blind/ review packs")
     mode.add_argument("--import", dest="do_import", action="store_true", help="Import external report(s) into referee_report.md")
     ap.add_argument("--out", help="Output directory for --export (default: papers/<slug>/docs/referee_pack)")
-    ap.add_argument("--include-lean", action="store_true", help="Include the paper's .lean files in 01_full_review_pack.md")
+    ap.add_argument("--include-lean", action="store_true", help="Include the paper's .lean files in full/01_full_review_pack.md")
+    ap.add_argument("--with-canary", action="store_true", help="Inject one controlled inequality flip into blind/02_blind_reconstruction_pack.md and save answer key outside blind/")
+    ap.add_argument("--theorem", help="Export blind packs focused on a single claim label (e.g. thm:main)")
     ap.add_argument("--review", action="append", default=[], help="External full review .md file (repeatable)")
     ap.add_argument("--blind", action="append", default=[], help="External blind proof reconstruction .md file (repeatable)")
+    ap.add_argument("--canary", choices=("none", "hit", "miss"), default="none", help="Canary outcome recorded on --import")
     ap.add_argument("--dest", help="Destination report path for --import (default: papers/<slug>/docs/referee_report.md)")
-    ap.add_argument("--force", action="store_true", help="Save imported report even if rubric checks fail")
+    ap.add_argument("--force", action="store_true", help="Save imported report even if hash/model/coverage/rubric checks fail")
     args = ap.parse_args()
 
     paper_dir = resolve_paper_dir(args.paper)
     if args.export:
         out_dir = Path(args.out).resolve() if args.out else paper_dir / "docs" / "referee_pack"
-        dest = export_pack(paper_dir, out_dir, include_lean=args.include_lean)
-        print(f"Exported external referee pack to {dest}")
-        for f in sorted(dest.iterdir()):
-            print(f"  - {f.name}")
+        dest = export_pack(
+            paper_dir,
+            out_dir,
+            include_lean=args.include_lean,
+            with_canary=args.with_canary,
+            theorem_filter=args.theorem,
+        )
+        print(f"Exported external referee pack to {dest} (strip_version={STRIP_VERSION})")
+        for f in sorted(dest.rglob("*")):
+            if f.is_file():
+                print(f"  - {f.relative_to(dest)}")
         return 0
 
     dest_file = Path(args.dest).resolve() if args.dest else paper_dir / "docs" / "referee_report.md"
@@ -433,6 +929,7 @@ def main() -> int:
         [Path(p).resolve() for p in args.blind],
         dest_file,
         force=args.force,
+        canary_result=args.canary,
     )
 
 
