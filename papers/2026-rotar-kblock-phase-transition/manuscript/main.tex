@@ -1,0 +1,34 @@
+\documentclass[11pt]{amsart}
+
+\input{preamble}
+
+\title[Sharp $k$-Block $W_1$ Phase Transitions and Rotar Bounds]{Sharp $k$-Block Phase Transitions in Wasserstein-$1$ and Improved Kolmogorov Bounds under the Truncated Rotar Functional}
+\author{Tran Manh Tuong}
+\address{Faculty of Data Science, University of Finance -- Marketing, Ho Chi Minh City, Vietnam}
+\email{tmtuong@ufm.edu.vn}
+\date{\today}
+
+\subjclass[2020]{60F05, 60E15, 60G50}
+\keywords{Non-classical central limit theorem, truncated Rotar functional, Wasserstein distance, Kolmogorov distance, reverse Hardy--Littlewood rearrangement, non-Feller arrays, subadditivity}
+
+\begin{document}
+
+\begin{abstract}
+% claims: thm:W1_kblock_phase, thm:k2_bilinear_key, thm:k4_kolmogorov, thm:subadditivity
+We establish sharp-exponent non-asymptotic phase transitions in $1$-Wasserstein distance and improved Kolmogorov bounds for sums of independent mean-zero random variables with finite second moments, measured by the block-level truncated Rotar functional without third-moment or Feller assumptions. Under a $k$-block variance partition, real-space finite differences combined with a sharp primitive weight bound and the reverse Hardy--Littlewood rearrangement inequality yield the complete Wasserstein-$1$ exponent ladder $\min((k+1)/4, 1)$ with explicitly computable constants and zero logarithmic factors, proving early linear saturation already at $k = 3$ blocks (with remainder prefactor $48$); matching lower bounds show that these exponents are sharp. For the Kolmogorov distance, explicitly positioning against the baseline exponent $1/2$ deduced from Mattner's convolution inequality for $k \ge 2$, we prove an unconditional zero-log bilinear geometric-mean remainder bound at $k = 2$, break the $1/2$ ceiling at $k = 4$ with exponent $5/8$, and construct a lattice counterexample showing that no purely Wasserstein-$1$ convolution bound can exceed total degree one. Finally, we prove universal two-summand subadditivity, zero-log Lyapunov-dominated subadditivity for arbitrary sample sizes, a three-regime lift from the block-level to the summand-level functional, and the explicit analytic lower bound $C_0 \ge 1.945197$, demonstrating that constant-one subadditivity fails for the truncated Rotar functional in contrast to truncated Zolotarev ideal metrics.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_setup}
+\input{sections/03_main_results}
+\input{sections/04_proofs}
+
+\section*{Acknowledgments and AI Disclosure}
+AI-assisted mathematical research tools were used during brainstorming, literature verification, numerical stress-testing, and drafting; every theorem statement, proof step, and constant was verified independently by the author. Reproducible Python verification scripts and auxiliary proof-checking files are maintained in the project repository.
+
+\bibliographystyle{plain}
+\bibliography{../literature/references}
+
+\end{document}

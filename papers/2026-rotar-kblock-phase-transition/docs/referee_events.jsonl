@@ -1,0 +1,1 @@
+{"at": "2026-12-23T15:54:14+00:00", "canary": "none", "import_hash": "239d3fa9c0f04479", "kind": "stamp", "manuscript_hash": "239d3fa9c0f04479", "models": "A=gemini-neon,B=gemini-neon,Editor=gemini-neon,Blind=gemini-neon,LeanBlind=gemini-neon", "prev": "0000000000000000", "status": "ok", "verdict": "Minor Revision"}

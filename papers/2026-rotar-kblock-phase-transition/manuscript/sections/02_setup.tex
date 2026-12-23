@@ -1,0 +1,59 @@
+\section{Setup and Standing Assumptions}
+\label{sec:setup}
+
+% ctx:start
+Let $(\Omega, \mathcal{F}, \PP)$ be a probability space supporting, for an integer $m \ge 1$, independent mean-zero real-valued random variables $X_1, \dots, X_m$ with finite positive variances $\sigma_j^2 := \Var(X_j) \in (0, \infty)$. No third-moment and no Feller or uniform-asymptotic-negligibility conditions are assumed. Set
+\[
+S_m := \sum_{j=1}^m X_j, \qquad B_m^2 := \sum_{j=1}^m \sigma_j^2, \qquad \theta_j := \frac{\sigma_j^2}{B_m^2}, \qquad Y_j := \frac{X_j}{B_m},
+\]
+so that $\sum_{j=1}^m \theta_j = 1$ and $S_m/B_m = \sum_{j=1}^m Y_j$ has mean $0$ and variance $1$. Let $Z \sim \mathcal{N}(0, 1)$ have cumulative distribution function $\Phi$, Lebesgue density $\phi(x) := (2\pi)^{-1/2}e^{-x^2/2}$, and upper tail $\overline{\Phi}(x) := 1 - \Phi(x)$; for $\theta > 0$, let $G_\theta \sim \mathcal{N}(0, \theta)$ have distribution function $\Phi_\theta(x) := \Phi(x/\sqrt{\theta})$ and density $q_\theta(x) := \theta^{-1/2}\phi(x/\sqrt{\theta})$, and write $G_j \sim \mathcal{N}(0, \theta_j)$.
+
+For real-valued random variables $U, V \in L^1(\PP)$ with right-continuous distribution functions $F_U(x) := \PP(U \le x)$ and $F_V(x) := \PP(V \le x)$, we consider the Kolmogorov and $1$-Wasserstein distances
+\[
+\Delta(U, V) := \sup_{x \in \RR} |F_U(x) - F_V(x)|, \qquad W_1(U, V) := \int_{\RR} |F_U(x) - F_V(x)|\,dx.
+\]
+Define the \emph{truncated Rotar weight} and its odd, strictly increasing primitive by
+\begin{align*}
+w(x) &:= x^2\ind_{\{|x|\le 1\}} + |x|\ind_{\{|x|>1\}}, \\
+W(x) &:= \int_0^x w(t)\,dt = \operatorname{sgn}(x)\!\left(\frac{|x|^3}{3}\ind_{\{|x|\le 1\}} + \Big(\frac{x^2}{2} - \frac{1}{6}\Big)\ind_{\{|x|>1\}}\right).
+\end{align*}
+For $U, V \in L^2(\PP)$, the \emph{truncated Rotar functional} is
+\[
+\kappa_1(U, V) := \int_{\RR} w(x)\,|F_U(x) - F_V(x)|\,dx,
+\]
+and the \emph{collective-scale truncated Rotar functional} of the array $\{X_j\}_{j=1}^m$ is $\tilde{\kappa}_m := \sum_{j=1}^m \kappa_1(Y_j, G_j)$. By Tonelli's theorem, whenever $\EE[U^2] = \EE[V^2] = \theta$,
+\begin{equation}
+\label{eq:tonelli_bound}
+\kappa_1(U, V) \le \int_{\RR} |x|\,|F_U(x) - F_V(x)|\,dx \le \frac{1}{2}\big(\EE[U^2] + \EE[V^2]\big) = \theta,
+\end{equation}
+so in particular $\kappa_1(S_m/B_m, Z) \le 1$.
+
+\begin{assumption}[$k$-Block Variance Partition]
+\label{ass:k_block}
+For a fixed integer $1 \le k \le m$ and a constant $c_0 \in (0, 1/k]$, the index set $\{1, \dots, m\}$ admits a partition into $k$ nonempty blocks $I_1, \dots, I_k$ such that
+\[
+\Theta_b := \sum_{j \in I_b} \theta_j \ge c_0 \qquad \text{for all } b \in \{1, \dots, k\}.
+\]
+\end{assumption}
+
+Under Assumption~\ref{ass:k_block}, for each $b \in \{1, \dots, k\}$ we define the block sum $U_b := \sum_{j \in I_b} Y_j$ with law $P_b$, its variance-matched Gaussian law $Q_b := \gamma_b := \mathcal{N}(0, \Theta_b)$ with density $q_b := q_{\Theta_b}$ and peak height $L_b := \|q_b\|_\infty = (2\pi\Theta_b)^{-1/2} \le (2\pi c_0)^{-1/2}$, the distribution difference $D_b := F_{U_b} - \Phi_{\Theta_b}$, the block Rotar functional $\kappa_b := \kappa_1(U_b, \gamma_b)$, and the \emph{block-level Rotar functional}
+\[
+\tilde{\kappa}_{m,\mathrm{blk}} := \sum_{b=1}^k \kappa_b.
+\]
+We denote the Gaussian-free $k$-fold signed convolution remainder by $R_k := *_{b=1}^k (P_b - Q_b)$ with distribution function $F_{R_k}(x) := R_k((-\infty, x])$.
+
+We also record three auxiliary objects used in our lower bounds and subadditivity analysis:
+\begin{itemize}[leftmargin=2em]
+    \item The \emph{truncated Zolotarev IPM} $\zeta_{2,3}(U, V) := \sup\big\{|\EE[g(U) - g(V)]| : g \in C^3(\RR),\; \|g''\|_\infty \le 1,\; \|g'''\|_\infty \le 1\big\}$.
+    \item The \emph{sharp Gaussian contraction constant}
+    \[
+    C_{\mathrm{gauss}} := \sup\!\left\{\frac{\int_{\RR} w(x)\,|(D_1 * q_{\theta_2})(x)|\,dx}{\kappa_1(Y_1, G_{\theta_1})} :
+    \begin{aligned}
+    &\theta_1, \theta_2 > 0,\; \theta_1 + \theta_2 = 1,\; \EE[Y_1]=0,\\
+    &\Var(Y_1)=\theta_1,\; \kappa_1(Y_1, G_{\theta_1}) > 0
+    \end{aligned}\right\}.
+    \]
+    \item For $r \in (0, 1/5]$, the \emph{local variance-matched Gaussian surgery} $Y_r := Z\ind_{\{|Z| > 2r\}} + \sigma_r\xi\ind_{\{|Z|\le 2r\}}$, where $\xi \in \{-1, +1\}$ is symmetric Rademacher independent of $Z$ and $\sigma_r^2 := \EE[Z^2 \mid |Z| \le 2r]$ (so $\EE[Y_r] = 0$, $\Var(Y_r) = 1$, and $\kappa_1(Y_r, Z) = \Theta(r^4)$ as $r \to 0^+$).
+    \item For $q \in (0, 1)$, the standardized \emph{skewed Bernoulli} law $\mathrm{SkewBern}(q)$ taking value $\sqrt{(1-q)/q}$ with probability $q$ and $-\sqrt{q/(1-q)}$ with probability $1-q$ (mean $0$, variance $1$).
+\end{itemize}
+% ctx:end

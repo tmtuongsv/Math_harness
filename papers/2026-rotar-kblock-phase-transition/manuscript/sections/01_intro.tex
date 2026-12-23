@@ -1,0 +1,32 @@
+\section{Introduction}
+\label{sec:intro}
+
+Non-classical central limit theorems replace the classical Lindeberg--Feller smallness requirement by direct proximity between each summand law and its variance-matched Gaussian counterpart \cite{rotar1978,rotar1978b,zolotarev1978,zolotarev1997,senatov1998}. When summands have only finite second moments---so that third-order Zolotarev ideal metrics $\zeta_3$ and classical Lyapunov ratios may be infinite---the natural parameter-free measure of proximity is the \emph{truncated Rotar functional} $\kappa_1(U,V) := \int_{\RR} w(x)|F_U(x)-F_V(x)|\,dx$ with mixed-homogeneity weight $w(x) := x^2\ind_{\{|x|\le 1\}} + |x|\ind_{\{|x|>1\}}$.
+
+A central obstacle in the non-classical theory is that standard Fourier-analytic smoothing hits an artificial $1/3$ exponent barrier. For an array partitioned into $k$ independent blocks of non-negligible variance (Assumption~\ref{ass:k_block}), the Bergstr\"om multilinear expansion splits the normal approximation error into smooth proper-subset terms (which are immediately linear in the Rotar functional) plus a single Gaussian-free $k$-fold signed convolution remainder $R_k := *_{b=1}^k (P_b - Q_b)$. Using only the characteristic-function estimate $|\widehat{P_b - Q_b}(t)| \le \min(2, (\frac{1}{2}|t|^3 + 2t^2)\kappa_b)$, Esseen smoothing \cite{esseen1945} for the Kolmogorov distance $\Delta$ stalls at $\kappa^{k/(3k+1)} < \kappa^{1/3}$, and, as we record in Remark~\ref{rem:fourier_w1_barrier}, $L^2$-Plancherel smoothing for the $1$-Wasserstein distance $W_1$ stalls at $\kappa^{2k/(6k+1)} < \kappa^{1/3}$ for every $k \ge 1$. The root cause is structural: Fourier bounds of order $|t|^3$ hold for arbitrary signed measures with three vanishing moments and discard the positivity of $P_b$---specifically, the one-sided Lipschitz regularity $D_b' \ge -q_b$ in physical space.
+
+Recent real-space convolution inequalities have dramatically improved Berry--Esseen bounds for summands Zolotarev-close to normal; in particular, Mattner \cite[Thm.~3.2]{mattner2024} bounds $\Delta(P_1*P_2, Q_1*Q_2)$ homogeneously of degree one in $(W_1(P_1,Q_1), W_1(P_2,Q_2))$ (see also Jonas and Mattner \cite{jonas2025} for $r \in (2,3]$, which also flags an error in an auxiliary convolution inequality of Senatov (1980), motivating self-contained proofs from first principles). As we make explicit in Proposition~\ref{prop:mattner_baseline}, combining Mattner's theorem with the single-block bound $W_1(P_b,Q_b) \lesssim \kappa_b^{1/2}$ immediately gives $\Delta(S_m/B_m, Z) \lesssim \tilde{\kappa}_{m,\mathrm{blk}}^{1/2}$ for every $k \ge 2$. However, pure $W_1$-based bounds cannot resolve the $W_1$ phase transition itself, cannot capture geometric-mean bilinear decay when $\kappa_1 \ll \kappa_2$ without stochastic ordering \cite[Lem.~4.5]{mattner2024}, and cannot cross the $1/2$ Kolmogorov ceiling at $k \ge 3$ (Proposition~\ref{prop:lattice_nogo}). Meanwhile, transport-distance Berry--Esseen bounds \cite{rio2009,bobkov2018,bobkov2026} and Stein-method bridges \cite{ross2011,gaunt2023} rely on classical Lyapunov quantities that do not vanish on Gaussian summands.
+
+\subsection*{Main contributions}
+Throughout the paper, we carefully distinguish \emph{sharp exponent} (optimal power of $\tilde{\kappa}$), \emph{sharp constant} (optimal prefactor), and \emph{uniform sharpness} (uniformity in $m$, block sizes, and variance profiles). Our three main contributions are:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Complete sharp-exponent $W_1$ phase transition with early linear saturation at $k=3$ (Theorem~\ref{thm:W1_kblock_phase}):} Via $k$-th finite differences of independent quantile couplings \cite{vallender1974}, a sharp primitive weight bound $|W(u)-W(v)| \ge \frac{1}{4}|u-v|\max(w(u),w(v))$ (Lemma~\ref{lem:W_lower_bound}), and the reverse Hardy--Littlewood rearrangement inequality \cite[Ch.~3]{lieb2001}, we prove zero-log bounds $W_1(S_m/B_m, Z) \le C_W(k,c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{\min((k+1)/4,1)}$ for all $k \ge 1$, saturating linearly at $k = 3$ with explicit remainder constant $48$, and establish matching lower bounds.
+    \item \textbf{Kolmogorov bounds beyond Mattner's $1/2$ ceiling (Theorems~\ref{thm:k2_bilinear_key} and~\ref{thm:k4_kolmogorov}, Proposition~\ref{prop:lattice_nogo}):} Via a zero-log uniform-tiling argument exploiting $D_1' \ge -q_1$, we prove the unconditional bilinear geometric-mean bound $\|F_{R_2}\|_\infty \le C(c_0)(\kappa_1\kappa_2)^{1/4}$; combining Theorem~\ref{thm:W1_kblock_phase} ($k=3$) with Stieltjes Gaussian smoothing yields $\Delta(S_m/B_m, Z) \le C(c_0)\tilde{\kappa}_{m,\mathrm{blk}}^{5/8}$ at $k = 4$, strictly surpassing both $1/3$ and $1/2$. A lattice counterexample proves that no purely $W_1$-based convolution bound can exceed total degree $1$ in $W_1$.
+    \item \textbf{Subadditivity, three-regime block lift, and explicit lower bound $C_0 \ge 1.945197$ (Theorem~\ref{thm:subadditivity}):} Because $w(x)$ has mixed homogeneity, $\kappa_1$ is not an ideal metric in Zolotarev's sense \cite{zolotarev1978,zolotarev1997}, unlike classical $L^1$/Kantorovich pseudomoments studied in \cite{senatov1998,ulyanov1977}. We prove universal two-summand subadditivity (with no lower bound on $\theta_{\min}$), zero-log Lyapunov-dominated subadditivity for arbitrary $m \ge 1$ via truncation and Bikelis's non-uniform bound \cite[Thm.~1]{bikelis1966}, a three-regime lift $\tilde{\kappa}_{m,\mathrm{blk}} \le C\tilde{\kappa}_m$, and the explicit analytic lower bound $C_0 \ge C_{\mathrm{gauss}} \ge 1.945197$ already at $m = 2$, contrasting with exact constant-$1$ subadditivity of the truncated Zolotarev IPM $\zeta_{2,3}$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exponents for $\Delta$ and $W_1$ in terms of $\tilde{\kappa}_{m,\mathrm{blk}}$ under Assumption~\ref{ass:k_block}.}
+\label{tab:exponents}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Blocks $k$ & $W_1$ exponent (Thm.~\ref{thm:W1_kblock_phase}) & $\Delta$ baseline (Prop.~\ref{prop:mattner_baseline}) & $\Delta$ best known (Thms.~\ref{thm:k2_bilinear_key},~\ref{thm:k4_kolmogorov}) \\
+\midrule
+$1$ & $1/2$ (sharp) & $1/4$ (sharp) & $1/4$ (sharp) \\
+$2$ & $3/4$ (sharp) & $1/2$ (sharp) & $1/2$ (sharp; bilinear $(\kappa_1\kappa_2)^{1/4}$) \\
+$3$ & $1$ (sharp; linear) & $1/2$ & $[1/2,\, 3/4]$ (open) \\
+$4$ & $1$ (sharp; linear) & $1/2$ & $[5/8,\, 1]$ ($5/8$ proved; $1$ open) \\
+\bottomrule
+\end{tabular}
+\end{table}

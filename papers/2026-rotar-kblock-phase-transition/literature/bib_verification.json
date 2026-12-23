@@ -1,0 +1,552 @@
+{
+  "bikelis1966": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "On estimates of the remainder term in the central limit theorem",
+      "authors": [
+        "A. Bikelis"
+      ],
+      "years": [
+        1966,
+        2021
+      ],
+      "venue": "Lithuanian Mathematical Journal",
+      "volume": "6",
+      "pages": "323-346",
+      "ids": {
+        "doi": "10.15388/lmj.1966.19732"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "e6e78477338e50e1",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "bobkov2018": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Berry–Esseen bounds and Edgeworth expansions in the central limit theorem for transport distances",
+      "authors": [
+        "Sergey G. Bobkov"
+      ],
+      "years": [
+        2017,
+        2018
+      ],
+      "venue": "Probability Theory and Related Fields",
+      "volume": "170",
+      "pages": "229-262",
+      "ids": {
+        "doi": "10.1007/s00440-017-0756-2"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "b2d1765d241dfe58",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "bobkov2026": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A quantitative Cramér-Wold theorem for Zolotarev distances",
+      "authors": [
+        "Sergey G. Bobkov",
+        "Friedrich Götze"
+      ],
+      "years": [
+        2026
+      ],
+      "venue": "Electronic Journal of Probability",
+      "volume": "31",
+      "pages": "1-19",
+      "ids": {
+        "doi": "10.1214/26-ejp1491"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "6c7d567ab2ba9bb5",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "esseen1945": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Fourier analysis of distribution functions. A mathematical study of the Laplace-Gaussian law",
+      "authors": [
+        "Carl-Gustav Esseen"
+      ],
+      "years": [
+        1945,
+        2006
+      ],
+      "venue": "Acta Mathematica",
+      "volume": "77",
+      "pages": "1-125",
+      "ids": {
+        "doi": "10.1007/bf02392223"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "b3406b304206ce9f",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "gaunt2023": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Bounding Kolmogorov distances through Wasserstein and related integral probability metrics",
+      "authors": [
+        "Robert E. Gaunt",
+        "Siqi Li"
+      ],
+      "years": [
+        2023
+      ],
+      "venue": "Journal of Mathematical Analysis and Applications",
+      "volume": "522",
+      "pages": "126985",
+      "ids": {
+        "doi": "10.1016/j.jmaa.2022.126985"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "f53643017554ab53",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "jonas2025": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A sharper Lyapunov–Katz central limit error bound for i.i.d. summands Zolotarev-close to normal",
+      "authors": [
+        "Lena Jonas",
+        "Lutz Mattner"
+      ],
+      "years": [
+        2025
+      ],
+      "venue": "Theory of Probability and Mathematical Statistics",
+      "volume": "113",
+      "pages": "113-132",
+      "ids": {
+        "doi": "10.1090/tpms/1245"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "fa7bba7f56559b05",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "lieb2001": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Analysis",
+      "authors": [
+        "Elliott Lieb",
+        "Michael Loss"
+      ],
+      "years": [
+        2001,
+        2015
+      ],
+      "venue": "Graduate Studies in Mathematics",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1090/gsm/014"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "68453e2dcc36e9a3",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "mattner2024": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A convolution inequality, yielding a sharper Berry–Esseen theorem for summands Zolotarev-close to normal",
+      "authors": [
+        "Lutz Mattner"
+      ],
+      "years": [
+        2024
+      ],
+      "venue": "Theory of Probability and Mathematical Statistics",
+      "volume": "111",
+      "pages": "45-122",
+      "ids": {
+        "doi": "10.1090/tpms/1217"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "2d93ba52b6bd6158",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "rio2009": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Upper bounds for minimal distances in the central limit theorem",
+      "authors": [
+        "Emmanuel Rio"
+      ],
+      "years": [
+        2009
+      ],
+      "venue": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+      "volume": "45",
+      "pages": "802-817",
+      "ids": {
+        "doi": "10.1214/08-aihp187"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "37b383997ee82ba5",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "ross2011": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Fundamentals of Stein’s method",
+      "authors": [
+        "Nathan Ross"
+      ],
+      "years": [
+        2011
+      ],
+      "venue": "Probability Surveys",
+      "volume": "8",
+      "pages": "210-293",
+      "ids": {
+        "doi": "10.1214/11-ps182"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "78b37ef3889a7f8a",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "rotar1978": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Non-Classical Estimates of the Rate of Convergence in the Multi-Dimensional Central Limit Theorem. I",
+      "authors": [
+        "V. I. Rotar’"
+      ],
+      "years": [
+        1978,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "22",
+      "pages": "755-772",
+      "ids": {
+        "doi": "10.1137/1122088"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "83138f6cf24e9aef",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "rotar1978b": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Non-Classical Estimates of the Rate of Convergence in the Multi-Dimensional Central Limit Theorem. II",
+      "authors": [
+        "V. I. Rotar’"
+      ],
+      "years": [
+        1978,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "23",
+      "pages": "50-62",
+      "ids": {
+        "doi": "10.1137/1123004"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "618eea4583290518",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "senatov1998": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Normal Approximation: New Results, Methods and Problems",
+      "authors": [
+        "Vladimir V. Senatov"
+      ],
+      "years": [
+        1998,
+        2011
+      ],
+      "venue": "",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1515/9783110933666"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "2f588d513ec55cf5",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "ulyanov1977": {
+    "status": "manual-verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A Non-Uniform Estimate for the Speed of Convergence in the Central Limit Theorem in\n                    <i>R</i>",
+      "authors": [
+        "V. V. Ul’yanov"
+      ],
+      "years": [
+        1977,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "21",
+      "pages": "270-282",
+      "ids": {
+        "doi": "10.1137/1121033"
+      }
+    },
+    "title_sim": 0.977,
+    "author_ok": false,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [
+      "identifier resolves to a different work (title_sim=0.977, author_ok=False)"
+    ],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "870b558ad75568f4",
+    "checked_at": "2026-12-23T15:11:53+00:00",
+    "cmp_version": 2,
+    "manual_note": "Verified directly via Crossref DOI 10.1137/1121033 (V. V. Ul'yanov, Theory Probab. Appl. 21, 1977, pp. 270-282; curly apostrophe in Crossref author field)"
+  },
+  "vallender1974": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Calculation of the Wasserstein Distance Between Probability Distributions on the Line",
+      "authors": [
+        "S. S. Vallender"
+      ],
+      "years": [
+        1974,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "18",
+      "pages": "784-786",
+      "ids": {
+        "doi": "10.1137/1118101"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "c31580680c1d13fb",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "zolotarev1978": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Ideal Metrics in the Problem of Approximating Distributions of Sums of Independent Random Variables",
+      "authors": [
+        "V. M. Zolotarev"
+      ],
+      "years": [
+        1978,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "22",
+      "pages": "433-449",
+      "ids": {
+        "doi": "10.1137/1122056"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "94d6aef72595d602",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  },
+  "zolotarev1997": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Modern Theory of Summation of Random Variables",
+      "authors": [
+        "Vladimir M. Zolotarev"
+      ],
+      "years": [
+        1997,
+        2011
+      ],
+      "venue": "",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1515/9783110936537"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "81692bc012d6ba1c",
+    "checked_at": "2026-12-23T15:06:42+00:00",
+    "cmp_version": 2
+  }
+}
