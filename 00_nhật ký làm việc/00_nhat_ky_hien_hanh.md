@@ -5,6 +5,23 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-24 11:18] Brainstorm Vòng 1–2 cho ý tưởng Bài B Lean 4 / Mathlib4 (`2026-lean4-quantile-rearrangement-rotar`) — Chốt Hướng 3 & Đồng bộ GitHub
+
+- **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
+- **Tệp liên quan:** [brief.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/brief.md), [brainstorm_log.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/brainstorm_log.md), [stress_test_dir3.py](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/experiments/stress_test_dir3.py), [blueprint.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/blueprint.md)
+- **Mục tiêu phiên:** Rà soát các ý tưởng chưa viết trong `ideas/` (còn `2026-meshfree-feynman-kac-darcy-uq` và `2026-lean4-quantile-rearrangement-rotar`), triển khai `idea-brainstorm` Vòng 1–2 cho `2026-lean4-quantile-rearrangement-rotar` để xây dựng thiết kế sâu về Lean 4 / Mathlib4.
+- **Nội dung đã hoàn thành:**
+
+  - **Vòng 1 (Ideator + Literature Scout + kiểm tra `Mathlib4 v4.36.0` cục bộ):** Xác nhận Mathlib4 `v4.36.0` đã có `Probability/CDF.lean`, `Stieltjes.lean`, `Layercake.lean`, `Group/Convolution.lean`, nhưng **hoàn toàn chưa có** `quantile`, `wasserstein`, hay `rearrangement` theo độ đo. Định vị rõ khoảng trống tính mới so với **Miller (2026, `arXiv:2607.08986`)** (chỉ làm $W_1$/KR tổng quát cho Vlasov, chưa có 1D quantile/Vallender) và khẳng định đây là thư viện Continuous/Reverse Hardy–Littlewood đầu tiên trên mọi ITP. Người dùng chọn **Hướng 3** (Thư viện nền tảng 1D Optimal Transport $W_p$ & chi phí lồi, Rearrangement, Weighted Ideal-Metric cho Mathlib4 + kiểm chứng Tier 3 cho Paper A).
+  - **Vòng 2 (Skeptic + Proof Architect + Python LP stress-test):** Chạy [stress_test_dir3.py](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/experiments/stress_test_dir3.py) (đạt 100%, sai số `~1e-16` trên $W_1, W_{1.5}, W_2, W_3$, hàm không trơn $(|x-y|-0.8)_+$, Weighted Vallender, Reverse HL, đồng nhất thức đuôi lũy thừa $k=1..4$, và hằng số sắc nét $c_W=1/4$). Bóc tách 6 bẫy Lean 4 / toán học (`sInf` tại $u\in\{0,1\}$, lệch kiểu `Order.GaloisConnection`, phản ví dụ $h(t)=(t-1)^2$ không đơn điệu, bẫy tích phân Bochner trả về `0` khi $X=Y=u^{-1/2}$ nên phải viết lớp lõi trên `ℝ≥0∞` `∫⁻`, độc lập tiên đề `c_W`, và phạm vi `AdmissibleWeight`). Thiết kế kiến trúc 6 module (~3.85k–4.85k LOC: 4 PR Mathlib4 thượng nguồn + 2 module Tier 3 kiểm chứng Paper A), thống nhất toàn bộ bởi một bổ đề lõi `coupling_sub_pos_ge_comonotone` (~40 dòng).
+  - **Cửa sổ trượt nhật ký:** Lưu trữ 4 phiên cũ (`2026-12-12` đến `2026-12-14`) sang [2026-12_nhat_ky.md](file:///data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/2026-12_nhat_ky.md) để giữ `00_nhat_ky_hien_hanh.md` gọn trong 7 phiên gần nhất.
+  - **Đồng bộ & lưu trữ GitHub:** Hoàn tất rà soát, commit và push lên `origin/main` toàn bộ thay đổi tồn đọng (`2026-random-rotar-trotter` bản sửa nộp lại MSTA, `venue_finder.py`, `md_to_pdf.py`, `2026-lean4-quantile-rearrangement-rotar` Vòng 1–2 và nhật ký làm việc).
+
+- **Tồn đọng & Bước tiếp theo (tối làm tiếp):**
+
+  - Chạy **Vòng 3 (`idea-brainstorm`)**: chấm điểm Hướng 3 và hoàn thiện [blueprint.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/blueprint.md) với đầy đủ chữ ký Lean 4 & kế hoạch PR Mathlib4.
+  - Sau khi duyệt `blueprint.md`, chạy `new_paper.py --from-idea "2026-lean4-quantile-rearrangement-rotar" --lean-tier 3` để bắt đầu code từ Module 1 (`Probability.Quantile`).
+
 ## [2026-12-23 22:55] Khởi tạo, viết hoàn chỉnh bản thảo, kiểm chứng Lean Tier 2 và phản biện đối kháng Vòng 1 cho `2026-rotar-kblock-phase-transition`
 
 - **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
@@ -110,72 +127,3 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
   - Người dùng ký xác nhận tương tác 6 phát biểu Lean (`signoff.py --paper 2026-random-rotar-trotter --label ...`) trong terminal thật để đạt `signoffs=6/6`, sau đó chạy `release_gate.py --paper 2026-random-rotar-trotter`, chuyển sang khuôn mẫu VMSTA (nếu cần), commit và nộp lại cho MSTA kèm thư giải trình.
 
-## [2026-12-14 20:41] Bổ sung định lý $m \ge 2$ (`thm:k_block_es`) cho `2026-sharp-rotar-exponents` và xuất gói phản biện ngoài
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [main.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/main.tex), [01_intro.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/01_intro.tex), [03_main_results.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/03_main_results.tex), [04_proofs.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/04_proofs.tex), [references.bib](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/literature/references.bib), [lit_matrix.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/lit_matrix.md), [notation.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/notation.md), [proof_map.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/proof_map.md), [verify_rotar_sums.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_sums.py)
-- **Mục tiêu phiên:** Mở rộng bài `2026-sharp-rotar-exponents` từ kết quả 1 biến ($m=1$) sang định lý thật cho tổng độc lập $m \ge 1$ và $k$-block dưới $\tilde{\kappa}_m$, kiểm chứng số và chuẩn bị sẵn gói phản biện ngoài cho ngày mai.
-- **Nội dung đã hoàn thành:**
-
-  - Triển khai hoàn chỉnh **HARNESS v3** theo kế hoạch (`HARNESS_V3_PLAN.md`): thêm [lean_statement.py](file:///mnt/data/Harness/Math_harness/shared/scripts/lean_statement.py) (băm chữ ký phát biểu + định nghĩa + ngữ cảnh Lean, bỏ thân chứng minh), [signoff.py](file:///mnt/data/Harness/Math_harness/shared/scripts/signoff.py) (ký xác nhận tương tác bắt buộc TTY mã `3`, mã xác nhận 8 ký tự), mở rộng [claims_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/claims_audit.py) với `docs/hypotheses.md` (Bảng A không rỗng, Bảng B cắt giả thiết `H1`–`H16`, `--sync-hashes`, `--suggest-hypotheses`), kiểm chữ ký `S1`–`S4` và lint văn phong abstract, cập nhật [release_gate.py](file:///mnt/data/Harness/Math_harness/shared/scripts/release_gate.py), [paper_state.py](file:///mnt/data/Harness/Math_harness/shared/scripts/paper_state.py) (`signoffs=`), [pre_tool_guard.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/pre_tool_guard.py) (`human_signoff.json`), khuôn mẫu `docs/hypotheses.md`, `AGENTS.md`, `HARNESS_CHANGELOG.md`, `HUONG_DAN_VAN_HANH.md`, và 4 skill. Chốt `.agents/integrity.json` (53 tệp) và chạy hồi quy đạt **`158/158 passed`** (`verify_patches.py` 27/27, `verify_patches_2.py` 53/53, `verify_patches_3.py` 78/78).
-  - Bổ sung và chứng minh tự chứa **Theorem 3.3 (`thm:k_block_es`)** qua tích phân từng phần hàm đặc trưng + bất đẳng thức làm trơn Esseen (`esseen1945`, Ch. II, Thm. 2a): (i) $\Delta(S_m/B_m, Z) \le C_1\,\tilde{\kappa}_m^{1/4}$ ($C_1 \approx 3.7904$) cho mọi mảng độc lập $m \ge 1$ không cần Feller hay moment bậc 3 (chốt mũ $1/4$ minimax exact trên toàn bộ lớp mảng độc lập); (ii) $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_m^{k/(3k+1)}$ cho $k \ge 2$ dưới giả thiết phân khối `(A)`.
-  - Thêm `esseen1945` (DOI `10.1007/bf02392223`) vào `references.bib` và attribution ledger trong `lit_matrix.md`; cập nhật `Table 1`, `notation.md`, `proof_map.md` (Statement hash `d88c6d306706`).
-  - Viết [verify_rotar_sums.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_sums.py) kiểm chứng đẳng thức tích phân từng phần CF ($2.03\times 10^{-15}$), hằng số $C_1, C(k, c_0)$, mảng Rademacher $m=4,16,64$ và mảng phi-Feller 2 khối $(Y_{0.05}+Z')/\sqrt{2}$: **6/6 `ALL PASS`** (`run_py_check.py`).
-  - Toàn bộ cổng audit đều **PASSED** (`build_latex.py` 0 lỗi, `verify_bib.py` 7/7 verified, `claims_audit.py` PASSED, `attribution_audit.py` PASSED 2/2). Trạng thái: `manuscript=683facf0a75285b7 | latex=fresh | lean=fresh | referee=stale(1 claims changed)`.
-  - Xuất sẵn gói phản biện ngoài mới (`f3126a20d81c31db`) tại `papers/2026-sharp-rotar-exponents/docs/referee_pack/` (`01_full_review_pack.md`, `02_blind_reconstruction_pack.md`, `2026-sharp-rotar-exponents.pdf`) sau khi hoàn thiện [hypotheses.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/hypotheses.md) chuẩn HARNESS v3 (0 cảnh báo) và xử lý tràn lề LaTeX (`Overfull \hbox` giảm từ `22` xuống `1`).
-
-- **Tồn đọng & Bước tiếp theo (ngày mai):**
-
-  - Gửi `01_full_review_pack.md` và `02_blind_reconstruction_pack.md` (2 chat tách biệt) sang model ngoài (Claude / ChatGPT) để phản biện định lý mới `thm:k_block_es`.
-  - Nhập báo cáo bằng `referee_pack.py --import`, xử lý góp ý (nếu có), gắn `referee-reviewed` cho `thm:k_block_es`, chốt `release_gate.py`, commit và push lên `origin/main`.
-
-## [2026-12-14 20:28] Hoàn thiện kiểm chứng thực tế harness v2, cấu hình thông tin tác giả và đưa `2026-sharp-rotar-exponents` qua `release_gate`
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [HARNESS_CHANGELOG.md](file:///mnt/data/Harness/Math_harness/HARNESS_CHANGELOG.md), [pre_tool_guard.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/pre_tool_guard.py), [integrity.py](file:///mnt/data/Harness/Math_harness/shared/scripts/integrity.py), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md), [main.tex](file:///mnt/data/Harness/Math_harness/shared/templates/paper_template/manuscript/main.tex), [main.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/main.tex), [04_proofs.tex](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/manuscript/sections/04_proofs.tex), [verify_rotar_upper.py](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/code/python/verify_rotar_upper.py), [referee_report.md](file:///mnt/data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/referee_report.md), [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026SharpRotarExponents/CoreLemmas.lean)
-- **Mục tiêu phiên:** Gộp chọn lọc phần còn thiếu của bản vá v2, kiểm chứng thực tế các hook trên Antigravity runtime (Bước 6), chạy bộ test đã cô lập (`27/27` và `53/53`), chuyển đổi và phản biện chéo đa họ mô hình cho bài `2026-sharp-rotar-exponents`, lưu thông tin tác giả mặc định và đẩy lên GitHub.
-- **Nội dung đã hoàn thành:**
-
-  - Gộp chọn lọc `HARNESS_CHANGELOG.md`, mục 7 của `AGENTS.md`, `INCLUDE` trong `integrity.py`, `.agents/hook_payloads.jsonl` trong `.gitignore`; nâng `pre_tool_guard.py` từ `ask` sang `force_ask`; bổ sung Mục 6 hướng dẫn chuyển máy Linux vào `HUONG_DAN_VAN_HANH.md` và dọn sạch `tmp/`.
-  - Kiểm chứng thực tế trên Antigravity runtime: xác nhận `Stop` hook + `integrity.py` và bộ đếm `continuationActive` (`attempt 1/3 -> 2/3 -> 3/3 -> nhả stop`) khớp 100%, xác nhận payload `PreToolUse` dùng đúng `toolCall.name` (`edit_file`/`write_file`) và `toolCall.args.Path`; bộ test mới đạt **27/27** và **53/53**.
-  - Áp harness v2 và chạy phản biện chéo 3 họ mô hình độc lập (**Gemini** 5 tác nhân, **Claude Sonnet 5.5**, **ChatGPT / GPT-6**) cho `2026-sharp-rotar-exponents`: sửa lỗi cắt đuôi $\kappa_m \to \tilde{\kappa}_m$, thay chứng minh gãy Case 2 của `thm:w1_upper` bằng chứng minh tự chứa (Cantelli $u=1/x$ + cận giải tích $\frac{1}{2}+\frac{1}{4\pi}$ + `lem:triangle_weight` 4 trường hợp + cắt mượt $(1-x^2/\rho^2)_+$ cho $C_{W_1} \approx 2.6394 \le \sqrt{8}$), chuẩn hóa minimax trên $(0, 1]$ với $c_1, c_3$ đồng nhất, hạ `thm:k_block_phase` thành `conj:k_block_phase`, thêm bảng so sánh Rotar–Zolotarev–Ross (`Table 1`), bổ sung `verify_rotar_upper.py` (`10/10 ALL PASS`), cập nhật 5 bổ đề đại số trong `CoreLemmas.lean` (`sorry=0`), và xác thực `6/6` mục BibTeX qua Crossref.
-  - Lưu thông tin tác giả mặc định (`Tran Manh Tuong`, `Faculty of Data Science, University of Finance - Marketing, Ho Chi Minh City, Vietnam`, `tmtuong@ufm.edu.vn`) vào `papers/2026-sharp-rotar-exponents/manuscript/main.tex` và `shared/templates/paper_template/manuscript/main.tex`, chốt `.agents/integrity.json` (50 tệp) và đạt **`Release gate PASSED`** cho `2026-sharp-rotar-exponents` (hash `0a5edde07d9fed7a`, `latex=fresh lean=fresh referee=fresh`).
-
-- **Tồn đọng & Bước tiếp theo:**
-
-  - Khi sẵn sàng nộp hoặc phát hành công khai `2026-sharp-rotar-exponents`, chạy `release_gate.py --paper 2026-sharp-rotar-exponents --export` để dựng gói trong `/mnt/data/publicPapers/2026-sharp-rotar-exponents/`.
-  - Khi mở lại các bài cũ (`2026-random-rotar-trotter`, `2026-stochastic-darcy-reflected-sdes`), chạy `claims_audit.py --paper <slug> --sync-hashes` để chuyển sang v2.
-
-## [2026-12-14 07:49] Nâng cấp harness v2 toàn diện, đồng bộ `SPEC.md` và bổ sung `referee_pack.py` cho phản biện đa họ mô hình
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [stop_gate.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/stop_gate.py), [post_edit_verify.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/post_edit_verify.py), [pre_tool_guard.py](file:///mnt/data/Harness/Math_harness/.agents/hooks/pre_tool_guard.py), [hooks.json](file:///mnt/data/Harness/Math_harness/.agents/hooks.json), [integrity.py](file:///mnt/data/Harness/Math_harness/shared/scripts/integrity.py), [release_gate.py](file:///mnt/data/Harness/Math_harness/shared/scripts/release_gate.py), [referee_pack.py](file:///mnt/data/Harness/Math_harness/shared/scripts/referee_pack.py), [claims_audit.py](file:///mnt/data/Harness/Math_harness/shared/scripts/claims_audit.py), [paper_state.py](file:///mnt/data/Harness/Math_harness/shared/scripts/paper_state.py), [SPEC.md](file:///mnt/data/Harness/Math_harness/SPEC.md), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md)
-- **Mục tiêu phiên:** Rà soát và áp dụng bản vá harness v2 giải quyết toàn bộ các lỗi hồi quy và lỗ hổng kiểm chứng, đồng bộ đặc tả `SPEC.md` với code thực tế, bổ sung cơ chế xuất/nhập gói phản biện chéo sang model ngoài (`referee_pack.py`), dọn `tmp/`, lưu nhật ký và đẩy lên GitHub.
-- **Nội dung đã hoàn thành:**
-
-  - Áp dụng bản vá `v2_cumulative` lên 21 tệp hạ tầng (sửa lỗi hồi quy cổng Lean khi git sạch bằng `active_papers` + `lean_modified_since_check`; thêm `Context hash` phủ định nghĩa/giả thiết/`% ctx:start..end`/macro; per-claim referee fingerprint; ngân sách chặn 3 lần ở `stop_gate.py`; `integrity.py` + `.agents/integrity.json` chống sửa lén hạ tầng; `release_gate.py` tự động hóa cổng nộp bài; `verify_bib.py` lọc `and others` và so `volume`/trang đầu; `run_py_check.py` cấm script không có `assert`/`raise`/`exit` và thêm timeout; tái dùng `parse_ledger` + `lean_claim_problems` trong cả `lean_audit.py` và `claims_audit.py`). Kiểm thử đạt **80/80** (`verify_patches.py` 27/27, `verify_patches_2.py` 53/53).
-  - Phát hiện và sửa lệch timeout trong [hooks.json](file:///mnt/data/Harness/Math_harness/.agents/hooks.json) (nâng `math-stop-gate` từ `10s` lên `30s`), đồng bộ toàn bộ [SPEC.md](file:///mnt/data/Harness/Math_harness/SPEC.md), [HUONG_DAN_VAN_HANH.md](file:///mnt/data/Harness/Math_harness/HUONG_DAN_VAN_HANH.md) (giữ link `SPEC.md`, cập nhật 14 script) và dọn [.gitignore](file:///mnt/data/Harness/Math_harness/.gitignore).
-  - Xây dựng [referee_pack.py](file:///mnt/data/Harness/Math_harness/shared/scripts/referee_pack.py) (`--export [--include-lean]` xuất `01_full_review_pack.md` đánh số dòng + `02_blind_reconstruction_pack.md` tự động cắt chứng minh + PDF; `--import` đối chiếu `manuscript_hash`, kiểm rubric và gộp vào `docs/referee_report.md`), cập nhật [adversarial-referee/SKILL.md](file:///mnt/data/Harness/Math_harness/.agents/skills/adversarial-referee/SKILL.md) và kiểm thử round-trip thành công trên `2026-sharp-rotar-exponents`.
-  - Cập nhật bản kê toàn vẹn `.agents/integrity.json` (49 tệp khớp 100%), dọn sạch `tmp/`, lưu trữ 2 phiên ngày `2026-12-08` sang [2026-12_nhat_ky.md](file:///mnt/data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/2026-12_nhat_ky.md), commit và push lên `origin/main`.
-
-- **Tồn đọng & Bước tiếp theo:**
-
-  - Chuyển sang sử dụng thực chiến trên các bài báo (`2026-sharp-rotar-exponents`, `2026-stochastic-darcy-reflected-sdes`); khi mở lại từng bài cũ, chạy `claims_audit.py --paper <slug> --sync-hashes` để bổ sung cột `Context hash`.
-  - Dùng `referee_pack.py --paper 2026-sharp-rotar-exponents --export --include-lean` khi muốn gửi phản biện chéo sang model khác họ.
-
-## [2026-12-12 12:19] Lập hướng dẫn di chuyển harness sang máy Ubuntu mới, đồng bộ GitHub và lưu nhật ký
-
-- **Môi trường:** Linux — nhánh `main` (`/mnt/data/Harness/Math_harness`)
-- **Tệp liên quan:** [pyproject.toml](file:///mnt/data/Harness/Math_harness/pyproject.toml), [hooks.json](file:///mnt/data/Harness/Math_harness/.agents/hooks.json), [AGENTS.md](file:///mnt/data/Harness/Math_harness/AGENTS.md), [lakefile.toml](file:///home/tmt/lean_workspace/lakefile.toml), [00_nhat_ky_hien_hanh.md](file:///mnt/data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/00_nhat_ky_hien_hanh.md), [2026-12_nhat_ky.md](file:///mnt/data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/2026-12_nhat_ky.md)
-- **Mục tiêu phiên:** Khảo sát đầy đủ các thành phần phụ thuộc của `Math_harness` để lập quy trình di chuyển sang một máy Ubuntu mới cài, đồng thời lưu nhật ký, commit toàn bộ thay đổi mới nhất (Bước 1–2 lộ trình 9 bước + `ideas/2026-sharp-rotar-exponents/`) và push lên GitHub.
-- **Nội dung đã hoàn thành:**
-
-  - Kiểm tra toàn bộ toolchain thực tế trên máy (`~/.venv` dùng `uv` với `sympy/mpmath/numpy/scipy/matplotlib`, TeX Live, `Rscript` + `ggplot2`, Lean 4 `v4.36.0` + Mathlib tại `~/lean_workspace/`, plugin `scientific-literature` của Antigravity) và xác nhận không có đường dẫn hardcode `/home/tmt` hay `/mnt/data` trong `shared/scripts/` và `.agents/hooks*`.
-  - Lập hướng dẫn di chuyển 6 bước đầy đủ sang máy Ubuntu mới (gồm nén `~/lean_workspace/` bỏ `.lake/` và dùng `lake exe cache get`).
-  - Lưu trữ phiên `2026-12-07 18:13` sang [2026-12_nhat_ky.md](file:///mnt/data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/2026-12_nhat_ky.md) để giữ cửa sổ trượt 7 phiên, cập nhật [00_muc_luc.md](file:///mnt/data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/00_muc_luc.md).
-  - Commit toàn bộ thay đổi Bước 1–2 lộ trình nâng cấp harness cùng thư mục ý tưởng `ideas/2026-sharp-rotar-exponents/` (loại trừ `tmp/` và `tmp.zip`) và push lên `origin/main`.
-
-- **Tồn đọng & Bước tiếp theo:**
-
-  - Trên máy mới (hoặc tiếp tục trên máy này): thực hiện **Bước 3** của lộ trình 9 bước nâng cấp harness (chứng chỉ JSON cho script kiểm chứng & yêu cầu Referee đọc mã nguồn script).
-  - Nếu chuyển máy: nhớ sao lưu riêng `~/lean_workspace/` (trừ `.lake/`) vì thư mục này chưa gắn git remote.
