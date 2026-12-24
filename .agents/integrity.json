@@ -25,6 +25,7 @@
     "shared/scripts/integrity.py": "d77e24c3f99ef814dcf183aa45623acc717264a8aaf15e55bfcab35e84bbcea1",
     "shared/scripts/lean_audit.py": "4344465545a9248666f2b4ae912afe6d602fd79bfff18666ea8b29abd70483b9",
     "shared/scripts/lean_statement.py": "a79f4a59cfcf9bfdb4cab258a629e5311482c958a5ac30ac22c594ec9f47c9e3",
+    "shared/scripts/md_to_pdf.py": "4df30bb7f21937922f3664e050c923b4499dcda6d4293a66338597085c441e2d",
     "shared/scripts/new_idea.py": "e182e84e05eb8ae6a22700c4966948f3f783bb7786e8b5530e8dc9de6de9fcac",
     "shared/scripts/new_paper.py": "ccf89bab69f95e94a154ede5fddf7824b366dc5c6c0042020d382e00cb646cdf",
     "shared/scripts/notation_audit.py": "0792674b54fa69ddd97bef0fa574a84c27f3ee1493fc898b5285a169296471ec",
@@ -35,6 +36,7 @@
     "shared/scripts/release_gate.py": "9ab436c55922a64a67a18f94f9071c31e46197ed735149723a437d78fd4f8c65",
     "shared/scripts/run_py_check.py": "28887395c7ce74c745df1d5cd5d018a9ba17736043c1976752d55b24cb22aef6",
     "shared/scripts/signoff.py": "276cece45ddf195567ae3d2be155b63d9add5074e2513b5e94d2037d24459eb5",
+    "shared/scripts/venue_finder.py": "0afd0efa8551cf0b654d3ae4856f891b8d0e951e55480f039fe6ba9cafec5125",
     "shared/scripts/verify_bib.py": "1c9186ef28905db22e6ed57cc796f692af94a01d37365994e501f06065a809cf",
     "shared/templates/idea_template/blueprint.md": "e329e570e84adfbd7dc823f960eff7f575fa2fb5f9c7abaa408f16662cfee93c",
     "shared/templates/idea_template/brainstorm_log.md": "f3d77885d372a60de70f15bbf1c5cd72e02373883f397dbfb4277480cf9c5446",
@@ -58,5 +60,5 @@
     "shared/templates/paper_template/manuscript/sections/03_main_results.tex": "4c9a3558ecb81785393aa5efe418d32c8203f43258c2f688c6a18f46747954b4",
     "shared/templates/paper_template/manuscript/sections/04_proofs.tex": "7ed3bc7cb26df1a36a862b3f23781364129550a28a52391532812d326671955b"
   },
-  "generated_at": "2026-12-19T03:52:26+00:00"
+  "generated_at": "2026-12-19T11:07:52+00:00"
 }

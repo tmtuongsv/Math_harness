@@ -1,9 +1,9 @@
 \section{Main Results}
 \label{sec:main}
 
-We begin with two foundational lemmas showing that the Rotar integrals are universally bounded by the variance normalization and that the parameter-free characteristic $\kappa_{\nu_n}^{\mathrm{rand}}$ is equivalent to the random Rotar condition~\eqref{eq:random_rotar_cond}.
+We begin with a bulk variance budget for the Rotar integrals, a quantitative separation showing why the difference $|F_j - \Phi_j|$ cannot be replaced by a tail sum in the main estimates, and the equivalence between $\kappa_{\nu_n}^{\mathrm{rand}}$ and~\eqref{eq:random_rotar_cond}.
 
-\begin{lemma}[Global variance bound]
+\begin{lemma}[Bulk variance budget]
 \label{lem:rotar_global_bound}
 Let $X$ be a real-valued random variable with $\EE[X] = 0$ and $\sigma^2 := \Var(X) \in (0, \infty)$, and let $F_X(u) := \PP(X \le u)$ and $\Phi_\sigma(u) := \Phi(u/\sigma)$. Then
 \begin{equation}
@@ -15,6 +15,42 @@ Consequently, under Assumptions~\ref{assump:summands} and~\ref{assump:random_ind
 0 \le \mathcal{R}_m(\varepsilon) \le 1, \qquad 0 \le \kappa_m \le 1, \qquad 0 \le \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le 1, \qquad 0 \le \kappa_{\nu_n}^{\mathrm{rand}} \le 1.
 \]
 \end{lemma}
+
+\smallskip\noindent
+\emph{Remark.} Although~\eqref{eq:global_l1_bound} is proved by bounding $|F_X - \Phi_\sigma|$ by a tail sum, Lemma~\ref{lem:rotar_global_bound} is used strictly on the bulk region $|u| \le \varepsilon B_m$ (where smallness comes from $\varepsilon$ or $\omega(g''; \varepsilon)$) and to guarantee integrability of the integration-by-parts integrand in~\eqref{eq:ibp_exact}. In Lemma~\ref{lem:ibp_trotter}(a)--(c), Theorem~\ref{thm:trotter_rate}, and Theorem~\ref{thm:kolmogorov_wasserstein_rates}, the Rotar functionals $\mathcal{R}_m(\varepsilon)$, $\kappa_m$, and $\rho_j^*$ retain $|F_j - \Phi_j|$ intact. The next proposition quantifies why this distinction is essential.
+
+\begin{proposition}[Quantitative separation from tail-sum and Lindeberg conditions]
+\label{prop:proximity_separation}
+Under Assumption~\ref{assump:summands} (with $\Phi_j(u) := \Phi(u/\sigma_j)$ and $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ as in Assumption~\ref{assump:random_index}), for $m \in \NN$ and $\varepsilon > 0$, define the tail-sum replacement of $\mathcal{R}_m(\varepsilon)$ and the Lindeberg functionals by
+\begin{align*}
+\mathcal{R}_m^{\mathrm{sum}}(\varepsilon)
+&:= \frac{1}{B_m^2}\sum_{j=1}^m \int_{u > \varepsilon B_m} u\big((1-F_j(u))+(1-\Phi_j(u))\big)\,du \\
+&\quad + \frac{1}{B_m^2}\sum_{j=1}^m \int_{u < -\varepsilon B_m} |u|\big(F_j(u)+\Phi_j(u)\big)\,du, \\
+L_m(\varepsilon) &:= \frac{1}{B_m^2}\sum_{j=1}^m \int_{|u| > \varepsilon B_m} u^2\,dF_j(u), \\
+L_m^*(\varepsilon) &:= \frac{1}{B_m^2}\sum_{j=1}^m \int_{|u| > \varepsilon B_m} u^2\,d\Phi_j(u).
+\end{align*}
+\begin{enumerate}[label=(\alph*)]
+    \item \emph{Collapse of the tail-sum replacement to Lindeberg--Feller:} For every $m \in \NN$ and $\varepsilon > 0$,
+    \begin{equation}
+    \label{eq:sum_lindeberg_equiv}
+    \frac{3}{8}\big(L_m(2\varepsilon) + L_m^*(2\varepsilon)\big)
+    \le \mathcal{R}_m^{\mathrm{sum}}(\varepsilon)
+    \le \frac{1}{2}\big(L_m(\varepsilon) + L_m^*(\varepsilon)\big).
+    \end{equation}
+    Consequently, $\lim_{m \to \infty} \mathcal{R}_m^{\mathrm{sum}}(\varepsilon) = 0$ for all $\varepsilon > 0$ if and only if Lindeberg's condition $\lim_{m \to \infty} L_m(\varepsilon) = 0$ ($\forall \varepsilon > 0$) holds, which forces Feller's condition $r_m := B_m^{-2}\max_{1\le j\le m}\sigma_j^2 \to 0$.
+    \item \emph{Strict separation on a non-Feller sequence:} For the sequence $(X_j)_{j\ge 1}$ of Example~\ref{ex:nonfeller} ($B_m^2 = 2^{m-1}$, $r_m = 1/2$ for all $m \ge 2$) and every $\varepsilon > 0$,
+    \[
+    \lim_{m \to \infty} \mathcal{R}_m(\varepsilon) = \lim_{m \to \infty} \kappa_m = 0,
+    \]
+    whereas, with $Z \sim \mathcal{N}(0,1)$,
+    \begin{align*}
+    \liminf_{m \to \infty} L_m(\varepsilon) &\ge \frac{1}{2}\,\EE\!\left[Z^2 \ind_{\{|Z| > \sqrt{2}\,\varepsilon\}}\right] > 0, \\
+    \liminf_{m \to \infty} \mathcal{R}_m^{\mathrm{sum}}(\varepsilon) &\ge \frac{1}{2}\,\EE\!\left[\big(Z^2 - 2\varepsilon^2\big)_+\right] > 0.
+    \end{align*}
+    Moreover, any exact Gaussian summand $X_j \sim \mathcal{N}(0, \sigma_j^2)$ contributes identically $0$ to $\mathcal{R}_m(\varepsilon)$ and $\kappa_m$, but contributes $\frac{\sigma_j^2}{B_m^2}\EE[(Z^2 - \varepsilon^2 B_m^2/\sigma_j^2)_+] > 0$ to $\mathcal{R}_m^{\mathrm{sum}}(\varepsilon)$.
+\end{enumerate}
+In particular, $\mathcal{R}_m(\varepsilon) \le \mathcal{R}_m^{\mathrm{sum}}(\varepsilon)$ holds identically for all $m \in \NN$ and $\varepsilon > 0$, and Example~\ref{ex:nonfeller} is a non-Feller sequence for which this inequality is strict in the limit ($0 = \lim_{m \to \infty}\mathcal{R}_m(\varepsilon) < \liminf_{m \to \infty}\mathcal{R}_m^{\mathrm{sum}}(\varepsilon)$) for every $\varepsilon > 0$.
+\end{proposition}
 
 \begin{lemma}[Equivalence of Rotar characteristics and relation to Lindeberg's condition]
 \label{lem:equiv_char}
@@ -33,7 +69,7 @@ In particular, $\lim_{n \to \infty} \kappa_{\nu_n}^{\mathrm{rand}} = 0$ if and o
 then $\lim_{n \to \infty} \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) = 0$ for all $\varepsilon > 0$, and hence $\lim_{n \to \infty} \kappa_{\nu_n}^{\mathrm{rand}} = 0$.
 \end{lemma}
 
-The key technical tool for the Trotter-operator proof of the Rotar CLT is the following integration-by-parts representation.
+The key technical tool for the Trotter-operator proof is the following single-summand integration-by-parts representation.
 
 \begin{lemma}[Integration-by-parts Trotter bound for one summand]
 \label{lem:ibp_trotter}
@@ -61,7 +97,7 @@ Consequently:
 \end{enumerate}
 \end{lemma}
 
-Applying Trotter's telescoping decomposition together with Lemma~\ref{lem:ibp_trotter} yields our first main theorem: a proof of the random Rotar CLT that does not use characteristic functions, together with explicit Trotter-distance bounds that require no uniform bound on $\sum_{j=1}^n \sigma_j^2$.
+Trotter telescoping combined with Lemma~\ref{lem:ibp_trotter} yields our first main theorem without characteristic functions or uniform bounds on $\sum_{j=1}^n \sigma_j^2$.
 
 \begin{theorem}[Trotter-distance bounds and a characteristic-function-free proof of the random Rotar CLT]
 \label{thm:trotter_rate}
@@ -77,16 +113,16 @@ Suppose Assumptions~\ref{assump:summands} and~\ref{assump:random_index} hold. Th
     \label{eq:dt_bound_kappa}
     d_T\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*;\, f\right) \le \max\!\left(2\|f'\|_\infty + \|f''\|_\infty,\, \frac{1}{2}\|f'''\|_\infty\right) \kappa_{\nu_n}^{\mathrm{rand}}.
     \end{equation}
-    \item If $\rho_j^* := \int_{-\infty}^{\infty} u^2\,|F_j(u) - \Phi_j(u)|\,du < \infty$ for all $j \ge 1$, set $\Lambda_m := B_m^{-3}\sum_{j=1}^m \rho_j^*$ and assume $\Lambda_{\nu_n} := \EE[\Lambda_{\nu_n}] < \infty$. Then for every $f \in C_B^3(\RR)$,
+    \item If $\rho_j^* := \int_{-\infty}^{\infty} u^2\,|F_j(u) - \Phi_j(u)|\,du < \infty$ for all $j \ge 1$, set $\Lambda_m := B_m^{-3}\sum_{j=1}^m \rho_j^*$ and assume $\Lambda_{\nu_n}^{\mathrm{rand}} := \EE[\Lambda_{\nu_n}] < \infty$. Then for every $f \in C_B^3(\RR)$,
     \begin{equation}
     \label{eq:dt_bound_pseudo}
-    d_T\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*;\, f\right) \le \frac{1}{2}\|f'''\|_\infty\,\Lambda_{\nu_n}.
+    d_T\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*;\, f\right) \le \frac{1}{2}\|f'''\|_\infty\,\Lambda_{\nu_n}^{\mathrm{rand}}.
     \end{equation}
 \end{enumerate}
 In particular, if~\eqref{eq:random_rotar_cond} holds (equivalently $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$), then $\frac{S_{\nu_n}}{B_{\nu_n}} \xrightarrow{d} X^* \sim \mathcal{N}(0, 1)$ as $n \to \infty$.
 \end{theorem}
 
-To translate the operator bounds of Theorem~\ref{thm:trotter_rate} into classical probability metrics without invoking Fourier smoothing inequalities, we establish the following deterministic smoothing lemma.
+To pass from Trotter distance to classical probability metrics without Fourier smoothing, we use the following deterministic smoothing lemma.
 
 \begin{lemma}[Trotter-to-Kolmogorov and Trotter-to-Wasserstein smoothing]
 \label{lem:smoothing}
@@ -107,8 +143,6 @@ W_1(W, X^*) \le \sup_{g \in \mathrm{Lip}(1)} \big|\EE[g_h(W)] - \EE[g_h(X^*)]\bi
 where $g_h(y) := \EE[g(y + h X^*)] \in C^\infty(\RR)$ satisfies $\|g_h'\|_\infty \le 1$, $\|g_h''\|_\infty \le \frac{\sqrt{2/\pi}}{h}$, and $\|g_h'''\|_\infty \le \frac{4 e^{-1/2}}{\sqrt{2\pi}\,h^2}$.
 \end{lemma}
 
-Combining Theorem~\ref{thm:trotter_rate} with Lemma~\ref{lem:smoothing} yields explicit, non-Fourier bounds in the Kolmogorov and $1$-Wasserstein metrics.
-
 \begin{theorem}[Kolmogorov and Wasserstein bounds]
 \label{thm:kolmogorov_wasserstein_rates}
 Suppose Assumptions~\ref{assump:summands} and~\ref{assump:random_index} hold. Then for every $n \in \NN$:
@@ -126,17 +160,17 @@ Suppose Assumptions~\ref{assump:summands} and~\ref{assump:random_index} hold. Th
     W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) &\le 2.03\,\big(\kappa_{\nu_n}^{\mathrm{rand}}\big)^{1/3} \qquad (\kappa_{\nu_n}^{\mathrm{rand}} \le 0.059).
     \end{aligned}
     \end{equation}
-    \item If $\Lambda_{\nu_n} := \EE\!\left[B_{\nu_n}^{-3}\sum_{j=1}^{\nu_n} \rho_j^*\right] < \infty$, then
+    \item If $\rho_j^* < \infty$ for all $j \ge 1$ and $\Lambda_{\nu_n}^{\mathrm{rand}} := \EE\!\left[B_{\nu_n}^{-3}\sum_{j=1}^{\nu_n} \rho_j^*\right] < \infty$, then
     \begin{equation}
     \label{eq:kolm_wass_pseudo}
-    \Delta_{\nu_n} \le 2.00\,\Lambda_{\nu_n}^{1/4} \qquad \text{and} \qquad W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) \le 2.03\,\Lambda_{\nu_n}^{1/3}.
+    \Delta_{\nu_n} \le 2.00\,\big(\Lambda_{\nu_n}^{\mathrm{rand}}\big)^{1/4} \qquad \text{and} \qquad W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) \le 2.03\,\big(\Lambda_{\nu_n}^{\mathrm{rand}}\big)^{1/3}.
     \end{equation}
 \end{enumerate}
 \end{theorem}
 
 \begin{remark}[Sharpness on $C_B^3(\RR)$, smoothing gap, and independent-index reduction]
 \label{rem:sharpness_tradeoff}
-In the special case where $\EE|X_j|^3 < \infty$, integrating by parts yields $\rho_j^* \le \frac{1}{3}(\EE|X_j|^3 + \EE|X_j^*|^3)$, so~\eqref{eq:dt_bound_pseudo} recovers the sharp $O(\EE[B_{\nu_n}^{-3}\sum_{j=1}^{\nu_n} \EE|X_j|^3])$ rate in $d_T(\cdot, \cdot; f)$ for $f \in C_B^3(\RR)$ (see Proposition~\ref{prop:lower_bounds}(a), and equivalently in Zolotarev's $\zeta_3$ ideal metric~\cite{zolotarev1984probability}). For i.i.d.\ summands with finite third moment, $\Lambda_{\nu_n} = O(\EE[\nu_n^{-1/2}])$. By contrast, the Kolmogorov and $1$-Wasserstein exponents $\Lambda_{\nu_n}^{1/4}$ ($O(n^{-1/8})$ when $\nu_n \asymp n$) and $\Lambda_{\nu_n}^{1/3}$ ($O(n^{-1/6})$) in~\eqref{eq:kolm_wass_pseudo} are \emph{not} sharp relative to the classical Berry--Esseen rate $O(\EE[\nu_n^{-1/2}])$~\cite{berry1941accuracy,esseen1942liapounoff}. Likewise, in the general Rotar class without third-moment control, Proposition~\ref{prop:lower_bounds}(b) establishes exponent barriers $\Delta = \Omega(\kappa^{1/3})$ and $W_1 = \Omega(\kappa^{2/3})$ by concentrating a localized point mass at the origin (creating a jump in $F_r$ while the weight $|u|\min(|u|,1) \asymp u^2$ suppresses $\kappa_1(X_r)$ near $u=0$), whereas for smooth Gaussian-convolved mixtures such as Example~\ref{ex:nonfeller} one observes empirically $\Delta_{\nu_n} \approx 0.12\,\kappa_{\nu_n}^{\mathrm{rand}}$ (linear in $\kappa_{\nu_n}^{\mathrm{rand}}$; cf.\ Figure~\ref{fig:nonfeller_rotar}(a)). Taken together, this contrast between smooth mixtures ($\Delta \asymp \kappa$) and localized atomic perturbations ($\Delta \asymp \kappa^{1/3}$), alongside the intrinsic $C_B^3(\RR)$ smoothing cost ($\|\psi_{7,h}'''\|_\infty \asymp h^{-3}$ and $\|g_h'''\|_\infty \asymp h^{-2}$) yielding our upper bounds $\kappa^{1/4}$ and $\kappa^{1/3}$, explains why determining the optimal worst-case exponents over the Rotar class without characteristic functions or Stein's equation remains open. Finally, we note transparently that under Assumption~\ref{assump:random_index} ($\nu_n$ independent of $(X_j)$), Theorem~\ref{thm:kolmogorov_wasserstein_rates} can alternatively be deduced from the deterministic-index bounds by conditioning on $\nu_n$, applying convexity of $\Delta$ and $W_1$, and using Jensen's inequality for $x \mapsto x^{1/4}$ and $x \mapsto x^{1/3}$; genuinely dependent random indices are treated in Theorem~\ref{thm:anscombe_rotar} below.
+When $\EE|X_j|^3 < \infty$, integration by parts gives $\rho_j^* \le \frac{1}{3}(\EE|X_j|^3 + \EE|X_j^*|^3)$, so~\eqref{eq:dt_bound_pseudo} recovers the sharp $O(\Lambda_{\nu_n}^{\mathrm{rand}})$ rate on $C_B^3(\RR)$ (Proposition~\ref{prop:lower_bounds}(a), matching Zolotarev's $\zeta_3$~\cite{zolotarev1984probability}). By contrast, $C_B^3(\RR)$ smoothing ($\|f_{0,h}'''\|_\infty \asymp h^{-3}$, $\|g_h'''\|_\infty \asymp h^{-2}$) yields sub-optimal exponents $(\Lambda_{\nu_n}^{\mathrm{rand}})^{1/4}$ and $(\Lambda_{\nu_n}^{\mathrm{rand}})^{1/3}$ relative to Berry--Esseen~\cite{berry1941accuracy,esseen1942liapounoff}, while in the general Rotar class Proposition~\ref{prop:lower_bounds}(b) gives lower barriers $\Delta = \Omega(\kappa^{1/3})$ and $W_1 = \Omega(\kappa^{2/3})$ (whereas smooth mixtures such as Example~\ref{ex:nonfeller} exhibit $\Delta_{\nu_n} \approx 0.12\,\kappa_{\nu_n}^{\mathrm{rand}}$; cf.\ Figure~\ref{fig:nonfeller_rotar}(a)). Under Assumption~\ref{assump:random_index} ($\nu_n$ independent of $(X_j)$),~\eqref{eq:kolm_kappa} and~\eqref{eq:kolm_wass_pseudo} also follow from their deterministic-index cases by conditioning on $\nu_n$, convexity of $\Delta$ and $W_1$, and Jensen's inequality for the concave maps $t \mapsto t^{1/4}, t^{1/3}$ (with conditioning before optimizing $h$ for~\eqref{eq:kolm_kappa_tight}); dependent indices are treated in Theorem~\ref{thm:anscombe_rotar}.
 \end{remark}
 
 \begin{proposition}[Sharpness and Rotar-class barriers]
@@ -157,7 +191,7 @@ In the special case where $\EE|X_j|^3 < \infty$, integrating by parts yields $\r
 \end{proposition}
 
 \subsection*{Variance-clock Anscombe transfer without Feller's condition}
-To position our dependent-index result accurately relative to the random-sum literature~\cite{anscombe1952large,renyi1958mixing,guiasu1971asymptotic,gut2009stopped}, recall what is already established and what must be adapted in the non-classical setting. In the classical R\'enyi--Guia\c{s}u transfer theorem~\cite{renyi1958mixing,guiasu1971asymptotic} (extending Anscombe~\cite{anscombe1952large}; see also Gut~\cite[Ch.~I]{gut2009stopped}), a general sequence $(Y_m)_{m \ge 1}$ satisfies $Y_{\nu_n} \xrightarrow{d} Y$ for dependent random indices $\nu_n$ whenever (i)~$Y_m \xrightarrow{d} Y$ is R\'enyi mixing and (ii)~$(Y_m)$ satisfies Anscombe's uniform-continuity-in-probability condition over index windows $|m - k| \le \delta k$ under an index-ratio law $\nu_n / k_n \xrightarrow{p} \tau > 0$. For normalized non-Feller sums $Y_m = S_m / B_m$, however, index-ratio Anscombe oscillation fails: when $B_{m+1}^2 / B_m^2 = 2$ (as in Example~\ref{ex:nonfeller}), $\nu_n = n + \ind_{\{X_1 > 0\}}$ satisfies $\nu_n / n \to 1$, yet $|Y_{n+1} - Y_n|$ does not vanish in probability. The contribution of Theorem~\ref{thm:anscombe_rotar} below is therefore twofold: first, we deduce R\'enyi mixing of $S_m / B_m$ under $\kappa_m \to 0$ directly from our non-Fourier Trotter bound (Theorem~\ref{thm:trotter_rate}); second, by replacing index windows with geometric windows on the \emph{variance clock} $B_{\nu_n}^2 / B_{k_n}^2 \xrightarrow{p} \tau > 0$, we verify the required oscillation bound via Kolmogorov's maximal inequality without imposing Feller's condition.
+In the classical R\'enyi--Guia\c{s}u transfer theorem~\cite{anscombe1952large,renyi1958mixing,guiasu1971asymptotic} (see Gut~\cite[Ch.~I]{gut2009stopped}), $Y_{\nu_n} \xrightarrow{d} Y$ follows from R\'enyi mixing and Anscombe oscillation over index windows $|m - k| \le \delta k$ under $\nu_n / k_n \xrightarrow{p} \tau > 0$. For non-Feller sums $Y_m = S_m / B_m$, index-ratio oscillation fails (e.g., when $B_{m+1}^2 / B_m^2 = 2$, $\nu_n = n + \ind_{\{X_1 > 0\}}$ satisfies $\nu_n/n \to 1$ while $|Y_{n+1} - Y_n| \not\xrightarrow{p} 0$). Theorem~\ref{thm:anscombe_rotar} deduces R\'enyi mixing directly from Theorem~\ref{thm:trotter_rate} and replaces index windows with geometric windows on the variance clock $B_{\nu_n}^2 / B_{k_n}^2 \xrightarrow{p} \tau > 0$ via Kolmogorov's maximal inequality.
 
 \begin{theorem}[Variance-clock Anscombe--Rotar CLT for dependent random indices]
 \label{thm:anscombe_rotar}
@@ -172,79 +206,50 @@ for some deterministic sequence $(k_n)_{n \ge 1}$ in $\NN$ with $k_n \to \infty$
 \]
 \end{theorem}
 
-\begin{remark}
+\begin{remark}[Scope and necessity of variance-clock stability]
 \label{rem:anscombe_scope}
-Feller's condition $\max_{1 \le j \le m} \sigma_j^2 / B_m^2 \to 0$ is not assumed in Theorem~\ref{thm:anscombe_rotar}: the variance-window stability~\eqref{eq:anscombe_var_stability} automatically controls the variance increment $B_{m_n^+(r)}^2 - B_{m_n^-(r)}^2 \le \delta B_{m_n^-(r)}^2$ on each geometric level set $\{a_r B_{k_n}^2 \le B_{\nu_n}^2 \le a_{r+1} B_{k_n}^2\}$. Notice, however, that Theorem~\ref{thm:anscombe_rotar} assumes deterministic $\kappa_m \to 0$ (and hence does not cover sparse-bad-index sequences such as Example~\ref{ex:sparse_random}); unifying dependent indices $\nu_n$ with a purely random Rotar condition $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ remains an open problem. Conversely, if both independence of $\nu_n$ and~\eqref{eq:anscombe_var_stability} are dropped in a non-Feller sequence, asymptotic normality can fail: for instance, on the sequence $(X_j)$ of Example~\ref{ex:nonfeller} ($\sigma_j^2 = 2^{j-2}$ for $j \ge 2$, $B_m^2 = 2^{m-1}$, $\kappa_m \to 0$), define for each $n \ge 2$ the stopping time $\nu_n := n$ if $X_n > 0$ and $\nu_n := n+1$ if $X_n \le 0$ (so $B_{\nu_n}^2/B_n^2 = 1 + \ind_{\{X_n \le 0\}}$ are i.i.d.\ $\mathrm{Uniform}\{1, 2\}$ and violate~\eqref{eq:anscombe_var_stability}). By independence of $S_{n-1}, X_n, X_{n+1}$ and symmetry of $X_n$,
+Feller's condition is not assumed in Theorem~\ref{thm:anscombe_rotar}:~\eqref{eq:anscombe_var_stability} directly controls $B_{m_n^+(r)}^2 - B_{m_n^-(r)}^2 \le \delta B_{m_n^-(r)}^2$ on each variance window. Note that deterministic $\kappa_m \to 0$ is assumed (unifying dependent indices with random-only $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ remains open). Conversely, if both independence of $\nu_n$ and~\eqref{eq:anscombe_var_stability} fail in a non-Feller sequence, asymptotic normality can break: on Example~\ref{ex:nonfeller} ($B_m^2 = 2^{m-1}$, $\kappa_m \to 0$), setting $\nu_n := n + \ind_{\{X_n \le 0\}}$ ($n \ge 2$) yields i.i.d.\ $B_{\nu_n}^2/B_n^2 = 1 + \ind_{\{X_n \le 0\}} \sim \mathrm{Uniform}\{1, 2\}$ (violating~\eqref{eq:anscombe_var_stability}), while independence of $S_{n-1}, X_n, X_{n+1}$ and symmetry of $X_n$ give
 \[
-\begin{aligned}
 \EE\!\left[\frac{S_{\nu_n}}{B_{\nu_n}}\right]
-&= \left(\frac{\sigma_n}{B_n} - \frac{\sigma_n}{B_{n+1}}\right)\EE\!\left[\frac{X_n}{\sigma_n}\ind_{\{X_n > 0\}}\right] \\
-&= \left(\frac{1}{\sqrt{2}} - \frac{1}{2}\right)\frac{\EE|X_n/\sigma_n|}{2} \to \frac{\sqrt{2}-1}{2\sqrt{2\pi}} \approx 0.0826 > 0,
-\end{aligned}
+= \left(\frac{1}{\sqrt{2}} - \frac{1}{2}\right)\frac{1}{2}\,\EE\big|X_n/\sigma_n\big| \to \frac{\sqrt{2}-1}{2\sqrt{2\pi}} \approx 0.0826 > 0,
 \]
-whereas $\EE[(S_{\nu_n}/B_{\nu_n})^2] \le \EE[(S_n/B_n)^2] + \EE[(S_{n+1}/B_{n+1})^2] = 2$ ensures uniform integrability; hence $S_{\nu_n}/B_{\nu_n}$ cannot converge in distribution to $\mathcal{N}(0, 1)$.
+and $\EE[(S_{\nu_n}/B_{\nu_n})^2] \le 2$ gives uniform integrability, precluding $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$.
 \end{remark}
 
-Finally, we present three concrete examples illustrating the scope of our main theorems: (i)~a non-Feller, non-Lindeberg sequence (Example~\ref{ex:nonfeller}); (ii)~a genuinely random-index example where the deterministic Rotar CLT fails yet $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ (Example~\ref{ex:sparse_random}); and (iii)~a dependent stopping-time example satisfying Theorem~\ref{thm:anscombe_rotar} (Example~\ref{ex:stopping_time}).
+We conclude this section with three examples illustrating non-Feller mixtures, random-index separation, and dependent stopping times (detailed verifications appear in Appendix~\ref{subsec:app_examples}).
 
 \begin{example}[Non-Feller, non-Lindeberg random sum satisfying the random Rotar CLT]
 \label{ex:nonfeller}
-Let $(Z_j)_{j \ge 1}$ be i.i.d.\ $\mathcal{N}(0, 1)$ and $(R_j)_{j \ge 1}$ be i.i.d.\ Rademacher random variables ($\PP(R_j = \pm 1) = 1/2$), mutually independent. Define $\sigma_1^2 := 1$, $\sigma_j^2 := 2^{j-2}$ for $j \ge 2$, $\delta_j := \frac{1}{2j}$ for $j \ge 1$, and set
-\[
-X_j := \sigma_j \Big(\sqrt{1 - \delta_j^2}\,Z_j + \delta_j R_j\Big), \qquad j \ge 1.
-\]
-Let $\nu_n := n + P_n$ where $P_n \sim \mathrm{Poisson}(n)$ is independent of $(Z_j, R_j)_{j \ge 1}$. Then:
+Let $(Z_j)_{j \ge 1}$ be i.i.d.\ $\mathcal{N}(0, 1)$ and $(R_j)_{j \ge 1}$ be i.i.d.\ Rademacher ($\PP(R_j = \pm 1) = 1/2$), mutually independent. Set $\sigma_1^2 := 1$, $\sigma_j^2 := 2^{j-2}$ ($j \ge 2$), $\delta_j := \frac{1}{2j}$, $X_j := \sigma_j (\sqrt{1 - \delta_j^2}\,Z_j + \delta_j R_j)$, and $\nu_n := n + P_n$ with $P_n \sim \mathrm{Poisson}(n)$ independent of $(Z_j, R_j)_{j \ge 1}$. Then:
 \begin{enumerate}[label=(\roman*)]
-    \item Every $X_j$ is strictly non-Gaussian (a symmetric two-component Gaussian mixture) with $\EE[X_j] = 0$, $\Var(X_j) = \sigma_j^2$, and $B_m^2 = 2^{m-1}$ for all $m \ge 1$.
-    \item For every $m \ge 2$, $\max_{1 \le j \le m} \sigma_j^2 / B_m^2 = 1/2$; hence for every $n \ge 2$ (so that $\nu_n \ge 2$ everywhere), the random Feller ratio satisfies
-    \[
-    \EE\!\left[\frac{1}{B_{\nu_n}^2}\max_{1 \le j \le \nu_n} \sigma_j^2\right] = \frac{1}{2} \not\to 0,
-    \]
-    and thus both the random Feller and random Lindeberg conditions fail.
-    \item Nevertheless, $\int_{\RR} |v|\,|F_{X_j/\sigma_j}(v) - \Phi(v)|\,dv \to 0$ as $j \to \infty$, so $\kappa_m \to 0$ as $m \to \infty$. Since $\kappa_m \in [0, 1]$ and $\nu_n \ge n \to \infty$, we obtain $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, and hence $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0,1)$ by Theorem~\ref{thm:trotter_rate} with explicit Kolmogorov bound~\eqref{eq:kolm_kappa} (and~\eqref{eq:kolm_kappa_tight} for all sufficiently large $n$).
+    \item Every $X_j$ is strictly non-Gaussian with $\EE[X_j] = 0$, $\Var(X_j) = \sigma_j^2$, and $B_m^2 = 2^{m-1}$.
+    \item For $n \ge 2$ ($\nu_n \ge 2$), $\EE[B_{\nu_n}^{-2}\max_{1 \le j \le \nu_n} \sigma_j^2] = 1/2 \not\to 0$, so both the random Feller and random Lindeberg conditions fail.
+    \item Yet $\int_{\RR} |v|\,|F_{X_j/\sigma_j}(v) - \Phi(v)|\,dv \to 0$ implies $\kappa_m \to 0$ and $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, so $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0,1)$ with explicit bounds~\eqref{eq:kolm_kappa}--\eqref{eq:kolm_kappa_tight}.
 \end{enumerate}
 \end{example}
 
-Figure~\ref{fig:nonfeller_rotar} illustrates Example~\ref{ex:nonfeller} by exploiting the $2^m$-component Gaussian-mixture representation $S_m / B_m \,|\, (R_1, \dots, R_m) \sim \mathcal{N}(\mu_m(R), v_m^2)$: because $v_m^2 \ge 3/4$ gives super-exponential tail decay of the characteristic function, $F_m(x) - \Phi(x)$ is evaluated numerically via Fourier-inversion quadrature (cross-checked against direct $2^m$-mixture enumeration up to $m = 8$ with maximum absolute error below $10^{-13}$, avoiding Monte Carlo Kolmogorov--Smirnov sampling floors), contrasting the constant random Feller ratio ($1/2$) against the upper bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$ and the rapid numerically exact decay of $\kappa_n$, $\kappa_{\nu_n}^{\mathrm{rand}}$, and $\Delta_{\nu_n}$.
-
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{figures/nonfeller_rotar_convergence.pdf}
-  \caption{Numerically exact evaluation of Example~\ref{ex:nonfeller} ($\nu_n = n + P_n$ with $P_n \sim \mathrm{Poisson}(n)$), using Fourier-inversion quadrature of the $2^m$-component Gaussian mixture (cross-checked against direct enumeration for $m \le 8$ with error $< 10^{-13}$). \textbf{(a)}~Across $n \in \{2, 4, 6, 8, 10, 12\}$ on a logarithmic scale, the random Feller ratio $\EE[\max_{1 \le j \le \nu_n} \sigma_j^2 / B_{\nu_n}^2]$ remains identically $1/2$, whereas the Theorem~\ref{thm:kolmogorov_wasserstein_rates}(a) bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$, the deterministic characteristic $\kappa_n$, its random-index expectation $\kappa_{\nu_n}^{\mathrm{rand}}$, and the numerically exact Kolmogorov distance $\Delta_{\nu_n}$ (from $1.93 \times 10^{-4}$ at $n=2$ down to $3.85 \times 10^{-9}$ at $n=12$) decay monotonically. \textbf{(b)}~Numerically exact scaled CDF residuals $10^4\,(F_{\nu_n}(x) - \Phi(x))$ for $n \in \{2, 3, 4\}$.}
+  \includegraphics[width=0.88\linewidth]{figures/nonfeller_rotar_convergence.pdf}
+  \caption{Numerically exact evaluation of Example~\ref{ex:nonfeller} ($\nu_n = n + P_n$, $P_n \sim \mathrm{Poisson}(n)$) via Fourier-inversion quadrature of the $2^m$-component Gaussian mixture (cross-checked against direct enumeration for $m \le 8$, error $< 10^{-13}$). \textbf{(a)}~Random Feller ratio ($1/2$) versus the bound $4.12\,(\kappa_{\nu_n}^{\mathrm{rand}})^{1/4}$, $\kappa_n$, $\kappa_{\nu_n}^{\mathrm{rand}}$, and $\Delta_{\nu_n}$ ($1.93 \times 10^{-4}$ at $n=2$ to $3.85 \times 10^{-9}$ at $n=12$). \textbf{(b)}~Scaled CDF residuals $10^4\,(F_{\nu_n}(x) - \Phi(x))$ for $n \in \{2, 3, 4\}$.}
   \label{fig:nonfeller_rotar}
 \end{figure}
 
-In Example~\ref{ex:nonfeller}, the deterministic characteristic $\kappa_m$ already vanishes as $m \to \infty$, so randomization plays only a passive role. The next two examples show genuinely random-index phenomena: Example~\ref{ex:sparse_random} separates the random Rotar condition from the deterministic Rotar CLT (for an independent index $\nu_n$), while Example~\ref{ex:stopping_time} applies Theorem~\ref{thm:anscombe_rotar} to a stopping time $\nu_n$ that depends directly on the summands $(X_j)_{j \ge 1}$.
-
 \begin{example}[Genuinely random-index separation: deterministic Rotar fails, random Rotar holds]
 \label{ex:sparse_random}
-Define the sparse index set $\mathcal{M} := \{m_k := 2^k : k \ge 2\}$ and construct independent mean-zero random variables $(X_j)_{j \ge 1}$ recursively as follows:
-\begin{itemize}
-    \item For $j \notin \mathcal{M} \cup \{m_k + 1 : k \ge 2\}$, set $X_j \sim \mathcal{N}(0, 1)$ ($\sigma_j^2 = 1$).
-    \item At each $j = m_k = 2^k$ ($k \ge 2$), set $X_{m_k} := \sigma_{m_k} R_k$ where $R_k$ is Rademacher ($\PP(R_k = \pm 1) = 1/2$) and $\sigma_{m_k}^2 := B_{m_k - 1}^2$, so that $\sigma_{m_k}^2 / B_{m_k}^2 = 1/2$.
-    \item At each $j = m_k + 1$ ($k \ge 2$), set $X_{m_k + 1} \sim \mathcal{N}(0, \sigma_{m_k + 1}^2)$ with $\sigma_{m_k + 1}^2 := k B_{m_k}^2$, so that $B_{m_k + 1}^2 = (k+1) B_{m_k}^2$.
-\end{itemize}
-Let $\nu_n \sim \mathrm{Uniform}\{n, n+1, \dots, 2n-1\}$ be independent of $(X_j)_{j \ge 1}$. Then:
+Let $\mathcal{M} := \{m_k := 2^k : k \ge 2\}$ and construct independent mean-zero $(X_j)_{j \ge 1}$ recursively: set $X_j \sim \mathcal{N}(0, 1)$ for $j \notin \mathcal{M} \cup \{m_k + 1 : k \ge 2\}$; $X_{m_k} := \sigma_{m_k} R_k$ (Rademacher $R_k$) with $\sigma_{m_k}^2 := B_{m_k - 1}^2$; and $X_{m_k + 1} \sim \mathcal{N}(0, k B_{m_k}^2)$ so $B_{m_k + 1}^2 = (k+1) B_{m_k}^2$. Let $\nu_n \sim \mathrm{Uniform}\{n, \dots, 2n-1\}$ be independent of $(X_j)$. Then:
 \begin{enumerate}[label=(\roman*)]
     \item \emph{Deterministic Rotar fails:} For every $k \ge 2$,
     \[
     \kappa_{m_k} \ge c_0 := \frac{1}{2}\int_{\RR} |v|\min\!\left(\frac{|v|}{\sqrt{2}},\, 1\right)\big|F_{R_1}(v)-\Phi(v)\big|\,dv \approx 0.1757 > 0,
     \]
-    and moreover $S_{m_k}/B_{m_k} \xrightarrow{d} \frac{1}{\sqrt{2}}(R_1 + X^*) \not\sim \mathcal{N}(0, 1)$.
-    \item \emph{Random Feller and Lindeberg fail maximally:} As $n \to \infty$, one has $\EE\big[B_{\nu_n}^{-2}\max_{1 \le j \le \nu_n}\sigma_j^2\big] \to 1$.
-    \item \emph{Random Rotar CLT holds:} For every $n \ge 4$, $\{n, \dots, 2n-1\}$ contains at most one power of $2$, so $\PP(\nu_n \in \mathcal{M}) \le 1/n$, and on $\{\nu_n \notin \mathcal{M}\}$ one has $\kappa_{\nu_n} \le 1/(\lfloor \log_2 n \rfloor + 1)$. Hence $\kappa_{\nu_n}^{\mathrm{rand}} \le \frac{1}{n} + \frac{1}{\log_2 n} \to 0$, and $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$ by Theorem~\ref{thm:trotter_rate}.
+    and $S_{m_k}/B_{m_k} \xrightarrow{d} \frac{1}{\sqrt{2}}(R_1 + X^*) \not\sim \mathcal{N}(0, 1)$.
+    \item \emph{Random Feller fails maximally:} $\EE[B_{\nu_n}^{-2}\max_{1 \le j \le \nu_n}\sigma_j^2] \to 1$.
+    \item \emph{Random Rotar CLT holds:} For $n \ge 4$, $\PP(\nu_n \in \mathcal{M}) \le 1/n$ and $\kappa_{\nu_n} \le (\lfloor \log_2 n \rfloor + 1)^{-1}$ on $\{\nu_n \notin \mathcal{M}\}$, so $\kappa_{\nu_n}^{\mathrm{rand}} \le n^{-1} + (\log_2 n)^{-1} \to 0$ and $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$ by Theorem~\ref{thm:trotter_rate}.
 \end{enumerate}
 \end{example}
 
 \begin{example}[Non-Feller dependent stopping time with random variance ratio $\tau$]
 \label{ex:stopping_time}
-Let $(X_j)_{j \ge 1}$ be the non-Feller, non-Lindeberg sequence of Example~\ref{ex:nonfeller} ($\sigma_1^2 = 1$, $\sigma_j^2 = 2^{j-2}$ for $j \ge 2$, $B_m^2 = 2^{m-1}$, $\kappa_m \to 0$), and define for each $n \ge 2$ the $\mathcal{F}_m$-stopping time
-\[
-\nu_n := n + \ind_{\{X_1 > 0\}},
-\]
-which satisfies $\{\nu_n \le m\} \in \mathcal{F}_1 \subset \mathcal{F}_m$ for all $m \ge 1$ and depends directly on $X_1$. Here $\max_{1 \le j \le \nu_n}\sigma_j^2 / B_{\nu_n}^2 = 1/2$ everywhere (violating Feller's and Lindeberg's conditions), and although $\nu_n / n \to 1$, the single-step increment $|S_{n+1}/B_{n+1} - S_n/B_n|$ does not vanish in probability (so classical index-ratio Anscombe theorems~\cite{anscombe1952large,guiasu1971asymptotic} do not apply directly). Nevertheless, on the variance clock we have identically
-\[
-\frac{B_{\nu_n}^2}{B_n^2} = 2^{\ind_{\{X_1 > 0\}}} = 1 + \ind_{\{X_1 > 0\}} =: \tau \in \{1, 2\},
-\]
-a genuinely random $\mathcal{F}_1$-measurable limit. Hence Theorem~\ref{thm:anscombe_rotar} (with $k_n = n$) applies and yields $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$ as $n \to \infty$.
+On the sequence $(X_j)$ of Example~\ref{ex:nonfeller} ($B_m^2 = 2^{m-1}$, $\kappa_m \to 0$) with natural filtration $\mathcal{F}_m := \sigma(X_1, \dots, X_m)$, define the $\mathcal{F}_m$-stopping time $\nu_n := n + \ind_{\{X_1 > 0\}}$ ($n \ge 2$), which depends directly on $X_1$. Although $\max_{1 \le j \le \nu_n}\sigma_j^2 / B_{\nu_n}^2 = 1/2$ everywhere and $|S_{n+1}/B_{n+1} - S_n/B_n| \not\xrightarrow{p} 0$ (so classical index-ratio Anscombe theorems~\cite{anscombe1952large,guiasu1971asymptotic} do not apply), on the variance clock we have identically $B_{\nu_n}^2 / B_n^2 = 1 + \ind_{\{X_1 > 0\}} =: \tau \in \{1, 2\}$. Thus Theorem~\ref{thm:anscombe_rotar} (with $k_n = n$) yields $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$.
 \end{example}

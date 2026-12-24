@@ -1,0 +1,73 @@
+{
+  "signoffs": {
+    "lem:equiv_char": {
+      "context_hash": "082450ba0789",
+      "lean_statement_hash": "97ceef2e4caf",
+      "lean_symbols": [
+        "rotar_char_equiv"
+      ],
+      "note": "OK",
+      "signed_at": "2026-12-17T23:36:01+00:00",
+      "signer": "tmt",
+      "statement_hash": "ac6368e42bd1"
+    },
+    "lem:ibp_trotter": {
+      "context_hash": "b9181ea790c4",
+      "lean_statement_hash": "59e169c4c375",
+      "lean_symbols": [
+        "trotter_ibp_bound"
+      ],
+      "note": "",
+      "signed_at": "2026-12-17T23:36:31+00:00",
+      "signer": "tmt",
+      "statement_hash": "0e857f5bd6d8"
+    },
+    "lem:rotar_global_bound": {
+      "context_hash": "10a332acb07d",
+      "lean_statement_hash": "6d93d3b2eee5",
+      "lean_symbols": [
+        "rotar_global_bound",
+        "rotar_chars_unit_bounds"
+      ],
+      "note": "",
+      "signed_at": "2026-12-18T01:05:26+00:00",
+      "signer": "tmt",
+      "statement_hash": "d674c9ee3a01"
+    },
+    "lem:smoothing": {
+      "context_hash": "1375e00a15a8",
+      "lean_statement_hash": "f160031bdff3",
+      "lean_symbols": [
+        "trotter_kolmogorov_smoothing"
+      ],
+      "note": "",
+      "signed_at": "2026-12-17T23:37:11+00:00",
+      "signer": "tmt",
+      "statement_hash": "c35868c8cbd2"
+    },
+    "thm:kolmogorov_wasserstein_rates": {
+      "context_hash": "082450ba0789",
+      "lean_statement_hash": "474f0e2060e1",
+      "lean_symbols": [
+        "random_rotar_kolmogorov_rate",
+        "random_rotar_wasserstein_kappa_rate"
+      ],
+      "note": "",
+      "signed_at": "2026-12-17T23:57:56+00:00",
+      "signer": "tmt",
+      "statement_hash": "190b93f6f382"
+    },
+    "thm:trotter_rate": {
+      "context_hash": "5ae3894ef1db",
+      "lean_statement_hash": "32b06a7e996c",
+      "lean_symbols": [
+        "random_rotar_trotter_rate"
+      ],
+      "note": "",
+      "signed_at": "2026-12-17T23:38:15+00:00",
+      "signer": "tmt",
+      "statement_hash": "d829494b9491"
+    }
+  },
+  "version": 1
+}

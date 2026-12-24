@@ -1,7 +1,9 @@
 \section{Problem Setup and Assumptions}
 \label{sec:setup}
 
+% ctx:start
 Throughout this paper, all random variables are defined on a common probability space $(\Omega, \mathcal{F}, \PP)$, with expectation $\EE[\cdot]$ and variance $\Var(\cdot)$. Let $\NN := \{1, 2, \dots\}$.
+% ctx:end
 
 \begin{assumption}[Independent summands]
 \label{assump:summands}
@@ -20,27 +22,16 @@ S_m := \sum_{j=1}^m X_j, \qquad B_m^2 := \sum_{j=1}^m \sigma_j^2 > 0, \qquad B_m
 Let $(X_j^*)_{j \ge 1}$ be a sequence of mutually independent Gaussian random variables with $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ and cumulative distribution function $\Phi_j(x) := \Phi(x/\sigma_j)$, where $\Phi$ denotes the cumulative distribution function of a standard normal random variable $X^* \sim \mathcal{N}(0, 1)$. Let $(\nu_n)_{n \ge 1}$ be a sequence of $\NN$-valued random variables such that, for each $n \ge 1$, $\nu_n$ is independent of $(X_j)_{j \ge 1}$.
 \end{assumption}
 
-\begin{remark}[Non-asymptotic bounds versus asymptotic divergence conditions]
+\begin{remark}[Non-asymptotic scope and measurability]
 \label{rem:nonasymptotic_scope}
-Assumptions~\ref{assump:summands} and~\ref{assump:random_index} impose \emph{no} asymptotic divergence conditions on $B_m$ or $\nu_n$: every quantitative inequality in Lemma~\ref{lem:equiv_char}, Theorem~\ref{thm:trotter_rate}(a)--(c), and Theorem~\ref{thm:kolmogorov_wasserstein_rates} holds non-asymptotically for each fixed $n \in \NN$ (including degenerate indices $\nu_n \equiv m$ and single-variable cases $m = 1$, as in Proposition~\ref{prop:lower_bounds}(b), matching the Lean~4 structure \texttt{RotarSetup}). Even the asymptotic CLT assertion $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} \mathcal{N}(0, 1)$ in Theorem~\ref{thm:trotter_rate} requires only $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$. The familiar divergence conditions $B_m \to \infty$ (as $m \to \infty$) and $\nu_n \xrightarrow{p} \infty$ (as $n \to \infty$, which together imply $B_{\nu_n} \xrightarrow{p} \infty$) are invoked only when deducing $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ from deterministic decay $\kappa_m \to 0$ (Examples~\ref{ex:nonfeller}--\ref{ex:sparse_random}) or in the Anscombe--R\'enyi transfer theorem (Theorem~\ref{thm:anscombe_rotar}, where $B_{k_n} \to \infty$ is stated explicitly). Moreover, the random sum and random variance sum
-\begin{align*}
-S_{\nu_n}(\omega) &:= \sum_{j=1}^{\nu_n(\omega)} X_j(\omega) = \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}}(\omega) S_m(\omega), \\
-B_{\nu_n}^2(\omega) &:= \sum_{j=1}^{\nu_n(\omega)} \sigma_j^2 = \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}}(\omega) B_m^2
-\end{align*}
-are $\mathcal{F}$-measurable as countable sums of $\mathcal{F}$-measurable functions, with $B_{\nu_n} > 0$ everywhere on $\Omega$.
+Assumptions~\ref{assump:summands} and~\ref{assump:random_index} impose no divergence conditions on $B_m$ or $\nu_n$: all quantitative inequalities in Lemmas~\ref{lem:rotar_global_bound}, \ref{lem:equiv_char}, and~\ref{lem:ibp_trotter}, Theorem~\ref{thm:trotter_rate}(a)--(c), and Theorem~\ref{thm:kolmogorov_wasserstein_rates} hold non-asymptotically for each fixed $m, n \in \NN$ (including degenerate indices $\nu_n \equiv m$ and $m = 1$, matching the Lean~4 structure \texttt{RotarSetup}), and even the CLT assertion in Theorem~\ref{thm:trotter_rate} requires only $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$. Divergence $B_m \to \infty$ or $\nu_n \xrightarrow{p} \infty$ is invoked only in Theorem~\ref{thm:anscombe_rotar} and Examples~\ref{ex:nonfeller}--\ref{ex:stopping_time}. Moreover, $S_{\nu_n} := \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}} S_m$ and $B_{\nu_n}^2 := \sum_{m=1}^{\infty} \ind_{\{\nu_n = m\}} B_m^2$ are $\mathcal{F}$-measurable with $B_{\nu_n} > 0$ everywhere on $\Omega$.
 \end{remark}
 
 \subsection{Function spaces, Trotter operator, and Trotter distance}
 
-Let $C_B(\RR)$ denote the Banach space of all real-valued, bounded, uniformly continuous functions on $\RR$ equipped with the supremum norm $\|f\|_\infty := \sup_{y \in \RR} |f(y)|$. For $r \in \NN$, define
-\[
-C_B^r(\RR) := \big\{ f \in C_B(\RR) : f^{(k)} \in C_B(\RR) \text{ for all } 1 \le k \le r \big\}.
-\]
-For any $g \in C_B(\RR)$ and $\delta > 0$, the modulus of continuity of $g$ is
-\[
-\omega(g; \delta) := \sup_{|u - v| \le \delta} |g(u) - g(v)|.
-\]
-Since $g$ is uniformly continuous and bounded, $\omega(g; \delta)$ is non-decreasing in $\delta$, bounded by $2\|g\|_\infty$, and satisfies $\lim_{\delta \to 0^+} \omega(g; \delta) = 0$.
+% ctx:start
+Let $C_B(\RR)$ be the Banach space of real-valued, bounded, uniformly continuous functions on $\RR$ with norm $\|f\|_\infty := \sup_{y \in \RR} |f(y)|$, and for $r \in \NN$ set $C_B^r(\RR) := \{ f \in C_B(\RR) : f^{(k)} \in C_B(\RR) \text{ for all } 1 \le k \le r \}$. For $g \in C_B(\RR)$ and $\delta > 0$, its modulus of continuity $\omega(g; \delta) := \sup_{|u - v| \le \delta} |g(u) - g(v)|$ is non-decreasing in $\delta$, bounded by $2\|g\|_\infty$, and satisfies $\lim_{\delta \to 0^+} \omega(g; \delta) = 0$.
+% ctx:end
 
 \begin{definition}[Trotter operator and Trotter distance~\cite{trotter1959elementary,hung2007probability}]
 \label{def:trotter}
@@ -54,17 +45,17 @@ d_T(X, Y; f) := \|T_X f - T_Y f\|_\infty = \sup_{t \in \RR} \big| \EE[f(X + t)] 
 \]
 \end{definition}
 
-We collect the standard algebraic and analytical properties of $T_X$ and $d_T$ (see~\cite{trotter1959elementary,hung2013trotter}); for completeness we verify the derivative preservation and telescoping properties explicitly in Section~\ref{sec:proofs}:
+Recall the standard properties of $T_X$ and $d_T$~\cite{trotter1959elementary,hung2013trotter} (derivative preservation and telescoping are verified explicitly in Section~\ref{sec:proofs}):
 \begin{enumerate}[label=(\alph*)]
     \item $T_X$ is a positive linear contraction on $C_B(\RR)$: $\|T_X f\|_\infty \le \|f\|_\infty$.
-    \item If $X_1, \dots, X_m$ are independent, then $T_{X_1 + \dots + X_m} = T_{X_1} \circ \dots \circ T_{X_m}$, and the operators commute.
-    \item If $f \in C_B^r(\RR)$, then $T_X f \in C_B^r(\RR)$ with $(T_X f)^{(k)} = T_X (f^{(k)})$, hence $\|(T_X f)^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$ and $\omega((T_X f)^{(k)}; \delta) \le \omega(f^{(k)}; \delta)$ for all $1 \le k \le r$ and $\delta > 0$.
+    \item For independent $X_1, \dots, X_m$, $T_{X_1 + \dots + X_m} = T_{X_1} \circ \dots \circ T_{X_m}$, and the operators commute.
+    \item If $f \in C_B^r(\RR)$, then $T_X f \in C_B^r(\RR)$ with $(T_X f)^{(k)} = T_X(f^{(k)})$, $\|(T_X f)^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$, and $\omega((T_X f)^{(k)}; \delta) \le \omega(f^{(k)}; \delta)$ for $1 \le k \le r$ and $\delta > 0$.
     \item $d_T(\cdot, \cdot; f)$ is a probability pseudometric for each $f \in C_B(\RR)$, and $\lim_{n \to \infty} d_T(W_n, X^*; f) = 0$ for all $f \in C_B^3(\RR)$ implies $W_n \xrightarrow{d} X^*$.
 \end{enumerate}
 
 \subsection{Random Rotar characteristics}
 
-Notice that for each $j \ge 1$, the distribution function $F_j$ has at most countably many discontinuities, so $|F_j(u) - \Phi_j(u)|$ agrees Lebesgue-a.e.\ with $|\PP(X_j < u) - \Phi_j(u)|$.
+Since each $F_j$ has at most countably many discontinuities, $|F_j(u) - \Phi_j(u)|$ agrees Lebesgue-a.e.\ with $|\PP(X_j < u) - \Phi_j(u)|$.
 
 \begin{definition}[Truncated and parameter-free Rotar characteristics]
 \label{def:rotar_chars}
@@ -90,9 +81,11 @@ We say that $(X_j)_{j \ge 1}$ satisfies the \emph{random Rotar condition} with r
 \end{equation}
 \end{definition}
 
-Observe that~\eqref{eq:rotar_m} uses the dimensionless weight $B_m^{-2}$, which matches the units of $\int |u|\,du$ and is obtained from the array form of Rotar's condition~\cite{hung2023classical} by the substitution $x = u/B_m$. Finally, we denote the Kolmogorov uniform distance and the $1$-Wasserstein distance between a random variable $W$ and $X^* \sim \mathcal{N}(0, 1)$ by
+% ctx:start
+The dimensionally consistent weight $B_m^{-2}$ in~\eqref{eq:rotar_m} matches the units of $\int |u|\,du$ (making $\mathcal{R}_m(\varepsilon)$ dimensionless) and follows from the array form of~\cite{hung2023classical} via $x = u/B_m$. We denote the Kolmogorov and $1$-Wasserstein distances between $W$ and $X^* \sim \mathcal{N}(0, 1)$ by
 \begin{align*}
 \Delta(W, X^*) &:= \sup_{x \in \RR} \big|\PP(W \le x) - \Phi(x)\big|, \\
 W_1(W, X^*) &:= \sup_{g \in \mathrm{Lip}(1)} \big|\EE[g(W)] - \EE[g(X^*)]\big|,
 \end{align*}
-where $\mathrm{Lip}(1) := \{g : \RR \to \RR : |g(u) - g(v)| \le |u - v| \text{ for all } u, v \in \RR\}$ (defined whenever $\EE|W| < \infty$), and we abbreviate $\Delta_{\nu_n} := \Delta(S_{\nu_n}/B_{\nu_n}, X^*)$.
+where $\mathrm{Lip}(1) := \{g : \RR \to \RR : |g(u) - g(v)| \le |u - v| \text{ for all } u, v \in \RR\}$ (for $\EE|W| < \infty$), and abbreviate $\Delta_{\nu_n} := \Delta(S_{\nu_n}/B_{\nu_n}, X^*)$.
+% ctx:end

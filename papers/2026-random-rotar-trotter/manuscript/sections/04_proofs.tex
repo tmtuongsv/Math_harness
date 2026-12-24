@@ -1,302 +1,214 @@
 \section{Proofs}
 \label{sec:proofs}
 
-\subsection{Proof of the foundational Rotar lemmas}
+\subsection{Proofs of the foundational Rotar results}
 
 \begin{proof}[Proof of Lemma~\ref{lem:rotar_global_bound}]
-For $u > 0$, we have $1 - F_X(u) = \PP(X > u) = \int_{(u, \infty)} dF_X(x)$. Because $u \ind_{\{u < x\}} \ge 0$ is jointly Borel-measurable on $(0, \infty) \times (0, \infty)$ and Lebesgue measure together with the probability law of $X$ are $\sigma$-finite, Tonelli's theorem gives
+For $u > 0$, $1 - F_X(u) = \PP(X > u) = \int_{(u, \infty)} dF_X(x)$. Since $u\ind_{\{u < x\}} \ge 0$ is jointly Borel-measurable and Lebesgue measure and $\PP_X$ are $\sigma$-finite, Tonelli's theorem gives
 \[
-\int_0^\infty u\,\big(1 - F_X(u)\big)\,du
-= \int_{(0, \infty)} \left(\int_0^x u\,du\right) dF_X(x)
-= \frac{1}{2}\,\EE[X_+^2] < \infty,
+\int_0^\infty u\big(1 - F_X(u)\big)\,du = \int_{(0, \infty)} \left(\int_0^x u\,du\right) dF_X(x) = \frac{1}{2}\,\EE[X_+^2] < \infty,
 \]
-where $X_+ := \max(X, 0)$. Similarly, for $u < 0$, writing $v = -u > 0$ and $X_- := \max(-X, 0)$, we have $F_X(-v) = \PP(-X \ge v)$ and Tonelli's theorem yields
+where $X_+ := \max(X, 0)$. Likewise, substituting $v = -u > 0$ with $X_- := \max(-X, 0)$ yields $\int_{-\infty}^0 |u|\,F_X(u)\,du = \int_0^\infty v\,\PP(X_- \ge v)\,dv = \frac{1}{2}\,\EE[X_-^2] < \infty$, and the same identities hold for $X^* \sim \mathcal{N}(0, \sigma^2)$ with CDF $\Phi_\sigma$. Using $|F_X(u) - \Phi_\sigma(u)| \le (1 - F_X(u)) + (1 - \Phi_\sigma(u))$ for $u > 0$ and $|F_X(u) - \Phi_\sigma(u)| \le F_X(u) + \Phi_\sigma(u)$ for $u < 0$, integrating over $(-\infty, 0)$ and $(0, \infty)$ gives
 \[
-\begin{aligned}
-\int_{-\infty}^0 |u|\,F_X(u)\,du
-&= \int_0^\infty v\,\PP(X_- \ge v)\,dv \\
-&= \int_{(0, \infty)} \left(\int_0^x v\,dv\right) d\PP_{X_-}(x)
-= \frac{1}{2}\,\EE[X_-^2] < \infty.
-\end{aligned}
+\int_{-\infty}^{\infty} |u|\,\big|F_X(u) - \Phi_\sigma(u)\big|\,du \le \frac{1}{2}\big(\EE[X_+^2] + \EE[X_-^2] + \EE[(X_+^*)^2] + \EE[(X_-^*)^2]\big) = \sigma^2,
 \]
-The same identities apply to $X^* \sim \mathcal{N}(0, \sigma^2)$ with CDF $\Phi_\sigma$. Now for $u > 0$, $F_X(u) - \Phi_\sigma(u) = (1 - \Phi_\sigma(u)) - (1 - F_X(u))$, so $|F_X(u) - \Phi_\sigma(u)| \le (1 - F_X(u)) + (1 - \Phi_\sigma(u))$; for $u < 0$, $|F_X(u) - \Phi_\sigma(u)| \le F_X(u) + \Phi_\sigma(u)$. Integrating $|u|\,|F_X(u) - \Phi_\sigma(u)|$ over $(-\infty, 0)$ and $(0, \infty)$ yields
+proving~\eqref{eq:global_l1_bound}. Summing over $j = 1, \dots, m$ yields $0 \le \kappa_m \le B_m^{-2}\sum_{j=1}^m \sigma_j^2 = 1$ and $0 \le \mathcal{R}_m(\varepsilon) \le 1$; taking expectations over $\nu_n$ preserves the bounds in $[0,1]$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:proximity_separation}]
+(a) For any square-integrable random variable $Y$ with CDF $F_Y$ and any $a > 0$, substituting $u \mapsto -u$ on the negative tail and noting that $(1 - F_Y(u)) + F_Y(-u) = \PP(|Y| > u)$ for Lebesgue-a.e.\ $u > a$ (since $F_Y$ has at most countably many jumps), Tonelli's theorem (with Lebesgue measure and $\PP_Y$ both $\sigma$-finite, and $u\ind_{\{a < u < |x|\}} \ge 0$ jointly Borel-measurable) gives
 \begin{align*}
-\int_{-\infty}^{\infty} |u|\,\big|F_X(u) - \Phi_\sigma(u)\big|\,du
-&\le \frac{1}{2}\big(\EE[X_+^2] + \EE[X_-^2]\big) \\
-&\quad + \frac{1}{2}\big(\EE[(X_+^*)^2] + \EE[(X_-^*)^2]\big) = \sigma^2,
+\int_{u > a} u\big(1 - F_Y(u)\big)\,du + \int_{u < -a} |u|\,F_Y(u)\,du
+&= \int_a^\infty u\,\PP(|Y| > u)\,du \\
+&= \int_{|x| > a} \left(\int_a^{|x|} u\,du\right) dF_Y(x) \\
+&= \frac{1}{2}\,\EE\!\left[\big(Y^2 - a^2\big)_+\right],
 \end{align*}
-proving~\eqref{eq:global_l1_bound}. Summing~\eqref{eq:global_l1_bound} over $j = 1, \dots, m$ gives
-\[
-0 \le \kappa_m \le \frac{1}{B_m^2}\sum_{j=1}^m \int_{-\infty}^{\infty} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du \le \frac{1}{B_m^2}\sum_{j=1}^m \sigma_j^2 = 1,
-\]
-and likewise $0 \le \mathcal{R}_m(\varepsilon) \le 1$. Taking expectations over $\nu_n$ preserves the bounds in $[0,1]$.
+where $(t)_+ := \max(t, 0)$. Since $\frac{3}{4}x^2 \ind_{\{|x| > 2a\}} \le (x^2 - a^2)_+ \le x^2 \ind_{\{|x| > a\}}$ for all $x \in \RR$, applying this identity to both $X_j$ and $X_j^*$ with $a = \varepsilon B_m$, dividing by $B_m^2$, and summing over $j = 1, \dots, m$ yields
+\begin{equation}
+\label{eq:rsum_exact}
+\mathcal{R}_m^{\mathrm{sum}}(\varepsilon)
+= \frac{1}{2 B_m^2}\sum_{j=1}^m \!\left(\EE\!\left[\big(X_j^2 - \varepsilon^2 B_m^2\big)_+\right] + \EE\!\left[\big((X_j^*)^2 - \varepsilon^2 B_m^2\big)_+\right]\right)
+\end{equation}
+and immediately proves~\eqref{eq:sum_lindeberg_equiv}. If $\mathcal{R}_m^{\mathrm{sum}}(\varepsilon) \to 0$ for all $\varepsilon > 0$, then~\eqref{eq:sum_lindeberg_equiv} gives $L_m(2\varepsilon) \le \frac{8}{3}\mathcal{R}_m^{\mathrm{sum}}(\varepsilon) \to 0$ for all $\varepsilon > 0$, so Lindeberg's condition (and hence Feller's condition $r_m \to 0$) holds. Conversely, if $L_m(\varepsilon) \to 0$ for all $\varepsilon > 0$, then $r_m \to 0$ and $L_m^*(\varepsilon) \le \int_{|z| > \varepsilon/\sqrt{r_m}} z^2\,d\Phi(z) \to 0$ by DCT (as in Lemma~\ref{lem:equiv_char}), whence $\mathcal{R}_m^{\mathrm{sum}}(\varepsilon) \to 0$ by~\eqref{eq:sum_lindeberg_equiv}.
+
+(b) On Example~\ref{ex:nonfeller}, $\lim_{m\to\infty} \kappa_m = 0$ (Appendix~\ref{subsec:app_examples}) and Lemma~\ref{lem:equiv_char} give $\lim_{m\to\infty} \mathcal{R}_m(\varepsilon) = 0$ for all $\varepsilon > 0$. Retaining only the $j = m$ summand ($\sigma_m^2/B_m^2 = 1/2$ for $m \ge 2$, $\tilde{X}_m := X_m/\sigma_m \xrightarrow{d} Z \sim \mathcal{N}(0,1)$) gives
+\begin{align*}
+L_m(\varepsilon) &\ge \frac{1}{2}\,\EE\!\left[\tilde{X}_m^2 \ind_{\{|\tilde{X}_m| > \sqrt{2}\,\varepsilon\}}\right], \\
+\mathcal{R}_m^{\mathrm{sum}}(\varepsilon) &\ge \frac{1}{4}\,\EE\!\left[\big(\tilde{X}_m^2 - 2\varepsilon^2\big)_+\right] + \frac{1}{4}\,\EE\!\left[\big(Z^2 - 2\varepsilon^2\big)_+\right],
+\end{align*}
+using~\eqref{eq:rsum_exact} for the second bound. Because $x \mapsto x^2\ind_{\{|x|>\sqrt{2}\,\varepsilon\}}$ and $x \mapsto (x^2 - 2\varepsilon^2)_+$ are non-negative and lower semicontinuous, Portmanteau's lemma (Fatou via Skorokhod representation) yields the two $\liminf$ bounds as $m \to \infty$. The final Gaussian-summand statement follows directly from $F_j = \Phi_j$ and~\eqref{eq:rsum_exact} since $X_j \stackrel{d}{=} \sigma_j Z$. Finally, $\mathcal{R}_m(\varepsilon) \le \mathcal{R}_m^{\mathrm{sum}}(\varepsilon)$ holds pointwise by the triangle inequality $|F_j(u) - \Phi_j(u)| \le (1-F_j(u)) + (1-\Phi_j(u))$ ($u > 0$) and $\le F_j(u) + \Phi_j(u)$ ($u < 0$), and the strict limit separation on Example~\ref{ex:nonfeller} combines the two displays above.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:equiv_char}]
-Fix $m \in \NN$ and $\varepsilon \in (0, 1]$. On $\{|u| \le \varepsilon B_m\}$ we have $\min(|u|/B_m, 1) \le \varepsilon$, whereas on $\{|u| > \varepsilon B_m\}$ we have $\min(|u|/B_m, 1) \le 1$. Splitting the integral in~\eqref{eq:kappa_m} and applying Lemma~\ref{lem:rotar_global_bound} to the inner region gives
+Fix $m \in \NN$ and $\varepsilon \in (0, 1]$. Since $\min(|u|/B_m, 1) \le \varepsilon$ on $\{|u| \le \varepsilon B_m\}$ and $\le 1$ on $\{|u| > \varepsilon B_m\}$, splitting~\eqref{eq:kappa_m} and applying Lemma~\ref{lem:rotar_global_bound} to the inner region yields
 \[
 \kappa_m \le \frac{\varepsilon}{B_m^2}\sum_{j=1}^m \int_{|u| \le \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du + \mathcal{R}_m(\varepsilon) \le \varepsilon + \mathcal{R}_m(\varepsilon).
 \]
-Conversely, on $\{|u| > \varepsilon B_m\}$ we have $\min(|u|/B_m, 1) \ge \varepsilon$ because $\varepsilon \le 1$, so $\varepsilon\,\mathcal{R}_m(\varepsilon) \le \kappa_m$. Taking expectations over $\nu_n$ yields~\eqref{eq:equiv_ineq}.
+Conversely, $\min(|u|/B_m, 1) \ge \varepsilon$ on $\{|u| > \varepsilon B_m\}$ gives $\varepsilon\,\mathcal{R}_m(\varepsilon) \le \kappa_m$. Taking expectations over $\nu_n$ yields~\eqref{eq:equiv_ineq}. Consequently, $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ implies $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le \varepsilon^{-1}\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ for $\varepsilon \in (0,1]$ (and by monotonicity for all $\varepsilon > 0$), while $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$ for all $\varepsilon > 0$ implies $\limsup_{n\to\infty} \kappa_{\nu_n}^{\mathrm{rand}} \le \varepsilon$ for every $\varepsilon \in (0,1]$, hence $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$.
 
-From~\eqref{eq:equiv_ineq}, if $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$, then $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \le \varepsilon^{-1} \kappa_{\nu_n}^{\mathrm{rand}} \to 0$ for every $\varepsilon \in (0,1]$ (and $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon)$ is non-increasing in $\varepsilon$, so this extends to all $\varepsilon > 0$). Conversely, if $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$ for all $\varepsilon > 0$, then $\limsup_{n\to\infty} \kappa_{\nu_n}^{\mathrm{rand}} \le \varepsilon$ for every $\varepsilon \in (0,1]$, forcing $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$.
-
-For the implication from the random Lindeberg condition, fix $\varepsilon > 0$ and $m \in \NN$. Splitting $\{|u| > \varepsilon B_m\}$ into $u > \varepsilon B_m$ (where $|F_j(u) - \Phi_j(u)| \le \PP(X_j > u) + \PP(X_j^* > u)$) and $u < -\varepsilon B_m$ (where $|F_j(u) - \Phi_j(u)| \le \PP(X_j \le u) + \PP(X_j^* \le u)$), Tonelli's theorem on each half-line gives
-\begin{align*}
-&\int_{|u| > \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du \\
-&\quad \le \int_{\varepsilon B_m}^{\infty} u\big(\PP(X_j > u) + \PP(X_j^* > u)\big)\,du \\
-&\qquad + \int_{-\infty}^{-\varepsilon B_m} (-u)\big(\PP(X_j \le u) + \PP(X_j^* \le u)\big)\,du \\
-&\quad \le \frac{1}{2}\,\EE\!\left[X_j^2 \ind_{\{|X_j| > \varepsilon B_m\}}\right] + \frac{1}{2}\,\EE\!\left[(X_j^*)^2 \ind_{\{|X_j^*| > \varepsilon B_m\}}\right],
-\end{align*}
-since $\int_{\varepsilon B_m}^{|x|} u\,du \le \frac{1}{2} x^2$ for $|x| > \varepsilon B_m$. Dividing by $B_m^2$, summing over $j = 1, \dots, m$, and taking expectations over $\nu_n$ yields
+For the random Lindeberg implication, fix $\varepsilon > 0$ and $m \in \NN$. Bounding $|F_j(u) - \Phi_j(u)|$ by the tail sum on $u > \varepsilon B_m$ and $u < -\varepsilon B_m$ and applying Tonelli's theorem with $\int_{\varepsilon B_m}^{|x|} u\,du \le \frac{1}{2} x^2$ ($|x| > \varepsilon B_m$) gives
+\begin{multline*}
+\int_{|u| > \varepsilon B_m} |u|\,\big|F_j(u) - \Phi_j(u)\big|\,du \\
+\le \frac{1}{2}\,\EE\!\left[X_j^2 \ind_{\{|X_j| > \varepsilon B_m\}}\right] + \frac{1}{2}\,\EE\!\left[(X_j^*)^2 \ind_{\{|X_j^*| > \varepsilon B_m\}}\right].
+\end{multline*}
+Dividing by $B_m^2$, summing over $j = 1, \dots, m$, and taking expectations over $\nu_n$ yields
 \begin{align*}
 \mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon)
 &\le \frac{1}{2}\,\EE\!\left[\frac{1}{B_{\nu_n}^2}\sum_{j=1}^{\nu_n} \int_{|u| > \varepsilon B_{\nu_n}} u^2\,dF_j(u)\right] \\
 &\quad + \frac{1}{2}\,\EE\!\left[\frac{1}{B_{\nu_n}^2}\sum_{j=1}^{\nu_n} \int_{|u| > \varepsilon B_{\nu_n}} u^2\,d\Phi_j(u)\right].
 \end{align*}
-The first expectation vanishes by the random Lindeberg hypothesis. Moreover, setting $r_m := B_m^{-2}\max_{1\le j \le m}\sigma_j^2 \in (0, 1]$, we have $r_m \le \varepsilon^2 + B_m^{-2}\sum_{j=1}^m \int_{|u|>\varepsilon B_m} u^2\,dF_j(u)$, which implies $\EE[r_{\nu_n}] \to 0$ and hence $r_{\nu_n} \xrightarrow{p} 0$ by Markov's inequality. Since
+The first expectation vanishes by hypothesis. Let $r_m := B_m^{-2}\max_{1\le j \le m}\sigma_j^2 \in (0, 1]$. For any $\eta > 0$, $r_m \le \eta^2 + B_m^{-2}\sum_{j=1}^m \int_{|u|>\eta B_m} u^2\,dF_j(u)$, so the random Lindeberg hypothesis yields $\limsup_{n\to\infty}\EE[r_{\nu_n}] \le \eta^2$; letting $\eta \to 0^+$ gives $\EE[r_{\nu_n}] \to 0$ and hence $r_{\nu_n} \xrightarrow{p} 0$ by Markov's inequality. Since
 \[
 \frac{1}{B_m^2}\sum_{j=1}^m \int_{|u| > \varepsilon B_m} u^2\,d\Phi_j(u)
 = \frac{1}{B_m^2}\sum_{j=1}^m \sigma_j^2 \int_{|z| > \varepsilon B_m / \sigma_j} z^2\,d\Phi(z)
 \le \psi_\varepsilon(r_m),
 \]
-where $\psi_\varepsilon(r) := \int_{|z| > \varepsilon/\sqrt{r}} z^2\,d\Phi(z) \in [0,1]$ satisfies $\lim_{r \to 0^+} \psi_\varepsilon(r) = 0$ by DCT, we have $\psi_\varepsilon(r_{\nu_n}) \xrightarrow{p} 0$ and thus $\EE[\psi_\varepsilon(r_{\nu_n})] \to 0$ by bounded convergence in probability. Hence $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$.
+where $\psi_\varepsilon(r) := \int_{|z| > \varepsilon/\sqrt{r}} z^2\,d\Phi(z) \in [0,1]$ satisfies $\lim_{r \to 0^+} \psi_\varepsilon(r) = 0$ by the dominated convergence theorem (DCT), we obtain $\psi_\varepsilon(r_{\nu_n}) \xrightarrow{p} 0$ and $\EE[\psi_\varepsilon(r_{\nu_n})] \to 0$ by bounded convergence in probability. Hence $\mathcal{R}_{\nu_n}^{\mathrm{rand}}(\varepsilon) \to 0$.
 \end{proof}
 
 \subsection{Proof of Lemma~\ref{lem:ibp_trotter} and Theorem~\ref{thm:trotter_rate}}
 
 \begin{proof}[Proof of Lemma~\ref{lem:ibp_trotter}]
-Let $g \in C_B^2(\RR)$, $t \in \RR$, and define
-\[
-H_t(x) := g(t + x) - g(t) - g'(t)x - \frac{1}{2}g''(t)x^2, \qquad x \in \RR.
-\]
-Then $H_t \in C^2(\RR)$ with $H_t'(x) = g'(t + x) - g'(t) - g''(t)x$. Because $\EE[Y] = \EE[Y^*] = 0$ and $\EE[Y^2] = \EE[(Y^*)^2] = \sigma^2/a^2 < \infty$, subtracting the matching linear and quadratic terms gives
-\[
-(T_Y g)(t) - (T_{Y^*} g)(t)
-= \int_{\RR} g(t + x)\,d\Delta_Y(x)
-= \int_{\RR} H_t(x)\,d\Delta_Y(x),
-\]
-where $\Delta_Y(x) := F_Y(x) - F_{Y^*}(x)$ is right-continuous and of bounded variation on $\RR$, and $|H_t(x)| \le 2\|g\|_\infty + \|g'\|_\infty |x| + \frac{1}{2}\|g''\|_\infty x^2$ is integrable with respect to the total variation measure $|d\Delta_Y| \le dF_Y + dF_{Y^*}$. By the dominated convergence theorem (DCT),
-\[
-\int_{\RR} H_t(x)\,d\Delta_Y(x) = \lim_{R \to \infty} \int_{(-R, R]} H_t(x)\,d\Delta_Y(x).
-\]
-Since $H_t$ is $C^1$ and $\Delta_Y$ is right-continuous of bounded variation on $[-R, R]$, Lebesgue--Stieltjes integration by parts yields
+Let $g \in C_B^2(\RR)$, $t \in \RR$, and $H_t(x) := g(t + x) - g(t) - g'(t)x - \frac{1}{2}g''(t)x^2$, so $H_t \in C^2(\RR)$ with $H_t'(x) = g'(t + x) - g'(t) - g''(t)x$. Because $\EE[Y] = \EE[Y^*] = 0$ and $\EE[Y^2] = \EE[(Y^*)^2] = \sigma^2/a^2 < \infty$, setting $\Delta_Y(x) := F_Y(x) - F_{Y^*}(x)$ gives $(T_Y g)(t) - (T_{Y^*} g)(t) = \int_{\RR} H_t(x)\,d\Delta_Y(x)$, where $|H_t(x)| \le 2\|g\|_\infty + \|g'\|_\infty |x| + \frac{1}{2}\|g''\|_\infty x^2$ is integrable w.r.t.\ $|d\Delta_Y| \le dF_Y + dF_{Y^*}$. By DCT and Lebesgue--Stieltjes integration by parts on $[-R, R]$,
 \begin{multline*}
 \int_{(-R, R]} H_t(x)\,d\Delta_Y(x) \\
 = H_t(R)\Delta_Y(R) - H_t(-R)\Delta_Y(-R) - \int_{-R}^{R} H_t'(x)\,\Delta_Y(x)\,dx.
 \end{multline*}
-We verify that the boundary terms vanish as $R \to \infty$. Indeed, $|\Delta_Y(R)| \le \PP(Y > R) + \PP(Y^* > R)$ and $|\Delta_Y(-R)| \le \PP(Y \le -R) + \PP(Y^* \le -R)$, so by Chebyshev's bound,
+By Chebyshev's bound and DCT ($\EE[Y^2] = \EE[(Y^*)^2] < \infty$),
 \[
-R^2\big(|\Delta_Y(R)| + |\Delta_Y(-R)|\big) \le \EE\big[Y^2 \ind_{\{|Y| \ge R\}}\big] + \EE\big[(Y^*)^2 \ind_{\{|Y^*| \ge R\}}\big] \xrightarrow{R \to \infty} 0
+R^2\big(|\Delta_Y(R)| + |\Delta_Y(-R)|\big) \le \EE\big[Y^2 \ind_{\{|Y| \ge R\}}\big] + \EE\big[(Y^*)^2 \ind_{\{|Y^*| \ge R\}}\big] \xrightarrow{R \to \infty} 0.
 \]
-by DCT, because $\EE[Y^2] = \EE[(Y^*)^2] < \infty$. Together with $|H_t(\pm R)| = O(R^2)$, this gives $H_t(R)\Delta_Y(R) - H_t(-R)\Delta_Y(-R) \to 0$.
+Since $|H_t(\pm R)| = O(R^2)$, the boundary terms vanish. By the mean value theorem, $|H_t'(x)| \le 2\|g''\|_\infty |x|$ for $|x| \le 1$ and $|H_t'(x)| \le (2\|g'\|_\infty + \|g''\|_\infty)|x|$ for $|x| > 1$, so $H_t'\Delta_Y \in L^1(\RR)$ by Lemma~\ref{lem:rotar_global_bound} ($\int_{\RR} |x|\,|\Delta_Y(x)|\,dx \le \sigma^2/a^2$). Letting $R \to \infty$ by DCT gives~\eqref{eq:ibp_exact}.
 
-Furthermore, by the mean value theorem, $|H_t'(x)| \le 2\|g''\|_\infty |x|$ for $|x| \le 1$, and $|H_t'(x)| \le (2\|g'\|_\infty + \|g''\|_\infty)|x|$ for $|x| > 1$. Since $\int_{\RR} |x|\,|\Delta_Y(x)|\,dx \le \sigma^2/a^2 < \infty$ by Lemma~\ref{lem:rotar_global_bound}, $H_t' \Delta_Y \in L^1(\RR)$. Applying DCT as $R \to \infty$ establishes~\eqref{eq:ibp_exact}.
-
-We now deduce parts~(a)--(c) from~\eqref{eq:ibp_exact}, using the substitution $u = ax$ (so $x = u/a$, $dx = du/a$, and $\Delta_Y(x) = F_X(u) - \Phi_\sigma(u)$):
+Parts~(a)--(c) follow from~\eqref{eq:ibp_exact} via the substitution $u = ax$ ($\Delta_Y(x) = F_X(u) - \Phi_\sigma(u)$):
 
 \smallskip\noindent
-\emph{Part (a).} Fix $\varepsilon > 0$. For $|x| \le \varepsilon$, the mean value theorem gives $g'(t+x) - g'(t) = g''(t + \theta x)x$ for some $\theta \in (0,1)$, so $|H_t'(x)| \le |x|\,\omega(g''; \varepsilon)$. For $|x| > \varepsilon$, $|H_t'(x)| \le 2\|g'\|_\infty + \|g''\|_\infty |x| \le \big(2\|g'\|_\infty/\varepsilon + \|g''\|_\infty\big)|x|$. Substituting into~\eqref{eq:ibp_exact}, taking $\sup_{t\in\RR}$, and applying Lemma~\ref{lem:rotar_global_bound} to the inner integral yields
-\begin{multline*}
-\|T_Y g - T_{Y^*} g\|_\infty \le \omega(g''; \varepsilon)\frac{\sigma^2}{a^2} \\
-+ \left(\frac{2\|g'\|_\infty}{\varepsilon} + \|g''\|_\infty\right)\frac{1}{a^2}\int_{|u| > \varepsilon a} |u|\,\big|F_X(u) - \Phi_\sigma(u)\big|\,du.
-\end{multline*}
+\emph{Part (a).} Fix $\varepsilon > 0$. By the mean value theorem, $|H_t'(x)| \le |x|\,\omega(g''; \varepsilon)$ for $|x| \le \varepsilon$, while $|H_t'(x)| \le (2\|g'\|_\infty/\varepsilon + \|g''\|_\infty)|x|$ for $|x| > \varepsilon$. Applying Lemma~\ref{lem:rotar_global_bound} to the inner region $|x| \le \varepsilon$ and taking $\sup_{t\in\RR}$ yields~(a).
 
 \smallskip\noindent
-\emph{Part (b).} If $g \in C_B^3(\RR)$, then for $|x| \le 1$,
-\begin{align*}
-|H_t'(x)| = \left|\int_0^x \big(g''(t+s) - g''(t)\big)\,ds\right| &\le \int_0^{|x|} \|g'''\|_\infty s\,ds \\
-&= \frac{1}{2}\|g'''\|_\infty x^2 = \frac{1}{2}\|g'''\|_\infty |x|\min(|x|, 1).
-\end{align*}
-For $|x| > 1$, $\min(|x|, 1) = 1$, so $|H_t'(x)| \le (2\|g'\|_\infty + \|g''\|_\infty)|x| = (2\|g'\|_\infty + \|g''\|_\infty)|x|\min(|x|, 1)$. Thus for all $x \in \RR$,
+\emph{Part (b).} For $g \in C_B^3(\RR)$ and $|x| \le 1$, $|H_t'(x)| = |\int_0^x (g''(t+s) - g''(t))\,ds| \le \frac{1}{2}\|g'''\|_\infty x^2 = \frac{1}{2}\|g'''\|_\infty |x|\min(|x|, 1)$, while for $|x| > 1$, $|H_t'(x)| \le (2\|g'\|_\infty + \|g''\|_\infty)|x|\min(|x|, 1)$. Hence
 \[
-|H_t'(x)| \le \max\!\left(2\|g'\|_\infty + \|g''\|_\infty,\, \frac{1}{2}\|g'''\|_\infty\right) |x|\min(|x|, 1).
+|H_t'(x)| \le \max\!\left(2\|g'\|_\infty + \|g''\|_\infty,\, \frac{1}{2}\|g'''\|_\infty\right) |x|\min(|x|, 1) \qquad (x \in \RR),
 \]
-Inserting this bound into~\eqref{eq:ibp_exact} and changing variables $u = ax$ yields~(b).
+and inserting this into~\eqref{eq:ibp_exact} with $u = ax$ proves~(b).
 
 \smallskip\noindent
-\emph{Part (c).} If $g \in C_B^3(\RR)$ and $\rho^*(X) < \infty$, the bound $|H_t'(x)| \le \frac{1}{2}\|g'''\|_\infty x^2$ holds on all of $\RR$, and substituting $u = ax$ gives $\int_{\RR} x^2 |\Delta_Y(x)|\,dx = \rho^*(X)/a^3$, proving~(c).
+\emph{Part (c).} When $g \in C_B^3(\RR)$ and $\rho^*(X) < \infty$, $|H_t'(x)| \le \frac{1}{2}\|g'''\|_\infty x^2$ on $\RR$, and $\int_{\RR} x^2 |\Delta_Y(x)|\,dx = \rho^*(X)/a^3$, giving~(c).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:trotter_rate}]
-First, verify the derivative-preservation properties of $T_W$ for any random variable $W$ and $f \in C_B^r(\RR)$. For $h \neq 0$ and $1 \le k \le r$, $\frac{(T_W f)^{(k-1)}(y+h) - (T_W f)^{(k-1)}(y)}{h} = \EE\big[\frac{f^{(k-1)}(y+h+W) - f^{(k-1)}(y+W)}{h}\big]$, whose integrand is bounded by $\|f^{(k)}\|_\infty$ and converges pointwise to $f^{(k)}(y+W)$ as $h \to 0$. By DCT, $(T_W f)^{(k)}(y) = \EE[f^{(k)}(y+W)] = (T_W f^{(k)})(y)$. In particular, $\|(T_W f)^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$ and
-\begin{align*}
-\big|(T_W f)^{(k)}(u) - (T_W f)^{(k)}(v)\big|
-&\le \EE\big[\big|f^{(k)}(u+W) - f^{(k)}(v+W)\big|\big] \\
-&\le \omega(f^{(k)}; |u-v|),
-\end{align*}
-so $\omega((T_W f)^{(k)}; \delta) \le \omega(f^{(k)}; \delta)$.
+For any random variable $W$ and $f \in C_B^r(\RR)$, difference quotients of $(T_W f)^{(k-1)}$ are dominated by $\|f^{(k)}\|_\infty$, so DCT yields $(T_W f)^{(k)} = T_W(f^{(k)})$, $\|(T_W f)^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$, and $\omega((T_W f)^{(k)}; \delta) \le \omega(f^{(k)}; \delta)$ for $1 \le k \le r$.
 
-Next, fix a deterministic $m \in \NN$. Since $(X_j^*)_{j=1}^m$ are independent with $X_j^* \sim \mathcal{N}(0, \sigma_j^2)$ and $\sum_{j=1}^m \sigma_j^2 = B_m^2$, we have $\sum_{j=1}^m X_j^* / B_m \stackrel{d}{=} X^*$. Writing $A_{m,j} := T_{X_j/B_m}$ and $Q_{m,j} := T_{X_j^*/B_m}$, independence and Fubini's theorem (as $f \in C_B(\RR)$ is bounded) give $T_{S_m/B_m} = A_{m,1}\cdots A_{m,m}$ and $T_{X^*} = Q_{m,1}\cdots Q_{m,m}$. By the telescoping identity and the contraction property $\|A_{m,i}\| \le 1$, for every $f \in C_B^2(\RR)$,
+Fix deterministic $m \in \NN$. Since $\sum_{j=1}^m X_j^* / B_m \stackrel{d}{=} X^*$, writing $A_{m,j} := T_{X_j/B_m}$ and $Q_{m,j} := T_{X_j^*/B_m}$, independence and Fubini's theorem give $T_{S_m/B_m} = A_{m,1}\cdots A_{m,m}$ and $T_{X^*} = Q_{m,1}\cdots Q_{m,m}$. By telescoping and $\|A_{m,i}\| \le 1$, for every $f \in C_B^2(\RR)$,
 \begin{equation}
 \label{eq:telescope_m}
 \begin{aligned}
 d_T\!\left(\frac{S_m}{B_m},\, X^*;\, f\right)
-&= \left\|\sum_{j=1}^m A_{m,1}\cdots A_{m,j-1}(A_{m,j} - Q_{m,j}) Q_{m,j+1}\cdots Q_{m,m} f\right\|_\infty \\
+&= \left\|\sum_{j=1}^m A_{m,1}\cdots A_{m,j-1}(A_{m,j} - Q_{m,j}) g_{m,j}\right\|_\infty \\
 &\le \sum_{j=1}^m \|(A_{m,j} - Q_{m,j}) g_{m,j}\|_\infty,
 \end{aligned}
 \end{equation}
-where $g_{m,j} := Q_{m,j+1}\cdots Q_{m,m} f \in C_B^2(\RR)$ satisfies $\|g_{m,j}^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$ ($k = 1, 2$, and also $k=3$ if $f \in C_B^3(\RR)$) and $\omega(g_{m,j}''; \varepsilon) \le \omega(f''; \varepsilon)$. Applying Lemma~\ref{lem:ibp_trotter}(a) with $a = B_m$ to each term in~\eqref{eq:telescope_m} and using $\sum_{j=1}^m \sigma_j^2 / B_m^2 = 1$ gives
-\[
-d_T\!\left(\frac{S_m}{B_m},\, X^*;\, f\right) \le \omega(f''; \varepsilon) + \left(\frac{2\|f'\|_\infty}{\varepsilon} + \|f''\|_\infty\right)\mathcal{R}_m(\varepsilon).
-\]
-Similarly, Lemma~\ref{lem:ibp_trotter}(b) and~(c) give for $f \in C_B^3(\RR)$:
-\begin{align*}
-d_T\!\left(\frac{S_m}{B_m},\, X^*;\, f\right) &\le \max\!\left(2\|f'\|_\infty + \|f''\|_\infty,\, \frac{1}{2}\|f'''\|_\infty\right) \kappa_m, \\
-d_T\!\left(\frac{S_m}{B_m},\, X^*;\, f\right) &\le \frac{1}{2}\|f'''\|_\infty \frac{1}{B_m^3}\sum_{j=1}^m \rho_j^*.
-\end{align*}
+where $g_{m,j} := Q_{m,j+1}\cdots Q_{m,m} f \in C_B^2(\RR)$ inherits $\|g_{m,j}^{(k)}\|_\infty \le \|f^{(k)}\|_\infty$ and $\omega(g_{m,j}''; \varepsilon) \le \omega(f''; \varepsilon)$. Applying Lemma~\ref{lem:ibp_trotter}(a)--(c) with $a = B_m$ and $\sum_{j=1}^m \sigma_j^2 / B_m^2 = 1$ yields the deterministic analogues of~\eqref{eq:dt_bound_cb2}--\eqref{eq:dt_bound_pseudo}.
 
-Now incorporate the random index $\nu_n$. Because $f$ is bounded and $\nu_n$ is independent of $(X_j)_{j\ge 1}$, decomposing $\Omega = \bigsqcup_{m=1}^\infty \{\nu_n = m\}$ and applying DCT (or Fubini's theorem on $\NN \times \Omega$ since $|f| \le \|f\|_\infty$) yields, for every $t \in \RR$,
-\begin{multline*}
-\EE\!\left[f\!\left(\frac{S_{\nu_n}}{B_{\nu_n}} + t\right)\right] - \EE[f(X^* + t)] \\
-= \sum_{m=1}^{\infty} \PP(\nu_n = m)\left(\EE\!\left[f\!\left(\frac{S_m}{B_m} + t\right)\right] - \EE[f(X^* + t)]\right).
-\end{multline*}
-Taking absolute values and then $\sup_{t \in \RR}$ yields
+Because $f$ is bounded and $\nu_n$ is independent of $(X_j)$, decomposing $\Omega = \bigsqcup_{m=1}^\infty \{\nu_n = m\}$ and applying DCT (or Fubini's theorem on $\NN \times \Omega$) gives
 \[
-d_T\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*;\, f\right) \le \sum_{m=1}^{\infty} \PP(\nu_n = m)\, d_T\!\left(\frac{S_m}{B_m},\, X^*;\, f\right).
+d_T\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*;\, f\right) \le \sum_{m=1}^{\infty} \PP(\nu_n = m)\, d_T\!\left(\frac{S_m}{B_m},\, X^*;\, f\right),
 \]
-Substituting the deterministic bounds above and taking expectations over $\nu_n$ yields~\eqref{eq:dt_bound_cb2}, \eqref{eq:dt_bound_kappa}, and~\eqref{eq:dt_bound_pseudo}.
+and inserting the deterministic bounds yields~\eqref{eq:dt_bound_cb2}--\eqref{eq:dt_bound_pseudo}.
 
-Finally, suppose~\eqref{eq:random_rotar_cond} holds (equivalently $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ by Lemma~\ref{lem:equiv_char}). Then~\eqref{eq:dt_bound_kappa} implies $\lim_{n\to\infty} d_T(S_{\nu_n}/B_{\nu_n}, X^*; f) = 0$ for every $f \in C_B^3(\RR)$. In particular, taking $t = 0$ gives $\EE[f(S_{\nu_n}/B_{\nu_n})] \to \EE[f(X^*)]$ for every $f \in C_B^3(\RR)$. To upgrade this to weak convergence without invoking Fourier analysis, fix any $\eta > 0$ and choose $R > 0$ such that $\PP(|X^*| \le R) > 1 - \eta$; picking $\chi_R \in C_c^\infty(\RR) \subset C_B^3(\RR)$ with $\ind_{[-R,R]} \le \chi_R \le \ind_{[-2R,2R]}$ gives
-\[
-\liminf_{n \to \infty} \PP\!\left(\left|\frac{S_{\nu_n}}{B_{\nu_n}}\right| \le 2R\right)
-\ge \lim_{n \to \infty} \EE\!\left[\chi_R\!\left(\frac{S_{\nu_n}}{B_{\nu_n}}\right)\right]
-= \EE[\chi_R(X^*)] > 1 - \eta,
-\]
-so $(S_{\nu_n}/B_{\nu_n})_{n\ge 1}$ is tight. Since every $h \in C_b(\RR)$ can be uniformly approximated on $[-2R, 2R]$ by functions in $C_c^\infty(\RR) \subset C_B^3(\RR)$, $\EE[h(S_{\nu_n}/B_{\nu_n})] \to \EE[h(X^*)]$ for all $h \in C_b(\RR)$, i.e., $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} X^*$. (Alternatively, Theorem~\ref{thm:kolmogorov_wasserstein_rates}(a) directly gives $\Delta_{\nu_n} \to 0$.)
+Finally, if~\eqref{eq:random_rotar_cond} holds ($\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ by Lemma~\ref{lem:equiv_char}), then~\eqref{eq:dt_bound_kappa} gives $\EE[f(S_{\nu_n}/B_{\nu_n})] \to \EE[f(X^*)]$ for all $f \in C_B^3(\RR)$. For any $\eta > 0$, choosing $R > 0$ with $\PP(|X^*| \le R) > 1 - \eta$ and $\chi_R \in C_c^\infty(\RR) \subset C_B^3(\RR)$ with $\ind_{[-R,R]} \le \chi_R \le \ind_{[-2R,2R]}$ gives $\liminf_{n\to\infty}\PP(|S_{\nu_n}/B_{\nu_n}| \le 2R) \ge \EE[\chi_R(X^*)] > 1 - \eta$, establishing tightness. Choosing $\tilde{\chi}_R \in C_c^\infty(\RR)$ with $\ind_{[-2R,2R]} \le \tilde{\chi}_R \le \ind_{[-3R,3R]}$ and approximating $h \tilde{\chi}_R$ uniformly on $\RR$ by $g \in C_c^\infty(\RR)$ (with $\|g\|_\infty \le \|h\|_\infty + \eta$) for any $h \in C_b(\RR)$ yields $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} X^*$ (alternatively, Theorem~\ref{thm:kolmogorov_wasserstein_rates}(a) directly implies $\Delta_{\nu_n} \to 0$).
 \end{proof}
 
 \subsection{Proofs of Lemma~\ref{lem:smoothing}--Theorem~\ref{thm:anscombe_rotar}}
 
 \begin{proof}[Proof of Lemma~\ref{lem:smoothing}]
-An elementary polynomial calculation (recorded in Appendix~\ref{subsec:app_constants}) shows that $\psi_7 \in C_B^3(\RR)$ is non-increasing with $\|\psi_7'\|_\infty = 35/16$, $\|\psi_7''\|_\infty < 7.514$, and $\|\psi_7'''\|_\infty = 105/2 = 52.5$.
+Direct differentiation (Appendix~\ref{subsec:app_constants}) verifies $\psi_7 \in C_B^3(\RR)$, $\psi_7' \le 0$, $\|\psi_7'\|_\infty = 35/16$, $\|\psi_7''\|_\infty < 7.514$, and $\|\psi_7'''\|_\infty = 105/2 = 52.5$. For $x \in \RR$ and $h > 0$, setting $f_{x,h}(y) := \psi_7((y-x)/h) = f_{0,h}(y-x)$ and $\tilde{f}_{x,h}(y) := f_{x-h,h}(y)$ gives $\tilde{f}_{x,h} \le \ind_{(-\infty, x]} \le f_{x,h}$ and $\EE[f_{x,h}(X^*)] - \Phi(x) \le \PP(x < X^* \le x+h) \le h/\sqrt{2\pi}$. By translation invariance of $d_T$, $\PP(W \le x) - \Phi(x) \le d_T(W, X^*; f_{0,h}) + h/\sqrt{2\pi}$, and the symmetric lower bound using $\tilde{f}_{x,h}$ yields~\eqref{eq:smooth_kolm}.
 
-For any $x \in \RR$ and $h > 0$, define $f_{x,h}(y) := \psi_7((y-x)/h) = f_{0,h}(y-x)$ and $\tilde{f}_{x,h}(y) := f_{x-h,h}(y)$. Since $\psi_7$ is non-increasing with $\psi_7 \equiv 1$ on $(-\infty, 0]$ and $\psi_7 \equiv 0$ on $[1, \infty)$, we have $\tilde{f}_{x,h}(y) \le \ind_{(-\infty, x]}(y) \le f_{x,h}(y)$ for all $y \in \RR$. Moreover, $\EE[f_{x,h}(X^*)] - \Phi(x) \le \PP(x < X^* \le x+h) \le \frac{h}{\sqrt{2\pi}}$. By translation invariance $d_T(W, X^*; f_{x,h}) = d_T(W, X^*; f_{0,h})$, we obtain
-\begin{align*}
-\PP(W \le x) - \Phi(x)
-&\le \EE[f_{x,h}(W)] - \EE[f_{x,h}(X^*)] + \frac{h}{\sqrt{2\pi}} \\
-&\le d_T(W, X^*; f_{0,h}) + \frac{h}{\sqrt{2\pi}},
-\end{align*}
-and the symmetric lower bound using $\tilde{f}_{x,h}$ yields~\eqref{eq:smooth_kolm}.
-
-For~\eqref{eq:smooth_wass}, fix $g \in \mathrm{Lip}(1)$ with $g(0) = 0$. Since $\EE|W| < \infty$ and $\EE|X^*| = \sqrt{2/\pi}$, $g_h(y) := \EE[g(y + h X^*)]$ satisfies $|g(y) - g_h(y)| \le h\,\EE|X^*| = h\sqrt{2/\pi}$, giving~\eqref{eq:smooth_wass} by the triangle inequality. By Rademacher's theorem, $g$ is differentiable a.e.\ with $|g'| \le 1$ a.e., and since $hX^*$ has a smooth Lebesgue density, differentiating under the integral sign gives $g_h'(y) = \EE[g'(y+hX^*)]$ ($\|g_h'\|_\infty \le 1$), $g_h''(y) = h^{-1}\int_{\RR} g'(y+hz)\,z\phi(z)\,dz$ ($\|g_h''\|_\infty \le h^{-1}\sqrt{2/\pi}$), and $g_h'''(y) = h^{-2}\int_{\RR} g'(y+hz)(z^2-1)\phi(z)\,dz$ ($\|g_h'''\|_\infty \le h^{-2}\EE|(X^*)^2-1| = \frac{4 e^{-1/2}}{\sqrt{2\pi}\,h^2}$).
+For~\eqref{eq:smooth_wass}, fix $g \in \mathrm{Lip}(1)$ with $g(0) = 0$. Since $\EE|W| < \infty$ and $|g(y) - g_h(y)| \le h\,\EE|X^*| = h\sqrt{2/\pi}$, the triangle inequality gives~\eqref{eq:smooth_wass}. By Rademacher's theorem, $g$ is differentiable a.e.\ with $|g'| \le 1$ a.e.; differentiating under the Gaussian integral gives $g_h'(y) = \EE[g'(y+hX^*)]$ ($\|g_h'\|_\infty \le 1$), $g_h''(y) = h^{-1}\int_{\RR} g'(y+hz)\,z\phi(z)\,dz$ ($\|g_h''\|_\infty \le h^{-1}\sqrt{2/\pi}$), and $g_h'''(y) = h^{-2}\int_{\RR} g'(y+hz)(z^2-1)\phi(z)\,dz$ ($\|g_h'''\|_\infty \le h^{-2}\EE|(X^*)^2-1| = \frac{4 e^{-1/2}}{\sqrt{2\pi}\,h^2}$).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:kolmogorov_wasserstein_rates}]
-Write $\kappa := \kappa_{\nu_n}^{\mathrm{rand}} \in [0,1]$. For Kolmogorov distance, substituting $f_{0,h}(y) = \psi_7(y/h) \in C_B^3(\RR)$ into~\eqref{eq:dt_bound_kappa} (for $h \in (0, 1]$) and~\eqref{eq:dt_bound_pseudo} (for any $h > 0$) together with~\eqref{eq:smooth_kolm} gives
+Write $\kappa := \kappa_{\nu_n}^{\mathrm{rand}} \in [0,1]$. Substituting $f_{0,h}(y) = \psi_7(y/h) \in C_B^3(\RR)$ into~\eqref{eq:dt_bound_kappa} ($0 < h \le 1$) and~\eqref{eq:dt_bound_pseudo} ($h > 0$) via~\eqref{eq:smooth_kolm} gives
 \[
-\Delta_{\nu_n} \le \frac{A_1 \kappa}{h^3} + \frac{h}{\sqrt{2\pi}} \quad (0 < h \le 1), \qquad \Delta_{\nu_n} \le \frac{26.25\,\Lambda_{\nu_n}}{h^3} + \frac{h}{\sqrt{2\pi}} \quad (h > 0),
+\Delta_{\nu_n} \le \frac{A_1 \kappa}{h^3} + \frac{h}{\sqrt{2\pi}} \quad (0 < h \le 1), \qquad \Delta_{\nu_n} \le \frac{26.25\,\Lambda_{\nu_n}^{\mathrm{rand}}}{h^3} + \frac{h}{\sqrt{2\pi}} \quad (h > 0),
 \]
-where $A_1 := 2\|\psi_7'\|_\infty + \|\psi_7''\|_\infty + \frac{1}{2}\|\psi_7'''\|_\infty < 38.145$. Optimizing the second bound at $h = (3 \cdot 26.25\sqrt{2\pi}\,\Lambda_{\nu_n})^{1/4}$ gives $\Delta_{\nu_n} \le 1.994\,\Lambda_{\nu_n}^{1/4} \le 2.00\,\Lambda_{\nu_n}^{1/4}$, while optimizing the first over $h \in (0, 1]$ (together with $\Delta_{\nu_n} \le 1$ for $\kappa > \kappa_0 \approx 3.486 \times 10^{-3}$; see Appendix~\ref{subsec:app_constants}) yields~\eqref{eq:kolm_kappa}--\eqref{eq:kolm_kappa_tight} for $\Delta_{\nu_n}$.
+where $A_1 := 2\|\psi_7'\|_\infty + \|\psi_7''\|_\infty + \frac{1}{2}\|\psi_7'''\|_\infty < 38.145$. Optimizing $h = (3 \cdot 26.25\sqrt{2\pi}\,\Lambda_{\nu_n}^{\mathrm{rand}})^{1/4}$ gives $\Delta_{\nu_n} \le 2.00\,(\Lambda_{\nu_n}^{\mathrm{rand}})^{1/4}$; optimizing the first bound over $h \in (0, 1]$ together with $\Delta_{\nu_n} \le 1$ for $\kappa > \kappa_0 \approx 3.486 \times 10^{-3}$ (Appendix~\ref{subsec:app_constants}) yields~\eqref{eq:kolm_kappa}--\eqref{eq:kolm_kappa_tight} for $\Delta_{\nu_n}$.
 
-For the $1$-Wasserstein bounds, clamping any $g \in \mathrm{Lip}(1)$ to $g_M := \max(-M, \min(M, g))$, applying Theorem~\ref{thm:trotter_rate}(b)--(c) to $(g_M)_h \in C_B^3(\RR)$, and letting $M \to \infty$ by dominated convergence (justified by $\EE[(S_{\nu_n}/B_{\nu_n})^2] = 1$; see Appendix~\ref{subsec:app_constants}) yields, for all $h > 0$,
-\begin{align*}
-W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) &\le \frac{2 e^{-1/2}}{\sqrt{2\pi}\,h^2}\,\Lambda_{\nu_n} + 2h\sqrt{\frac{2}{\pi}}, \\
-W_1\!\left(\frac{S_{\nu_n}}{B_{\nu_n}},\, X^*\right) &\le \max\!\left(2 + \frac{\sqrt{2/\pi}}{h},\, \frac{2 e^{-1/2}}{\sqrt{2\pi}\,h^2}\right)\kappa + 2h\sqrt{\frac{2}{\pi}}.
-\end{align*}
-Choosing $h = e^{-1/6}\Lambda_{\nu_n}^{1/3}$ in the first bound gives $W_1 \le 3e^{-1/6}\sqrt{2/\pi}\,\Lambda_{\nu_n}^{1/3} \le 2.03\,\Lambda_{\nu_n}^{1/3}$, while optimizing $h$ across the regimes $\kappa \le 0.059$, $0.059 < \kappa \le 0.27$, and $\kappa > 0.27$ (Appendix~\ref{subsec:app_constants}) yields $W_1 \le 2.03\,\kappa^{1/3}$ ($\kappa \le 0.059$) and $W_1 \le 2.79\,\kappa^{1/3}$ globally.
+For $W_1$, clamping any $g \in \mathrm{Lip}(1)$ to $g_M := \max(-M, \min(M, g))$, applying Theorem~\ref{thm:trotter_rate}(b)--(c) to $(g_M)_h \in C_B^3(\RR)$, and letting $M \to \infty$ by DCT (using $\EE[(S_{\nu_n}/B_{\nu_n})^2] = 1$) yields the $h$-dependent bounds optimized in Appendix~\ref{subsec:app_constants}, establishing $W_1 \le 2.03\,(\Lambda_{\nu_n}^{\mathrm{rand}})^{1/3}$, $W_1 \le 2.03\,\kappa^{1/3}$ ($\kappa \le 0.059$), and $W_1 \le 2.79\,\kappa^{1/3}$ globally.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:lower_bounds}]
-(a) Let $f(x) := x^3 e^{-x^2/2} \in C_B^\infty(\RR)$ and $\mu_3 := \EE[X_1^3] \ne 0$. Because $\mu_3 \ne 0$ precludes $F_{X_1} \equiv \Phi$, we have $\rho^*(X_1) > 0$, and since $\EE[X_1^4] < \infty$, $\Lambda_m = \rho^*(X_1)\,m^{-1/2} = \Theta(m^{-1/2})$. Applying fourth-order Taylor expansion in each single-summand Trotter difference $(T_{X_j/\sqrt{m}} - T_{X_j^*/\sqrt{m}})g_{m,j}$ (where $g_{m,j} := Q_{m,j+1}\cdots Q_{m,m} f \in C_B^6(\RR)$ and $\EE[(X_j^*)^3] = 0$, $\EE[X_j^4] < \infty$) gives
+(a) Let $f(x) := x^3 e^{-x^2/2} \in C_B^\infty(\RR)$, $\mu_3 := \EE[X_1^3] \ne 0$, and introduce an auxiliary i.i.d.\ $\mathcal{N}(0,1)$ sequence $(X_i^*)_{i\ge 1}$ independent of $(X_i)_{i\ge 1}$. Since $\mu_3 \ne 0$ precludes $F_{X_1} \equiv \Phi$ and $\EE[X_1^4] < \infty$, $\rho^*(X_1) > 0$ and $\Lambda_m = \rho^*(X_1)\,m^{-1/2} = \Theta(m^{-1/2})$. Fourth-order Taylor expansion in each single-summand difference $(T_{X_j/\sqrt{m}} - T_{X_j^*/\sqrt{m}})g_{m,j}$ ($g_{m,j} := Q_{m,j+1}\cdots Q_{m,m} f \in C_B^6(\RR)$, $\EE[(X_j^*)^3]=0$) gives
 \[
 \EE\!\left[f\!\left(\frac{S_m}{\sqrt{m}}\right)\right] - \EE[f(X^*)]
 = \frac{\mu_3}{6 m^{3/2}} \sum_{j=1}^m \EE\!\left[f'''(W_{m,j})\right] + O(m^{-1}),
 \]
-where $W_{m,j} := m^{-1/2}(\sum_{i=1}^{j-1} X_i + \sum_{i=j+1}^m X_i^*)$. Applying Theorem~\ref{thm:trotter_rate}(c) (or Lemma~\ref{lem:ibp_trotter}(c) telescoped over $i < j$) to $f''' \in C_B^3(\RR)$ yields $|\EE[f'''(W_{m,j})] - \EE[f'''(X^*)]| = O(m^{-1/2})$ uniformly in $j$. Since a direct Gaussian moment calculation gives
-\[
-\EE[f'''(X^*)] = \EE\!\left[(6 - 27(X^*)^2 + 12(X^*)^4 - (X^*)^6)e^{-(X^*)^2/2}\right] = -\frac{3\sqrt{2}}{16} \ne 0,
-\]
-it follows that $d_T(S_m/\sqrt{m}, X^*; f) \ge |\EE[f(S_m/\sqrt{m})] - \EE[f(X^*)]| = \frac{|\mu_3|\sqrt{2}}{32\sqrt{m}} + O(m^{-1}) \ge c\,m^{-1/2}$ for all sufficiently large $m$.
+where $W_{m,j} := m^{-1/2}(\sum_{i=1}^{j-1} X_i + \sum_{i=j+1}^m X_i^*)$. Applying Lemma~\ref{lem:ibp_trotter}(c) telescoped over $i < j$ to $f''' \in C_B^3(\RR)$ compares $W_{m,j}$ with $\widetilde{W}_{m,j} := m^{-1/2}\sum_{i \ne j} X_i^* \stackrel{d}{=} \sqrt{1 - 1/m}\,X^*$ up to $O(m^{-1/2})$, while
+\begin{multline*}
+\big|\EE[f'''(\sqrt{1-1/m}\,X^*)] - \EE[f'''(X^*)]\big| \\
+\le \|f^{(4)}\|_\infty\big(1 - \sqrt{1-1/m}\big)\EE|X^*| = O(m^{-1});
+\end{multline*}
+hence $|\EE[f'''(W_{m,j})] - \EE[f'''(X^*)]| = O(m^{-1/2})$ uniformly in $j$. Since $\EE[f'''(X^*)] = \EE[(6 - 27(X^*)^2 + 12(X^*)^4 - (X^*)^6)e^{-(X^*)^2/2}] = -\frac{3\sqrt{2}}{16} \ne 0$, we obtain $d_T(S_m/\sqrt{m}, X^*; f) \ge \frac{|\mu_3|\sqrt{2}}{32\sqrt{m}} + O(m^{-1}) \ge c\,m^{-1/2}$ for large $m$.
 
-(b) By symmetry of $Z \sim \mathcal{N}(0, 1)$, $\EE[X_r] = 0$, and by definition of $c_r$, $\Var(X_r) = c_r^2\,\EE[Z^2 \ind_{\{|Z| > r\}}] = 1$. As $r \to 0^+$, $\EE[Z^2 \ind_{\{|Z| \le r\}}] = \frac{2}{\sqrt{2\pi}}\int_0^r z^2 e^{-z^2/2}\,dz = \frac{2}{3\sqrt{2\pi}}\,r^3 + O(r^5)$, whence $c_r - 1 = \frac{1}{3\sqrt{2\pi}}\,r^3 + O(r^5)$ and $1 < c_r \le c_{1/2} < 2$ for all $r \in (0, 1/2)$. For $u \ge 0$, the CDF $F_r(u) := \PP(X_r \le u)$ satisfies $F_r(u) = \Phi(r)$ for $0 \le u < c_r r$ and $F_r(u) = \Phi(u/c_r)$ for $u \ge c_r r$. Consequently:
+(b) Symmetry gives $\EE[X_r] = 0$, and $\Var(X_r) = c_r^2\,\EE[Z^2 \ind_{\{|Z| > r\}}] = 1$. As $r \to 0^+$, $\EE[Z^2 \ind_{\{|Z| \le r\}}] = \frac{2}{3\sqrt{2\pi}}\,r^3 + O(r^5)$, whence $c_r - 1 = \frac{1}{3\sqrt{2\pi}}\,r^3 + O(r^5)$ and $1 < c_r \le c_{1/2} < 2$ on $(0, 1/2)$. For $u \ge 0$, $F_r(u) = \Phi(r)$ on $[0, c_r r)$ and $F_r(u) = \Phi(u/c_r)$ on $[c_r r, \infty)$, so:
 \begin{itemize}
-    \item $\Delta(X_r, Z) \ge F_r(0) - \Phi(0) = \Phi(r) - \frac{1}{2} = \frac{r}{\sqrt{2\pi}} + O(r^3) = \Theta(r)$, and $\Delta(X_r, Z) \le \max(\Phi(r)-\frac{1}{2}, \sup_{u \ge c_r r}|\Phi(u/c_r)-\Phi(u)|) = \frac{r}{\sqrt{2\pi}} + O(r^3)$.
-    \item By the one-dimensional Kantorovich--Rubinstein representation $W_1(X_r, Z) = \int_{\RR} |F_r(u) - \Phi(u)|\,du$ (and $\int_r^{c_r r}(\Phi(u)-\Phi(r))\,du = O(r^8)$),
+    \item $\Delta(X_r, Z) = \max(\Phi(r)-\frac{1}{2}, \sup_{u \ge c_r r}|\Phi(u/c_r)-\Phi(u)|) = \frac{r}{\sqrt{2\pi}} + O(r^3) = \Theta(r)$.
+    \item By the 1D Kantorovich--Rubinstein identity $W_1(X_r, Z) = \int_{\RR} |F_r(u) - \Phi(u)|\,du$ (with $\Phi(r)-\Phi(u) = \phi(0)(r-u) + O(r^3)$ on $[0,r]$ and $\int_r^{c_r r}(\Phi(u)-\Phi(r))\,du = O(r^8)$),
     \begin{align*}
     W_1(X_r, Z) &= 2\int_0^{c_r r}\big|\Phi(r)-\Phi(u)\big|\,du + 2\int_{c_r r}^\infty\big(\Phi(u)-\Phi(u/c_r)\big)\,du \\
-    &= \frac{r^2}{\sqrt{2\pi}} + O(r^3) = \Theta(r^2).
+    &= 2\cdot\frac{r^2}{2\sqrt{2\pi}} + O(r^3) = \frac{r^2}{\sqrt{2\pi}} + O(r^3) = \Theta(r^2).
     \end{align*}
-    \item For $\kappa_1(X_r) = 2\int_0^\infty u\min(u, 1)\,|F_r(u)-\Phi(u)|\,du$, the integral over $[0, c_r r]$ is $O(\int_0^{c_r r} u^2 r\,du) = O(r^4)$. Meanwhile, for each fixed $u > 0$, $\ind_{[c_r r, \infty)}(u)\frac{\Phi(u)-\Phi(u/c_r)}{c_r - 1} \to u\phi(u)$ as $r \to 0^+$, and since $1 < c_r < 2$, the mean value theorem gives $0 \le \Phi(u) - \Phi(u/c_r) \le (c_r - 1)u\phi(u/2)$ for all $u > 0$. By dominated convergence,
+    \item In $\kappa_1(X_r) = 2\int_0^\infty u\min(u, 1)\,|F_r(u)-\Phi(u)|\,du$, the integral over $[0, c_r r]$ is $O(r^4)$. For fixed $u > 0$, $\ind_{[c_r r, \infty)}(u)\frac{\Phi(u)-\Phi(u/c_r)}{c_r - 1} \to u\phi(u)$, dominated by $u\phi(u/2)$ via the mean value theorem since $1 < c_r < 2$. By DCT,
     \[
     \lim_{r \to 0^+} \frac{\kappa_1(X_r)}{r^3} = \frac{2}{3\sqrt{2\pi}}\int_0^\infty u^2 \min(u, 1)\,\phi(u)\,du \approx 0.1257 > 0.
     \]
 \end{itemize}
-Thus $\kappa_1(X_r) = \Theta(r^3)$, while $\Delta(X_r, Z)/\kappa_1(X_r)^{1/3} \to 0.7964 > 0$ and $W_1(X_r, Z)/\kappa_1(X_r)^{2/3} \to 1.5899 > 0$.
+Hence $\kappa_1(X_r) = \Theta(r^3)$, $\Delta(X_r, Z)/\kappa_1(X_r)^{1/3} \to 0.7964 > 0$, and $W_1(X_r, Z)/\kappa_1(X_r)^{2/3} \to 1.5899 > 0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:anscombe_rotar}]
-We first establish that $S_m / B_m$ is R\'enyi mixing~\cite{renyi1958mixing} with respect to $\mathcal{H} := \sigma(\mathcal{F}_\infty, \mathcal{G})$, i.e., for every $f \in C_B^1(\RR)$ and every event $A \in \mathcal{H}$,
+We first verify R\'enyi mixing~\cite{renyi1958mixing} of $S_m / B_m$ with respect to $\mathcal{H} := \sigma(\mathcal{F}_\infty, \mathcal{G})$: for every $f \in C_B^1(\RR)$ and $A \in \mathcal{H}$,
 \begin{equation}
 \label{eq:renyi_mixing_trotter}
 \lim_{m \to \infty} \EE\!\left[f\!\left(\frac{S_m}{B_m}\right)\ind_A\right] = \EE[f(X^*)]\,\PP(A).
 \end{equation}
-Indeed, fix $k \ge 1$ and $A_k \in \sigma(\mathcal{F}_k, \mathcal{G})$, where $\mathcal{F}_k := \sigma(X_1, \dots, X_k)$. For $m > k$, decompose $S_m = S_k + (S_m - S_k)$, where $S_m - S_k$ is independent of $\sigma(\mathcal{F}_k, \mathcal{G})$. Since $|f(S_m/B_m) - f((S_m - S_k)/B_m)| \le \|f'\|_\infty |S_k|/B_m$ and $\EE|S_k|/B_m \le B_k/B_m \to 0$ as $m \to \infty$, we obtain
-\begin{align*}
-\EE\!\left[f\!\left(\frac{S_m}{B_m}\right)\ind_{A_k}\right]
-&= \EE\!\left[f\!\left(\frac{S_m - S_k}{B_m}\right)\right]\PP(A_k) + o(1) \\
-&= \EE\!\left[f\!\left(\frac{S_m}{B_m}\right)\right]\PP(A_k) + o(1) \to \EE[f(X^*)]\,\PP(A_k),
-\end{align*}
-where the final limit follows from Theorem~\ref{thm:trotter_rate} (applied to the deterministic index $\nu_n \equiv n$) because $\kappa_m \to 0$. Since $\bigcup_{k \ge 1} \sigma(\mathcal{F}_k, \mathcal{G})$ is an algebra generating $\mathcal{H}$, approximating any $A \in \mathcal{H}$ in $L^1(\PP)$ by $A_k \in \sigma(\mathcal{F}_k, \mathcal{G})$ yields~\eqref{eq:renyi_mixing_trotter}.
+For $k \ge 1$ and $A_k \in \sigma(\mathcal{F}_k, \mathcal{G})$ ($\mathcal{F}_k := \sigma(X_1, \dots, X_k)$), $S_m - S_k$ is independent of $A_k$ ($m > k$), and $|f(S_m/B_m) - f((S_m - S_k)/B_m)| \le \|f'\|_\infty |S_k|/B_m$ with $\EE|S_k|/B_m \le B_k/B_m \to 0$. Thus $\EE[f(S_m/B_m)\ind_{A_k}] = \EE[f((S_m-S_k)/B_m)]\PP(A_k) + o(1) = \EE[f(S_m/B_m)]\PP(A_k) + o(1) \to \EE[f(X^*)]\PP(A_k)$ by Theorem~\ref{thm:trotter_rate} ($\kappa_m \to 0$). $L^1(\PP)$-approximation of $A \in \mathcal{H}$ by the generating algebra $\bigcup_{k \ge 1}\sigma(\mathcal{F}_k, \mathcal{G})$ establishes~\eqref{eq:renyi_mixing_trotter}.
 
-Now fix $f \in C_B^1(\RR)$ and arbitrary $\eta, \varepsilon \in (0, 1)$. Choose $\delta \in (0, 1)$ small enough (to be specified below) and pick a geometric grid $a_r := c_0 (1+\delta)^r$ ($r \in \mathbb{Z}$, with $c_0 \in [1, 1+\delta)$ chosen so that $\PP(\tau = a_r) = 0$ for all $r \in \mathbb{Z}$). Choose $R \in \NN$ large enough that $\PP(\tau \notin (a_{-R}, a_{R+1})) < \eta$. Set $A_r := \{a_r < \tau < a_{r+1}\} \in \mathcal{H}$, $E_{n,r} := \{a_r B_{k_n}^2 \le B_{\nu_n}^2 \le a_{r+1} B_{k_n}^2\}$ for $-R \le r \le R$, and define the active index set $\mathcal{R}_+ := \{r \in \{-R, \dots, R\} : \PP(A_r) > 0\}$. Because $\PP(\tau = a_r) = 0$ and deleted events have probability $0$, we still have $\PP(\Omega \setminus \bigsqcup_{r \in \mathcal{R}_+} A_r) = \PP(\tau \notin (a_{-R}, a_{R+1})) < \eta$, while~\eqref{eq:anscombe_var_stability} gives $\PP(A_r \triangle E_{n,r}) \to 0$ as $n \to \infty$ for every $r \in \mathcal{R}_+$.
+Now fix $f \in C_B^1(\RR)$ and $\eta, \varepsilon \in (0, 1)$. For $\delta \in (0, 1)$, choose a geometric grid $a_r := c_0 (1+\delta)^r$ ($r \in \mathbb{Z}$, $c_0 \in [1, 1+\delta)$) with $\PP(\tau = a_r) = 0$ for all $r$, and pick $R \in \NN$ such that $\PP(\tau \notin (a_{-R}, a_{R+1})) < \eta$. Set $A_r := \{a_r < \tau < a_{r+1}\} \in \mathcal{H}$, $E_{n,r} := \{a_r B_{k_n}^2 \le B_{\nu_n}^2 \le a_{r+1} B_{k_n}^2\}$, and $\mathcal{R}_+ := \{r \in \{-R, \dots, R\} : \PP(A_r) > 0\}$. Then $\PP(\Omega \setminus \bigsqcup_{r \in \mathcal{R}_+} A_r) < \eta$ and~\eqref{eq:anscombe_var_stability} gives $\PP(A_r \triangle E_{n,r}) \to 0$ for every $r \in \mathcal{R}_+$.
 
-In particular, for every $r \in \mathcal{R}_+$, $\lim_{n\to\infty} \PP(E_{n,r}) = \PP(A_r) > 0$, so there exists $N_0 \in \NN$ such that for all $n \ge N_0$ and all $r \in \mathcal{R}_+$, $E_{n,r} \ne \emptyset$ and hence the deterministic index set $J_{n,r} := \{m \ge 1 : a_r B_{k_n}^2 \le B_m^2 \le a_{r+1} B_{k_n}^2\}$ is nonempty. For $n \ge N_0$ and $r \in \mathcal{R}_+$, define $m_n^-(r) := \min J_{n,r}$ and $m_n^+(r) := \max J_{n,r}$. Then $m_n^-(r) \to \infty$ as $n \to \infty$ (since $B_{k_n}^2 \to \infty$), and automatically
+Hence there exists $N_0 \in \NN$ such that for all $n \ge N_0$ and $r \in \mathcal{R}_+$, $E_{n,r} \ne \emptyset$, so $J_{n,r} := \{m \ge 1 : a_r B_{k_n}^2 \le B_m^2 \le a_{r+1} B_{k_n}^2\}$ is nonempty with $m_n^-(r) := \min J_{n,r} \to \infty$ (as $B_{k_n}^2 \to \infty$) and $m_n^+(r) := \max J_{n,r}$ satisfying
 \[
 B_{m_n^+(r)}^2 - B_{m_n^-(r)}^2 \le (a_{r+1} - a_r) B_{k_n}^2 = \delta a_r B_{k_n}^2 \le \delta B_{m_n^-(r)}^2.
 \]
-On $E_{n,r}$ ($n \ge N_0$, $r \in \mathcal{R}_+$), we have $m_n^-(r) \le \nu_n \le m_n^+(r)$ and $1 \le B_{\nu_n}/B_{m_n^-(r)} \le \sqrt{1+\delta}$. Let $M_{n,r} := \big\{\max_{m_n^-(r) \le m \le m_n^+(r)} |S_m - S_{m_n^-(r)}| \ge \varepsilon B_{m_n^-(r)}\big\}$. By Kolmogorov's maximal inequality for independent mean-zero summands,
+On $E_{n,r}$, $m_n^-(r) \le \nu_n \le m_n^+(r)$ and $1 \le B_{\nu_n}/B_{m_n^-(r)} \le \sqrt{1+\delta}$. Setting $M_{n,r} := \{\max_{m_n^-(r) \le m \le m_n^+(r)} |S_m - S_{m_n^-(r)}| \ge \varepsilon B_{m_n^-(r)}\}$, Kolmogorov's maximal inequality yields $\PP(M_{n,r}) \le (B_{m_n^+(r)}^2 - B_{m_n^-(r)}^2)/(\varepsilon^2 B_{m_n^-(r)}^2) \le \delta/\varepsilon^2$.
+
+To avoid a factor $|\mathcal{R}_+|$ when summing over $r \in \mathcal{R}_+$, choose a common $k$ and $A_{r,k} \in \sigma(\mathcal{F}_k, \mathcal{G})$ with $\sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k})^{1/2} < \eta$ (so also $\sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k}) < \eta$). For $n \ge N_1 \ge N_0$ large enough that $m_n^-(r) > k$ for all $r \in \mathcal{R}_+$, both $M_{n,r}$ and $S_{m_n^-(r)} - S_k$ are independent of $A_{r,k}$, whence
 \[
-\PP(M_{n,r}) \le \frac{B_{m_n^+(r)}^2 - B_{m_n^-(r)}^2}{\varepsilon^2 B_{m_n^-(r)}^2} \le \frac{\delta}{\varepsilon^2}.
+\sum_{r \in \mathcal{R}_+} \PP(A_r \cap M_{n,r}) \le \sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k}) + \sum_{r \in \mathcal{R}_+} \PP(A_{r,k})\,\PP(M_{n,r}) \le \eta + (1 + \eta)\frac{\delta}{\varepsilon^2}.
 \]
-To avoid a factor $|\mathcal{R}_+|$ when summing over $r \in \mathcal{R}_+$, approximate each $A_r \in \mathcal{H}$ ($r \in \mathcal{R}_+$) by $A_{r,k} \in \sigma(\mathcal{F}_k, \mathcal{G})$ (for a common $k$ large enough) such that $\sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k})^{1/2} < \eta$ (which also implies $\sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k}) < \eta$ since $\eta < 1$). For all $n \ge N_1 \ge N_0$ large enough that $m_n^-(r) > k$ for every $r \in \mathcal{R}_+$, both $M_{n,r}$ and $S_{m_n^-(r)} - S_k$ depend only on $(X_j)_{j > k}$ and are therefore independent of $A_{r,k}$. Consequently,
-\begin{multline*}
-\sum_{r \in \mathcal{R}_+} \PP(A_r \cap M_{n,r}) \le \sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k}) + \sum_{r \in \mathcal{R}_+} \PP(A_{r,k})\,\PP(M_{n,r}) \\
-\le \eta + (1 + \eta)\frac{\delta}{\varepsilon^2}.
-\end{multline*}
-Moreover, setting $Y_{n,r} := |S_{m_n^-(r)}|/B_{m_n^-(r)}$ ($\EE[Y_{n,r}^2] = 1$) and writing $|S_{m_n^-(r)}| \le |S_k| + |S_{m_n^-(r)} - S_k|$ for $n \ge N_1$, Cauchy--Schwarz on $A_r \setminus A_{r,k}$ and independence of $S_{m_n^-(r)} - S_k$ from $A_{r,k}$ give
+Setting $Y_{n,r} := |S_{m_n^-(r)}|/B_{m_n^-(r)}$ ($\EE[Y_{n,r}^2] = 1$), writing $|S_{m_n^-(r)}| \le |S_k| + |S_{m_n^-(r)} - S_k|$, and applying Cauchy--Schwarz on $A_r \setminus A_{r,k}$ plus independence of $S_{m_n^-(r)} - S_k$ from $A_{r,k}$ yields
 \begin{align*}
 \sum_{r \in \mathcal{R}_+} \EE\big[Y_{n,r}\ind_{A_r}\big]
 &\le \sum_{r \in \mathcal{R}_+} \frac{B_k}{B_{m_n^-(r)}} + \sum_{r \in \mathcal{R}_+} \PP(A_r \triangle A_{r,k})^{1/2} + \sum_{r \in \mathcal{R}_+} \PP(A_{r,k}) \\
-&\le o(1) + \eta + (1 + \eta) = 1 + 2\eta + o(1) \qquad \text{as } n \to \infty.
+&\le 1 + 2\eta + o(1).
 \end{align*}
-On $A_r \cap E_{n,r} \cap M_{n,r}^c$ ($r \in \mathcal{R}_+$, $n \ge N_1$), we have
-\[
-\left|\frac{S_{\nu_n}}{B_{\nu_n}} - \frac{S_{m_n^-(r)}}{B_{m_n^-(r)}}\right| \le \frac{|S_{\nu_n} - S_{m_n^-(r)}|}{B_{m_n^-(r)}} + \left(1 - \frac{1}{\sqrt{1+\delta}}\right) Y_{n,r} \le \varepsilon + \frac{\delta}{2} Y_{n,r}.
-\]
-Using $|f(x)-f(y)| \le \|f'\|_\infty |x-y|$, $|f| \le \|f\|_\infty$, and comparing $\EE[f(S_{\nu_n}/B_{\nu_n})]$ with $\sum_{r \in \mathcal{R}_+} \EE[f(S_{m_n^-(r)}/B_{m_n^-(r)})\ind_{A_r}]$ (which converges to $\EE[f(X^*)]\sum_{r \in \mathcal{R}_+}\PP(A_r)$ by~\eqref{eq:renyi_mixing_trotter}), we obtain
+On $A_r \cap E_{n,r} \cap M_{n,r}^c$ ($n \ge N_1$), $|S_{\nu_n}/B_{\nu_n} - S_{m_n^-(r)}/B_{m_n^-(r)}| \le \varepsilon + (1 - (1+\delta)^{-1/2})Y_{n,r} \le \varepsilon + \frac{\delta}{2}Y_{n,r}$. Comparing $\EE[f(S_{\nu_n}/B_{\nu_n})]$ with $\sum_{r \in \mathcal{R}_+} \EE[f(S_{m_n^-(r)}/B_{m_n^-(r)})\ind_{A_r}]$ via~\eqref{eq:renyi_mixing_trotter} gives
 \begin{multline*}
 \limsup_{n \to \infty} \big|\EE[f(S_{\nu_n}/B_{\nu_n})] - \EE[f(X^*)]\big| \\
 \le 2\|f\|_\infty\!\left(2\eta + (1+\eta)\frac{\delta}{\varepsilon^2}\right) + \|f'\|_\infty\!\left(\varepsilon + (1+2\eta)\frac{\delta}{2}\right).
 \end{multline*}
-Letting $\delta \to 0^+$, then $\varepsilon \to 0^+$, and finally $\eta \to 0^+$ yields $\EE[f(S_{\nu_n}/B_{\nu_n})] \to \EE[f(X^*)]$ for every $f \in C_B^1(\RR)$, which implies $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} X^*$. (Detailed verifications of Examples~\ref{ex:nonfeller}--\ref{ex:stopping_time} are given in Appendix~\ref{subsec:app_examples}.)
+Letting $\delta \to 0^+$, then $\varepsilon \to 0^+$, and finally $\eta \to 0^+$ yields $\EE[f(S_{\nu_n}/B_{\nu_n})] \to \EE[f(X^*)]$ for every $f \in C_B^1(\RR)$, which gives tightness (via $\chi_R \in C_c^\infty(\RR) \subset C_B^1(\RR)$, as in Theorem~\ref{thm:trotter_rate}) and hence $S_{\nu_n}/B_{\nu_n} \xrightarrow{d} X^*$.
 \end{proof}
 
 \begin{remark}[Machine-checked formal verification]
 \label{rem:formal_verification}
-The core operator-theoretic and quantitative bound results in Sections~\ref{sec:setup}--\ref{sec:main}---specifically Lemmas~\ref{lem:rotar_global_bound}--\ref{lem:ibp_trotter} and~\ref{lem:smoothing}, together with Theorems~\ref{thm:trotter_rate} and~\ref{thm:kolmogorov_wasserstein_rates} (including all explicit numerical constants $2.19$, $4.12$, $2.00$, $2.03$, and $2.79$)---have been formalized and machine-verified using the Lean~4 toolchain \texttt{leanprover/lean4:v4.36.0} and \texttt{mathlib4} commit \texttt{fc4f59e} (tag \texttt{v4.36.0}) in the companion module \texttt{Papers.\allowbreak Y2026RandomRotarTrotter}. Specifically, \texttt{Statements.lean} and \texttt{AxiomAudit.lean} verify the following eight top-level theorems with zero \texttt{sorry} placeholders, depending exclusively on Lean's standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}):
-\begin{itemize}
-    \item \texttt{rotar\_global\_bound} and \texttt{rotar\_chars\_unit\_bounds} (Lemma~\ref{lem:rotar_global_bound});
-    \item \texttt{rotar\_char\_equiv} (Lemma~\ref{lem:equiv_char}, including random Lindeberg $\implies$ random Rotar);
-    \item \texttt{trotter\_ibp\_bound} (Lemma~\ref{lem:ibp_trotter}, proved via the fundamental theorem of calculus and Fubini's theorem);
-    \item \texttt{random\_rotar\_trotter\_rate} (Theorem~\ref{thm:trotter_rate}, operator telescoping and weak convergence);
-    \item \texttt{trotter\_kolmogorov\_smoothing} (Lemma~\ref{lem:smoothing}, $\psi_7$ cutoff and Gaussian kernel differentiation);
-    \item \texttt{random\_rotar\_kolmogorov\_rate} (Theorem~\ref{thm:kolmogorov_wasserstein_rates}, Kolmogorov bounds in $\kappa_{\nu_n}^{\mathrm{rand}}$ and $\Lambda_{\nu_n}$, and $W_1$ bound in $\Lambda_{\nu_n}$);
-    \item \texttt{random\_rotar\_wasserstein\_kappa\_rate} (Theorem~\ref{thm:kolmogorov_wasserstein_rates}(a), unconditional $W_1$ bound in $\kappa_{\nu_n}^{\mathrm{rand}}$ via Lipschitz clamping and dominated convergence).
-\end{itemize}
-Proposition~\ref{prop:lower_bounds}, Theorem~\ref{thm:anscombe_rotar}, and Examples~\ref{ex:nonfeller}--\ref{ex:stopping_time} are proved analytically in this manuscript and are not included in the Lean~4 formalization.
+Lemmas~\ref{lem:rotar_global_bound}, \ref{lem:equiv_char}, \ref{lem:ibp_trotter}, and~\ref{lem:smoothing}, and Theorems~\ref{thm:trotter_rate} and~\ref{thm:kolmogorov_wasserstein_rates} (including all constants $2.19$, $4.12$, $2.00$, $2.03$, and $2.79$) are formalized in Lean~4 (\texttt{leanprover/lean4:v4.36.0}, \texttt{mathlib4} commit \texttt{fc4f59e}, tag \texttt{v4.36.0}) in the companion module \texttt{Papers.\allowbreak Y2026RandomRotarTrotter}. Specifically, \texttt{Statements.lean} and \texttt{AxiomAudit.lean} verify eight top-level theorems with zero \texttt{sorry} placeholders, depending only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}): \texttt{rotar\_\allowbreak global\_\allowbreak bound} and \texttt{rotar\_\allowbreak chars\_\allowbreak unit\_\allowbreak bounds} (Lemma~\ref{lem:rotar_global_bound}), \texttt{rotar\_\allowbreak char\_\allowbreak equiv} (Lemma~\ref{lem:equiv_char}), \texttt{trotter\_\allowbreak ibp\_\allowbreak bound} (Lemma~\ref{lem:ibp_trotter}), \texttt{random\_\allowbreak rotar\_\allowbreak trotter\_\allowbreak rate} (Theorem~\ref{thm:trotter_rate}), \texttt{trotter\_\allowbreak kolmogorov\_\allowbreak smoothing} (Lemma~\ref{lem:smoothing}), \texttt{random\_\allowbreak rotar\_\allowbreak kolmogorov\_\allowbreak rate}, and \texttt{random\_\allowbreak rotar\_\allowbreak wasserstein\_\allowbreak kappa\_\allowbreak rate} (Theorem~\ref{thm:kolmogorov_wasserstein_rates}). Propositions~\ref{prop:proximity_separation} and~\ref{prop:lower_bounds}, Theorem~\ref{thm:anscombe_rotar}, and Examples~\ref{ex:nonfeller}--\ref{ex:stopping_time} are proved analytically in this paper and are not formalized in Lean.
 \end{remark}
 
 \section{Discussion and Open Problems}
 \label{sec:conclusion}
 
-We have presented a non-Fourier operator-theoretic proof of the random Rotar central limit theorem (self-contained in the independent-index setting of Theorem~\ref{thm:trotter_rate}) together with explicit non-asymptotic bounds in the Trotter, Kolmogorov, and $1$-Wasserstein metrics, as well as a variance-clock Anscombe transfer theorem covering dependent stopping times without Feller's condition. By combining first-order Lebesgue--Stieltjes integration by parts with the global variance bound of Lemma~\ref{lem:rotar_global_bound}, the scale-invariant $B_m^{-2}$ normalization self-normalizes for arbitrary growing variance sums and yields unconditional bounds in the parameter-free characteristic $\kappa_{\nu_n}^{\mathrm{rand}}$.
-
-Two limitations of the present approach point to natural open problems:
-\begin{enumerate}[label=(\arabic*)]
-    \item \textbf{Closing the smoothing exponent gap and establishing necessity:} While Theorem~\ref{thm:trotter_rate}(c) is sharp on $C_B^3(\RR)$, elementary smoothing yields $\Delta_{\nu_n} = O((\kappa_{\nu_n}^{\mathrm{rand}})^{1/4})$ and $W_1 = O((\kappa_{\nu_n}^{\mathrm{rand}})^{1/3})$, leaving a gap relative to the atomic lower-bound barriers $\Omega(\kappa^{1/3})$ and $\Omega(\kappa^{2/3})$ of Proposition~\ref{prop:lower_bounds}(b) (and relative to the linear scaling $\Delta_{\nu_n} \approx 0.12\,\kappa_{\nu_n}^{\mathrm{rand}}$ observed for smooth mixtures in Example~\ref{ex:nonfeller}). Determining the sharp worst-case exponents for $\Delta$ and $W_1$ across the Rotar class---and establishing a non-Fourier operator-theoretic proof of necessity under random Feller conditions---remains open.
-    \item \textbf{Unifying dependent random indices with random-only Rotar conditions:} Theorem~\ref{thm:trotter_rate} allows deterministic Rotar to fail along sparse index sets when $\nu_n$ is independent of $(X_j)$ (Example~\ref{ex:sparse_random}), whereas Theorem~\ref{thm:anscombe_rotar} allows dependent stopping times $\nu_n$ under deterministic decay $\kappa_m \to 0$. Establishing a unified non-Fourier random Rotar CLT for dependent stopping times requiring only $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ (without deterministic $\kappa_m \to 0$) is an interesting direction for future work.
-\end{enumerate}
+We have established a non-Fourier Trotter-operator proof of the random Rotar CLT with explicit Trotter, Kolmogorov, and $1$-Wasserstein bounds requiring no uniform bound on variance sums, together with a variance-clock Anscombe transfer theorem for dependent stopping times without Feller's condition. Two natural open problems remain: (1)~closing the smoothing gap between our upper bounds $\Delta_{\nu_n} = O((\kappa_{\nu_n}^{\mathrm{rand}})^{1/4})$, $W_1 = O((\kappa_{\nu_n}^{\mathrm{rand}})^{1/3})$ and the Rotar-class barriers $\Omega(\kappa^{1/3})$, $\Omega(\kappa^{2/3})$ of Proposition~\ref{prop:lower_bounds}(b) (and developing a non-Fourier proof of necessity under random Feller conditions); and (2)~unifying dependent stopping times (Theorem~\ref{thm:anscombe_rotar}) with random-only Rotar decay $\kappa_{\nu_n}^{\mathrm{rand}} \to 0$ when deterministic $\kappa_m \not\to 0$ (Example~\ref{ex:sparse_random}).
 
 \subsection*{Data and code availability}
-No external empirical datasets were used in this study. The Lean~4 formalization (\texttt{Papers.\allowbreak Y2026\allowbreak Random\allowbreak Rotar\allowbreak Trotter}, together with \texttt{lean-\allowbreak toolchain}, \texttt{lakefile.\allowbreak toml}, \texttt{lake-\allowbreak manifest.\allowbreak json}, and \texttt{AxiomAudit.lean}) and the R reproduction script (\texttt{r\_scripts/\allowbreak plot\_nonfeller\_rotar.R}) generating Figure~\ref{fig:nonfeller_rotar} are publicly available at \url{https://github.com/tmtpapers/random--rotar-trotter} and permanently archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24963497}{\texttt{doi:10.5281/zenodo.24963497}}).
+No external empirical datasets were used. The Lean~4 formalization (\texttt{Papers.\allowbreak Y2026\allowbreak Random\allowbreak Rotar\allowbreak Trotter}) and the R script (\texttt{r\_scripts/\allowbreak plot\_nonfeller\_rotar.R}) generating Figure~\ref{fig:nonfeller_rotar} are available at \url{https://github.com/tmtpapers/random--rotar-trotter} and on Zenodo at \url{https://doi.org/10.5281/zenodo.24963497}.

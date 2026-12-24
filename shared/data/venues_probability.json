@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "note": "Curated seed catalog for pure probability and mathematical statistics. Intentionally omits volatile metrics (IF, SJR, turnaround, APC amounts); verify live policies on each journal's official page before submitting.",
+  "venues": [
+    {
+      "id": "aop",
+      "name": "The Annals of Probability",
+      "aliases": ["Ann. Probab.", "Annals of Probability"],
+      "tier": "reach",
+      "msc_prefixes": ["60", "60B", "60E", "60F", "60G", "60H", "60J", "60K"],
+      "access": "subscription / green OA",
+      "notes": "Flagship IMS journal for major, high-impact breakthroughs in probability theory.",
+      "url": "https://imstat.org/journals-and-publications/annals-of-probability/"
+    },
+    {
+      "id": "ptrf",
+      "name": "Probability Theory and Related Fields",
+      "aliases": ["Probab. Theory Related Fields", "PTRF"],
+      "tier": "reach",
+      "msc_prefixes": ["60", "60B", "60E", "60F", "60G", "60H", "60J", "60K"],
+      "access": "hybrid",
+      "notes": "Top-tier Springer journal for deep probability theory and related analysis/mathematical physics.",
+      "url": "https://link.springer.com/journal/440"
+    },
+    {
+      "id": "aap",
+      "name": "The Annals of Applied Probability",
+      "aliases": ["Ann. Appl. Probab.", "Annals of Applied Probability"],
+      "tier": "reach",
+      "msc_prefixes": ["60", "60G", "60H", "60J", "60K", "65C"],
+      "access": "subscription / green OA",
+      "notes": "Flagship IMS journal for high-impact applied probability, stochastic algorithms, and SPDEs/SDEs.",
+      "url": "https://imstat.org/journals-and-publications/annals-of-applied-probability/"
+    },
+    {
+      "id": "bernoulli",
+      "name": "Bernoulli",
+      "aliases": ["Bernoulli"],
+      "tier": "target",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "60H", "62", "62E", "62G"],
+      "access": "subscription / green OA",
+      "notes": "Strong Bernoulli Society journal bridging probability theory and mathematical statistics.",
+      "url": "https://www.bernoullisociety.org/publications/bernoulli-journal"
+    },
+    {
+      "id": "ejp",
+      "name": "Electronic Journal of Probability",
+      "aliases": ["Electron. J. Probab.", "EJP"],
+      "tier": "target",
+      "msc_prefixes": ["60", "60B", "60E", "60F", "60G", "60H", "60J", "60K"],
+      "access": "diamond OA (free to read & publish)",
+      "notes": "Full-length research papers in probability theory; strong reputation and IMS/Bernoulli sponsored.",
+      "url": "https://projecteuclid.org/journals/electronic-journal-of-probability"
+    },
+    {
+      "id": "spa",
+      "name": "Stochastic Processes and their Applications",
+      "aliases": ["Stochastic Process. Appl.", "Stochastic Processes and their Applications"],
+      "tier": "target",
+      "msc_prefixes": ["60", "60F", "60G", "60H", "60J", "60K"],
+      "access": "hybrid",
+      "notes": "Broad Elsevier/Bernoulli Society journal for stochastic processes, limit theorems, and SDEs.",
+      "url": "https://www.sciencedirect.com/journal/stochastic-processes-and-their-applications"
+    },
+    {
+      "id": "jtp",
+      "name": "Journal of Theoretical Probability",
+      "aliases": ["J. Theoret. Probab.", "Journal of Theoretical Probability"],
+      "tier": "target",
+      "msc_prefixes": ["60", "60B", "60E", "60F", "60G", "60J"],
+      "access": "hybrid",
+      "notes": "Good fit for focused theoretical papers on limit theorems, random matrices, and algebraic probability.",
+      "url": "https://link.springer.com/journal/10959"
+    },
+    {
+      "id": "alea",
+      "name": "ALEA — Latin American Journal of Probability and Mathematical Statistics",
+      "aliases": ["ALEA", "ALEA Lat. Am. J. Probab. Math. Stat."],
+      "tier": "target",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "60H", "62"],
+      "access": "diamond OA (free to read & publish)",
+      "notes": "Respected diamond OA journal for probability and mathematical statistics.",
+      "url": "https://alea.impa.br/"
+    },
+    {
+      "id": "esaim_ps",
+      "name": "ESAIM: Probability and Statistics",
+      "aliases": ["ESAIM Probab. Stat.", "ESAIM: Probability and Statistics"],
+      "tier": "target",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "60H", "62"],
+      "access": "subscribe-to-open / OA",
+      "notes": "Strong European journal for rigorous probability, inequalities, and mathematical statistics.",
+      "url": "https://www.esaim-ps.org/"
+    },
+    {
+      "id": "tpms",
+      "name": "Theory of Probability and Mathematical Statistics",
+      "aliases": ["Theory Probab. Math. Statist.", "TPMS"],
+      "tier": "target",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "60H", "62"],
+      "access": "subscription (AMS distributed)",
+      "notes": "Classic venue for limit theorems, normal approximation, and stochastic analysis. Official template: tpms-l.cls.",
+      "url": "https://www.ams.org/publications/journals/journalsframework/tpms"
+    },
+    {
+      "id": "msta",
+      "name": "Modern Stochastics: Theory and Applications",
+      "aliases": ["Mod. Stoch. Theory Appl.", "Modern Stochastics", "MSTA", "VMSTA"],
+      "tier": "safe",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "60H", "62"],
+      "access": "open access (check current APC)",
+      "notes": "Solid venue for stochastic processes, limit theorems, and SDEs. Official template: vmsta2.cls.",
+      "url": "https://www.vmsta.org/"
+    },
+    {
+      "id": "ecp",
+      "name": "Electronic Communications in Probability",
+      "aliases": ["Electron. Commun. Probab.", "ECP"],
+      "tier": "safe",
+      "msc_prefixes": ["60", "60B", "60E", "60F", "60G", "60H", "60J"],
+      "access": "diamond OA (free to read & publish)",
+      "notes": "Best suited for concise, self-contained probability notes (typically shorter page budget).",
+      "url": "https://projecteuclid.org/journals/electronic-communications-in-probability"
+    },
+    {
+      "id": "spl",
+      "name": "Statistics & Probability Letters",
+      "aliases": ["Statist. Probab. Lett.", "Statistics & Probability Letters"],
+      "tier": "safe",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "62", "62E"],
+      "access": "hybrid",
+      "notes": "Fast venue strictly for short letters/notes; verify current page limit before formatting.",
+      "url": "https://www.sciencedirect.com/journal/statistics-and-probability-letters"
+    },
+    {
+      "id": "jma",
+      "name": "Journal of Multivariate Analysis",
+      "aliases": ["J. Multivariate Anal.", "Journal of Multivariate Analysis"],
+      "tier": "target",
+      "msc_prefixes": ["60B", "60E", "60F", "62H"],
+      "access": "hybrid",
+      "notes": "Strong fit when results are multivariate, high-dimensional, or matrix/covariance oriented.",
+      "url": "https://www.sciencedirect.com/journal/journal-of-multivariate-analysis"
+    },
+    {
+      "id": "tpa",
+      "name": "Theory of Probability & Its Applications",
+      "aliases": ["Theory Probab. Appl.", "Teor. Veroyatnost. i Primenen."],
+      "tier": "target",
+      "msc_prefixes": ["60", "60E", "60F", "60G", "60H", "60J"],
+      "access": "subscription (SIAM translation)",
+      "notes": "Historic journal strong on classical limit theorems, Berry–Esseen/Edgeworth, and stochastic processes.",
+      "url": "https://epubs.siam.org/journal/tprbau"
+    }
+  ]
+}
