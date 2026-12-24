@@ -13,6 +13,8 @@
         2008
       ],
       "venue": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "volume": "48",
+      "pages": "600-607",
       "ids": {
         "doi": "10.1017/s0305004100076386"
       }
@@ -20,12 +22,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "6cb319852301ffff",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "b0c013ef48000ad5",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "berry1941accuracy": {
     "status": "verified",
@@ -41,6 +45,8 @@
         2010
       ],
       "venue": "Transactions of the American Mathematical Society",
+      "volume": "49",
+      "pages": "122-136",
       "ids": {
         "doi": "10.1090/s0002-9947-1941-0003498-3"
       }
@@ -48,12 +54,48 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "e968b61efbb28f72",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "552a932164427375",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
+  "blum1963central": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "On the central limit theorem for the sum of a random number of independent random variables",
+      "authors": [
+        "J. R. Blum",
+        "D. L. Hanson",
+        "J. I. Rosenblatt"
+      ],
+      "years": [
+        1963,
+        2004
+      ],
+      "venue": "Zeitschrift f�r Wahrscheinlichkeitstheorie und Verwandte Gebiete",
+      "volume": "1",
+      "pages": "389-393",
+      "ids": {
+        "doi": "10.1007/bf00533414"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "f6e562531e6d8e8c",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "cioczek1987convergence": {
     "status": "verified-search",
@@ -77,14 +119,16 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [
       "consider adding to .bib: zbl=0663.60020"
     ],
     "tried": [
       "zbmath-search"
     ],
-    "hash": "ef7107108f305fa3",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "8ca26bb12fc07a01",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "esseen1942liapounoff": {
     "status": "verified-search",
@@ -107,14 +151,47 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [
       "consider adding to .bib: zbl=68.0277.02"
     ],
     "tried": [
       "zbmath-search"
     ],
-    "hash": "01662d5facc9fc72",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "020e9e0e0a505a41",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
+  "formanov2002stein": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "The Stein--Tikhomirov Method and a Nonclassical Central Limit Theorem",
+      "authors": [
+        "Sh. K. Formanov"
+      ],
+      "years": [
+        2002
+      ],
+      "venue": "Mathematical Notes",
+      "volume": "71",
+      "pages": "550-555",
+      "ids": {
+        "doi": "10.1023/a:1014840017098"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "250c239a46b59394",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "formanov2022rotar": {
     "status": "verified-search",
@@ -139,14 +216,49 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [
       "consider adding to .bib: zbl=1513.60008"
     ],
     "tried": [
       "zbmath-search"
     ],
-    "hash": "45cc8eee9d02381f",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "e59af53a9f0fe76d",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
+  "gnedenko1996random": {
+    "status": "verified-search",
+    "method": "zbmath-search",
+    "remote": {
+      "source": "zbmath",
+      "title": "Random summation. Limit theorems and applications. Transl. from the Russian",
+      "alt_titles": [],
+      "authors": [
+        "Gnedenko, B. V.",
+        "Korolev, V. Yu."
+      ],
+      "years": [
+        1996
+      ],
+      "venue": "Boca Raton, FL: CRC Press. viii, 267 p. (1996).",
+      "ids": {
+        "zbl": "0857.60002"
+      }
+    },
+    "title_sim": 0.95,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [
+      "consider adding to .bib: zbl=0857.60002"
+    ],
+    "tried": [
+      "zbmath-search"
+    ],
+    "hash": "6ff8266c60782385",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "guiasu1971asymptotic": {
     "status": "verified",
@@ -162,6 +274,8 @@
         2007
       ],
       "venue": "The Annals of Mathematical Statistics",
+      "volume": "42",
+      "pages": "2018-2028",
       "ids": {
         "doi": "10.1214/aoms/1177693069"
       }
@@ -169,12 +283,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "a2cff06f098f726b",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "8658596425a934c2",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "gut2009stopped": {
     "status": "verified",
@@ -189,6 +305,8 @@
         2009
       ],
       "venue": "Springer Series in Operations Research and Financial Engineering",
+      "volume": null,
+      "pages": null,
       "ids": {
         "doi": "10.1007/978-0-387-87835-5"
       }
@@ -196,12 +314,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "6a1c8ce72e7ae796",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "884c2810069646f9",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "hung2007probability": {
     "status": "verified-search",
@@ -224,14 +344,16 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [
       "consider adding to .bib: zbl=1167.60328"
     ],
     "tried": [
       "zbmath-search"
     ],
-    "hash": "bc9df30d3eb4f68b",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "083f6016a5c63736",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "hung2009estimations": {
     "status": "verified-search",
@@ -254,14 +376,16 @@
     "title_sim": 0.991,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [
       "consider adding to .bib: zbl=1202.60014"
     ],
     "tried": [
       "zbmath-search"
     ],
-    "hash": "fc774b2c6453b817",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "bac7366c654d1263",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "hung2013trotter": {
     "status": "verified",
@@ -277,6 +401,8 @@
         2013
       ],
       "venue": "Journal of Inequalities and Applications",
+      "volume": "2013",
+      "pages": null,
       "ids": {
         "doi": "10.1186/1029-242x-2013-404"
       }
@@ -284,12 +410,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "23051b4616be4a69",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "54f1cd44e71dca65",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "hung2023classical": {
     "status": "verified",
@@ -311,41 +439,43 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "arxiv"
     ],
-    "hash": "e89b883c09ed9996",
-    "checked_at": "2026-12-11T13:58:45+00:00"
+    "hash": "de66415e2b267124",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "hung2023rotar": {
     "status": "verified",
-    "method": "datacite",
+    "method": "arxiv",
     "remote": {
-      "source": "datacite",
+      "source": "arxiv",
       "title": "On the Rotar central limit theorem for sums of a random number of independent random variables",
       "authors": [
-        "Hung, Tran Loc"
+        "Tran Loc Hung"
       ],
       "years": [
         2023
       ],
       "venue": "arXiv",
       "ids": {
-        "doi": "10.48550/arXiv.2309.13988"
+        "arxiv": "2309.13988"
       }
     },
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
-      "arxiv",
-      "arxiv-failed(TimeoutError)",
-      "datacite-arxiv-doi"
+      "arxiv"
     ],
-    "hash": "f15badf658175ac7",
-    "checked_at": "2026-12-11T13:58:45+00:00"
+    "hash": "2a4f667c8e7f14de",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "lindeberg1922neue": {
     "status": "verified",
@@ -361,6 +491,8 @@
         2005
       ],
       "venue": "Mathematische Zeitschrift",
+      "volume": "15",
+      "pages": "211-225",
       "ids": {
         "doi": "10.1007/bf01494395"
       }
@@ -368,12 +500,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "fbecb8169025432a",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "2e5ca9ff300e7237",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "renyi1958mixing": {
     "status": "verified",
@@ -389,6 +523,8 @@
         2005
       ],
       "venue": "Acta Mathematica Academiae Scientiarum Hungaricae",
+      "volume": "9",
+      "pages": "215-228",
       "ids": {
         "doi": "10.1007/bf02023873"
       }
@@ -396,12 +532,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "38012facadd03084",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "b19b2ad95833a136",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "robbins1948asymptotic": {
     "status": "verified",
@@ -417,6 +555,8 @@
         2008
       ],
       "venue": "Bulletin of the American Mathematical Society",
+      "volume": "54",
+      "pages": "1151-1161",
       "ids": {
         "doi": "10.1090/s0002-9904-1948-09142-x"
       }
@@ -424,12 +564,14 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "7699ac323609712e",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "675e744746cfcf6b",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "rotar1975generalization": {
     "status": "manual-verified",
@@ -463,6 +605,39 @@
     "checked_at": "2026-12-11T14:03:37+00:00",
     "manual_note": "Kept as submitted (user decision 2026-12-11). Entry cites the Russian original Mat. Zametki 18(1) (1975) 129-135 with a translated title; zbMATH Zbl 0348.60025 confirms author/journal/volume/pages. Official English translation: 'An extension of the Lindeberg-Feller theorem', Math. Notes 18 (1975) 660-663, doi:10.1007/BF01461150."
   },
+  "rotar1978nonclassical": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Non-Classical Estimates of the Rate of Convergence in the Multi-Dimensional Central Limit Theorem. I",
+      "authors": [
+        "V. I. Rotar’"
+      ],
+      "years": [
+        1978,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "22",
+      "pages": "755-772",
+      "ids": {
+        "doi": "10.1137/1122088"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "6eaa347058bda331",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
   "rotar1997probability": {
     "status": "verified-search",
     "method": "zbmath-search",
@@ -484,6 +659,7 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 1,
+    "loc_diff": [],
     "notes": [
       "year differs by 1 (online/print, translation, or edition)",
       "consider adding to .bib: zbl=0914.60003"
@@ -491,8 +667,75 @@
     "tried": [
       "zbmath-search"
     ],
-    "hash": "26fdbf7725fac0e4",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "be8bfa0df1155096",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
+  "rychlik1976central": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A central limit theorem for sums of a random number of independent random variables",
+      "authors": [
+        "Zdzisław Rychlik"
+      ],
+      "years": [
+        1976,
+        2017
+      ],
+      "venue": "Colloquium Mathematicum",
+      "volume": "35",
+      "pages": "147-158",
+      "ids": {
+        "doi": "10.4064/cm-35-1-147-158"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "2b8bed321449752c",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
+  "rychlik1976rates": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Convergence Rates in the Central Limit Theorem for Sums of a Random Number of Independent Random Variables",
+      "authors": [
+        "Z. Rychlik",
+        "D. Szynal"
+      ],
+      "years": [
+        1976,
+        2005,
+        2006
+      ],
+      "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "20",
+      "pages": "351-362",
+      "ids": {
+        "doi": "10.1137/1120038"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "8e5a4f0dc4709c93",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "shiryaev1996probability": {
     "status": "verified-search",
@@ -508,6 +751,8 @@
         2013
       ],
       "venue": "Graduate Texts in Mathematics",
+      "volume": null,
+      "pages": null,
       "ids": {
         "doi": "10.1007/978-1-4757-2539-1"
       }
@@ -515,6 +760,7 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [
       "consider adding to .bib: doi=10.1007/978-1-4757-2539-1"
     ],
@@ -522,8 +768,9 @@
       "zbmath-search",
       "crossref-search"
     ],
-    "hash": "3a0b50f7832a4d99",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "c8727357011bacd0",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   },
   "trotter1959elementary": {
     "status": "verified",
@@ -539,6 +786,8 @@
         2005
       ],
       "venue": "Archiv der Mathematik",
+      "volume": "10",
+      "pages": "226-234",
       "ids": {
         "doi": "10.1007/bf01240790"
       }
@@ -546,12 +795,46 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "00f56137a96393eb",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "533933ceee2edd30",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
+  },
+  "tuong2026sharp": {
+    "status": "manual-verified",
+    "method": "arxiv",
+    "remote": {
+      "source": "arxiv",
+      "title": "Sharp Exponents under the Truncated Rotar Functional Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional",
+      "authors": [
+        "Tran Manh Tuong"
+      ],
+      "years": [
+        2026
+      ],
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2612.31053"
+      }
+    },
+    "title_sim": 0.753,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [
+      "partial match (title_sim=0.753, year_delta=0); check translation/edition/title"
+    ],
+    "tried": [
+      "arxiv"
+    ],
+    "hash": "9a1568114e1822cb",
+    "checked_at": "2026-12-24T13:46:09+00:00",
+    "cmp_version": 2,
+    "manual_note": "Verified against arXiv:2612.31053 API metadata and local companion manuscript papers/2026-sharp-rotar-exponents/manuscript/main.tex; arXiv metadata concatenated the AMS short title and full title."
   },
   "zolotarev1984probability": {
     "status": "verified",
@@ -568,6 +851,8 @@
         2006
       ],
       "venue": "Theory of Probability &amp; Its Applications",
+      "volume": "28",
+      "pages": "278-302",
       "ids": {
         "doi": "10.1137/1128025"
       }
@@ -575,11 +860,13 @@
     "title_sim": 1.0,
     "author_ok": true,
     "year_delta": 0,
+    "loc_diff": [],
     "notes": [],
     "tried": [
       "crossref-doi"
     ],
-    "hash": "558a918e4a78d78c",
-    "checked_at": "2026-12-11T13:56:54+00:00"
+    "hash": "a40c1db8f205b7e8",
+    "checked_at": "2026-12-24T13:41:44+00:00",
+    "cmp_version": 2
   }
 }

@@ -6,8 +6,8 @@ non-vacuity witnesses, and hypothesis-ablation counterexamples.
 # claim-hash: lem:ibp_trotter=0e857f5bd6d8
 # claim-hash: thm:trotter_rate=d829494b9491
 # claim-hash: lem:smoothing=c35868c8cbd2
-# claim-hash: thm:kolmogorov_wasserstein_rates=190b93f6f382
-# claim-hash: prop:lower_bounds=1224c1a8f84f
+# claim-hash: thm:kolmogorov_wasserstein_rates=624a6419bdf4
+# claim-hash: prop:lower_bounds=9d91bac2c3c1
 # claim-hash: thm:anscombe_rotar=122cbb5cce69
 """
 
@@ -99,37 +99,42 @@ def verify_ibp_and_trotter_nonvac() -> None:
         assert eps * r_val - 1e-10 <= kap_val <= eps + r_val + 1e-10
     print("[lem:equiv_char] Two-sided equivalence inequalities verified on Exp(1)-1.")
 
-    # Verify Theorem 3.7 constants (2.19, 4.12, 2.00, 2.03, 2.79) AND threshold h_crit / 0.059
-    A1 = 2 * (35 / 16) + 168 * math.sqrt(5) / 50 + 0.5 * 52.5
-    assert A1 < 38.139 < 38.145
-    kappa0 = 1.0 / (3.0 * 38.145 * math.sqrt(2 * math.pi))
-    c_kolm_tight = (4.0 / 3.0) * ((3.0 * 38.145) ** 0.25) * ((2 * math.pi) ** (-0.375))
-    c_kolm_global = kappa0 ** (-0.25)
+    # Verify Theorem 3.7 constants (2.01 global K, 2.00 lambda K, 2.03 tight/lambda W1, 2.72 global W1)
+    # Exact max form for Kolmogorov: max(4.375/h + 7.514/h^2, 26.25/h^3) * k + h / sqrt(2*pi)
+    h0_k = 1.7369
+    assert 4.375 * h0_k**2 + 7.514 * h0_k < 26.25
+    h_star_046 = (78.75 * math.sqrt(2 * math.pi) * 0.046) ** 0.25
+    assert h_star_046 < h0_k
     c_kolm_lambda = (4.0 / 3.0) * ((3.0 * 26.25) ** 0.25) * ((2 * math.pi) ** (-0.375))
+    assert c_kolm_lambda < 2.00 < 2.01
+    a0_k = 26.25 / (h0_k**3)
+    b0_k = h0_k / math.sqrt(2 * math.pi)
+    c_kolm_mid = max((a0_k * k + b0_k) / (k**0.25) for k in np.linspace(0.046, 0.0613, 500))
+    c_kolm_high = 0.0613 ** (-0.25)
+    assert c_kolm_mid < 2.01 and c_kolm_high < 2.01
+
     c_w1_tight = 3 * math.exp(-1.0 / 6.0) * math.sqrt(2.0 / math.pi)
     h_crit = optimize.brentq(
         lambda h: 2 * h * h + math.sqrt(2 / math.pi) * h - 2 * math.exp(-0.5) / math.sqrt(2 * math.pi),
         0.1,
         1.0,
     )
-    assert math.exp(-1.0 / 6.0) * (0.059 ** (1 / 3)) < h_crit
+    assert math.exp(-1.0 / 6.0) * (0.059 ** (1 / 3)) < h_crit < 0.38
+    c1 = math.sqrt(2.0 / math.pi)
     c_w1_mid = max(
-        ((2 + 2 * math.sqrt(2 / math.pi)) * k + math.sqrt(2 / math.pi)) / (k ** (1 / 3))
-        for k in np.linspace(0.059, 0.27, 500)
+        ((2.0 + c1 / 0.38) * k + 0.76 * c1) / (k ** (1 / 3))
+        for k in np.linspace(0.059, 0.291, 500)
     )
-    c_w1_high = (1 + math.sqrt(2 / math.pi)) / (0.27 ** (1 / 3))
+    c_w1_high = (1.0 + c1) / (0.291 ** (1 / 3))
     print(
         f"[thm:kolmogorov_wasserstein_rates] constants: "
-        f"tight_K={c_kolm_tight:.4f}<2.19, global_K={c_kolm_global:.4f}<4.12, "
-        f"lambda_K={c_kolm_lambda:.4f}<2.00, tight_W1={c_w1_tight:.4f}<2.03 (h_crit={h_crit:.4f}), "
-        f"mid_W1={c_w1_mid:.4f}<2.79, high_W1={c_w1_high:.4f}<2.79"
+        f"lambda_K={c_kolm_lambda:.4f}<2.00, mid_K={c_kolm_mid:.4f}<2.01, high_K={c_kolm_high:.4f}<2.01, "
+        f"tight_W1={c_w1_tight:.4f}<2.03 (h_crit={h_crit:.4f}), "
+        f"mid_W1={c_w1_mid:.4f}<2.72, high_W1={c_w1_high:.4f}<2.72"
     )
-    assert c_kolm_tight < 2.19
-    assert c_kolm_global < 4.12
-    assert c_kolm_lambda < 2.00
     assert c_w1_tight < 2.03
-    assert c_w1_mid < 2.74 < 2.79
-    assert c_w1_high < 2.79
+    assert c_w1_mid < 2.72
+    assert c_w1_high < 2.72
 
 
 def verify_prop_lower_bounds() -> None:
@@ -171,47 +176,46 @@ def verify_prop_lower_bounds() -> None:
     assert dt_sym < 0.05  # O(1/m) = O(0.025) instead of Omega(m^{-1/2})
     print(f"[ablation prop:lower_bounds(a)] Symmetric Rademacher (mu_3=0, m=40): d_T={dt_sym:.5f} = O(m^-1)")
 
-    # Part (b): Gaussian surgery X_r = 0 on |Z| <= r, c_r * Z on |Z| > r
-    theo_kappa_coeff, _ = integrate.quad(
-        lambda u: (u**2) * min(u, 1.0) * stats.norm.pdf(u), 0.0, 20.0, limit=200
+    # Part (b): Local variance-matched Gaussian surgery Y_r = Z on |Z| > r, a_r * xi on |Z| <= r
+    r_sym, u_sym = sp.symbols("r u", positive=True)
+    phi0 = 1 / sp.sqrt(2 * sp.pi)
+    a_sym = r_sym / sp.sqrt(3)
+    w1_sym = sp.simplify(
+        2 * phi0 * (sp.integrate(u_sym, (u_sym, 0, a_sym)) + sp.integrate(r_sym - u_sym, (u_sym, a_sym, r_sym)))
     )
-    theo_kappa_coeff *= 2.0 / (3.0 * math.sqrt(2 * math.pi))
-    theo_delta_ratio = (1.0 / math.sqrt(2 * math.pi)) / (theo_kappa_coeff ** (1.0 / 3.0))
-    theo_w1_ratio = (1.0 / math.sqrt(2 * math.pi)) / (theo_kappa_coeff ** (2.0 / 3.0))
-    assert abs(theo_kappa_coeff - 0.1257) < 0.0005
-    assert abs(theo_delta_ratio - 0.7964) < 0.0005
-    assert abs(theo_w1_ratio - 1.5899) < 0.0005
+    kap_sym = sp.simplify(
+        2 * phi0 * (sp.integrate(u_sym**3, (u_sym, 0, a_sym)) + sp.integrate(u_sym**2 * (r_sym - u_sym), (u_sym, a_sym, r_sym)))
+    )
+    del_sym = sp.simplify(phi0 * a_sym)
+    assert sp.simplify(w1_sym - (5 - 2 * sp.sqrt(3)) * r_sym**2 / (3 * sp.sqrt(2 * sp.pi))) == 0
+    assert sp.simplify(kap_sym - (15 - 4 * sp.sqrt(3)) * r_sym**4 / (54 * sp.sqrt(2 * sp.pi))) == 0
+    assert sp.simplify(del_sym - r_sym / sp.sqrt(6 * sp.pi)) == 0
+    theo_delta_ratio = float(sp.simplify(del_sym / kap_sym**sp.Rational(1, 4)))
+    theo_w1_ratio = float(sp.simplify(w1_sym / kap_sym**sp.Rational(1, 2)))
+    assert abs(theo_delta_ratio - 0.4661) < 0.0002
+    assert abs(theo_w1_ratio - 0.8364) < 0.0002
 
-    for r in [0.05, 0.02, 0.005]:
+    for r in [0.1, 0.025, 0.005]:
+        p_r = 2.0 * (stats.norm.cdf(r) - 0.5)
         ez2_inner, _ = integrate.quad(lambda z: (z**2) * stats.norm.pdf(z), -r, r, limit=200)
-        cr = 1.0 / math.sqrt(1.0 - ez2_inner)
-        assert 1.0 < cr < 2.0
-        delta_jump = stats.norm.cdf(r) - 0.5
-        grid = np.linspace(cr * r, 8.0, 2000)
-        tail_sup = float(np.max(np.abs(stats.norm.cdf(grid / cr) - stats.norm.cdf(grid))))
-        assert delta_jump > tail_sup
-        delta_val = delta_jump
-
-        w1_p1, _ = integrate.quad(lambda u: abs(stats.norm.cdf(r) - stats.norm.cdf(u)), 0.0, cr * r, limit=200)
-        w1_p2, _ = integrate.quad(lambda u: stats.norm.cdf(u) - stats.norm.cdf(u / cr), cr * r, 15.0, limit=200)
-        w1_val = 2.0 * (w1_p1 + w1_p2)
-
-        k_p1, _ = integrate.quad(
-            lambda u: u * min(u, 1.0) * abs(stats.norm.cdf(r) - stats.norm.cdf(u)), 0.0, cr * r, limit=200
+        a_r = math.sqrt(ez2_inner / p_r)
+        assert 0.0 < a_r < r
+        delta_val = max(stats.norm.cdf(a_r) - 0.5, stats.norm.cdf(r) - stats.norm.cdf(a_r))
+        w1_val = 2.0 * (
+            integrate.quad(lambda u: stats.norm.cdf(u) - 0.5, 0.0, a_r, limit=200)[0]
+            + integrate.quad(lambda u: stats.norm.cdf(r) - stats.norm.cdf(u), a_r, r, limit=200)[0]
         )
-        k_p2, _ = integrate.quad(
-            lambda u: u * min(u, 1.0) * (stats.norm.cdf(u) - stats.norm.cdf(u / cr)), cr * r, 15.0, limit=200
+        kap_val = 2.0 * (
+            integrate.quad(lambda u: (u**2) * (stats.norm.cdf(u) - 0.5), 0.0, a_r, limit=200)[0]
+            + integrate.quad(lambda u: (u**2) * (stats.norm.cdf(r) - stats.norm.cdf(u)), a_r, r, limit=200)[0]
         )
-        kap_val = 2.0 * (k_p1 + k_p2)
-
         if r == 0.005:
-            assert abs(kap_val / (r**3) - theo_kappa_coeff) < 0.002
-            assert abs(delta_val / (kap_val ** (1 / 3)) - theo_delta_ratio) < 0.005
-            assert abs(w1_val / (kap_val ** (2 / 3)) - theo_w1_ratio) < 0.01
+            assert abs(delta_val / (kap_val**0.25) - theo_delta_ratio) < 0.001
+            assert abs(w1_val / (kap_val**0.5) - theo_w1_ratio) < 0.001
             print(
-                f"[prop:lower_bounds(b)] r={r}: kappa/r^3={kap_val/r**3:.6f}, "
-                f"Delta/kappa^(1/3)={delta_val/kap_val**(1/3):.6f}, "
-                f"W1/kappa^(2/3)={w1_val/kap_val**(2/3):.6f}"
+                f"[prop:lower_bounds(b)] Y_r at r={r}: a_r/r={a_r/r:.6f}, "
+                f"Delta/kappa^(1/4)={delta_val/kap_val**0.25:.6f}, "
+                f"W1/kappa^(1/2)={w1_val/kap_val**0.5:.6f}"
             )
 
 

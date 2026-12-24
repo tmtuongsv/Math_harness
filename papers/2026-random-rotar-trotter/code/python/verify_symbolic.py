@@ -3,7 +3,7 @@
 # claim-hash: lem:rotar_global_bound=d674c9ee3a01
 # claim-hash: lem:smoothing=c35868c8cbd2
 # claim-hash: thm:trotter_rate=d829494b9491
-# claim-hash: thm:kolmogorov_wasserstein_rates=190b93f6f382
+# claim-hash: thm:kolmogorov_wasserstein_rates=624a6419bdf4
 """
 
 from __future__ import annotations
@@ -191,10 +191,10 @@ def verify_nonclassical_random_rotar_example() -> None:
         unit_full = np.array([unit_rotar_l1(0.5 / j) for j in range(1, max_k + 1)])
         kappa_ub_per_m = np.cumsum(s2_arr * unit_full) / b2_cum
         mean_kappa_ub = float(np.mean(kappa_ub_per_m[nu - 1]))
-        bound_412 = 4.12 * (mean_kappa_ub**0.25)
-        print(f"  Random sum (n={n:2d}): KS_emp={ks_dist:.5f}, E[kappa_ub]={mean_kappa_ub:.6f}, bound={bound_412:.5f}")
+        bound_201 = 2.01 * (mean_kappa_ub**0.25)
+        print(f"  Random sum (n={n:2d}): KS_emp={ks_dist:.5f}, E[kappa_ub]={mean_kappa_ub:.6f}, bound={bound_201:.5f}")
         assert ks_dist < 0.015
-        assert ks_dist <= bound_412 + 0.01  # accounting for O(n_mc^{-1/2}) MC noise
+        assert ks_dist <= bound_201 + 0.01  # accounting for O(n_mc^{-1/2}) MC noise
 
 
 if __name__ == "__main__":

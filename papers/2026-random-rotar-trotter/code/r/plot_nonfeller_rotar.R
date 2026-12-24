@@ -143,14 +143,14 @@ for (idx in seq_along(n_grid)) {
   feller_rand_vec[idx] <- sum(probs * feller_m_all[m_vals])
   mix_diff <- as.numeric(probs %*% diff_mat_pos[m_vals, , drop = FALSE])
   delta_exact_vec[idx] <- max(abs(mix_diff))
-  # Use 4.12 * kappa^{1/4} (or 2.19 when kappa <= 3.4e-3); plot global 4.12 * kappa^{1/4} as suggested
-  bound_thm2_vec[idx] <- 4.12 * (kappa_rand_vec[idx]^0.25)
+  # Global sharp Kolmogorov bound 2.01 * kappa^{1/4} (Theorem 3.7(a))
+  bound_thm2_vec[idx] <- 2.01 * (kappa_rand_vec[idx]^0.25)
 }
 
 cat("\nExact random-index summary (nu_n = n + Poisson(n)):\n")
 for (idx in seq_along(n_grid)) {
   cat(sprintf(
-    "  n = %2d | Feller = %.3f | 4.12*kappa^(1/4) = %.4e | kappa_n = %.4e | kappa_rand = %.4e | Exact Delta = %.4e\n",
+    "  n = %2d | Feller = %.3f | 2.01*kappa^(1/4) = %.4e | kappa_n = %.4e | kappa_rand = %.4e | Exact Delta = %.4e\n",
     n_grid[idx], feller_rand_vec[idx], bound_thm2_vec[idx],
     kappa_m_all[n_grid[idx]], kappa_rand_vec[idx], delta_exact_vec[idx]
   ))
@@ -170,7 +170,7 @@ y_breaks <- 10^pow_seq
 y_labels <- parse(text = paste0("10^", pow_seq))
 
 metric_labels <- c(
-  bound      = expression("Bound " * 4.12 * (kappa[nu[n]]^{"rand"})^{1/4}),
+  bound      = expression("Bound " * 2.01 * (kappa[nu[n]]^{"rand"})^{1/4}),
   feller     = expression("Random Feller (" * 1/2 * ")"),
   kappa_n    = expression("Non-random " * kappa[n]),
   kappa_rand = expression("Random " * kappa[nu[n]]^{"rand"}),
@@ -242,7 +242,7 @@ df_resid$curve <- factor(df_resid$curve, levels = c("n2", "n3", "n4"))
 
 res_labels <- c(
   n2 = expression(italic(n) == 2 ~ "(" * Delta[nu[2]] == 1.93 %*% 10^-4 * ")"),
-  n3 = expression(italic(n) == 3 ~ "(" * Delta[nu[3]] == 2.45 %*% 10^-5 * ")"),
+  n3 = expression(italic(n) == 3 ~ "(" * Delta[nu[3]] == 2.31 %*% 10^-5 * ")"),
   n4 = expression(italic(n) == 4 ~ "(" * Delta[nu[4]] == 3.08 %*% 10^-6 * ")")
 )
 

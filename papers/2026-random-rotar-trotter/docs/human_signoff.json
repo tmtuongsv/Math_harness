@@ -53,9 +53,9 @@
         "random_rotar_wasserstein_kappa_rate"
       ],
       "note": "",
-      "signed_at": "2026-12-17T23:57:56+00:00",
+      "signed_at": "2026-12-24T14:03:23+00:00",
       "signer": "tmt",
-      "statement_hash": "190b93f6f382"
+      "statement_hash": "624a6419bdf4"
     },
     "thm:trotter_rate": {
       "context_hash": "5ae3894ef1db",
