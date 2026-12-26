@@ -1,0 +1,6 @@
+{
+  "reviewer": "Tran Manh Tuong",
+  "date": "2026-12-26",
+  "scope": "Novelty check within author's domain knowledge across Theorem 3.2 (sharp-exponent W_1 k-block phase transition with early linear saturation at k=3), Proposition 3.5 (Kolmogorov k-block ceiling), Theorem 3.6 (zero-log bilinear k=2 bound), Theorem 3.7 (k=4 Kolmogorov bound 5/8), Proposition 3.8 (lattice no-go), and Theorem 3.9 (universal m=2 subadditivity, three-regime block lift, and explicit C_gauss > 1.9451967), positioned against tran2026sharp, Mattner (2024), Jonas-Mattner (2025), Goldstein (2010), and Rotar/Zolotarev/Senatov non-classical CLT literature.",
+  "verdict": "confirmed-novel (within author's domain knowledge)"
+}
