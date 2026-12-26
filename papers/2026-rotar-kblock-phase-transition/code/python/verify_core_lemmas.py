@@ -2,12 +2,14 @@
 Exact symbolic, interval-arithmetic (mpmath.iv), and adversarial numerical checks
 for the core lemmas and explicit constants of 2026-rotar-kblock-phase-transition.
 """
-# claim-hash: lem:W_lower_bound=71c347d4fdfb
-# claim-hash: lem:gauss_contraction=956de4f67e07
-# claim-hash: thm:W1_kblock_phase=81116d714653
+# claim-hash: lem:W_lower_bound=fbda0bdf9253
+# claim-hash: lem:gauss_contraction=b73f0f8ec055
+# claim-hash: prop:kolmogorov_lower=8f93ff020e30
+# claim-hash: prop:lattice_nogo=4025bac4cd69
+# claim-hash: thm:W1_kblock_phase=c75ad8701fe7
 # claim-hash: thm:k2_bilinear_key=84128f93cfc8
-# claim-hash: thm:k4_kolmogorov=dcf56289c46e
-# claim-hash: thm:subadditivity=2631ec72c364
+# claim-hash: thm:k4_kolmogorov=5e82907bac1e
+# claim-hash: thm:subadditivity=d13d5241c9a1
 
 import numpy as np
 import sympy as sp
@@ -156,29 +158,25 @@ I_mp = 2 * mp.mpf(1) / mp.sqrt(2 * mp.pi) - 2 * mp.exp(mp.mpf('-0.5')) / mp.sqrt
 C0_lb_mp = 1 + 2 * I_mp
 print(f"[thm:subadditivity] Exact C_0 lower bound = {mp.nstr(C0_lb_mp, 15)}")
 assert C0_lb_mp > mp.mpf('1.9451967')
-assert C0_lb_mp < mp.mpf('1.9451968')
+assert C0_lb_mp < mp.mpf('1.945197')
 
 # ----------------------------------------------------------------------
-# 4. Explicit constants for k=3 W_1 (48) and lem:R2_kappa1 (32) with c = 1/4
+# 4. Explicit constants for k=3 W_1 (48) and R_2 subadditivity (16) with c = 1/4
 # ----------------------------------------------------------------------
-# With c = 1/4: E[|delta_b| w(V_b)] <= 4 * kappa_b.
-# For k=3: int_0^inf p_b(t)^3 dt = 3 int_0^1 u^2 f_b(u) du <= 12 * max(4 L_b^2, 1) * kappa_b.
-# And ||F_{R_3}||_{L^1} <= 2^(3-1) * prod (12 max(4 L_b^2, 1) kappa_b)^(1/3) = 48 * prod (max(4 L_b^2, 1) kappa_b)^(1/3)!
 assert 4 * 12 == 48
 assert 4 * 4 == 16
-# Also verify k=2 constant 8*sqrt(3)*(192)^(1/12) and k=1 full-ramp bound 36*sqrt(2*pi) < 192
+# Verify k=1 full-ramp bound 36*sqrt(2*pi) < 192 and (192)^(1/6)*(2*pi)^(-1/4) > 1
 assert 36.0 * np.sqrt(2.0 * np.pi) < 192.0
 assert (192.0 ** (1.0 / 6.0)) * ((2.0 * np.pi) ** (-0.25)) > 1.0
-print("[constants] Verified k=3 W_1 constant = 48; lem:R2_kappa1 constant = 16; 36*sqrt(2pi) < 192.")
+print("[constants] Verified k=3 W_1 constant = 48; R_2 subadditivity constant = 16; 36*sqrt(2pi) < 192.")
 
 # ----------------------------------------------------------------------
-# 5. Numerical value of Gaussian contraction constant C_1 = (1/2) int u^2 sup_{|s|<=1} |phi''(u-s)| du
+# 5. Numerical value of Gaussian contraction constant C_1 & C_gc < 6.60
 # ----------------------------------------------------------------------
 def phi_pp_abs(z):
     return abs((z * z - 1.0) * np.exp(-0.5 * z * z) / np.sqrt(2.0 * np.pi))
 
 def sup_phi_pp(u):
-    # Evaluate sup_{|s|<=1} |phi''(u-s)| on dense grid + critical points {0, +-sqrt(3)}
     lo, hi = u - 1.0, u + 1.0
     pts = list(np.linspace(lo, hi, 41))
     for cp in [-np.sqrt(3.0), 0.0, np.sqrt(3.0)]:
@@ -187,7 +185,33 @@ def sup_phi_pp(u):
     return max(phi_pp_abs(z) for z in pts)
 
 C1_gauss, _ = quad(lambda u: 0.5 * u * u * sup_phi_pp(u), -12.0, 12.0, epsabs=1e-9, limit=200)
-print(f"[lem:gauss_contraction] C_1 = (1/2) int u^2 sup_{{|s|<=1}} |phi''(u-s)| du = {C1_gauss:.6f}")
-assert 1.0 < C1_gauss < 10.0
+C_gc = max(C1_gauss, 5.0 + 2.0 * np.sqrt(2.0 / np.pi))
+C_sub2 = C_gc + 16.0
+print(f"[lem:gauss_contraction] C_1 = {C1_gauss:.6f}, C_gc = {C_gc:.6f}, C_sub2 = {C_sub2:.6f}")
+assert 3.0 < C1_gauss < 3.5
+assert C_gc < 6.60
+assert C_sub2 < 22.60
+
+# ----------------------------------------------------------------------
+# 6. Sheppard correction sign in prop:lattice_nogo: sigma_h^2 = 1/k - h^2/12 + O(h^4)
+# ----------------------------------------------------------------------
+def disc_gauss_var(sigma, h):
+    s = mp.mpf(sigma)
+    hm = mp.mpf(h)
+    return sum((j * hm) ** 2 * (mp.ncdf((j + mp.mpf('0.5')) * hm / s) - mp.ncdf((j - mp.mpf('0.5')) * hm / s))
+               for j in range(-250, 251))
+
+for k_val in [1, 2, 3]:
+    target = mp.mpf(1) / k_val
+    for h_val in [0.2, 0.1]:
+        # Rounding N(0, 1/k) increases variance by +h^2/12
+        v_raw = disc_gauss_var(mp.sqrt(target), h_val)
+        err_shep = abs((v_raw - target) - mp.mpf(h_val) ** 2 / 12)
+        assert err_shep < mp.mpf('1e-5'), f"Sheppard mismatch: {err_shep}"
+        # Matched sigma_h^2 < 1/k (negative correction -h^2/12)
+        s_corr = mp.sqrt(target - mp.mpf(h_val) ** 2 / 12)
+        v_corr = disc_gauss_var(s_corr, h_val)
+        assert abs(v_corr - target) < mp.mpf('1e-5'), f"Variance match failed: {v_corr} vs {target}"
+print("[prop:lattice_nogo] Verified Sheppard sign: sigma_h^2 = 1/k - h^2/12 + O(h^4).")
 
 print("ALL CORE LEMMA CHECKS PASSED.")

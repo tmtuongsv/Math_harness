@@ -59,40 +59,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "b2d1765d241dfe58",
-    "checked_at": "2026-12-23T15:06:42+00:00",
-    "cmp_version": 2
-  },
-  "bobkov2026": {
-    "status": "verified",
-    "method": "crossref",
-    "remote": {
-      "source": "crossref",
-      "title": "A quantitative Cramér-Wold theorem for Zolotarev distances",
-      "authors": [
-        "Sergey G. Bobkov",
-        "Friedrich Götze"
-      ],
-      "years": [
-        2026
-      ],
-      "venue": "Electronic Journal of Probability",
-      "volume": "31",
-      "pages": "1-19",
-      "ids": {
-        "doi": "10.1214/26-ejp1491"
-      }
-    },
-    "title_sim": 1.0,
-    "author_ok": true,
-    "year_delta": 0,
-    "loc_diff": [],
-    "notes": [],
-    "tried": [
-      "crossref-doi"
-    ],
-    "hash": "6c7d567ab2ba9bb5",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "66533b477ebcd489",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "esseen1945": {
@@ -123,8 +91,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "b3406b304206ce9f",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "1c1d79ecc96f40c4",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "gaunt2023": {
@@ -155,8 +123,39 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "f53643017554ab53",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "2f9876b6c5f7a01c",
+    "checked_at": "2026-12-26T16:22:53+00:00",
+    "cmp_version": 2
+  },
+  "goldstein2010": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Bounds on the constant in the mean central limit theorem",
+      "authors": [
+        "Larry Goldstein"
+      ],
+      "years": [
+        2010
+      ],
+      "venue": "The Annals of Probability",
+      "volume": "38",
+      "pages": "1672-1689",
+      "ids": {
+        "doi": "10.1214/10-aop527"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "a9e10406c4aa1afa",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "jonas2025": {
@@ -187,8 +186,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "fa7bba7f56559b05",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "ed0694974df7842b",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "lieb2001": {
@@ -251,8 +250,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "2d93ba52b6bd6158",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "4c7dd860813546f4",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "rio2009": {
@@ -313,8 +312,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "78b37ef3889a7f8a",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "9a95e87c33564689",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "rotar1978": {
@@ -346,8 +345,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "83138f6cf24e9aef",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "f37cf82bdcc3c8b3",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "rotar1978b": {
@@ -379,8 +378,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "618eea4583290518",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "0f850ac3356daed0",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "senatov1998": {
@@ -415,6 +414,12 @@
     "checked_at": "2026-12-23T15:06:42+00:00",
     "cmp_version": 2
   },
+  "tran2026sharp": {
+    "hash": "361f0a7327c5b5fe",
+    "status": "manual-verified",
+    "manual_note": "Verified directly against local companion manuscript papers/2026-sharp-rotar-exponents/manuscript/main.tex",
+    "checked_at": "2026-12-26T16:22:53+00:00"
+  },
   "ulyanov1977": {
     "status": "manual-verified",
     "method": "crossref",
@@ -447,9 +452,9 @@
       "crossref-doi"
     ],
     "hash": "870b558ad75568f4",
-    "checked_at": "2026-12-23T15:11:53+00:00",
+    "checked_at": "2026-12-26T16:23:32+00:00",
     "cmp_version": 2,
-    "manual_note": "Verified directly via Crossref DOI 10.1137/1121033 (V. V. Ul'yanov, Theory Probab. Appl. 21, 1977, pp. 270-282; curly apostrophe in Crossref author field)"
+    "manual_note": "Verified Crossref DOI 10.1137/1121033 (TPA 21, 1977, pp. 270-282, V. V. Ul'yanov; curly apostrophe in Crossref author metadata)"
   },
   "vallender1974": {
     "status": "verified",
@@ -480,8 +485,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "c31580680c1d13fb",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "08c67bfac4f08503",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "zolotarev1978": {
@@ -513,8 +518,8 @@
     "tried": [
       "crossref-doi"
     ],
-    "hash": "94d6aef72595d602",
-    "checked_at": "2026-12-23T15:06:42+00:00",
+    "hash": "5d53d543041484f6",
+    "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
   "zolotarev1997": {

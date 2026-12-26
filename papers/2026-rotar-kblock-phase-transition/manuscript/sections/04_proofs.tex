@@ -4,7 +4,7 @@
 \subsection{Proof of Lemma~\ref{lem:W_lower_bound}}
 
 \begin{proof}[Proof of Lemma~\ref{lem:W_lower_bound}]
-For~\eqref{eq:w_subadd}, since $w$ is even and nondecreasing on $[0,\infty)$, $w(x+y) \le w(|x|+|y|)$, so we may assume $a := |x| \ge 0$ and $b := |y| \ge 0$. If $a + b \le 1$, then $a, b \le 1$ and $(a+b)^2 \le 2(a^2+b^2)$. If $a + b > 1$, then: (i) when $a, b \le 1$, $a+b < (a+b)^2 \le 2(a^2+b^2) = 2(w(a)+w(b))$; (ii) when $a > 1, b \le 1$, $a + b \le 2a + 2b^2$ because $b \le 1 < a$ gives $b \le a$; (iii) symmetrically for $a \le 1, b > 1$; and (iv) when $a, b > 1$, $a + b \le 2(a + b)$. Equality holds at $x = y \in (0, 1/2]$.
+For~\eqref{eq:w_subadd}, since $w$ is even and nondecreasing on $[0,\infty)$, $w(x+y) \le w(|x|+|y|)$, so we may assume $a := |x| \ge 0$ and $b := |y| \ge 0$. If $a + b \le 1$, then $a, b \le 1$ and $(a+b)^2 \le 2(a^2+b^2)$. If $a + b > 1$, then: (i) when $a, b \le 1$, $a+b < (a+b)^2 \le 2(a^2+b^2) = 2(w(a)+w(b))$; (ii) when $a > 1, b \le 1$, $a + b \le 2a + 2b^2$ because $b \le 1 < a$ gives $b \le a$; (iii) symmetrically for $a \le 1, b > 1$; and (iv) when $a, b > 1$, $a + b \le 2(a + b)$. Equality holds for every $x = y \in [-1/2, 1/2]$.
 
 For~\eqref{eq:W_lb}, by symmetry in $(u, v)$ and oddness of $W$ ($W(-x) = -W(x)$, $w(-x) = w(x)$), it suffices to prove $W(u) - W(v) \ge \frac{1}{4}(u - v)w(u)$ whenever $u \ge 0$ and $|v| \le u$ (so $\max(w(u),w(v)) = w(u)$ and $|u-v| = u-v$). We check all five disjoint regions:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
@@ -16,7 +16,7 @@ For~\eqref{eq:W_lb}, by symmetry in $(u, v)$ and oddness of $W$ ($W(-x) = -W(x)$
     \[
     \frac{u^3 - v^3}{3} - \frac{1}{4}(u-v)u^2 = \frac{(u-v)(u+2v)^2}{12} \ge 0,
     \]
-    with equality precisely at $v = -u/2$.
+    with equality precisely at $v = -u/2$ (and $u = v = 0$).
     \item \emph{$u > 1$, $0 \le v \le 1$:}
     \[
     \Big(\frac{u^2}{2} - \frac{1}{6} - \frac{v^3}{3}\Big) - \frac{1}{4}(u-v)u = \frac{(u-1)(u+1+v)}{4} + \frac{(1-v)(2v+1)^2}{12} \ge 0.
@@ -38,34 +38,34 @@ For~\eqref{eq:W_lb}, by symmetry in $(u, v)$ and oddness of $W$ ($W(-x) = -W(x)$
 \label{lem:one_sided_lip}
 Let $U \in L^2(\PP)$ have law $P$ and $V \sim \mathcal{N}(0, \Theta)$ ($\Theta > 0$) have law $Q$, density $q$ with peak $L := \|q\|_\infty = (2\pi\Theta)^{-1/2}$, and let $D := F_U - F_V$ and $\kappa := \kappa_1(U, V)$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-    \item \emph{Local peak bound:} For any interval $I = [a, a+\delta]$ ($\delta > 0$), writing $I_{\pm} := [a-\delta, a+2\delta]$, $A := \int_{I_\pm} |D(u)|\,du$, and $L_I := \sup_{u \in I_\pm} q(u)$, one has
+    \item \emph{Local peak bound:} For any closed interval $I = [a, a+\delta]$ ($\delta > 0$), writing $I_{\pm} := [a-\delta, a+2\delta]$, $A := \int_{I_\pm} |D(u)|\,du$, and $L_I := \sup_{u \in I_\pm} q(u)$, one has
     \[
     M_I := \sup_{u \in I} |D(u)| \le \sqrt{4 L_I A} + \frac{2}{\delta}\,A.
     \]
     \item \emph{Global $L^\infty$ and $W_1$ bounds:} If $\Theta \in (0, 1]$, then
     \[
-    \|D\|_\infty \le (192 L^3)^{1/4}\kappa^{1/4}, \qquad W_1(P, Q) \le 3\max\!\big(\|D\|_\infty^{2/3}\kappa^{1/3},\, \kappa\big).
+    \|D\|_\infty := \sup_{x \in \RR} |D(x)| \le (192 L^3)^{1/4}\kappa^{1/4}, \qquad W_1(P, Q) \le 3\max\!\big(\|D\|_\infty^{2/3}\kappa^{1/3},\, \kappa\big).
     \]
-    Moreover, if in addition $\kappa \le 1$ (in particular, whenever $\Var(U) = \Theta \le 1$ by~\eqref{eq:tonelli_bound}), then $W_1(P, Q) \le 3(192)^{1/6} L^{1/2}\kappa^{1/2}$.
+    Moreover, if in addition $\kappa \le 1$ (in particular, whenever $\EE[U] = 0$ and $\Var(U) = \Theta \le 1$ by~\eqref{eq:tonelli_bound}), then $W_1(P, Q) \le 3(192)^{1/6} L^{1/2}\kappa^{1/2}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Because $F_U$ is nondecreasing (so all jumps of $D$ are upward), for every $x_1 < x_2$ in $I_\pm$ we have $D(x_2) - D(x_1) \ge -\int_{x_1}^{x_2} q(u)\,du \ge -L_I(x_2 - x_1)$. Take $u_0 \in I$ with $|D(u_0)|$ arbitrarily close to $M_I$. If $D(u_0) > 0$, then for $t \in [0, \min(D(u_0)/(2L_I), \delta)]$ we have $u_0 + t \in I_\pm$ and $D(u_0 + t) \ge D(u_0) - L_I t \ge D(u_0)/2$; integrating over this sub-interval gives $\frac{D(u_0)}{2}\min(\frac{D(u_0)}{2L_I}, \delta) \le A$. If $D(u_0) < 0$, the symmetric argument on $u_0 - t \in I_\pm$ ($t \ge 0$) gives the same inequality for $|D(u_0)|$. Letting $|D(u_0)| \uparrow M_I$ yields $\frac{M_I}{2}\min(\frac{M_I}{2L_I}, \delta) \le A$. If $M_I/(2L_I) \le \delta$, then $M_I^2 \le 4 L_I A \implies M_I \le \sqrt{4L_I A}$; otherwise $M_I \le (2/\delta)A$, proving~(i).
+Because $F_U$ is right-continuous and nondecreasing (so all jumps of $D$ are upward), $D(x_2) - D(x_1) \ge -\int_{x_1}^{x_2} q(u)\,du \ge -L_I(x_2 - x_1)$ for all $x_1 < x_2$ in $I_\pm$, irrespective of atoms at the endpoints. Take a sequence $u_n \in I$ with $|D(u_n)| \to M_I$. For each $n$: if $D(u_n) > 0$, then for every $t \in [0, \min(D(u_n)/(2L_I), \delta)]$ we have $u_n + t \in I_\pm$ and $D(u_n + t) \ge D(u_n) - L_I t \ge D(u_n)/2$; integrating over this sub-interval yields $\frac{D(u_n)}{2}\min(\frac{D(u_n)}{2L_I}, \delta) \le A$. If $D(u_n) < 0$, the symmetric argument on $u_n - t \in I_\pm$ ($t \in [0, \min(|D(u_n)|/(2L_I), \delta)]$) yields the same inequality for $|D(u_n)|$. Passing to the limit $n \to \infty$ gives $\frac{M_I}{2}\min(\frac{M_I}{2L_I}, \delta) \le A$. If $M_I/(2L_I) \le \delta$, then $M_I^2 \le 4 L_I A \implies M_I \le \sqrt{4L_I A}$; otherwise $M_I \le (2/\delta)A$, proving~(i).
 
-For~(ii), let $M := \|D\|_\infty \in [0, 1]$. If $M = 0$ the bounds are trivial; otherwise pick $x_0 \in \RR$ with $|D(x_0)| \uparrow M$ and consider the full one-sided ramp of length $H := M/L$ (going right if $D(x_0) > 0$, left if $D(x_0) < 0$), along which $|D(x_0 \pm t)| \ge M(1 - t/H)$ for $t \in [0, H]$. Since $w$ is even and nondecreasing on $[0, \infty)$, shifting the interval $[x_0, x_0 + H]$ toward the origin only decreases $\int_0^H w(x_0 + t)(1 - t/H)\,dt$, so without loss of generality $-H \le x_0 \le 0$ and $|x_0 + t| \le H$ on $[0, H]$.
+For~(ii), let $M_{\mathrm{glob}} := \|D\|_\infty \in [0, 1]$. If $M_{\mathrm{glob}} = 0$ the bounds are trivial; otherwise pick $x_n \in \RR$ with $m_n := |D(x_n)| \uparrow M_{\mathrm{glob}}$ and consider the full one-sided ramp of length $H_n := m_n/L$ (going right if $D(x_n) > 0$, left if $D(x_n) < 0$), along which $|D(x_n \pm t)| \ge m_n(1 - t/H_n)$ for $t \in [0, H_n]$. Since $w$ is even and nondecreasing on $[0, \infty)$, shifting $[x_n, x_n + H_n]$ (or $[x_n - H_n, x_n]$) toward the origin only decreases $\int_0^{H_n} w(x_n \pm t)(1 - t/H_n)\,dt$, so without loss of generality $-H_n \le x_n \le 0$ and $|x_n + t| \le H_n$ on $[0, H_n]$.
 \begin{itemize}[leftmargin=2em]
-    \item If $H \le 1$, then $w(x_0 + t) = (x_0 + t)^2$ on $[0, H]$, and minimizing the quadratic $\int_0^1 (a + s)^2(1-s)\,ds$ over $a \in [-1, 0]$ (attained at $a = -1/3$) gives
+    \item If $H_n \le 1$, then $w(x_n + t) = (x_n + t)^2$ on $[0, H_n]$, and minimizing the quadratic $\int_0^1 (a + s)^2(1-s)\,ds$ over $a \in [-1, 0]$ (attained at $a = -1/3$) gives
     \[
-    \kappa \ge M H^3 \int_0^1 \Big(s - \frac{1}{3}\Big)^2(1-s)\,ds = \frac{M H^3}{36} = \frac{M^4}{36 L^3} > \frac{M^4}{192 L^3}.
+    \kappa \ge m_n H_n^3 \int_0^1 \Big(s - \frac{1}{3}\Big)^2(1-s)\,ds = \frac{m_n H_n^3}{36} = \frac{m_n^4}{36 L^3} > \frac{m_n^4}{192 L^3}.
     \]
-    \item If $H > 1$, then $\Theta \le 1$ implies $L = (2\pi\Theta)^{-1/2} \ge (2\pi)^{-1/2}$, hence $H = M/L \le \sqrt{2\pi}$. On $\{|u| \le H\}$ we have $w(u) \ge u^2/H$, so the same minimization yields
+    \item If $H_n > 1$, then $\Theta \le 1$ implies $L = (2\pi\Theta)^{-1/2} \ge (2\pi)^{-1/2}$, hence $H_n = m_n/L \le \sqrt{2\pi}$. On $\{|u| \le H_n\}$ we have $w(u) \ge u^2/H_n$, so the same minimization yields
     \[
-    \kappa \ge \frac{M H^2}{36} = \frac{M^4}{36 H L^3} \ge \frac{M^4}{36\sqrt{2\pi}\,L^3} > \frac{M^4}{192 L^3},
+    \kappa \ge \frac{m_n H_n^2}{36} = \frac{m_n^4}{36 H_n L^3} \ge \frac{m_n^4}{36\sqrt{2\pi}\,L^3} > \frac{m_n^4}{192 L^3},
     \]
     since $36\sqrt{2\pi} \approx 90.24 < 192$.
 \end{itemize}
-In both cases $\|D\|_\infty \le (192 L^3)^{1/4}\kappa^{1/4}$. Next, for every $\varepsilon \in (0, 1]$, since $w(x) \ge \varepsilon^2$ on $\{|x| > \varepsilon\}$,
+Letting $n \to \infty$ gives $\|D\|_\infty \le (192 L^3)^{1/4}\kappa^{1/4}$. Next, for every $\varepsilon \in (0, 1]$, since $w(x) \ge \varepsilon^2$ on $\{|x| > \varepsilon\}$,
 \[
 W_1(P, Q) = \int_{|x|\le \varepsilon} |D(x)|\,dx + \int_{|x| > \varepsilon} |D(x)|\,dx \le 2\varepsilon\|D\|_\infty + \frac{\kappa}{\varepsilon^2}.
 \]
@@ -74,7 +74,7 @@ If $\kappa \le \|D\|_\infty$, choosing $\varepsilon := (\kappa/\|D\|_\infty)^{1/
 
 \begin{lemma}[Proper-Subset Terms in the Bergstr\"om Expansion]
 \label{lem:proper_subsets}
-Under Assumption~\ref{ass:k_block}, for every nonempty proper subset $A \subsetneq \{1, \dots, k\}$, let $R_A := *_{b \in A}(P_b - Q_b)$ and $\gamma_{A^c} := *_{b \notin A} Q_b$. Then there exists an explicit constant $C_{\mathrm{prop}}(k, c_0) > 0$ such that
+Under Assumption~\ref{ass:k_block}, for every nonempty proper subset $A \subsetneq \{1, \dots, k\}$, let $R_A := *_{b \in A}(P_b - Q_b)$ and $\gamma_{A^c} := *_{b \notin A} Q_b$. Then there exists an explicitly computable constant $C_{\mathrm{prop}}(k, c_0) > 0$ such that
 \[
 \|F_{R_A * \gamma_{A^c}}\|_\infty + \|F_{R_A * \gamma_{A^c}}\|_{L^1} \le C_{\mathrm{prop}}(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}.
 \]
@@ -101,11 +101,11 @@ F_{S_m/B_m} - \Phi = \sum_{\emptyset \ne A \subsetneq \{1,\dots,k\}} F_{R_A * \g
 \]
 By Lemma~\ref{lem:proper_subsets}, the sum over all proper subsets has $L^1$-norm at most $C(k,c_0)\tilde{\kappa}_{m,\mathrm{blk}}$, which is bounded by $C(k,c_0)\tilde{\kappa}_{m,\mathrm{blk}}^{\min((k+1)/4,1)}$ since $\tilde{\kappa}_{m,\mathrm{blk}} \le 1$. For $k = 1$, Lemma~\ref{lem:one_sided_lip}(ii) already gives $W_1(P_1, Q_1) \le 3(192)^{1/6} L_1^{1/2}\kappa_1^{1/2}$.
 
-Now let $k \in \{2, 3\}$. On an enlarged probability space, let $(U_b, V_b)$ ($b=1,\dots,k$) be independent comonotone (quantile) couplings of $(P_b, Q_b)$, and set $\delta_b := U_b - V_b$ and $p_b(t) := \PP(|\delta_b| > t)$ for $t \ge 0$. Define the $k$-th finite difference
+Now let $k \in \{2, 3\}$. Work on the canonical product probability space $((0,1)^k, \mathcal{B}((0,1)^k), \mathrm{Leb}^{\otimes k})$ with coordinate projections $\xi_1, \dots, \xi_k \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}(0,1)$, and define the independent comonotone (quantile) couplings $(\tilde{U}_b, \tilde{V}_b) := (F_{P_b}^{-1}(\xi_b), \Phi_{\Theta_b}^{-1}(\xi_b))$ ($b = 1, \dots, k$), where $F^{-1}(u) := \inf\{x \in \RR : F(x) \ge u\}$ is measurable and pushes $\mathrm{Unif}(0,1)$ forward to the corresponding law (even in the presence of atoms or plateaus). Set $\delta_b := \tilde{U}_b - \tilde{V}_b$ and $p_b(t) := \PP(|\delta_b| > t)$ for $t \ge 0$. Define the $k$-th finite difference
 \[
-\Delta_k A(x) := \sum_{\epsilon \in \{0,1\}^k} (-1)^{|\epsilon|} \ind_{\{\sum_{b=1}^k W_b(\epsilon_b) \le x\}}, \qquad W_b(0) := U_b,\; W_b(1) := V_b.
+\Delta_k A(x) := \sum_{\epsilon \in \{0,1\}^k} (-1)^{|\epsilon|} \ind_{\{\sum_{b=1}^k W_b(\epsilon_b) \le x\}}, \qquad W_b(0) := \tilde{U}_b,\; W_b(1) := \tilde{V}_b.
 \]
-By independence of the blocks, $F_{R_k}(x) = \EE[\Delta_k A(x)]$ for every $x \in \RR$. Almost surely, choose $b^* \in \arg\min_{1\le b\le k}|\delta_b|$; pairing the $2^{k-1}$ terms that agree on all coordinates $b \ne b^*$ expresses $|\Delta_k A(x)|$ as a sum of at most $2^{k-1}$ indicators of intervals of length $|\delta_{b^*}| = \min_b |\delta_b|$. By Tonelli's theorem and H\"older's inequality,
+By independence of the pairs $(\tilde{U}_b, \tilde{V}_b)$, expanding the expectation gives $F_{R_k}(x) = \EE[\Delta_k A(x)]$ for every $x \in \RR$. Almost surely, pick $b^* \in \arg\min_{1\le b\le k}|\delta_b|$; pairing the $2^{k-1}$ terms that agree on all coordinates $b \ne b^*$ expresses $|\Delta_k A(x)|$ as a sum of at most $2^{k-1}$ indicators of intervals of length $|\delta_{b^*}| = \min_b |\delta_b|$. By Tonelli's theorem and H\"older's inequality,
 \begin{equation}
 \label{eq:deltak_holder}
 \begin{aligned}
@@ -113,34 +113,48 @@ By independence of the blocks, $F_{R_k}(x) = \EE[\Delta_k A(x)]$ for every $x \i
 &= 2^{k-1}\int_0^\infty \prod_{b=1}^k p_b(t)\,dt \le 2^{k-1}\prod_{b=1}^k \left(\int_0^\infty p_b(t)^k\,dt\right)^{1/k}.
 \end{aligned}
 \end{equation}
-Since $W$ is odd and strictly increasing with $|W(x)| \le \frac{1}{2}x^2$, both $W(U_b)$ and $W(V_b)$ lie in $L^1(\PP)$, and $(W(U_b), W(V_b))$ is the quantile coupling of their laws. By Vallender's identity \cite[Eq.~(1)]{vallender1974} and Lemma~\ref{lem:W_lower_bound} (with sharp constant $1/4$),
+(Note that applying H\"older's inequality directly to $\EE|\delta_b|^{1/3}$ against $w(\tilde{V}_b)^{-1/2}$ fails because $\EE[w(\tilde{V}_b)^{-1/2}] = \infty$; passing through the survival function $p_b(t)$ avoids this singularity.)
+
+Since $W$ is odd, continuous, and strictly increasing with $|W(x)| \le \frac{1}{2}x^2$, both $W(\tilde{U}_b)$ and $W(\tilde{V}_b)$ lie in $L^1(\PP)$, and $(W(\tilde{U}_b), W(\tilde{V}_b))$ is the quantile coupling of their laws. By Vallender's identity \cite[Eq.~(1)]{vallender1974} and Lemma~\ref{lem:W_lower_bound} (with sharp constant $1/4$),
 \begin{equation}
 \label{eq:delta_w_moment}
-\frac{1}{4}\,\EE\big[|\delta_b|\,w(V_b)\big] \le \EE|W(U_b) - W(V_b)| = \int_{\RR} w(x)\,|F_{U_b}(x) - F_{V_b}(x)|\,dx = \kappa_b.
+\frac{1}{4}\,\EE\big[|\delta_b|\,w(\tilde{V}_b)\big] \le \EE|W(\tilde{U}_b) - W(\tilde{V}_b)| = \int_{\RR} w(x)\,|F_{U_b}(x) - F_{\gamma_b}(x)|\,dx = \kappa_b.
 \end{equation}
-Let $f_b : (0, 1) \to [0, \infty)$ be the equimeasurable decreasing rearrangement of $|\delta_b|$ (so $\mathrm{Leb}(\{u : f_b(u) > t\}) = p_b(t)$) and $B_{b,*} : (0, 1) \to [0, \infty)$ the increasing rearrangement of $w(V_b)$. Since $V_b$ has Lebesgue density bounded by $L_b$, for every $s \in [0, 1]$ we have $\PP(w(V_b) \le s) = \PP(|V_b| \le \sqrt{s}) \le 2L_b\sqrt{s}$, whereas for $s > 1$ we have $\PP(w(V_b) \le s) \le 1$. Inverting this tail bound gives, for every $u \in (0, 1)$,
+Define the measurable decreasing rearrangement of $|\delta_b|$ and increasing rearrangement of $w(\tilde{V}_b)$ on $(0, 1)$ by
+\[
+f_b(u) := \inf\{s \ge 0 : \PP(|\delta_b| > s) \le u\}, \qquad B_{b,*}(u) := \inf\{t \ge 0 : \PP(w(\tilde{V}_b) \le t) \ge u\},
+\]
+so that $\{u \in (0,1) : f_b(u) > s\} = (0, p_b(s))$ and $\{u \in (0,1) : B_{b,*}(u) > t\} = (\PP(w(\tilde{V}_b) \le t), 1)$ up to endpoints. By Tonelli's theorem and the Fr\'echet--Hoeffding lower bound $\PP(E \cap F) \ge (\PP(E) + \PP(F) - 1)_+$, we obtain the self-contained reverse Hardy--Littlewood rearrangement inequality (cf.\ \cite[Ch.~3]{lieb2001} for rearrangement theory):
+\begin{align*}
+\EE\big[|\delta_b|\,w(\tilde{V}_b)\big]
+&= \iint_{(0,\infty)^2} \PP\big(|\delta_b| > s,\; w(\tilde{V}_b) > t\big)\,ds\,dt \\
+&\ge \iint_{(0,\infty)^2} \big(\PP(|\delta_b| > s) + \PP(w(\tilde{V}_b) > t) - 1\big)_+\,ds\,dt \\
+&= \iint_{(0,\infty)^2} \mathrm{Leb}\!\Big((0, p_b(s)) \cap (\PP(w(\tilde{V}_b) \le t), 1)\Big)\,ds\,dt = \int_0^1 f_b(u)\,B_{b,*}(u)\,du.
+\end{align*}
+Since $\tilde{V}_b$ has Lebesgue density bounded by $L_b$, for every $s \in [0, 1]$ we have $\PP(w(\tilde{V}_b) \le s) = \PP(|\tilde{V}_b| \le \sqrt{s}) \le 2L_b\sqrt{s}$, whereas for $s > 1$ we have $\PP(w(\tilde{V}_b) \le s) \le 1$. Inverting this bound yields, for every $u \in (0, 1)$,
 \[
 B_{b,*}(u) \ge \min\!\left(\frac{u^2}{4L_b^2},\, 1\right) \ge \min\!\left(\frac{1}{4L_b^2},\, 1\right) u^2.
 \]
-By the reverse Hardy--Littlewood rearrangement inequality \cite[Ch.~3]{lieb2001} and~\eqref{eq:delta_w_moment},
+Combining this with~\eqref{eq:delta_w_moment} and the reverse rearrangement inequality gives
 \begin{equation}
 \label{eq:rearrangement_u2}
-4\kappa_b \ge \EE\big[|\delta_b|\,w(V_b)\big] \ge \int_0^1 f_b(u)\,B_{b,*}(u)\,du \ge \min\!\left(\frac{1}{4L_b^2},\, 1\right)\int_0^1 u^2 f_b(u)\,du.
+4\kappa_b \ge \EE\big[|\delta_b|\,w(\tilde{V}_b)\big] \ge \int_0^1 f_b(u)\,B_{b,*}(u)\,du \ge \min\!\left(\frac{1}{4L_b^2},\, 1\right)\int_0^1 u^2 f_b(u)\,du.
 \end{equation}
-On the other hand, by Tonelli's theorem (layer-cake representation for the decreasing function $f_b$), for every integer $k \ge 1$,
+On the other hand, by Tonelli's theorem (layer-cake representation for the nonincreasing function $f_b$, valid even when $|\delta_b|$ has atoms), for every integer $r \ge 1$,
 \begin{align*}
-\int_0^\infty p_b(t)^k\,dt &= \int_0^\infty \left(\int_0^1 \ind_{\{f_b(u) > t\}}\,du\right)^k dt \\
-&= \int_{(0,1)^k} f_b\!\big(\max(u_1,\dots,u_k)\big)\,du_1\cdots du_k = \int_0^1 k u^{k-1} f_b(u)\,du.
+\int_0^\infty p_b(t)^r\,dt &= \int_0^\infty \left(\int_0^1 \ind_{\{f_b(u) > t\}}\,du\right)^r dt \\
+&= \int_{(0,1)^r} f_b\!\big(\max(u_1,\dots,u_r)\big)\,du_1\cdots du_r = \int_0^1 r u^{r-1} f_b(u)\,du,
 \end{align*}
+since $\max(u_1,\dots,u_r)$ has density $r u^{r-1}$ on $(0, 1)$.
 \begin{itemize}[leftmargin=2em]
-    \item \emph{Case $k = 3$:} Substituting~\eqref{eq:rearrangement_u2} gives $\int_0^\infty p_b(t)^3\,dt = 3\int_0^1 u^2 f_b(u)\,du \le 12\max(4L_b^2, 1)\kappa_b$. Inserting this into~\eqref{eq:deltak_holder} (with $2^{3-1} = 4$) yields
+    \item \emph{Case $k = 3$:} Applying the layer-cake identity with $r = 3$ and substituting~\eqref{eq:rearrangement_u2} gives $\int_0^\infty p_b(t)^3\,dt = 3\int_0^1 u^2 f_b(u)\,du \le 12\max(4L_b^2, 1)\kappa_b$. Inserting this into~\eqref{eq:deltak_holder} (with $2^{3-1} = 4$) yields
     \[
     \|F_{R_3}\|_{L^1} \le 48 \prod_{b=1}^3 \Big(\max(4L_b^2, 1)\,\kappa_b\Big)^{1/3} \le 16\max(4(2\pi c_0)^{-1}, 1)\,\tilde{\kappa}_{m,\mathrm{blk}},
     \]
     by AM--GM.
-    \item \emph{Case $k = 2$:} By Cauchy--Schwarz between $M_b := \int_0^1 f_b(u)\,du = \EE|\delta_b| = W_1(P_b, Q_b) \le 3(192)^{1/6}L_b^{1/2}\kappa_b^{1/2}$ (Lemma~\ref{lem:one_sided_lip}(ii), since $\Theta_b \le 1$ and $\kappa_b \le \Theta_b \le 1$) and $N_b := \int_0^1 u^2 f_b(u)\,du \le 4\max(4L_b^2, 1)\kappa_b$, we obtain
+    \item \emph{Case $k = 2$:} By Cauchy--Schwarz between $M_b^{(1)} := \int_0^1 f_b(u)\,du = \EE|\delta_b| = W_1(P_b, Q_b) \le 3(192)^{1/6}L_b^{1/2}\kappa_b^{1/2}$ (Lemma~\ref{lem:one_sided_lip}(ii), since $\Theta_b \le 1$ and $\kappa_b \le \Theta_b \le 1$) and $N_b := \int_0^1 u^2 f_b(u)\,du \le 4\max(4L_b^2, 1)\kappa_b$, the layer-cake identity with $r = 2$ gives
     \[
-    \int_0^\infty p_b(t)^2\,dt = 2\int_0^1 u f_b(u)\,du \le 2\sqrt{M_b N_b} \le 4\sqrt{3}\,(192)^{1/12}\max(2L_b, 1)L_b^{1/4}\kappa_b^{3/4}.
+    \int_0^\infty p_b(t)^2\,dt = 2\int_0^1 u f_b(u)\,du \le 2\sqrt{M_b^{(1)} N_b} \le 4\sqrt{3}\,(192)^{1/12}\max(2L_b, 1)L_b^{1/4}\kappa_b^{3/4}.
     \]
     Substituting into~\eqref{eq:deltak_holder} (with $2^{2-1} = 2$) yields
     \[
@@ -151,24 +165,44 @@ On the other hand, by Tonelli's theorem (layer-cake representation for the decre
 
 \emph{Part~(ii) (Sharp-exponent lower bounds):} Fix $k \in \{1, 2, 3\}$ and let $X_1, \dots, X_k$ be i.i.d.\ copies of the local surgery $Y_r$ ($r \in (0, 1/5]$) with singleton blocks ($\Theta_b = 1/k = c_0$). Since $F_{Y_r}(u) = \Phi(u)$ for $|u| \ge 2r$ and $2r/\sqrt{k} < 1$, direct scaling gives $\kappa_b = k^{-3/2}\kappa_1(Y_r, Z) = \Theta(r^4)$ and $\tilde{\kappa}_{k,\mathrm{blk}} = \Theta(r^4)$. Write $P_1 - Q_1 = \mu_{\mathrm{at}} - \mu_{\mathrm{ac}}$, where $\mu_{\mathrm{at}}$ is the two-point atomic part of $P_1$ (supported at $\pm\sigma_r/\sqrt{k}$ with total mass $p_0 := \PP(|Z|\le 2r) = \Theta(r)$) and $\mu_{\mathrm{ac}}$ is the Gaussian restriction to $[-2r/\sqrt{k}, 2r/\sqrt{k}]$ (with total mass $p_0$ and Lebesgue density bounded by $L_1 = (k/(2\pi))^{1/2}$). Expanding
 \[
-R_k = \sum_{j=0}^k (-1)^j \binom{k}{j} \mu_{\mathrm{at}}^{*(k-j)} * \mu_{\mathrm{ac}}^{*j},
+R_k = \mu_{\mathrm{at}}^{*k} + \sum_{j=1}^k (-1)^j \binom{k}{j} \mu_{\mathrm{at}}^{*(k-j)} * \mu_{\mathrm{ac}}^{*j},
 \]
-the $j = 0$ term is purely atomic on the grid $\{(\sigma_r/\sqrt{k})(2i-k) : 0 \le i \le k\}$ (spacing $2\sigma_r/\sqrt{k} = \Theta(r)$) with jump $a_k := \binom{k}{\lfloor k/2 \rfloor}2^{-k}p_0^k = \Theta(r^k)$ at the mode $x^* \in \{0, \sigma_r/\sqrt{k}\}$. For every $j \ge 1$, Young's inequality bounds the Lebesgue density of $\mu_{\mathrm{at}}^{*(k-j)} * \mu_{\mathrm{ac}}^{*j}$ by $p_0^{k-1}L_1 = \mathcal{O}(r^{k-1})$, so the continuous part of $F_{R_k}$ has Lipschitz constant $M_k = \mathcal{O}(r^{k-1})$. Consequently, on one side of $x^*$ we have $|F_{R_k}(x)| \ge a_k/4$ across an interval of length $\min(\sigma_r/\sqrt{k}, a_k/(4M_k)) = \Theta(r)$, giving $\|F_{R_k}\|_{L^1} = \Omega(r^{k+1})$ (and $\mathcal{O}(r^{k+1})$ by Part~(i)). Meanwhile, for every proper subset $A \subsetneq \{1,\dots,k\}$, symmetry of $Y_r$ gives $\int y^2 D_1(y)\,dy = -\frac{1}{3}\EE[Y_r^3] = 0$, so expanding $(D_1 * q_{\Theta_{A^c}})(x)$ to third order in $y$ yields $\|F_{R_A*\gamma_{A^c}}\|_{L^1} \le 2^{|A|-1}\frac{1}{6}\|q'''_{\Theta_{A^c}}\|_{L^1}\int_{-2r/\sqrt{k}}^{2r/\sqrt{k}} |y|^3|D_1(y)|\,dy = \mathcal{O}(r^5)$. For $k \in \{1, 2, 3\}$, $r^{k+1} \gg r^5$, so $W_1(S_k/\sqrt{k}, Z) = \Theta(r^{k+1}) = \Theta(\tilde{\kappa}_{k,\mathrm{blk}}^{(k+1)/4})$. Finally, for every $k \ge 1$, i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks satisfy $\tilde{\kappa}_{m,\mathrm{blk}} = \Theta(m^{-1/2})$ and $W_1(S_m/\sqrt{m}, Z) = \Theta(m^{-1/2})$, enforcing $\gamma \le 1$.
+the $j = 0$ term $\mu_{\mathrm{at}}^{*k}$ is purely atomic on the grid $\{(\sigma_r/\sqrt{k})(2i-k) : 0 \le i \le k\}$ (adjacent spacing $2\sigma_r/\sqrt{k} \ge 2r/\sqrt{3k}$) with jump $a_k := \binom{k}{\lfloor k/2 \rfloor}2^{-k}p_0^k$ at the mode $x^* \in \{0, \sigma_r/\sqrt{k}\}$. For each $j \in \{1, \dots, k\}$, since $\|\mu_{\mathrm{at}}\|_{\mathrm{TV}} = \|\mu_{\mathrm{ac}}\|_{\mathrm{TV}} = p_0$ and $\mu_{\mathrm{ac}}$ has Lebesgue density $\le L_1$, Young's inequality bounds the Lebesgue density of $\mu_{\mathrm{at}}^{*(k-j)} * \mu_{\mathrm{ac}}^{*j}$ by $p_0^{k-1}L_1$. Summing over $j = 1, \dots, k$ with the binomial coefficients shows that the continuous part of $F_{R_k}$ has explicit Lipschitz constant
+\[
+\Lambda_k := \sum_{j=1}^k \binom{k}{j} p_0^{k-1} L_1 = (2^k - 1)\,p_0^{k-1} L_1.
+\]
+Since $F_{R_k}(x^*) - F_{R_k}(x^*-) = a_k$, either $F_{R_k}(x^*) \ge a_k/2$ or $F_{R_k}(x^*-) \le -a_k/2$. Because $\mu_{\mathrm{at}}^{*k}$ has no other atoms within distance $2\sigma_r/\sqrt{k}$ of $x^*$, on the corresponding side of $x^*$ we have $|F_{R_k}(x)| \ge a_k/4$ across an entire interval of length
+\[
+\ell_k(r) := \min\!\left(\frac{\sigma_r}{\sqrt{k}},\, \frac{a_k}{4\Lambda_k}\right) = \min\!\left(\frac{\sigma_r}{\sqrt{k}},\, \frac{\binom{k}{\lfloor k/2 \rfloor}}{2^{k+2}(2^k - 1)L_1}\,p_0\right) = c_k' r,
+\]
+with an explicit constant $c_k' > 0$ depending only on $k$ (since $\sigma_r \in [r/\sqrt{3}, 2r]$ and $p_0 \in [4\phi(2/5)r, 4\phi(0)r]$ for $r \in (0, 1/5]$). Therefore $\|F_{R_k}\|_{L^1} \ge \frac{1}{4}a_k \ell_k(r) = \Omega(r^{k+1})$ (and $\mathcal{O}(r^{k+1})$ by Part~(i)). Meanwhile, for every proper subset $A \subsetneq \{1,\dots,k\}$, symmetry of $Y_r$ gives $\int y^2 D_1(y)\,dy = -\frac{1}{3}\EE[Y_r^3] = 0$, so expanding $(D_1 * q_{\Theta_{A^c}})(x)$ to third order in $y$ yields
+\[
+\|F_{R_A*\gamma_{A^c}}\|_{L^1} \le 2^{|A|-1}\frac{1}{6}\|q'''_{\Theta_{A^c}}\|_{L^1}\int_{-2r/\sqrt{k}}^{2r/\sqrt{k}} |y|^3|D_1(y)|\,dy = \mathcal{O}(r^5).
+\]
+For $k \in \{1, 2, 3\}$, $r^{k+1} \gg r^5$ as $r \to 0^+$, so $W_1(S_k/\sqrt{k}, Z) = \Theta(r^{k+1}) = \Theta(\tilde{\kappa}_{k,\mathrm{blk}}^{(k+1)/4})$. Finally, for every $k \ge 1$, i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks of size $\ell$ have block sums $U_b$ equal in distribution to $(k\ell)^{-1/2}$ times a centered binomial sum; by the local limit theorem / Berry--Esseen expansion, $\kappa_b = \Theta(\ell^{-1/2}) = \Theta(m^{-1/2})$ (so $\tilde{\kappa}_{m,\mathrm{blk}} = \Theta(m^{-1/2}) \to 0$ as $\ell \to \infty$), while $W_1(S_m/\sqrt{m}, Z) = \Theta(m^{-1/2})$, enforcing $\gamma \le 1$.
 \end{proof}
 
-\subsection{Proofs of Proposition~\ref{prop:mattner_baseline}, Theorem~\ref{thm:k2_bilinear_key}, Theorem~\ref{thm:k4_kolmogorov}, and Proposition~\ref{prop:lattice_nogo}}
+\subsection{Proofs of Propositions~\ref{prop:mattner_baseline},~\ref{prop:kolmogorov_lower},~\ref{prop:lattice_nogo} and Theorems~\ref{thm:k2_bilinear_key},~\ref{thm:k4_kolmogorov}}
 
 \begin{proof}[Proof of Proposition~\ref{prop:mattner_baseline}]
-Partition $\{1, \dots, k\}$ into two nonempty groups $G_{\mathrm{I}} := \{1\}$ and $G_{\mathrm{II}} := \{2, \dots, k\}$, and let $P_{\mathrm{I}} := P_1$, $Q_{\mathrm{I}} := Q_1$, $P_{\mathrm{II}} := *_{b=2}^k P_b$, $Q_{\mathrm{II}} := *_{b=2}^k Q_b$. Both $Q_{\mathrm{I}}$ and $Q_{\mathrm{II}}$ are Gaussian with variances $\ge c_0$, hence densities bounded by $L_0 := (2\pi c_0)^{-1/2}$. By subadditivity of $W_1$ under convolution and Lemma~\ref{lem:one_sided_lip}(ii),
+Partition $\{1, \dots, k\}$ into two nonempty groups $G_{\mathrm{I}} := \{1\}$ and $G_{\mathrm{II}} := \{2, \dots, k\}$, and let $P_{\mathrm{I}} := P_1$, $Q_{\mathrm{I}} := Q_1$, $P_{\mathrm{II}} := *_{b=2}^k P_b$, $Q_{\mathrm{II}} := *_{b=2}^k Q_b$. Both $Q_{\mathrm{I}}$ and $Q_{\mathrm{II}}$ are Gaussian with variances $\ge c_0$, hence have Lipschitz CDFs with densities bounded by $L_0 := (2\pi c_0)^{-1/2}$. By subadditivity of $W_1$ under convolution and Lemma~\ref{lem:one_sided_lip}(ii),
 \begin{align*}
 W_1(P_{\mathrm{I}}, Q_{\mathrm{I}}) &\le C_1 L_0^{1/2}\kappa_1^{1/2}, \\
 W_1(P_{\mathrm{II}}, Q_{\mathrm{II}}) &\le \sum_{b=2}^k W_1(P_b, Q_b) \le C_1 L_0^{1/2}\sum_{b=2}^k \kappa_b^{1/2} \le C_1 L_0^{1/2}\sqrt{k-1}\,\tilde{\kappa}_{m,\mathrm{blk}}^{1/2}.
 \end{align*}
-Applying Mattner's convolution inequality \cite[Thm.~3.2]{mattner2024} immediately yields
+Applying Mattner's convolution inequality \cite[Thm.~3.2]{mattner2024} (noting that equal means even improve the prefactor by $1/2$ via the seminorm $\frac{1}{2}(\|f\|_1 + |\int f|)$) yields
 \[
 \Delta\!\left(\frac{S_m}{B_m}, Z\right) = \Delta(P_{\mathrm{I}}*P_{\mathrm{II}}, Q_{\mathrm{I}}*Q_{\mathrm{II}}) \le \left(\sqrt{L_0 W_1(P_{\mathrm{I}}, Q_{\mathrm{I}})} + \sqrt{L_0 W_1(P_{\mathrm{II}}, Q_{\mathrm{II}})}\right)^2 \le C_{\mathrm{Mat}}(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{1/2}.
 \]
-For $k = 2$, on $Y_r^{\otimes 2}$ ($r \to 0^+$), $S_2/\sqrt{2}$ has an atom at $0$ of mass $\frac{1}{2}p_0^2 = \Theta(r^2)$ while $\Phi$ is continuous, so $\Delta(S_2/\sqrt{2}, Z) \ge \frac{1}{4}p_0^2 = \Theta(r^2) = \Theta(\tilde{\kappa}_{2,\mathrm{blk}}^{1/2})$, proving that exponent $1/2$ is sharp.
+(Alternatively, expanding $F_{S_m/B_m} - \Phi$ via Bergstr\"om's identity and applying Lemma~\ref{lem:proper_subsets}, Young's inequality $\|F_{R_k}\|_\infty \le 2^{k-2}\|F_{R_2}\|_\infty$, and Theorem~\ref{thm:k2_bilinear_key} directly yields $\Delta(S_m/B_m, Z) \le C(k,c_0)\tilde{\kappa}_{m,\mathrm{blk}}^{1/2}$.)
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:kolmogorov_lower}]
+For~(i), fix any $k \ge 1$ and take $m = k$ i.i.d.\ copies of the local surgery $Y_r$ ($r \in (0, 1/5]$) with singleton blocks ($\Theta_b = 1/k = c_0$). As in the proof of Theorem~\ref{thm:W1_kblock_phase}(ii), $\tilde{\kappa}_{k,\mathrm{blk}} = \Theta(r^4)$ and $P_1^{*k} = \mu_{\mathrm{at}}^{*k} + \nu_{\mathrm{cont}}$, where $\nu_{\mathrm{cont}}$ is absolutely continuous with respect to Lebesgue measure while $\mu_{\mathrm{at}}^{*k}$ has an atom at the mode $x^* \in \{0, \sigma_r/\sqrt{k}\}$ of mass $a_k = \binom{k}{\lfloor k/2 \rfloor}2^{-k}p_0^k = \Theta(r^k)$. Because $\Phi$ and the distribution function of $\nu_{\mathrm{cont}}$ are continuous, $F_{S_k/\sqrt{k}} - \Phi$ has a jump of size $a_k$ at $x^*$, whence
+\[
+\Delta\!\left(\frac{S_k}{\sqrt{k}}, Z\right) \ge \frac{1}{2}\,a_k = \Omega(r^k) = \Omega\!\left(\tilde{\kappa}_{k,\mathrm{blk}}^{k/4}\right) \qquad (r \to 0^+).
+\]
+For~(ii), on i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks, $S_m/\sqrt{m}$ has a central atom of mass $\binom{m}{\lfloor m/2 \rfloor}2^{-m} \sim \sqrt{2/(\pi m)}$, giving $\Delta(S_m/\sqrt{m}, Z) \ge (2\pi m)^{-1/2}(1 + o(1))$, whereas $\tilde{\kappa}_{m,\mathrm{blk}} = \Theta(m^{-1/2}) \to 0$; hence $\gamma \le 1$. Combining~(i) and~(ii) establishes the ceiling $\min(k/4, 1)$ for every $k \ge 1$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:k2_bilinear_key}]
@@ -178,26 +212,28 @@ Assume henceforth that $0 < \delta_* \le 1/4$. Fix $x \in \RR$. Since $F_{R_2}(x
 \[
 |F_{R_2}(x)| \le \int_{\RR} |D_1(x-v)|\,dP_2(v) + L_2 W_1(P_1, Q_1).
 \]
-By Lemma~\ref{lem:one_sided_lip}(ii) and $\kappa_1 \le \kappa_2$, $L_2 W_1(P_1, Q_1) \le C L_2 L_1^{1/2}\kappa_1^{1/2} \le C L_2 L_1^{1/2}(\kappa_1\kappa_2)^{1/4}$. Split the $P_2$-integral into the core $|u| \le 2\delta_*$ and the outer tiles $I_l := [l\delta_*, (l+1)\delta_*]$ for **$l \ge 2$ and $l \le -3$** (note that $[-2\delta_*, 2\delta_*] = I_{-2}\cup I_{-1}\cup I_0\cup I_1$ is covered entirely by the core).
+By Lemma~\ref{lem:one_sided_lip}(ii) and $\kappa_1 \le \kappa_2$, $L_2 W_1(P_1, Q_1) \le C L_2 L_1^{1/2}\kappa_1^{1/2} \le C L_2 L_1^{1/2}(\kappa_1\kappa_2)^{1/4}$. Cover $\RR$ by the core $[-2\delta_*, 2\delta_*]$ and the outer closed tiles $I_l := [l\delta_*, (l+1)\delta_*]$ for $l \in \mathcal{O} := \{l \in \mathbb{Z} : l \ge 2 \text{ or } l \le -3\}$ (note that $[-2\delta_*, 2\delta_*] = I_{-2}\cup I_{-1}\cup I_0\cup I_1$, so the core and $\bigcup_{l \in \mathcal{O}} I_l$ cover $\RR$ with only endpoint overlap, which only increases the upper bound when integrating $|D_1| \ge 0$).
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
     \item \emph{Core ($|u| \le 2\delta_*$):} Because $P_2([x-2\delta_*, x+2\delta_*]) \le 2\|D_2\|_\infty + 4L_2\delta_* = 6\|D_2\|_\infty$,
     \[
-    \int_{|u|\le 2\delta_*} |D_1(u)|\,dP_2(x-u) \le 6\|D_1\|_\infty\|D_2\|_\infty \le 6(192)^{1/2}(L_1 L_2)^{3/4}(\kappa_1\kappa_2)^{1/4}.
+    \int_{\{v : |x-v|\le 2\delta_*\}} |D_1(x-v)|\,dP_2(v) \le 6\|D_1\|_\infty\|D_2\|_\infty \le 6(192)^{1/2}(L_1 L_2)^{3/4}(\kappa_1\kappa_2)^{1/4}.
     \]
-    \item \emph{Outer tiles ($l \ge 2$ and $l \le -3$):} On each tile $I_l$, $P_2(x - I_l) \le 2\|D_2\|_\infty + L_2\delta_* = 3\|D_2\|_\infty$. Setting $A_l := \int_{I_{l-1}\cup I_l\cup I_{l+1}}|D_1(u)|\,du$ and $L_1(l) := \sup_{I_{l-1}\cup I_l\cup I_{l+1}} q_1(u)$, Lemma~\ref{lem:one_sided_lip}(i) gives $M_l := \sup_{I_l}|D_1| \le \sqrt{4 L_1(l) A_l} + \frac{2}{\delta_*}A_l$. Summing $3\|D_2\|_\infty M_l$ and using $\|D_2\|_\infty/\delta_* = L_2$ and $\sum_l A_l \le 3 W_1(P_1, Q_1)$ yields
+    \item \emph{Outer tiles ($l \in \mathcal{O}$):} On each closed tile $I_l$, $P_2(x - I_l) \le 2\|D_2\|_\infty + L_2\delta_* = 3\|D_2\|_\infty$. For each $l \in \mathcal{O}$, let $J_l := I_{l-1}\cup I_l\cup I_{l+1} = [(l-1)\delta_*, (l+2)\delta_*]$, $A_l := \int_{J_l}|D_1(u)|\,du$, and $L_{1,l} := \sup_{u \in J_l} q_1(u)$. Every interior point $u \in \RR \setminus \delta_*\mathbb{Z}$ belongs to at most three enlarged tiles $J_l$ (namely, if $u \in I_j$ then $u \in J_l$ only for $l \in \{j-1, j, j+1\}$), so $\sum_{l\in\mathcal{O}} A_l \le 3 W_1(P_1, Q_1)$ and $\sum_{l\in\mathcal{S}} (\inf_{J_l} w) A_l \le 3\kappa_1$ for any subset $\mathcal{S} \subseteq \mathcal{O}$. By Lemma~\ref{lem:one_sided_lip}(i), $M_{I_l} := \sup_{I_l}|D_1| \le \sqrt{4 L_{1,l} A_l} + \frac{2}{\delta_*}A_l$. Summing $3\|D_2\|_\infty M_{I_l}$ over $l \in \mathcal{O}$ and using $\|D_2\|_\infty/\delta_* = L_2$ yields
     \[
-    \sum_{l \ge 2 \text{ or } l \le -3} 3\|D_2\|_\infty M_l \le 6\|D_2\|_\infty \sum_{l \ge 2 \text{ or } l \le -3} \sqrt{L_1(l)A_l} + 18 L_2 W_1(P_1, Q_1).
+    \sum_{l \in \mathcal{O}} 3\|D_2\|_\infty M_{I_l} \le 6\|D_2\|_\infty \sum_{l \in \mathcal{O}} \sqrt{L_{1,l} A_l} + 18 L_2 W_1(P_1, Q_1).
     \]
-    Split the remaining sum into the mid-range $\mathcal{M} := \{2 \le l \le \lfloor 1/\delta_* \rfloor\} \cup \{-\lfloor 1/\delta_* \rfloor \le l \le -3\}$ and the tail $\mathcal{T} := \{l > \lfloor 1/\delta_* \rfloor\} \cup \{l < -\lfloor 1/\delta_* \rfloor\}$:
+    Let $N_* := \lfloor 1/\delta_* \rfloor \ge 4$ (since $\delta_* \le 1/4$). Partition $\mathcal{O}$ into the positive and negative mid-ranges $\mathcal{M}_+ := \{2 \le l \le N_*\}$, $\mathcal{M}_- := \{-N_* \le l \le -3\}$, and the positive and negative tails $\mathcal{T}_+ := \{l \ge N_* + 1\}$, $\mathcal{T}_- := \{l \le -N_* - 1\}$:
     \begin{itemize}[leftmargin=1.8em]
-        \item \emph{Mid-range $\mathcal{M}$:} For $l \ge 2$, every $u \in I_{l-1}\cup I_l\cup I_{l+1} = [(l-1)\delta_*, (l+2)\delta_*]$ satisfies $|u| \ge (l-1)\delta_*$; for $l \le -3$, every $u \in [(l-1)\delta_*, (l+2)\delta_*]$ satisfies $|u| \ge (-l-2)\delta_* > 0$. Setting $w_l := \inf_{I_{l-1}\cup I_l\cup I_{l+1}} w(u)$ and noting $w_l \ge ((l-1)\delta_*)^2$ for $l \ge 2$ and $w_l \ge ((-l-2)\delta_*)^2$ for $l \le -3$ (with $\sum_{l\in\mathcal{M}} w_l A_l \le 3\kappa_1$ and $L_1(l) \le L_1$), Cauchy--Schwarz gives
-        \[
-        \sum_{l\in\mathcal{M}} \sqrt{L_1(l)A_l} \le \sqrt{3 L_1 \kappa_1}\left(\frac{2}{\delta_*^2}\sum_{n=1}^\infty \frac{1}{n^2}\right)^{1/2} = \frac{\pi\sqrt{L_1\kappa_1}}{\delta_*}.
-        \]
+        \item \emph{Mid-range $\mathcal{M} := \mathcal{M}_+ \cup \mathcal{M}_-$:} For $l \in \mathcal{M}_+$, every $u \in J_l = [(l-1)\delta_*, (l+2)\delta_*]$ satisfies $u \ge (l-1)\delta_* > 0$ with $(l-1)\delta_* \le (N_*-1)\delta_* < 1$, so $w_l := \inf_{J_l} w \ge ((l-1)\delta_*)^2$ (using monotonicity of $w$ on $[0,\infty)$). For $l \in \mathcal{M}_-$, every $u \in J_l = [(l-1)\delta_*, (l+2)\delta_*]$ satisfies $u \le (l+2)\delta_* < 0$ with $|u| \ge (-l-2)\delta_* \in [\delta_*, 1)$, so $w_l \ge ((-l-2)\delta_*)^2$. Using $L_{1,l} \le L_1$, $\sum_{l\in\mathcal{M}} w_l A_l \le 3\kappa_1$, and Cauchy--Schwarz gives
+        \begin{align*}
+        \sum_{l\in\mathcal{M}} \sqrt{L_{1,l} A_l}
+        &\le \sqrt{L_1}\left(\sum_{l\in\mathcal{M}} w_l A_l\right)^{1/2}\left(\sum_{l=2}^{N_*} \frac{1}{((l-1)\delta_*)^2} + \sum_{l=-N_*}^{-3} \frac{1}{((-l-2)\delta_*)^2}\right)^{1/2} \\
+        &\le \sqrt{3 L_1 \kappa_1}\left(\frac{2}{\delta_*^2}\sum_{n=1}^\infty \frac{1}{n^2}\right)^{1/2} = \frac{\pi\sqrt{L_1\kappa_1}}{\delta_*}.
+        \end{align*}
         Multiplying by $6\|D_2\|_\infty = 6 L_2 \delta_*$ cancels $\delta_*$ identically and gives $6\pi L_2\sqrt{L_1\kappa_1} \le 6\pi L_2\sqrt{L_1}(\kappa_1\kappa_2)^{1/4}$.
-        \item \emph{Tail $\mathcal{T}$:} Because $\delta_* \le 1/4$, every $l \in \mathcal{T}$ satisfies $\inf_{u \in I_{l-1}\cup I_l\cup I_{l+1}} |u| \ge 1 - 2\delta_* \ge 1/2$, hence $w(u) \ge 1/4$ uniformly on $I_{l-1}\cup I_l\cup I_{l+1}$ and $\sum_{l\in\mathcal{T}} A_l \le 12\kappa_1$. Moreover, because $q_1$ is unimodal and symmetric, $\sum_{l\in\mathcal{T}} L_1(l) \le \frac{2}{\delta_*}\int_{|x|\ge 1/4} q_1(x)\,dx + 2 L_1 \le \frac{2}{\delta_*} + 2L_1 \le \frac{2+L_1/2}{\delta_*}$. By Cauchy--Schwarz,
+        \item \emph{Tail $\mathcal{T} := \mathcal{T}_+ \cup \mathcal{T}_-$:} Since $N_* + 1 > 1/\delta_*$ and $\delta_* \le 1/4$: for every $l \in \mathcal{T}_+$, $\inf J_l = (l-1)\delta_* \ge N_*\delta_* > 1 - \delta_* \ge 3/4$; for every $l \in \mathcal{T}_-$, $\sup J_l = (l+2)\delta_* \le -(N_*-1)\delta_* < -(1 - 2\delta_*) \le -1/2$. Thus $|u| \ge 1/2$ and $w(u) \ge 1/4$ on $J_l$ for every $l \in \mathcal{T}$, giving $\sum_{l\in\mathcal{T}} A_l \le 4\sum_{l\in\mathcal{T}} w_l A_l \le 12\kappa_1$. Moreover, since $q_1$ is even and nonincreasing on $[0,\infty)$, for $l \in \mathcal{T}_+$ we have $L_{1,l} = q_1((l-1)\delta_*)$, so for every $l \ge N_* + 2$ the lower Riemann comparison gives $L_{1,l} \le \delta_*^{-1}\int_{(l-2)\delta_*}^{(l-1)\delta_*} q_1(u)\,du$, while the single boundary term $l = N_* + 1$ satisfies $L_{1,N_*+1} \le L_1$; summing over $\mathcal{T}_+$ gives $\sum_{l\in\mathcal{T}_+} L_{1,l} \le L_1 + \delta_*^{-1}\int_0^\infty q_1(u)\,du = L_1 + (2\delta_*)^{-1}$. Symmetrically, for $l \in \mathcal{T}_-$ we have $L_{1,l} = q_1((l+2)\delta_*)$ and $\sum_{l\in\mathcal{T}_-} L_{1,l} \le L_1 + (2\delta_*)^{-1}$. Hence $\sum_{l\in\mathcal{T}} L_{1,l} \le \delta_*^{-1} + 2L_1 \le (1 + L_1/2)\delta_*^{-1}$ (since $\delta_* \le 1/4$). By Cauchy--Schwarz,
         \[
-        6\|D_2\|_\infty \sum_{l\in\mathcal{T}} \sqrt{L_1(l)A_l} \le 6 L_2 \delta_* \sqrt{12\kappa_1}\,\sqrt{\frac{2+L_1/2}{\delta_*}} \le 6 L_2\sqrt{3(2+L_1/2)}\,\kappa_1^{1/2},
+        6\|D_2\|_\infty \sum_{l\in\mathcal{T}} \sqrt{L_{1,l} A_l} \le 6 L_2 \delta_* \sqrt{12\kappa_1}\,\sqrt{\frac{1 + L_1/2}{\delta_*}} \le 6 L_2\sqrt{3(1 + L_1/2)}\,\kappa_1^{1/2},
         \]
         since $\sqrt{\delta_*} \le 1/2$. Using $\kappa_1^{1/2} \le (\kappa_1\kappa_2)^{1/4}$ completes the proof with zero logarithmic factors. \qedhere
     \end{itemize}
@@ -205,24 +241,30 @@ By Lemma~\ref{lem:one_sided_lip}(ii) and $\kappa_1 \le \kappa_2$, $L_2 W_1(P_1, 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:k4_kolmogorov}]
-If $\tilde{\kappa}_{m,\mathrm{blk}} = 0$, then every $P_b = Q_b$ and $\Delta(S_m/B_m, Z) = 0$; assume henceforth $\tilde{\kappa}_{m,\mathrm{blk}} > 0$. First derive the elementary Gaussian smoothing inequality for any distribution function $F$ and $h > 0$: letting $M := \Delta(F, \Phi)$ and $\gamma_h := \mathcal{N}(0, h^2)$ (standard deviation $h$), for every $x \in \RR$ and $u > 0$, split $((F-\Phi)*\gamma_h)(x+u) = \EE[F(x+u-hZ) - \Phi(x+u-hZ)]$ on $\{|hZ| \le u\}$ and $\{|hZ| > u\}$. On $\{|hZ| \le u\}$, monotonicity of $F$ gives $F(x+u-hZ) \ge F(x)$ and $|\Phi(x+u-hZ) - \Phi(x)| \le 2u\phi(0)$; on $\{|hZ| > u\}$, $F(x+u-hZ) - \Phi(x+u-hZ) \ge -M$. Hence
+If $\tilde{\kappa}_{m,\mathrm{blk}} = 0$, then every $P_b = Q_b$ and $\Delta(S_m/B_m, Z) = 0$; assume henceforth $\tilde{\kappa}_{m,\mathrm{blk}} > 0$. Throughout this proof, for a smoothing parameter (standard deviation) $h > 0$, write $\gamma_h := \mathcal{N}(0, h^2)$ with Lebesgue density $g_h(x) := q_{h^2}(x) = h^{-1}\phi(x/h)$. First derive the elementary Gaussian smoothing inequality for any distribution function $F$: letting $M_{\Delta} := \Delta(F, \Phi)$, for every $x \in \RR$ and $u > 0$, split $((F-\Phi)*\gamma_h)(x+u) = \EE[F(x+u-hZ) - \Phi(x+u-hZ)]$ on $\{|hZ| \le u\}$ and $\{|hZ| > u\}$. On $\{|hZ| \le u\}$, monotonicity of $F$ gives $F(x+u-hZ) \ge F(x)$ and $|\Phi(x+u-hZ) - \Phi(x)| \le 2u\phi(0)$; on $\{|hZ| > u\}$, $F(x+u-hZ) - \Phi(x+u-hZ) \ge -M_{\Delta}$. Hence
 \[
-\big(F(x) - \Phi(x)\big)\PP(|hZ|\le u) \le \|(F-\Phi)*\gamma_h\|_\infty + M\,\PP(|hZ|>u) + 2u\phi(0)\,\PP(|hZ|\le u),
+\big(F(x) - \Phi(x)\big)\PP(|hZ|\le u) \le \|(F-\Phi)*\gamma_h\|_\infty + M_{\Delta}\,\PP(|hZ|>u) + 2u\phi(0)\,\PP(|hZ|\le u),
 \]
-and symmetrically for $\Phi(x) - F(x)$ at $x - u$. Taking $\sup_{x\in\RR}$ and subtracting $M\,\PP(|hZ|>u)$ yields $M(\PP(|hZ|\le u) - \PP(|hZ|>u)) \le \|(F-\Phi)*\gamma_h\|_\infty + 2u\phi(0)$. Choosing $u = 2h$ (so $\PP(|Z|\le 2) - \PP(|Z|>2) > 0.90$) gives explicit universal constants $C_1, C_2 > 0$ such that
+and symmetrically for $\Phi(x) - F(x)$ at $x - u$. Taking $\sup_{x\in\RR}$ and subtracting $M_{\Delta}\,\PP(|hZ|>u)$ yields $M_{\Delta}(\PP(|hZ|\le u) - \PP(|hZ|>u)) \le \|(F-\Phi)*\gamma_h\|_\infty + 2u\phi(0)$. Choosing $u = 2h$ (so $\PP(|Z|\le 2) - \PP(|Z|>2) > 0.90$) gives explicit universal constants $C_1, C_2 > 0$ such that
 \begin{equation}
 \label{eq:gauss_smooth}
 \Delta(F, \Phi) \le C_1\|(F - \Phi)*\gamma_h\|_\infty + C_2 h \qquad \text{for all } h > 0.
 \end{equation}
-Apply~\eqref{eq:gauss_smooth} to $F = F_{S_m/B_m}$ and expand $F_{S_m/B_m} - \Phi = \sum_{\emptyset \ne A \subsetneq \{1,2,3,4\}} F_{R_A*\gamma_{A^c}} + F_{R_4}$. By Lemma~\ref{lem:proper_subsets} and Young's inequality ($\|\gamma_h\|_{L^1}=1$), all proper subsets contribute at most $C(c_0)\tilde{\kappa}_{m,\mathrm{blk}}$. For $R_4 = R_3 * (P_4 - Q_4)$, since $P_4 - Q_4$ is a finite signed Borel measure of zero total mass and $q_h := q_{h^2} \in C_0^\infty(\RR)$ has $\frac{d}{dz}q_h(y-z) = -q_h'(y-z)$, Lebesgue--Stieltjes integration by parts gives $((P_4 - Q_4)*q_h)(y) = (D_4 * q_h')(y)$ for all $y \in \RR$ (valid for arbitrary, possibly atomic $P_4$, since boundary terms $D_4(\pm R)q_h(y\mp R) \to 0$ as $R \to \infty$). Consequently, $F_{R_4} * \gamma_h = F_{R_3} * (D_4 * q_h')$, and Young's inequality together with Theorem~\ref{thm:W1_kblock_phase}(i) ($k = 3$), Lemma~\ref{lem:one_sided_lip}(ii), and $\|q_h'\|_{L^1} = \sqrt{2/\pi}\,h^{-1}$ gives
+Apply~\eqref{eq:gauss_smooth} to $F = F_{S_m/B_m}$ and expand $F_{S_m/B_m} - \Phi = \sum_{\emptyset \ne A \subsetneq \{1,2,3,4\}} F_{R_A*\gamma_{A^c}} + F_{R_4}$. By Lemma~\ref{lem:proper_subsets} and Young's inequality ($\|\gamma_h\|_{L^1}=1$), all proper subsets contribute at most $C(c_0)\tilde{\kappa}_{m,\mathrm{blk}}$. For $R_4 = R_3 * (P_4 - Q_4)$, since $P_4 - Q_4$ is a finite signed Borel measure of zero total mass and $g_h \in C_0^\infty(\RR)$ has $\frac{d}{dz}g_h(y-z) = -g_h'(y-z)$, Lebesgue--Stieltjes integration by parts on $[-R, R]$ gives
 \[
-\|F_{R_4} * \gamma_h\|_\infty \le \|F_{R_3}\|_{L^1}\,\|D_4\|_\infty\,\|q_h'\|_{L^1} \le C'(c_0)\,\tilde{\kappa}_{m,\mathrm{blk}} \cdot \kappa_4^{1/4}\cdot \frac{1}{h} \le \frac{C'(c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{5/4}}{h}.
+\int_{-R}^R g_h(y-z)\,d(P_4 - Q_4)(z) = \Big[D_4(z)g_h(y-z)\Big]_{-R}^R + \int_{-R}^R D_4(z)g_h'(y-z)\,dz.
+\]
+Because $|D_4(z)| \le 1$ globally while $g_h(y \mp R) = (2\pi h^2)^{-1/2}e^{-(y\mp R)^2/(2h^2)} \to 0$ as $R \to \infty$ (and $g_h' \in L^1(\RR)$), letting $R \to \infty$ via DCT yields $((P_4 - Q_4)*g_h)(y) = (D_4 * g_h')(y)$ for all $y \in \RR$ (valid for arbitrary, possibly atomic $P_4$). Consequently, $F_{R_4} * \gamma_h = F_{R_3} * (D_4 * g_h')$, and Young's inequality together with Theorem~\ref{thm:W1_kblock_phase}(i) ($k = 3$), Lemma~\ref{lem:one_sided_lip}(ii), and $\|g_h'\|_{L^1} = \sqrt{2/\pi}\,h^{-1}$ gives
+\[
+\|F_{R_4} * \gamma_h\|_\infty \le \|F_{R_3}\|_{L^1}\,\|D_4\|_\infty\,\|g_h'\|_{L^1} \le C'(c_0)\,\tilde{\kappa}_{m,\mathrm{blk}} \cdot \kappa_4^{1/4}\cdot \frac{1}{h} \le \frac{C'(c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{5/4}}{h}.
 \]
 Choosing $h := \tilde{\kappa}_{m,\mathrm{blk}}^{5/8}$ in~\eqref{eq:gauss_smooth} balances $h$ against $\tilde{\kappa}_{m,\mathrm{blk}}^{5/4}/h$ and yields $\Delta(S_m/B_m, Z) \le C_4(c_0)\tilde{\kappa}_{m,\mathrm{blk}}^{5/8}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:lattice_nogo}]
-Fix $k \ge 1$ and $\Theta_b = 1/k$. For small $h > 0$ and $\sigma > 0$, define the symmetric lattice discretization $P_{h,\sigma}$ of $\mathcal{N}(0, \sigma^2)$ onto $h\mathbb{Z}$ by assigning mass $p_j(\sigma) := \mathcal{N}(0,\sigma^2)([(j - \frac{1}{2})h, (j + \frac{1}{2})h))$ to $jh$ ($j \in \mathbb{Z}$). By symmetry, $P_{h,\sigma}$ has mean $0$, and $\sigma \mapsto \Var(P_{h,\sigma})$ is continuous with $\Var(P_{h,\sigma}) < 1/k$ at $\sigma^2 = 1/(2k)$ and $\Var(P_{h,\sigma}) > 1/k$ at $\sigma^2 = 2/k$ (for sufficiently small $h$). By the intermediate value theorem, there exists $\sigma_h > 0$ (satisfying $\sigma_h^2 = \frac{1}{k} + \frac{h^2}{12} + \mathcal{O}(h^4)$ by Sheppard's correction) such that $P_h := P_{h,\sigma_h}$ is supported on exact $h\mathbb{Z}$ with exact mean $0$ and exact variance $1/k$. Coupling $P_h$ with $\mathcal{N}(0, \sigma_h^2)$ by rounding gives $W_1(P_h, Q_b) \le \frac{h}{2} + W_1(\mathcal{N}(0,\sigma_h^2), Q_b) = \mathcal{O}(h)$, while constancy of $F_{P_h}$ on each interval $(jh, (j+1)h)$ gives $W_1(P_h, Q_b) = \Omega(h)$; hence $W_1(P_h, Q_b) = \Theta(h)$. On the other hand, the $k$-fold convolution $P_h^{*k}$ is supported on $h\mathbb{Z}$ with variance $1$, so by Chebyshev's inequality $P_h^{*k}([-2, 2]) \ge 3/4$; by the pigeonhole principle, there exists $x_0 \in h\mathbb{Z} \cap [-2, 2]$ with $P_h^{*k}(\{x_0\}) \ge \frac{3}{4(4/h + 1)} = \Omega(h)$. Since $\Phi$ and every proper-subset term $F_{R_A * \gamma_{A^c}}$ in the Bergstr\"om expansion are continuous, $F_{R_k}$ has the same jump $P_h^{*k}(\{x_0\}) = \Omega(h)$ at $x_0$, forcing $\|F_{R_k}\|_\infty \ge \frac{1}{2}P_h^{*k}(\{x_0\}) = \Omega(h)$ (and $\|F_{R_k}\|_\infty = \mathcal{O}(h)$ by Proposition~\ref{prop:mattner_baseline} for $k \ge 2$ or direct $\Delta(P_h, Q_1) = \mathcal{O}(h)$ for $k = 1$). Comparing $\Theta(h)$ against $\sum_{b=1}^k W_1(P_h, Q_b)^\gamma = \Theta(h^\gamma)$ forces $\gamma \le 1$.
+Fix $k \ge 1$ and $\Theta_b = 1/k$. For small $h > 0$ and $\sigma > 0$, define the symmetric lattice discretization $P_{h,\sigma}$ of $\mathcal{N}(0, \sigma^2)$ onto $h\mathbb{Z}$ by assigning mass $p_j(\sigma) := \mathcal{N}(0,\sigma^2)([(j - \frac{1}{2})h, (j + \frac{1}{2})h))$ to $jh$ ($j \in \mathbb{Z}$). By symmetry, $P_{h,\sigma}$ has mean $0$, and $\sigma \mapsto \Var(P_{h,\sigma})$ is continuous with $\Var(P_{h,\sigma}) < 1/k$ at $\sigma^2 = 1/(2k)$ and $\Var(P_{h,\sigma}) > 1/k$ at $\sigma^2 = 2/k$ (for sufficiently small $h$). By the intermediate value theorem, there exists $\sigma_h > 0$ such that $P_h := P_{h,\sigma_h}$ is supported on exact $h\mathbb{Z}$ with exact mean $0$ and exact variance $1/k$. Because rounding onto $h\mathbb{Z}$ increases the variance by Sheppard's correction $+h^2/12 + \mathcal{O}(h^4)$, the matched parameter satisfies $\sigma_h^2 = \frac{1}{k} - \frac{h^2}{12} + \mathcal{O}(h^4)$.
+
+Coupling $P_h$ with $\mathcal{N}(0, \sigma_h^2)$ by rounding gives $W_1(P_h, Q_b) \le \frac{h}{2} + W_1(\mathcal{N}(0,\sigma_h^2), Q_b) = \mathcal{O}(h)$, while constancy of $F_{P_h}$ on each interval $(jh, (j+1)h)$ gives $W_1(P_h, Q_b) = \Omega(h)$; hence $W_1(P_h, Q_b) = \Theta(h)$. For the upper bound on $\|F_{R_k}\|_\infty$, the rounding construction directly gives $\Delta(P_h, \mathcal{N}(0, \sigma_h^2)) \le \frac{h}{2}\|q_{\sigma_h^2}\|_\infty = \mathcal{O}(h)$ and $\Delta(\mathcal{N}(0,\sigma_h^2), Q_b) = \mathcal{O}(|\sigma_h^2 - 1/k|) = \mathcal{O}(h^2)$, so $\|D_b\|_\infty = \mathcal{O}(h)$ and Young's inequality ($\|P_h - Q_b\|_{\mathrm{TV}} \le 2$) immediately yields $\|F_{R_k}\|_\infty \le 2^{k-1}\|D_1\|_\infty = \mathcal{O}(h)$. On the other hand, the $k$-fold convolution $P_h^{*k}$ is supported on $h\mathbb{Z}$ with variance $1$, so by Chebyshev's inequality $P_h^{*k}([-2, 2]) \ge 3/4$; by the pigeonhole principle, there exists $x_0 \in h\mathbb{Z} \cap [-2, 2]$ with $P_h^{*k}(\{x_0\}) \ge \frac{3}{4(4/h + 1)} = \Omega(h)$. Since $\Phi$ and every proper-subset term $F_{R_A * \gamma_{A^c}}$ in the Bergstr\"om expansion are continuous, $F_{R_k}$ has the same jump $P_h^{*k}(\{x_0\}) = \Omega(h)$ at $x_0$, forcing $\|F_{R_k}\|_\infty \ge \frac{1}{2}P_h^{*k}(\{x_0\}) = \Omega(h)$. Thus $\|F_{R_k}\|_\infty = \Theta(h)$ while $\sum_{b=1}^k W_1(P_h, Q_b)^\gamma = \Theta(h^\gamma)$, which forces $\gamma \le 1$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:subadditivity}}
@@ -235,7 +277,7 @@ Let $Y_1 \in L^2(\PP)$ have mean $0$ and variance $\theta_1 > 0$, let $\theta_2 
 \[
 \int_{\RR} w(x)\,|(D_1 * q_{\theta_2})(x)|\,dx \le C_{\mathrm{gc}}\,\kappa_1(Y_1, G_{\theta_1}),
 \]
-for a universal constant $C_{\mathrm{gc}} > 0$ independent of $\theta_1, \theta_2$ and of the law of $Y_1$.
+with the explicit universal constant $C_{\mathrm{gc}} := \max(C_1, 5 + 2\sqrt{2/\pi}) \approx 6.596 < 6.60$ (independent of $\theta_1, \theta_2$ and of the law of $Y_1$), where $C_1 := \frac{1}{2}\int_{\RR} u^2 \sup_{|s|\le 1}|\phi''(u-s)|\,du \approx 3.1524$.
 \end{lemma}
 
 \begin{proof}
@@ -257,71 +299,129 @@ Split the $y$-integral at $|y| \le \sqrt{\theta_2}$ versus $|y| > \sqrt{\theta_2
     |y|\int_{\RR} w(x)|q'_{\theta_2}(x)|\,dx &\le |y|\int_{\RR} x^2 |q'_{\theta_2}(x)|\,dx = 2\sqrt{\frac{2}{\pi}}\,|y|\sqrt{\theta_2} \le 2\sqrt{\frac{2}{\pi}}\,w(y).
     \end{align*}
 \end{itemize}
-Combining both regions gives the claim with $C_{\mathrm{gc}} := \max(C_1, 5 + 2\sqrt{2/\pi}) \approx 6.596$.
+Combining both regions gives the claim with $C_{\mathrm{gc}} := \max(C_1, 5 + 2\sqrt{2/\pi}) \approx 6.596 < 6.60$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:subadditivity}]
-\emph{Part~(i) (Universal $m = 2$ subadditivity):} Write $F_{Y_1+Y_2} - \Phi_{\theta_1+\theta_2} = D_1*q_{\theta_2} + D_2*q_{\theta_1} + F_{R_2}$. By Lemma~\ref{lem:gauss_contraction} (which holds for all $\theta_1 + \theta_2 \le 1$), the first two terms contribute at most $C_{\mathrm{gc}}(\kappa_1(Y_1,G_{\theta_1}) + \kappa_1(Y_2,G_{\theta_2}))$. For $F_{R_2}(x) = \EE[\Delta_2 A(x)]$, let $(U_b, V_b)$ ($b=1,2$) be independent quantile couplings of $(Y_b, G_{\theta_b})$ and $\delta_b := U_b - V_b$. Almost surely, $|\Delta_2 A(x)|$ is supported on two intervals of length $\min(|\delta_1|,|\delta_2|)$, each lying between two endpoints of the form $a_1 + a_2$ with $a_b \in \{U_b, V_b\}$. Because $w$ is even and nondecreasing on $[0,\infty)$, for every $x$ in such an interval we have $w(x) \le \max_{a_b \in \{U_b,V_b\}} w(a_1+a_2) \le 2(\max(w(U_1),w(V_1)) + \max(w(U_2),w(V_2)))$ by~\eqref{eq:w_subadd}. Integrating in $x$ and applying Lemma~\ref{lem:W_lower_bound} (sharp constant $1/4$) together with Vallender's identity \cite[Eq.~(1)]{vallender1974} yields
+\emph{Part~(i) (Universal $m = 2$ subadditivity):} Write $F_{Y_1+Y_2} - \Phi_{\theta_1+\theta_2} = D_1*q_{\theta_2} + D_2*q_{\theta_1} + F_{R_2}$. By Lemma~\ref{lem:gauss_contraction} (which holds for all $\theta_1 + \theta_2 \le 1$), the first two terms contribute at most $C_{\mathrm{gc}}(\kappa_1(Y_1,G_{\theta_1}) + \kappa_1(Y_2,G_{\theta_2}))$. For $F_{R_2}(x) = \EE[\Delta_2 A(x)]$, let $(\tilde{U}_b, \tilde{V}_b)$ ($b=1,2$) be independent quantile couplings of $(Y_b, G_{\theta_b})$ on $((0,1)^2, \mathrm{Leb}^{\otimes 2})$ and set $\delta_b := \tilde{U}_b - \tilde{V}_b$. Almost surely, $|\Delta_2 A(x)|$ is supported on two intervals of length $\min(|\delta_1|,|\delta_2|)$, each lying between two endpoints of the form $a_1 + a_2$ with $a_b \in \{\tilde{U}_b, \tilde{V}_b\}$. Because $w$ is even and nondecreasing on $[0,\infty)$, for every $x$ in such an interval we have $w(x) \le \max_{a_b \in \{\tilde{U}_b,\tilde{V}_b\}} w(a_1+a_2) \le 2(\max(w(\tilde{U}_1),w(\tilde{V}_1)) + \max(w(\tilde{U}_2),w(\tilde{V}_2)))$ by~\eqref{eq:w_subadd}. Integrating in $x$ via Tonelli's theorem and applying Lemma~\ref{lem:W_lower_bound} (sharp constant $1/4$) together with Vallender's identity \cite[Eq.~(1)]{vallender1974} yields
 \begin{align*}
 \int_{\RR} w(x)|F_{R_2}(x)|\,dx
-&\le \EE\Big[2\min(|\delta_1|,|\delta_2|)\cdot 2\big(\max(w(U_1),w(V_1)) + \max(w(U_2),w(V_2))\big)\Big] \\
-&\le 4\EE\big[|\delta_1|\max(w(U_1),w(V_1)) + |\delta_2|\max(w(U_2),w(V_2))\big] \\
+&\le \EE\Big[2\min(|\delta_1|,|\delta_2|)\cdot 2\big(\max(w(\tilde{U}_1),w(\tilde{V}_1)) + \max(w(\tilde{U}_2),w(\tilde{V}_2))\big)\Big] \\
+&\le 4\EE\big[|\delta_1|\max(w(\tilde{U}_1),w(\tilde{V}_1)) + |\delta_2|\max(w(\tilde{U}_2),w(\tilde{V}_2))\big] \\
 &\le 16\big(\kappa_1(Y_1, G_{\theta_1}) + \kappa_1(Y_2, G_{\theta_2})\big).
 \end{align*}
-Hence part~(i) holds with $C_{\mathrm{sub},2} := C_{\mathrm{gc}} + 16$.
+Hence part~(i) holds with $C_{\mathrm{sub},2} := C_{\mathrm{gc}} + 16 < 22.60$.
 
-\emph{Part~(ii) (Zero-log Lyapunov-dominated subadditivity):} Define the continuous function $\psi(x) := |x|^3\ind_{\{|x|\le 1\}} + x^2\ind_{\{|x|>1\}}$, so $|\psi'(x)| = 3x^2\ind_{\{|x|\le 1\}} + 2|x|\ind_{\{|x|>1\}} \le 3w(x)$ a.e. Since $\EE[Y_j^2] = \theta_j < \infty$, $x^2\PP(|Y_j|>|x|) \to 0$ as $|x|\to\infty$ by DCT, so integration by parts gives $|\EE[\psi(Y_j)] - \EE[\psi(G_j)]| = |\int_{\RR}\psi'(x)D_j(x)\,dx| \le 3\kappa_1(Y_j, G_j)$. Using $\EE[\psi(G_j)] \le \EE|G_j|^3 = \sqrt{8/\pi}\,\theta_j^{3/2}$, the truncated Lyapunov sum $L_m := \sum_{j=1}^m \EE[\psi(Y_j)]$ satisfies
+\emph{Part~(ii) (Zero-log Lyapunov-dominated subadditivity):} Define the continuous piecewise-smooth function $\psi(x) := |x|^3\ind_{\{|x|\le 1\}} + x^2\ind_{\{|x|>1\}}$, so $|\psi'(x)| = 3x^2\ind_{\{|x|\le 1\}} + 2|x|\ind_{\{|x|>1\}} \le 3w(x)$ a.e. Since $\EE[Y_j^2] = \theta_j < \infty$, $x^2\PP(|Y_j|>|x|) \to 0$ as $|x|\to\infty$ by DCT, so integration by parts gives $|\EE[\psi(Y_j)] - \EE[\psi(G_j)]| = |\int_{\RR}\psi'(x)D_j(x)\,dx| \le 3\kappa_1(Y_j, G_j)$. Using $\EE[\psi(G_j)] \le \EE|G_j|^3 = \sqrt{8/\pi}\,\theta_j^{3/2}$, the truncated Lyapunov sum $L_m := \sum_{j=1}^m \EE[\psi(Y_j)]$ satisfies
 \[
 L_m \le 3\tilde{\kappa}_m + \sqrt{\frac{8}{\pi}}\sum_{j=1}^m \theta_j^{3/2}.
 \]
-\emph{Trivial branch:} If $L_m > 1/4$, then~\eqref{eq:tonelli_bound} immediately gives $\kappa_1(S_m/B_m, Z) \le \int_{\RR}|x|\,|F_{S_m/B_m}(x) - \Phi(x)|\,dx \le 1 < 4L_m$.
+\emph{Trivial branch ($L_m > 1/4$):} By~\eqref{eq:tonelli_bound}, $\kappa_1(S_m/B_m, Z) \le \int_{\RR}|x|\,|F_{S_m/B_m}(x) - \Phi(x)|\,dx \le 1 < 4L_m$.
 
-\emph{Small-$L_m$ branch ($L_m \le 1/4$):} Truncate at $1$: set $\bar{Y}_j := Y_j\ind_{\{|Y_j|\le 1\}}$, $\bar{S} := \sum_{j=1}^m \bar{Y}_j$, and $E := \bigcup_{j=1}^m \{|Y_j| > 1\}$. On $E^c$, $S_m/B_m = \bar{S}$, so Tonelli's theorem gives
+\emph{Small-$L_m$ branch ($L_m \le 1/4$):} Truncate at $1$: set $\bar{Y}_j := Y_j\ind_{\{|Y_j|\le 1\}}$, $\bar{S} := \sum_{j=1}^m \bar{Y}_j$, and $E := \bigcup_{j=1}^m \{|Y_j| > 1\}$. Denote $\bar{\mu}_j := \EE[\bar{Y}_j] = -\EE[Y_j\ind_{\{|Y_j|>1\}}]$, $\bar{\mu} := \sum_{j=1}^m \bar{\mu}_j$, and the truncated variance and standard deviation by
 \[
-\int_{\RR} |x|\,|F_{S_m/B_m}(x) - F_{\bar{S}}(x)|\,dx \le \frac{1}{2}\EE\big[(S_m/B_m)^2\ind_E\big] + \frac{1}{2}\EE\big[\bar{S}^2\ind_E\big].
+\bar{s}^2 := \Var(\bar{S}) = \sum_{j=1}^m \big(\EE[\bar{Y}_j^2] - \bar{\mu}_j^2\big), \qquad \bar{s} := \sqrt{\bar{s}^2}.
 \]
-By the union bound, independence of $Y_j$ and $S^{(j)} := S_m/B_m - Y_j$, and $\EE[S^{(j)}] = 0$,
-\[
-\EE\big[(S_m/B_m)^2\ind_E\big] \le \sum_{j=1}^m \Big(\EE[Y_j^2\ind_{\{|Y_j|>1\}}] + \EE[(S^{(j)})^2]\PP(|Y_j|>1)\Big) \le 2\sum_{j=1}^m \EE[Y_j^2\ind_{\{|Y_j|>1\}}] \le 2 L_m.
-\]
-For $\bar{S}$, on $\{|Y_j| > 1\}$ we have $\bar{Y}_j = 0$, so $\bar{S} = \bar{S}^{(j)} := \sum_{i\ne j}\bar{Y}_i$ is independent of $\{|Y_j|>1\}$; since $\EE[(\bar{S}^{(j)})^2] = \Var(\bar{S}^{(j)}) + (\EE\bar{S}^{(j)})^2 \le 1 + L_m^2 \le \frac{17}{16}$, the union bound gives $\EE[\bar{S}^2\ind_E] \le \frac{17}{16}\sum_{j=1}^m \PP(|Y_j|>1) \le 2 L_m$. Next, set $\bar{\mu}_j := \EE[\bar{Y}_j] = -\EE[Y_j\ind_{\{|Y_j|>1\}}]$, $\bar{\mu} := \sum_{j=1}^m \bar{\mu}_j$, and $\bar{\sigma}^2 := \Var(\bar{S}) = \sum_{j=1}^m (\EE[\bar{Y}_j^2] - \bar{\mu}_j^2)$. Then $|\bar{\mu}| \le \sum_j \EE[Y_j^2\ind_{\{|Y_j|>1\}}] \le L_m$ and
-\[
-0 \le 1 - \bar{\sigma}^2 = \sum_{j=1}^m \big(\EE[Y_j^2\ind_{\{|Y_j|>1\}}] + \bar{\mu}_j^2\big) \le 2 L_m \le \frac{1}{2},
-\]
-so $\bar{\sigma}^2 \ge 1/2 > 0$. Let $Z_j := (\bar{Y}_j - \bar{\mu}_j)/\bar{\sigma}$. Then $Z_1, \dots, Z_m$ are independent, mean zero, satisfy $\sum_{j=1}^m \Var(Z_j) = 1$, and $|Z_j| \le 2\sqrt{2}$ with $\sum_{j=1}^m \EE|Z_j|^3 \le 8\bar{\sigma}^{-3}\sum_{j=1}^m \EE|\bar{Y}_j|^3 \le 16\sqrt{2}\,L_m$. Applying Bikelis's non-uniform Berry--Esseen theorem \cite[Thm.~1]{bikelis1966} yields $|F_{(\bar{S}-\bar{\mu})/\bar{\sigma}}(u) - \Phi(u)| \le C_B (1+|u|)^{-3}\sum_{j=1}^m \EE|Z_j|^3$. Changing variables $x = \bar{\mu} + \bar{\sigma} u$ and using $\int_{\RR} (1+|u|)(1+|u|)^{-3}\,du < \infty$ gives $\int_{\RR} |x|\,|F_{\bar{S}}(x) - \Phi((x-\bar{\mu})/\bar{\sigma})|\,dx \le C' L_m$ with zero logarithmic loss. Finally, by the mean-value theorem on $\Phi$, $\int_{\RR} |x|\,|\Phi((x-\bar{\mu})/\bar{\sigma}) - \Phi(x)|\,dx \le C''(|\bar{\mu}| + |1 - \bar{\sigma}^2|) \le 3C'' L_m$. Combining all three bounds proves~(ii).
-
-\emph{Part~(iii) (Three-regime block lift):} For regime~(a), iterating part~(i) on a binary tree of depth at most $\lceil \log_2 M \rceil$ inside each block $I_b$ gives $\kappa_b \le C_{\mathrm{sub},2}^{\lceil \log_2 M \rceil}\sum_{j\in I_b}\kappa_1(Y_j, G_j)$. For regime~(b), rescaling block $b$ by $\Theta_b^{-1/2}$ ($\Theta_b \ge c_0$) and applying part~(ii) to $U_b/\sqrt{\Theta_b}$ gives
-\[
-\kappa_b \le \int_{\RR} |x|\,|D_b(x)|\,dx = \Theta_b \int_{\RR} |u|\,|F_{U_b/\sqrt{\Theta_b}}(u) - \Phi(u)|\,du \le C_{\mathrm{Lyap}}\Theta_b\Big(\tilde{\kappa}_b^{\mathrm{rescaled}} + \Theta_b^{-3/2}\sum_{j\in I_b}\theta_j^{3/2}\Big),
-\]
-where
-\[
-\Theta_b\tilde{\kappa}_b^{\mathrm{rescaled}} = \Theta_b^{1/2}\sum_{j\in I_b}\int_{\RR} w(x/\sqrt{\Theta_b})|D_j(x)|\,dx \le \Theta_b^{-1/2}\sum_{j\in I_b}\kappa_1(Y_j, G_j)
-\]
-because $w(\sqrt{\Theta_b}u) \ge \Theta_b w(u)$ for $\Theta_b \in (0, 1]$. Hence $\kappa_b \le C_{\mathrm{Lyap}}(1+C_1)c_0^{-1/2}\sum_{j\in I_b}\kappa_1(Y_j, G_j)$. For regime~(c), apply~(b) to the Feller sub-block $\mathcal{F}_b$ (using $\Theta_{\mathcal{F}_b} \ge c_0' > 0$) and then combine it with the at most $M$ summands of $\mathcal{N}_b$ via~(a).
-
-\emph{Part~(iv) (Explicit analytic lower bound and $\zeta_{2,3}$ contrast):} Take $m = 2$, $Y_1 \sim \mathcal{N}(0, 1-\varepsilon)$ ($\kappa_1(Y_1, G_1) = 0$), and $Y_2 = \sqrt{\varepsilon}\,X_2$ where $X_2 \sim \mathrm{SkewBern}(q)$ ($\varepsilon, q \in (0, 1/4)$). Set $a_q := \sqrt{\varepsilon(1-q)/q}$, $b_q := -\sqrt{\varepsilon q/(1-q)}$, and $M_q := \sqrt{4\log(1/q)}$ (so $M_q \to \infty$, $q M_q^2 \to 0$, and $M_q/a_q \to 0$ as $q \to 0^+$ for fixed $\varepsilon$).
-\begin{itemize}[leftmargin=2em]
-    \item For $Y_2$: on $[1, a_q]$, $|F_{Y_2}(x) - \Phi_\varepsilon(x)| = q + \mathcal{O}(\overline{\Phi}(x/\sqrt{\varepsilon}))$, so $\int_1^{a_q} x\,q\,dx = \frac{1}{2}q(a_q^2 - 1) \to \frac{\varepsilon}{2}$, while on $(-\infty, 1]$, DCT gives $\int_{-\infty}^1 w(x)|F_{Y_2}(x) - \Phi_\varepsilon(x)|\,dx \to 2\int_0^1 x^2 \overline{\Phi}(x/\sqrt{\varepsilon})\,dx + \int_1^\infty x\overline{\Phi}(x/\sqrt{\varepsilon})\,dx = \mathcal{O}(\varepsilon^{3/2})$. Hence $\lim_{q\to 0^+}\tilde{\kappa}_2 = \frac{\varepsilon}{2} + \mathcal{O}(\varepsilon^{3/2})$.
-    \item For $S_2 = Y_1 + Y_2$: $F_{S_2}(x) = (1-q)\Phi_{1-\varepsilon}(x - b_q) + q\Phi_{1-\varepsilon}(x - a_q)$. Split $\kappa_1(S_2, Z)$ at $M_q$:
-    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
-        \item On $(-\infty, M_q]$: $|F_{S_2}(x) - \Phi(x)|$ converges pointwise to $|\Phi_{1-\varepsilon}(x) - \Phi(x)|$, while the excess $q|\Phi_{1-\varepsilon}(x - a_q) - \Phi_{1-\varepsilon}(x - b_q)|$ is bounded by $q$ on $[-M_q, M_q]$ (integrating against $w(x)$ to $\mathcal{O}(q M_q^2) \to 0$) and by $\Phi_{1-\varepsilon}(x - b_q)$ on $(-\infty, -M_q)$ (uniformly integrable). Hence by DCT, $\int_{-\infty}^{M_q} w(x)|F_{S_2}(x) - \Phi(x)|\,dx \to \int_{\RR} w(x)|\Phi_{1-\varepsilon}(x) - \Phi(x)|\,dx$.
-        \item On $[M_q, \infty)$: $\int_{M_q}^\infty x|\Phi_{1-\varepsilon}(x - b_q) - \Phi(x)|\,dx = \mathcal{O}(e^{-M_q^2/4}) \to 0$, and $q\int_{M_q}^\infty x\,\overline{\Phi}_{1-\varepsilon}(x - a_q)\,dx = \frac{1}{2}q(a_q^2 - M_q^2) + o(1) \to \frac{\varepsilon}{2}$.
-    \end{enumerate}
-    Adding both halves gives $\lim_{q\to 0^+}\kappa_1(S_2, Z) = \frac{\varepsilon}{2} + 2\int_0^\infty w(x)(\Phi(x/\sqrt{1-\varepsilon}) - \Phi(x))\,dx$. Since $\frac{\partial}{\partial \varepsilon}\Phi(x/\sqrt{1-\varepsilon})\big|_{\varepsilon=0} = \frac{1}{2}x\phi(x)$ with uniform dominating bound $C x\phi(x/2)$ for $\varepsilon \in (0, 1/4)$, DCT yields
+We track each of the four steps explicitly:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+    \item \emph{Mean and variance distortion:} Since $|Y_j| \le Y_j^2$ on $\{|Y_j| > 1\}$ and $|\bar{\mu}_j| \le \EE[|Y_j|\ind_{\{|Y_j|>1\}}] \le \EE[Y_j^2\ind_{\{|Y_j|>1\}}]$, we have
     \[
-    \lim_{\varepsilon\to 0^+}\lim_{q\to 0^+}\frac{\kappa_1(S_2, Z)}{\tilde{\kappa}_2} = 1 + 2\int_0^\infty w(x)x\phi(x)\,dx = 1 + 2\big(2\phi(0) - 2\phi(1) + \overline{\Phi}(1)\big) > 1.9451967,
+    |\bar{\mu}| \le \sum_{j=1}^m |\bar{\mu}_j| \le \sum_{j=1}^m \EE[Y_j^2\ind_{\{|Y_j|>1\}}] \le L_m \le \frac{1}{4}.
     \]
-    where $\int_0^1 x^3\phi(x)\,dx = 2\phi(0) - 3\phi(1)$ and $\int_1^\infty x^2\phi(x)\,dx = \phi(1) + \overline{\Phi}(1)$. Because $D_1 \equiv 0$, $F_{S_2} - \Phi = D_2 * q_{1-\varepsilon}$, so this same limit lower-bounds $C_{\mathrm{gauss}}$.
+    Moreover, by Cauchy--Schwarz, $\bar{\mu}_j^2 \le \EE[Y_j^2\ind_{\{|Y_j|>1\}}]\PP(|Y_j|>1) \le \EE[Y_j^2\ind_{\{|Y_j|>1\}}]$, whence
+    \[
+    0 \le 1 - \bar{s}^2 = \sum_{j=1}^m \big(\EE[Y_j^2\ind_{\{|Y_j|>1\}}] + \bar{\mu}_j^2\big) \le 2\sum_{j=1}^m \EE[Y_j^2\ind_{\{|Y_j|>1\}}] \le 2L_m \le \frac{1}{2}.
+    \]
+    In particular, $\bar{s}^2 \in [1/2, 1]$ and $\bar{s} \in [1/\sqrt{2}, 1]$.
+    \item \emph{Truncation error:} On $E^c$, $S_m/B_m = \bar{S}$, so $|F_{S_m/B_m}(x) - F_{\bar{S}}(x)| \le \PP(|S_m/B_m| > |x|,\; E) + \PP(|\bar{S}| > |x|,\; E)$, and Tonelli's theorem gives
+    \[
+    \int_{\RR} |x|\,|F_{S_m/B_m}(x) - F_{\bar{S}}(x)|\,dx \le \frac{1}{2}\EE\big[(S_m/B_m)^2\ind_E\big] + \frac{1}{2}\EE\big[\bar{S}^2\ind_E\big].
+    \]
+    Writing $S^{(j)} := S_m/B_m - Y_j$ (independent of $Y_j$ with $\EE[S^{(j)}] = 0$ and $\EE[(S^{(j)})^2] = 1 - \theta_j \le 1$), the union bound gives
+    \begin{align*}
+    \EE\big[(S_m/B_m)^2\ind_E\big]
+    &\le \sum_{j=1}^m \EE\big[(Y_j + S^{(j)})^2\ind_{\{|Y_j|>1\}}\big] \\
+    &= \sum_{j=1}^m \Big(\EE[Y_j^2\ind_{\{|Y_j|>1\}}] + \EE[(S^{(j)})^2]\PP(|Y_j|>1)\Big) \le 2L_m,
+    \end{align*}
+    since $\PP(|Y_j|>1) \le \EE[Y_j^2\ind_{\{|Y_j|>1\}}]$. Similarly, for $\bar{S}$, on the event $\{|Y_j| > 1\}$ we have $\bar{Y}_j = 0$, so $\bar{S} = \bar{S}^{(j)} := \sum_{i \ne j}\bar{Y}_i$ is independent of $\{|Y_j| > 1\}$; because $\Var(\bar{S}^{(j)}) \le \bar{s}^2 \le 1$ and $|\EE[\bar{S}^{(j)}]| \le \sum_{i\ne j}|\bar{\mu}_i| \le L_m \le 1/4$, we obtain $\EE[(\bar{S}^{(j)})^2] = \Var(\bar{S}^{(j)}) + (\EE[\bar{S}^{(j)}])^2 \le 1 + \frac{1}{16} = \frac{17}{16}$, and the union bound gives $\EE[\bar{S}^2\ind_E] \le \frac{17}{16}\sum_{j=1}^m \PP(|Y_j|>1) \le \frac{17}{16}L_m$. Thus the truncation error is at most $\frac{49}{32}L_m$.
+    \item \emph{Bikelis's non-uniform bound on standardized truncated summands:} Set $\tilde{Z}_j := (\bar{Y}_j - \bar{\mu}_j)/\bar{s}$ ($j = 1, \dots, m$). Then $\tilde{Z}_1, \dots, \tilde{Z}_m$ are independent, mean zero, satisfy $\sum_{j=1}^m \Var(\tilde{Z}_j) = \Var(\bar{S})/\bar{s}^2 = 1$, and are bounded ($|\tilde{Z}_j| \le 2/\bar{s} \le 2\sqrt{2}$) with finite third-moment sum
+    \[
+    \sum_{j=1}^m \EE|\tilde{Z}_j|^3 \le \frac{1}{\bar{s}^3}\sum_{j=1}^m 4\big(\EE|\bar{Y}_j|^3 + |\bar{\mu}_j|^3\big) \le \frac{8}{\bar{s}^3}\sum_{j=1}^m \EE|\bar{Y}_j|^3 \le 16\sqrt{2}\,L_m,
+    \]
+    where we used $|a-b|^3 \le 4(|a|^3+|b|^3)$, $|\bar{\mu}_j|^3 = |\EE[\bar{Y}_j]|^3 \le \EE|\bar{Y}_j|^3$ by Jensen's inequality, and $\bar{s}^{-3} \le 2\sqrt{2}$. All hypotheses of Bikelis's non-uniform Berry--Esseen theorem \cite[Thm.~1]{bikelis1966} are satisfied for $\sum_{j=1}^m \tilde{Z}_j = (\bar{S} - \bar{\mu})/\bar{s}$, yielding a universal constant $C_B > 0$ such that
+    \[
+    \big|F_{(\bar{S}-\bar{\mu})/\bar{s}}(u) - \Phi(u)\big| \le \frac{C_B}{(1 + |u|)^3}\sum_{j=1}^m \EE|\tilde{Z}_j|^3 \le \frac{16\sqrt{2}\,C_B\,L_m}{(1 + |u|)^3} \qquad (u \in \RR).
+    \]
+    Changing variables $x = \bar{\mu} + \bar{s} u$ (with $|x| \le |\bar{\mu}| + \bar{s}|u| \le 1 + |u|$ and $dx = \bar{s}\,du \le du$) and using $\int_{\RR}(1+|u|)^{-2}\,du = 2$ gives
+    \[
+    \int_{\RR} |x|\,\Big|F_{\bar{S}}(x) - \Phi\!\left(\frac{x - \bar{\mu}}{\bar{s}}\right)\Big|\,dx \le 32\sqrt{2}\,C_B\,L_m.
+    \]
+    \item \emph{Gaussian shift and scale comparison:} By the mean-value theorem on $\Phi$, for $\bar{s} \in [1/\sqrt{2}, 1]$ and $|\bar{\mu}| \le 1/4$,
+    \[
+    \Big|\Phi\!\left(\frac{x - \bar{\mu}}{\bar{s}}\right) - \Phi(x)\Big| \le \left(\frac{|\bar{\mu}|}{\bar{s}} + |x|\,\frac{1 - \bar{s}}{\bar{s}}\right)\sup_{t \in [\min(x,(x-\bar{\mu})/\bar{s}),\, \max(x,(x-\bar{\mu})/\bar{s})]} \phi(t).
+    \]
+    Since $\bar{s} \ge 1/\sqrt{2}$, $1 - \bar{s} = (1 - \bar{s}^2)/(1+\bar{s}) \le 1 - \bar{s}^2$, and for $|x| \ge 1$ every $t$ between $x$ and $(x-\bar{\mu})/\bar{s}$ satisfies $|t| \ge \frac{1}{2}|x|$, integrating against $|x|$ gives $\int_{\RR}|x|\,|\Phi((x-\bar{\mu})/\bar{s}) - \Phi(x)|\,dx \le C''(|\bar{\mu}| + (1 - \bar{s}^2)) \le 3C'' L_m$ for an explicit universal constant $C'' > 0$.
+\end{enumerate}
+Summing steps~(2)--(4) and combining with the trivial branch yields~(ii) with a universal constant $C_{\mathrm{Lyap}}$ independent of $m$ and the variance profile.
+
+\emph{Part~(iii) (Three-regime block lift):} For regime~(a), iterating part~(i) along a binary tree of depth at most $\lceil \log_2 M \rceil$ inside each block $I_b$ gives $\kappa_b \le C_{\mathrm{sub},2}^{\lceil \log_2 M \rceil}\sum_{j\in I_b}\kappa_1(Y_j, G_j)$. For regime~(b), fix a block $b$ with $\Theta_b \in [c_0, 1]$ and rescale each summand $Y_j$ ($j \in I_b$) by $\Theta_b^{-1/2}$. Changing variables $u = x/\sqrt{\Theta_b}$ ($du = \Theta_b^{-1/2}dx$) in the definition of $\kappa_1$ gives the exact scaling identity
+\[
+\kappa_1\!\left(\frac{Y_j}{\sqrt{\Theta_b}}, \frac{G_j}{\sqrt{\Theta_b}}\right) = \int_{\RR} w(u)\,\big|D_j(\sqrt{\Theta_b}\,u)\big|\,du = \Theta_b^{-1/2}\int_{\RR} w\!\left(\frac{x}{\sqrt{\Theta_b}}\right)|D_j(x)|\,dx.
+\]
+We claim that $w(x/\sqrt{\Theta_b}) \le \Theta_b^{-1}w(x)$ for every $x \in \RR$ and every $\Theta_b \in (0, 1]$:
+\begin{itemize}[leftmargin=2em]
+    \item If $|x|/\sqrt{\Theta_b} \le 1$, then $|x| \le \sqrt{\Theta_b} \le 1$, so $w(x/\sqrt{\Theta_b}) = x^2/\Theta_b = \Theta_b^{-1}w(x)$.
+    \item If $|x|/\sqrt{\Theta_b} > 1$ and $|x| \le 1$, then $w(x/\sqrt{\Theta_b}) = |x|/\sqrt{\Theta_b} < (|x|/\sqrt{\Theta_b})^2 = x^2/\Theta_b = \Theta_b^{-1}w(x)$.
+    \item If $|x| > 1$, then $|x|/\sqrt{\Theta_b} > 1$ as well, so $w(x/\sqrt{\Theta_b}) = |x|/\sqrt{\Theta_b} \le |x|/\Theta_b = \Theta_b^{-1}w(x)$.
 \end{itemize}
-Finally, for any $g \in C^3(\RR)$ with $\|g''\|_\infty, \|g'''\|_\infty \le 1$, translation invariance of the class gives $\zeta_{2,3}(S_m/B_m, Z) \le \sum_{j=1}^m \zeta_{2,3}(Y_j, G_j)$. Integrating by parts once and using $\int D_j = \int y D_j = 0$ gives $|\EE[g(Y_j) - g(G_j)]| = |\int_{\RR} (g'(y) - g'(0) - g''(0)y) D_j(y)\,dy| \le \int_{\RR} (\frac{1}{2}y^2\ind_{\{|y|\le 1\}} + 2|y|\ind_{\{|y|>1\}})|D_j(y)|\,dy \le 2\kappa_1(Y_j, G_j)$, proving $\zeta_{2,3}(S_m/B_m, Z) \le 2\tilde{\kappa}_m$.
+Therefore $\tilde{\kappa}_b^{\mathrm{rescaled}} := \sum_{j\in I_b}\kappa_1(Y_j/\sqrt{\Theta_b}, G_j/\sqrt{\Theta_b}) \le \Theta_b^{-3/2}\sum_{j\in I_b}\kappa_1(Y_j, G_j)$. Applying part~(ii) to the standardized block sum $U_b/\sqrt{\Theta_b}$ (whose summand variances are $\theta_j/\Theta_b$) and changing variables $x = \sqrt{\Theta_b}\,u$ gives
+\begin{align*}
+\kappa_b &\le \int_{\RR} |x|\,|D_b(x)|\,dx = \Theta_b \int_{\RR} |u|\,\big|F_{U_b/\sqrt{\Theta_b}}(u) - \Phi(u)\big|\,du \\
+&\le C_{\mathrm{Lyap}}\,\Theta_b\!\left(\tilde{\kappa}_b^{\mathrm{rescaled}} + \sum_{j\in I_b}\left(\frac{\theta_j}{\Theta_b}\right)^{3/2}\right)
+\le C_{\mathrm{Lyap}}\,\Theta_b^{-1/2}\!\left(\sum_{j\in I_b}\kappa_1(Y_j, G_j) + \sum_{j\in I_b}\theta_j^{3/2}\right) \\
+&\le C_{\mathrm{Lyap}}(1 + C_1)\,c_0^{-1/2}\sum_{j\in I_b}\kappa_1(Y_j, G_j).
+\end{align*}
+For regime~(c), apply~(b) to the Feller sub-block $\mathcal{F}_b$ (using $\Theta_{\mathcal{F}_b} \ge c_0' > 0$) and then combine its sum with the at most $M$ summands of $\mathcal{N}_b$ via~(a).
+
+\emph{Part~(iv) (Explicit analytic lower bound and $\zeta_{2,3}$ contrast):} Take $m = 2$, $Y_1 = \sqrt{\varepsilon}\,X_1$ where $X_1 \sim \mathrm{SkewBern}(q)$, and $Y_2 \sim \mathcal{N}(0, 1-\varepsilon)$ ($\kappa_1(Y_2, G_2) = 0$), with $\varepsilon, q \in (0, 1/4)$. Set $a_q := \sqrt{\varepsilon(1-q)/q}$, $b_q := -\sqrt{\varepsilon q/(1-q)}$, and $M_q := \sqrt{4\log(1/q)}$ (so for fixed $\varepsilon \in (0, 1/4)$ we have $M_q \to \infty$, $q M_q^2 \to 0$, $b_q \to 0$, and $M_q/a_q \to 0$ as $q \to 0^+$). We take the iterated limit $q \to 0^+$ first (at fixed $\varepsilon$), and then $\varepsilon \to 0^+$.
+\begin{itemize}[leftmargin=2em]
+    \item \emph{Denominator $\tilde{\kappa}_2 = \kappa_1(Y_1, G_\varepsilon)$:} Note that $F_{Y_1}(x) = 0$ for $x < b_q$, $F_{Y_1}(x) = 1-q$ for $b_q \le x < a_q$, and $F_{Y_1}(x) = 1$ for $x \ge a_q$. On $[1, a_q]$ (nonempty once $q$ is small), $|F_{Y_1}(x) - \Phi_\varepsilon(x)| = |q - \overline{\Phi}(x/\sqrt{\varepsilon})|$, so $\int_1^{a_q} x\,q\,dx = \frac{1}{2}q(a_q^2 - 1) = \frac{\varepsilon(1-q) - q}{2} \to \frac{\varepsilon}{2}$ while $\int_1^{a_q} x\overline{\Phi}(x/\sqrt{\varepsilon})\,dx \le \int_1^\infty x\overline{\Phi}(x/\sqrt{\varepsilon})\,dx = \mathcal{O}(\varepsilon e^{-1/(2\varepsilon)})$. On $(-\infty, 1]$ and $[a_q, \infty)$, $|F_{Y_1}(x) - \Phi_\varepsilon(x)| \le \Phi_\varepsilon(x)\ind_{\{x < 0\}} + (\overline{\Phi}_\varepsilon(x) + q)\ind_{\{0\le x\le 1\}} + \overline{\Phi}_\varepsilon(x)\ind_{\{x \ge a_q\}}$ (integrable against $w(x)$ uniformly in $q \in (0, 1/4)$), so DCT gives
+    \[
+    \lim_{q\to 0^+}\tilde{\kappa}_2 = \frac{\varepsilon}{2} + 2\int_0^1 x^2 \overline{\Phi}(x/\sqrt{\varepsilon})\,dx + \int_1^\infty x\overline{\Phi}(x/\sqrt{\varepsilon})\,dx = \frac{\varepsilon}{2} + \mathcal{O}(\varepsilon^{3/2}).
+    \]
+    \item \emph{Numerator $\kappa_1(S_2, Z)$ where $S_2 := Y_1 + Y_2$:} We have $F_{S_2}(x) = (1-q)\Phi_{1-\varepsilon}(x - b_q) + q\Phi_{1-\varepsilon}(x - a_q)$, and hence
+    \[
+    F_{S_2}(x) - \Phi(x) = \big(\Phi_{1-\varepsilon}(x - b_q) - \Phi(x)\big) - q\big(\Phi_{1-\varepsilon}(x - b_q) - \Phi_{1-\varepsilon}(x - a_q)\big).
+    \]
+    Split the integral $\kappa_1(S_2, Z) = \int_{\RR} w(x)|F_{S_2}(x) - \Phi(x)|\,dx$ at $M_q$:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+        \item \emph{Region $(-\infty, M_q]$:} For fixed $\varepsilon \in (0, 1/4)$ and $q \in (0, 1/4)$, we have $|b_q| \le \sqrt{\varepsilon/3} \le 1/2$, so on $(-\infty, M_q]$ the first term satisfies $|\Phi_{1-\varepsilon}(x - b_q) - \Phi(x)| \le (\Phi_{1-\varepsilon}(x + 1/2) + \Phi(x))\ind_{\{x < 0\}} + (\overline{\Phi}_{1-\varepsilon}(x - 1/2) + \overline{\Phi}(x))\ind_{\{x \ge 0\}}$, which is a single $q$-independent $w$-integrable dominating function. For the second term, $q|\Phi_{1-\varepsilon}(x - b_q) - \Phi_{1-\varepsilon}(x - a_q)|$ is bounded by $q$ on $[-M_q, M_q]$ (integrating against $w(x) \le |x|$ to at most $q M_q^2 \to 0$) and by $q\,\Phi_{1-\varepsilon}(x + 1/2) \le \Phi_{1-\varepsilon}(x + 1/2)$ on $(-\infty, -M_q)$ (whose $w$-integral over $(-\infty, -M_q)$ vanishes as $M_q \to \infty$). By DCT,
+        \begin{align*}
+        \lim_{q\to 0^+}\int_{-\infty}^{M_q} w(x)|F_{S_2}(x) - \Phi(x)|\,dx
+        &= \int_{\RR} w(x)|\Phi_{1-\varepsilon}(x) - \Phi(x)|\,dx \\
+        &= 2\int_0^\infty w(x)\big(\Phi(x/\sqrt{1-\varepsilon}) - \Phi(x)\big)\,dx.
+        \end{align*}
+        \item \emph{Region $[M_q, \infty)$:} Since $M_q > 1$ for small $q$, $w(x) = x$ on $[M_q, \infty)$. Moreover, $\int_{M_q}^\infty x|\Phi_{1-\varepsilon}(x - b_q) - \Phi(x)|\,dx \le \int_{M_q}^\infty x(\overline{\Phi}_{1-\varepsilon}(x - 1/2) + \overline{\Phi}(x))\,dx = \mathcal{O}(e^{-M_q^2/4}) \to 0$, while writing $\Phi_{1-\varepsilon}(x - b_q) - \Phi_{1-\varepsilon}(x - a_q) = \overline{\Phi}_{1-\varepsilon}(x - a_q) - \overline{\Phi}_{1-\varepsilon}(x - b_q)$ and changing variables $x = a_q + \sqrt{1-\varepsilon}\,u$ yields
+        \[
+        q\int_{M_q}^\infty x\,\overline{\Phi}_{1-\varepsilon}(x - a_q)\,dx = \frac{1}{2}q(a_q^2 - M_q^2) + \mathcal{O}(q a_q) \to \frac{\varepsilon}{2} \qquad (q \to 0^+).
+        \]
+    \end{enumerate}
+    Adding~(a) and~(b) gives $\lim_{q\to 0^+}\kappa_1(S_2, Z) = \frac{\varepsilon}{2} + 2\int_0^\infty w(x)(\Phi(x/\sqrt{1-\varepsilon}) - \Phi(x))\,dx$. Since $\frac{\partial}{\partial \varepsilon}\Phi(x/\sqrt{1-\varepsilon}) = \frac{x}{2(1-\varepsilon)^{3/2}}\phi(x/\sqrt{1-\varepsilon})$ satisfies $0 \le \frac{\partial}{\partial \varepsilon}\Phi(x/\sqrt{1-\varepsilon}) \le x\phi(x)$ for all $x \ge 0$ and $\varepsilon \in (0, 1/4)$, DCT yields
+    \begin{align*}
+    \lim_{\varepsilon\to 0^+}\lim_{q\to 0^+}\frac{\kappa_1(S_2, Z)}{\tilde{\kappa}_2}
+    &= 1 + 2\int_0^\infty w(x)x\phi(x)\,dx \\
+    &= 1 + 2\big(2\phi(0) - 2\phi(1) + \overline{\Phi}(1)\big) = 1.945196731\ldots > 1.9451967,
+    \end{align*}
+    using $\int_0^1 x^3\phi(x)\,dx = 2\phi(0) - 3\phi(1)$ and $\int_1^\infty x^2\phi(x)\,dx = \phi(1) + \overline{\Phi}(1)$. Because $D_2 \equiv 0$, we have $F_{S_2} - \Phi = D_1 * q_{1-\varepsilon}$ with $\theta_1 = \varepsilon$ and $\theta_2 = 1 - \varepsilon$, so this same limit lower-bounds $C_{\mathrm{gauss}}$ (and hence any universal constant $C_0$, if one exists).
+\end{itemize}
+Finally, for any $g \in C^3(\RR)$ with $\|g''\|_\infty, \|g'''\|_\infty \le 1$, translation invariance of the test-function class gives $\zeta_{2,3}(S_m/B_m, Z) \le \sum_{j=1}^m \zeta_{2,3}(Y_j, G_j)$. Integrating by parts once (justified because $|g(x)| = \mathcal{O}(1 + x^2)$ and $Y_j, G_j \in L^2(\PP)$) and using $\int D_j = \int y D_j = 0$ gives $|\EE[g(Y_j) - g(G_j)]| = |\int_{\RR} (g'(y) - g'(0) - g''(0)y) D_j(y)\,dy| \le \int_{\RR} (\frac{1}{2}y^2\ind_{\{|y|\le 1\}} + 2|y|\ind_{\{|y|>1\}})|D_j(y)|\,dy \le 2\kappa_1(Y_j, G_j)$, proving $\zeta_{2,3}(S_m/B_m, Z) \le 2\tilde{\kappa}_m$.
 \end{proof}
 
 \section{Discussion and Open Problems}
 \label{sec:open_problems}
 
-Two sharp questions remain open and are strongly supported by our numerical experiments:
+Two sharp questions remain open:
 \begin{enumerate}[leftmargin=2em]
-    \item \emph{Exact Kolmogorov exponents at $k = 3$ and $k = 4$:} Closing the remaining gap between Proposition~\ref{prop:mattner_baseline} / Theorem~\ref{thm:k4_kolmogorov} ($1/2$ at $k=3$, $5/8$ at $k=4$) and the lower-bound ceiling $\min(k/4, 1)$ ($3/4$ at $k=3$, linear $1$ at $k=4$). As our tiling analysis shows, this reduces to controlling the outer-tile sum $\sum_{|l|\ge 2}\sup_{I_l}|F_{R_2}| \lesssim (\kappa_1\kappa_2)^{1/4}$ (and similarly for $F_{R_3}$).
-    \item \emph{Universal $m$-independent subadditivity in the intermediate regime:} Proving $\kappa_1(S_m/B_m, Z) \le C_0 \tilde{\kappa}_m$ with $C_0$ independent of $m$ when $m \to \infty$ and $\tilde{\kappa}_m \ll \sum_{j=1}^m \theta_j^{3/2}$ (our large-$m$ experiments up to $m = 1024$ show the global remainder $\int w|\mathcal{R}_m|\,dx/\tilde{\kappa}_m \le 0.971$).
+    \item \emph{Exact Kolmogorov exponents at $k = 3$ and $k = 4$:} Closing the remaining gap between Proposition~\ref{prop:mattner_baseline} / Theorem~\ref{thm:k4_kolmogorov} ($1/2$ at $k=3$, $5/8$ at $k=4$) and the lower-bound ceiling $\min(k/4, 1)$ of Proposition~\ref{prop:kolmogorov_lower} ($3/4$ at $k=3$, linear $1$ at $k=4$). In our tiling framework, improving the $k=3$ and $k=4$ exponents heuristically hinges on whether the outer-tile peak sum $\sum_{|l|\ge 2}\sup_{I_l}|F_{R_2}|$ (and its $k=3$ analogue) can be controlled without losing a factor of $\delta_*^{-1}$.
+    \item \emph{Universal $m$-independent subadditivity in the intermediate regime:} Determining whether $\kappa_1(S_m/B_m, Z) \le C_0 \tilde{\kappa}_m$ holds with a finite universal constant $C_0$ independent of $m$ when $m \to \infty$ and $\tilde{\kappa}_m \ll \sum_{j=1}^m \theta_j^{3/2}$ (outside the three regimes of Theorem~\ref{thm:subadditivity}(iii)), and, if so, narrowing the gap between our lower bound $C_{\mathrm{gauss}} > 1.9451967$ and the upper bound $C_{\mathrm{gc}} < 6.60$ (or $C_{\mathrm{sub},2} < 22.60$ at $m = 2$).
 \end{enumerate}
