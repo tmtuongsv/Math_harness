@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-26T16:28:05+00:00` | Manuscript hash: `f3315697155f7dbd` | Tier 1: `8/9`_
+_Last synced: `2026-12-26T16:50:55+00:00` | Manuscript hash: `f3315697155f7dbd` | Tier 1: `8/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -23,7 +23,7 @@ _Last synced: `2026-12-26T16:28:05+00:00` | Manuscript hash: `f3315697155f7dbd` 
 | `T7` | Notation & metadata | **DONE** | notation clean; MSC/keywords/AI disclosure present |
 | `T8` | Referee report stamp | **DONE** | fresh for hash f3315697155f7dbd |
 | `T9` | Multi-family referee rigor | **DONE** | 4 model families (claude, gemini, grok, openai); external files=6 |
-| `T10` | Git milestone committed | **WARN** | 16 uncommitted path(s) in papers/2026-rotar-kblock-phase-transition |
+| `T10` | Git milestone committed | **WARN** | 1 uncommitted path(s) in papers/2026-rotar-kblock-phase-transition |
 
 **Next step:** [T10] Review and commit `papers/2026-rotar-kblock-phase-transition/` locally
 <!-- checklist-auto:end -->
@@ -33,7 +33,7 @@ _Last synced: `2026-12-26T16:28:05+00:00` | Manuscript hash: `f3315697155f7dbd` 
 ## Tier 2 — Human Author & Submission Milestones
 
 <!-- checklist-human:start -->
-- [ ] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand.
+- [x] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand. _(Confirmed by author: 2026-12-26)_
 - [ ] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: )_
 - [ ] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-rotar-kblock-phase-transition --export` to `/mnt/data/publicPapers/2026-rotar-kblock-phase-transition/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
 - [ ] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: )_
