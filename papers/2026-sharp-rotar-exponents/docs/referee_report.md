@@ -1,5 +1,5 @@
-<!-- manuscript-hash: cf905efc942bfda7 -->
-<!-- referee-stamped-at: 2026-12-18T14:37:01+00:00 -->
+<!-- manuscript-hash: 0f0466a1509a2ad5 -->
+<!-- referee-stamped-at: 2026-12-27T10:05:47+00:00 -->
 <!-- referee-models: A=Claude Sonnet 5.5+GPT-6+Gemini 4 Neon,B=Claude Sonnet 5.5+GPT-6,C=Claude Sonnet 5.5+GPT-6+Gemini 4 Neon,Editor=Claude Sonnet 5.5+GPT-6,Blind=Claude Sonnet 5.5+GPT-6+Gemini 4 Neon -->
 <!-- referee-claims: {"conj:k_block_phase": "7079ae34cf53", "lem:cf_ibp": "7fdefe6f506b", "lem:triangle_weight": "df9da83cf953", "prop:k_block_lower": "3b655249f9ae", "thm:k_block_es": "583f1988704c", "thm:sharp_lower": "9d9264542c55", "thm:w1_upper": "2d3fc993e51d"} -->
 <!-- referee-pack-hash: f3126a20d81c31db -->

@@ -4,8 +4,9 @@
 
 \title[Sharp Exponents under the Truncated Rotar Functional]{Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional}
 \author{Tran Manh Tuong}
-\address{Faculty of Data Science, University of Finance - Marketing, Ho Chi Minh City, Vietnam}
+\address{Faculty of Data Science, University of Finance -- Marketing, Vietnam}
 \email{tmtuong@ufm.edu.vn}
+\urladdr{https://orcid.org/0000-0002-0495-9388}
 \date{December 18, 2026}
 \subjclass[2020]{60E15; 60F05}
 \keywords{Truncated Rotar functional; difference pseudomoments; Kolmogorov distance; Wasserstein-1 distance; sharp interpolation exponents}
@@ -23,6 +24,9 @@ We establish exact non-asymptotic comparison exponents $(\alpha^*, \beta^*) = (1
 \input{sections/02_setup}
 \input{sections/03_main_results}
 \input{sections/04_proofs}
+
+\section*{Acknowledgement}
+This research is funded by University of Finance -- Marketing.
 
 \section*{AI-Assistance and Verification Disclosure}
 AI-assisted tools were used during manuscript preparation for LaTeX editing, numerical sanity-check scripts, and independent adversarial peer-review checks. We distinguish three separate layers of verification: (i) all mathematical statements and proofs in this manuscript are established analytically by hand and verified by the author; (ii) three accompanying Python scripts (\texttt{verify\_\allowbreak rotar\_\allowbreak upper.py}, \texttt{verify\_\allowbreak rotar\_\allowbreak surgery.py}, and \texttt{verify\_\allowbreak rotar\_\allowbreak sums.py}) provide supporting numerical checks rather than proofs; and (iii) an accompanying Lean~4 file checks only four elementary algebraic identities used in the calculations (variance matching, two-region splitting, and the polynomial identity and lower bound for Case~1 of Lemma~\ref{lem:triangle_weight}); it does not formalize the analytic or measure-theoretic proofs of Theorems~\ref{thm:w1_upper}--\ref{thm:k_block_es} or Proposition~\ref{prop:k_block_lower}.

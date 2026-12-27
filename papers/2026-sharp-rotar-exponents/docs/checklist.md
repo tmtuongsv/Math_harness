@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-19T07:33:19+00:00` | Manuscript hash: `cf905efc942bfda7` | Tier 1: `8/9`_
+_Last synced: `2026-12-27T10:07:39+00:00` | Manuscript hash: `0f0466a1509a2ad5` | Tier 1: `9/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -21,11 +21,11 @@ _Last synced: `2026-12-19T07:33:19+00:00` | Manuscript hash: `cf905efc942bfda7` 
 | `T5` | Human Lean signoffs | **N/A** | 0/0 required |
 | `T6` | Claims ledger & hypotheses (strict) | **DONE** | 7 claim(s) synced & strict-clean |
 | `T7` | Notation & metadata | **DONE** | notation clean; MSC/keywords/AI disclosure present |
-| `T8` | Referee report stamp | **DONE** | fresh for hash cf905efc942bfda7 |
+| `T8` | Referee report stamp | **DONE** | fresh for hash 0f0466a1509a2ad5 |
 | `T9` | Multi-family referee rigor | **DONE** | 3 model families (claude, gemini, openai); external files=3 |
-| `T10` | Git milestone committed | **WARN** | 1 uncommitted path(s) in papers/2026-sharp-rotar-exponents |
+| `T10` | Git milestone committed | **DONE** | clean working tree for papers/2026-sharp-rotar-exponents |
 
-**Next step:** [T10] Review and commit `papers/2026-sharp-rotar-exponents/` locally
+**Next step:** [H6] Human step: Journal referee revisions
 <!-- checklist-auto:end -->
 
 ---
