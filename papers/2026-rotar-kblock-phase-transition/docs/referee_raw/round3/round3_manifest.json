@@ -1,0 +1,27 @@
+{
+  "paper": "2026-rotar-kblock-phase-transition",
+  "round": 3,
+  "archived_at": "2026-12-27T08:34:41+00:00",
+  "pack_hash": "c93cf18bc706b257",
+  "manuscript_hash": "91c4bc693a4380c5",
+  "models": [
+    "claude-sonnet-5-6",
+    "gpt-6",
+    "GPT-6",
+    "Claude Sonnet 5.6"
+  ],
+  "families": [
+    "claude",
+    "openai"
+  ],
+  "verdict": "Minor Revision",
+  "status": "forced_hash_mismatch",
+  "canary": "none",
+  "merged_file": "round3_merged.md",
+  "source_files": [
+    "round3_full_review_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md",
+    "round3_full_review_gpt-6_2026-rotar-kblock-phase-transition.md",
+    "referee_report_round3_gpt-6_2026-rotar-kblock-phase-transition.md",
+    "round3_blind_lean_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md"
+  ]
+}

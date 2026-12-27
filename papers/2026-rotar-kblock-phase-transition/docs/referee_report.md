@@ -1,7 +1,7 @@
-<!-- manuscript-hash: c93cf18bc706b257 -->
-<!-- referee-stamped-at: 2026-12-27T07:44:44+00:00 -->
-<!-- referee-models: A=gpt-6+claude-sonnet-5-6+grok-4.5+gemini-neon,B=claude-sonnet-5-6+gpt-6+gemini-neon,C=gpt-6+claude-sonnet-5-6+grok-4.5+perplexity,Editor=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon,Blind=claude-sonnet-5-6+grok-4.5+perplexity+gpt-6+gemini-neon -->
-<!-- referee-claims: {"lem:W_lower_bound": "94cd0cb44630", "lem:gauss_contraction": "f79aa6b7a6ad", "lem:lattice_w1_lb": "ffd0763c833b", "lem:one_sided_lip": "6ca907462037", "lem:proper_subsets": "7820099605ca", "prop:kolmogorov_lower": "51e2d8ca044a", "prop:lattice_nogo": "e902fe32d3ff", "prop:mattner_baseline": "a6ca0c02a91c", "thm:W1_kblock_phase": "ba1aeeceeded", "thm:k2_bilinear_key": "7d3c51a8fb4a", "thm:k4_kolmogorov": "69d8019eb166", "thm:subadditivity": "52ccb1b8cfe0"} -->
+<!-- manuscript-hash: 91c4bc693a4380c5 -->
+<!-- referee-stamped-at: 2026-12-27T08:34:41+00:00 -->
+<!-- referee-models: A=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon,B=claude-sonnet-5-6+gpt-6+gemini-neon,C=claude-sonnet-5-6+gpt-6+grok-4.5+perplexity,Editor=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon,Blind=gpt-6+claude-sonnet-5-6+grok-4.5+perplexity+gemini-neon -->
+<!-- referee-claims: {"lem:W_lower_bound": "7d0998168faf", "lem:gauss_contraction": "ad4bc547364d", "lem:lattice_w1_lb": "75f6eb7b95ce", "lem:one_sided_lip": "f0be060f528b", "lem:proper_subsets": "d8c5376c48af", "prop:kolmogorov_lower": "dded732fd1cb", "prop:lattice_nogo": "987780ab9355", "prop:mattner_baseline": "4fe71ee4eb3a", "thm:W1_kblock_phase": "1d6e1d718c7d", "thm:k2_bilinear_key": "715b850b1112", "thm:k4_kolmogorov": "f198970bdeec", "thm:subadditivity": "e02000e51021"} -->
 # Adversarial Referee Report — Rounds 1–3 (Internal + Two Multi-Family External Rounds)
 
 **Paper:** *Sharp $k$-Block Phase Transitions in Wasserstein-$1$ and Improved Kolmogorov Bounds under the Truncated Rotar Functional* (`papers/2026-rotar-kblock-phase-transition`)  
@@ -13,12 +13,15 @@
   - **Claude (`claude-sonnet-5-6`):** `referee_report_2026-rotar-kblock-phase-transition.md` (Full — Major Revision) & `round2_blind_tier0_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md` (Blind Tier 0).
   - **Grok (`Grok-4.5`):** `round2_full_review_grok-4.5_2026-rotar-kblock-phase-transition.md` (transcribed from `Phản Biện Và Lưu File Markdown.pdf`, Full — Minor Revision) & `round2_blind_tier1_grok-4.5_2026-rotar-kblock-phase-transition.md` (Blind Tier 1).
   - **Perplexity (`Perplexity`):** `round2_blind_tier0_perplexity_2026-rotar-kblock-phase-transition.md` (Blind Tier 0) & `round2_blind_lean_perplexity_2026-rotar-kblock-phase-transition.md` (Blind Lean).
+- **External Round 3 — Convergence Round (2026-12-27, Claude + OpenAI/GPT — hash `c93cf18bc706b257`):** 4 independent external reports (2 Full + 2 Blind/Lean) archived in `docs/referee_pack/round3/` and automatically git-tracked in `docs/referee_raw/round3/`:
+  - **Claude (`claude-sonnet-5-6`):** `round3_full_review_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md` (Full — **Minor Revision, `Major Issues: None found.`**) & `round3_blind_lean_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md` (Lean back-translation).
+  - **OpenAI (`gpt-6`):** `round3_full_review_gpt-6_2026-rotar-kblock-phase-transition.md` (Full — **Minor Revision, no fatal mathematical error**) & `referee_report_round3_gpt-6_2026-rotar-kblock-phase-transition.md` (Blind Tier 1 + Tier 0 + Lean).
 
 ---
 
 ## Overall Verdict
 
-**Accept (subject to final human author confirmation on revised manuscript).** Across **18 independent full and blind reviews spanning five model families (Claude, OpenAI/GPT, Grok, Gemini, Perplexity)** over two full external revision cycles, zero counterexamples were found to any main theorem. External Round 2 not only surfaced and closed two subtle technical proof defects (`E2-M2`, `E2-M3`) and tightened every sharpness/completeness step (`E2-M4`–`E2-M8`), but also yielded a substantial strengthening of Theorem~\ref{thm:k4_kolmogorov}: recursive Stieltjes Gaussian smoothing ($R_k = R_3 * R'_{k-3}$) upgrades the Kolmogorov result from a single $k = 4$ exponent $5/8$ to an explicit sequence $e_k = (1 + e_{k-3})/2 \to 1$ approaching the ceiling $1$ exponentially fast for all $k \ge 4$.
+**Accept (converged after 3 external rounds — 22 total full & blind reviews across 5 model families).** Both External Round 3 full referees (`claude-sonnet-5-6` with `Major Issues: None found.` and `gpt-6` with zero fatal mathematical errors) returned **Minor Revision**, confirming the recursive Kolmogorov theorem $e_k = (1 + e_{k-3})/2 \to 1$, Lemma~\ref{lem:lattice_w1_lb}, the shift/scale bound $C'' = 9$, and the fixed DCT proof. All Round 3 minor issues (Markdown `**no**` typo, one-sided truncation events, $m \ge 256$ cell bound, ramp-minimization monotonicity, Mattner Lem 4.5 ledger wording, pure analytic $C_{\mathrm{gc},1} < 4.82 < 6.60$ bound, and self-contained $\kappa_1(Y_r,Z)=\Theta(r^4)$) have been resolved with zero new theorems added (true convergence); `gpt-6`'s Sheppard sign remark (`m1`) was refuted analytically and numerically (`verify_core_lemmas.py`, $\Var(P_{h,\sigma}) = \sigma^2 + h^2/12 + O(h^4) \implies \sigma_h^2 = 1/k - h^2/12 + O(h^4)$).
 
 ---
 

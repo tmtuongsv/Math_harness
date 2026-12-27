@@ -22,7 +22,7 @@ For $U, V \in L^2(\PP)$, the \emph{truncated Rotar functional} is
 \[
 \kappa_1(U, V) := \int_{\RR} w(x)\,|F_U(x) - F_V(x)|\,dx,
 \]
-and the \emph{collective-scale truncated Rotar functional} of the array $\{X_j\}_{j=1}^m$ is $\tilde{\kappa}_m := \sum_{j=1}^m \kappa_1(Y_j, G_j)$. By Tonelli's theorem (using $|F_U(x) - F_V(x)| \le \PP(U > x) + \PP(V > x)$ for $x \ge 0$ and symmetrically for $x < 0$), for all $U, V \in L^2(\PP)$,
+and the \emph{collective-scale truncated Rotar functional} of the array $\{X_j\}_{j=1}^m$ is $\tilde{\kappa}_m := \sum_{j=1}^m \kappa_1(Y_j, G_j)$, where we write $D_j^{\mathrm{sum}} := F_{Y_j} - \Phi_{\theta_j}$ (or simply $D_j$ when no block index is present) for the individual summand CDF differences. By Tonelli's theorem (using $|F_U(x) - F_V(x)| \le \PP(U > x) + \PP(V > x)$ for $x \ge 0$ and symmetrically for $x < 0$), for all $U, V \in L^2(\PP)$,
 \begin{equation}
 \label{eq:tonelli_bound}
 \kappa_1(U, V) \le \int_{\RR} |x|\,|F_U(x) - F_V(x)|\,dx \le \frac{1}{2}\big(\EE[U^2] + \EE[V^2]\big);
@@ -56,7 +56,7 @@ We also record four auxiliary objects used in our lower bounds and subadditivity
     &\Var(Y_1)=\theta_1,\; \kappa_1(Y_1, G_{\theta_1}) > 0
     \end{aligned}\right\}.
     \]
-    \item For $r \in (0, 1/5]$, the \emph{local variance-matched Gaussian surgery} $Y_r := Z\ind_{\{|Z| > 2r\}} + \sigma_r\xi\ind_{\{|Z|\le 2r\}}$, where $\xi \in \{-1, +1\}$ is symmetric Rademacher independent of $Z$ and $\sigma_r^2 := \EE[Z^2 \mid |Z| \le 2r]$ (so $\EE[Y_r] = 0$, $\Var(Y_r) = 1$, and $\kappa_1(Y_r, Z) = \Theta(r^4)$ as $r \to 0^+$; see \cite{tran2026sharp}).
+    \item For $r \in (0, 1/5]$, the \emph{local variance-matched Gaussian surgery} $Y_r := Z\ind_{\{|Z| > 2r\}} + \sigma_r\xi\ind_{\{|Z|\le 2r\}}$, where $\xi \in \{-1, +1\}$ is symmetric Rademacher independent of $Z$ and $\sigma_r^2 := \EE[Z^2 \mid |Z| \le 2r] \in [r^2/3, 4r^2]$ (so $\EE[Y_r] = 0$, $\Var(Y_r) = 1$, and $\kappa_1(Y_r, Z) = \Theta(r^4)$ as $r \to 0^+$: indeed, $F_{Y_r} = \Phi$ outside $[-2r, 2r]$ and $|F_{Y_r} - \Phi| \le \PP(|Z|\le 2r) = \mathcal{O}(r)$ inside give $\kappa_1(Y_r, Z) \le \int_{-2r}^{2r} x^2 \mathcal{O}(r)\,dx = \mathcal{O}(r^4)$, while on $(-\sigma_r, \sigma_r)$ one has $F_{Y_r}(x) = \frac{1}{2}$, hence $|F_{Y_r}(x) - \Phi(x)| \ge \phi(1)|x|$ and $\kappa_1(Y_r, Z) \ge 2\phi(1)\int_0^{\sigma_r} x^3\,dx = \frac{1}{2}\phi(1)\sigma_r^4 = \Omega(r^4)$; cf.\ \cite{tran2026sharp}).
     \item For $q \in (0, 1)$, the standardized \emph{skewed Bernoulli} law $\mathrm{SkewBern}(q)$ taking value $\sqrt{(1-q)/q}$ with probability $q$ and $-\sqrt{q/(1-q)}$ with probability $1-q$ (mean $0$, variance $1$).
 \end{itemize}
 % ctx:end

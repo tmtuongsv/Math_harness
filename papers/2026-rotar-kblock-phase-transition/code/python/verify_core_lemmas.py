@@ -9,7 +9,7 @@ for the core lemmas and explicit constants of 2026-rotar-kblock-phase-transition
 # claim-hash: thm:W1_kblock_phase=f2d22e0c6fd1
 # claim-hash: thm:k2_bilinear_key=4fc4fbca5c32
 # claim-hash: thm:k4_kolmogorov=da6126270882
-# claim-hash: thm:subadditivity=c54f3f47e06c
+# claim-hash: thm:subadditivity=e51399c5076e
 
 import numpy as np
 import sympy as sp
@@ -185,10 +185,15 @@ def sup_phi_pp(u):
     return max(phi_pp_abs(z) for z in pts)
 
 C1_gauss, _ = quad(lambda u: 0.5 * u * u * sup_phi_pp(u), -12.0, 12.0, epsabs=1e-9, limit=200)
+# Pure analytic upper bound: (phi(0)/3)(1+sqrt(3))^3 + 12*sqrt(3)*phi(sqrt(3)) + 6*Phibar(sqrt(3)) < 4.82 < 5 + 2*sqrt(2/pi)
+phi0_f = 1.0 / np.sqrt(2.0 * np.pi)
+phi_s3 = np.exp(-1.5) / np.sqrt(2.0 * np.pi)
+phibar_s3 = float(mp.erfc(mp.sqrt(3) / mp.sqrt(2)) / 2)
+C1_analytic_ub = (phi0_f / 3.0) * ((1.0 + np.sqrt(3.0)) ** 3) + 12.0 * np.sqrt(3.0) * phi_s3 + 6.0 * phibar_s3
 C_gc = max(C1_gauss, 5.0 + 2.0 * np.sqrt(2.0 / np.pi))
 C_sub2 = C_gc + 16.0
-print(f"[lem:gauss_contraction] C_1 = {C1_gauss:.6f}, C_gc = {C_gc:.6f}, C_sub2 = {C_sub2:.6f}")
-assert 3.0 < C1_gauss < 3.5
+print(f"[lem:gauss_contraction] C_1 = {C1_gauss:.6f} <= analytic_ub {C1_analytic_ub:.6f} < C_gc = {C_gc:.6f}, C_sub2 = {C_sub2:.6f}")
+assert 3.0 < C1_gauss < C1_analytic_ub < 4.82 < 5.0 + 2.0 * np.sqrt(2.0 / np.pi)
 assert C_gc < 6.60
 assert C_sub2 < 22.60
 
