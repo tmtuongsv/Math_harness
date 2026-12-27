@@ -75,10 +75,15 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
   - **Tier 2 (`H1`–`H6`, human-owned):** Author read-through (`H1`), target venue (`H2`), `--export` staging (`H3`), arXiv (`H4`), journal submission (`H5`), and post-submission revisions (`H6`). **Agents must never check off `H1`–`H6` without explicit user confirmation.**
 - `release_gate.py --paper <slug> --level submit` additionally enforces `>= 2` independent referee model families, a clean git tree for `papers/<slug>/`, and human checkbox `H1` checked.
 
-## 5. LaTeX Build Standard
+## 5. LaTeX Build Standard & UFM Author Metadata (Notice 2165/TB-ĐHTCM)
 
 - Compile paper manuscripts using `~/.venv/bin/python shared/scripts/build_latex.py --paper <slug>` (`pdflatex` + `bibtex`) and ensure zero errors, zero undefined citations, and zero undefined references before concluding.
 - Check custom macros and notation consistency with `~/.venv/bin/python shared/scripts/notation_audit.py --paper <slug>`, and complete the Pre-Submission Checklist in `latex-paper-authoring` (MSC 2020, keywords, AI disclosure, reproducibility) before exporting to `/mnt/data/publicPapers/`; `~/.venv/bin/python shared/scripts/release_gate.py --paper <slug>` runs that whole gate. For journal revision rounds, use the `referee-revision-response` skill.
+- **Standard Author & Institutional Metadata (UFM Notice 2165/TB-ĐHTCM, 2026-06-12 — mandatory for all papers unless co-authors/external funding modify it):**
+  - **Author:** `Tran Manh Tuong`
+  - **Affiliation:** `Faculty of Data Science, University of Finance -- Marketing, Vietnam` (**exact** institution name `University of Finance -- Marketing`; **never** include campus city names such as `Ho Chi Minh City` or `Hue City`).
+  - **Email & ORCID:** `tmtuong@ufm.edu.vn` (`@ufm.edu.vn` required) and ORCID `0000-0002-0495-9388` (`\urladdr{https://orcid.org/0000-0002-0495-9388}`).
+  - **Acknowledgement (verbatim funding sentence):** Include `This research is funded by University of Finance -- Marketing.` in the `Acknowledgement` section (or `This research is partly funded by University of Finance -- Marketing.` if partially funded; for double-anonymous journal submissions, place the verbatim sentence in the separate Title Page and anonymize in the blind manuscript).
 
 ## 6. Public Release & Submission Separation (`/mnt/data/publicPapers/`)
 

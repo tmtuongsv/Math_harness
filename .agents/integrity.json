@@ -15,7 +15,7 @@
     ".agents/skills/proof-discovery-audit/SKILL.md": "0b865a01c28a1fc07d29bb82e055ee5b54d2fc1467a3ba983b20b8ec2aaf68d1",
     ".agents/skills/proof-discovery-audit/references/probability_rigor_checklist.md": "2db5066daaa93bbc014d809d6545f6d277d308de166ef28a01d4e5e15e8e7b7f",
     ".agents/skills/referee-revision-response/SKILL.md": "9fdf5cdeee8ea2f83e7da7f1ce95edc409449a2fc2d31ac0d59bfef823d00223",
-    "AGENTS.md": "59433c58e1d7d87751ee6681f271271879cd7a0ee6279a9e90a2d6d80024c129",
+    "AGENTS.md": "e64b877a6f5b23e18de8544a8654f324d72ee22148d2b08dd183b78daf942a84",
     "HARNESS_CHANGELOG.md": "eced628f72dcfb3dea61f9f212f7f5a0a54768ce7a0ee15108d0d37c12168db2",
     "shared/scripts/attribution_audit.py": "b4060a082f03bfb68ec124de587f7419eb18cd0f791a8ae146f9272437d4dedf",
     "shared/scripts/build_latex.py": "ad5a983d741f0030511ca93fe86ac7bbdd11268ddd133963fdcec1932d4ac616",
@@ -53,12 +53,12 @@
     "shared/templates/paper_template/docs/research_log.md": "cc5fd1097b52ae1bdab30333acb6fe25f7078ed24451b2ac8d9777a8543fb0a5",
     "shared/templates/paper_template/literature/references.bib": "bfe5752942c770f7c8051624d491e649879e4fe79fd74f0967897e5675471439",
     "shared/templates/paper_template/manuscript/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "shared/templates/paper_template/manuscript/main.tex": "ea75edd3430d38feb932ae6605aa062f286abf43b62990214f1a077bfb09ac09",
+    "shared/templates/paper_template/manuscript/main.tex": "7050fe0fb83cd4eb86b4e787e5e7ac339d622b5ca8e972be913d383ab3ed4da2",
     "shared/templates/paper_template/manuscript/preamble.tex": "3403f301a08b4b522f88ad6b119d94a5b576f3dffa698b7165595c876bba3c32",
     "shared/templates/paper_template/manuscript/sections/01_intro.tex": "982899f906644d9a6d50b695113ac9c67801093cdf323baad24367471d46b5bf",
     "shared/templates/paper_template/manuscript/sections/02_setup.tex": "3861405244d62fb1a02a06c2e7d89802ef15b9d8c1fac259e34b0416bc12ca2b",
     "shared/templates/paper_template/manuscript/sections/03_main_results.tex": "4c9a3558ecb81785393aa5efe418d32c8203f43258c2f688c6a18f46747954b4",
     "shared/templates/paper_template/manuscript/sections/04_proofs.tex": "7ed3bc7cb26df1a36a862b3f23781364129550a28a52391532812d326671955b"
   },
-  "generated_at": "2026-12-27T08:24:31+00:00"
+  "generated_at": "2026-12-27T09:57:51+00:00"
 }
