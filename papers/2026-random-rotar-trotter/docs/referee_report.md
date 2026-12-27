@@ -1,5 +1,5 @@
-<!-- manuscript-hash: e44059ef31da9076 -->
-<!-- referee-stamped-at: 2026-12-24T14:48:43+00:00 -->
+<!-- manuscript-hash: 346fceabeca1c3e3 -->
+<!-- referee-stamped-at: 2026-12-27T10:05:46+00:00 -->
 <!-- referee-models: A=claude-sonnet-5-6,B=deepseek-v4-pro,C=grok-4.5-blind-lean,Editor=claude-sonnet-5-6,Blind=claude-sonnet-5-6,Audit=gemini-pro -->
 <!-- referee-claims: {"lem:equiv_char": "ac2115fa5ee1", "lem:ibp_trotter": "60ca6ae41743", "lem:rotar_global_bound": "ad4e93c4df66", "lem:smoothing": "0b0922b3764f", "prop:lower_bounds": "3f1f2f4b78ac", "prop:proximity_separation": "0823e9d8b542", "thm:anscombe_rotar": "a1e8205926db", "thm:kolmogorov_wasserstein_rates": "1fc290db1b13", "thm:trotter_rate": "073c7598a8b3"} -->
 # Adversarial Referee Report (Round 4 — Multi-Family External Peer Review Rounds 1–2 & Post-Revision Audit)

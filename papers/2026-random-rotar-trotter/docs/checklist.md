@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-24T14:48:45+00:00` | Manuscript hash: `e44059ef31da9076` | Tier 1: `9/10`_
+_Last synced: `2026-12-27T10:07:38+00:00` | Manuscript hash: `346fceabeca1c3e3` | Tier 1: `10/10`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -21,11 +21,11 @@ _Last synced: `2026-12-24T14:48:45+00:00` | Manuscript hash: `e44059ef31da9076` 
 | `T5` | Human Lean signoffs | **DONE** | 6/6 signed |
 | `T6` | Claims ledger & hypotheses (strict) | **DONE** | 9 claim(s) synced & strict-clean |
 | `T7` | Notation & metadata | **DONE** | notation clean; MSC/keywords/AI disclosure present |
-| `T8` | Referee report stamp | **DONE** | fresh for hash e44059ef31da9076 |
+| `T8` | Referee report stamp | **DONE** | fresh for hash 346fceabeca1c3e3 |
 | `T9` | Multi-family referee rigor | **DONE** | 4 model families (claude, deepseek, gemini, grok); external files=5 |
-| `T10` | Git milestone committed | **WARN** | 21 uncommitted path(s) in papers/2026-random-rotar-trotter |
+| `T10` | Git milestone committed | **DONE** | clean working tree for papers/2026-random-rotar-trotter |
 
-**Next step:** [T10] Review and commit `papers/2026-random-rotar-trotter/` locally
+**Next step:** [H1] Human step: Author read-through
 <!-- checklist-auto:end -->
 
 ---

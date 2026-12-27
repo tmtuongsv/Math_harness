@@ -49,3 +49,22 @@ Record hypotheses, symbolic checks, counterexamples, dead ends, and breakthrough
     1. *Kolmogorov constant ($2.01 \to \approx 1.22$, $2.00 \to \approx 1.19$):* Because $-\psi_7'$ is the symmetric $\mathrm{Beta}(4,4)$ density on $[0,1]$ (mean $1/2$), $\mathbb{E}[\psi_7((X^*-x)/h)] = \mathbb{E}[\Phi(x+hU)] \le \Phi(x) + \frac{h}{2\sqrt{2\pi}}$, halving the smoothing penalty in~\eqref{eq:smooth_kolm} from $h/\sqrt{2\pi}$ to $h/(2\sqrt{2\pi})$; combined with Cantelli's bound $\Delta \le 0.541$ for mean-$0$, variance-$1$ laws, this tightens the constants to $\approx 1.22$ ($\kappa$) and $\approx 1.19$ ($\Lambda$).
     2. *Wasserstein-$1$ constant ($2.72 \to \approx 2.22$):* Using $W_1 \le W_2 \le \sqrt{2}$ for large $\kappa$ and the exact Gaussian convolution scaling $X^* + hZ \stackrel{d}{=} \sqrt{1+h^2}\,X^*$ (reducing the Gaussian-side smoothing error to $\sqrt{2/\pi}(\sqrt{1+h^2}-1) \le h^2/\sqrt{2\pi}$) tightens the global $W_1$ constant from $2.72$ to $\approx 2.22$.
     3. *Direct $m=1$ $W_1$ corollary:* For a single variable ($m=1$), splitting $\int |F-\Phi|$ at $r = \kappa_1^{1/4}$ gives $W_1 \le 2r\Delta + \kappa_1/r^2 \le (2\cdot 2.01 + 1)\kappa_1^{1/2} = 5.02\,\kappa_1^{1/2}$ directly from Theorem 3.7(a) (cf. companion paper `tuong2026sharp`, which obtains the sharper constant $\sqrt{8}$).
+
+
+## 2026-12-27 — Cập nhật chuẩn thông tin UFM (Thông báo 2165/TB-ĐHTCM) & Ghi chú bắt buộc cho vòng Revision / Proof
+
+- **Lý do:** Theo Thông báo `2165/TB-ĐHTCM` ngày 12/06/2026 của Trường Đại học Tài chính -- Marketing (áp dụng cho bài nộp từ 01/04/2025 trở đi), bài báo công bố quốc tế phải đáp ứng đủ 3 quy chuẩn để được hỗ trợ kinh phí:
+  1. Tên đơn vị chính xác: `Faculty of Data Science, University of Finance -- Marketing, Vietnam` (**tuyệt đối không** ghi tên thành phố `Ho Chi Minh City`).
+  2. Ghi email `@ufm.edu.vn` (`tmtuong@ufm.edu.vn`) và ORCID (`0000-0002-0495-9388`).
+  3. Ghi **nguyên văn** trong mục `Acknowledgement`: `This research is funded by University of Finance -- Marketing.`
+- **Đã cập nhật sẵn (2026-12-27):**
+  - `papers/2026-random-rotar-trotter/manuscript/main.tex` & `main.pdf` (không thay đổi nội dung toán học, giữ nguyên `6/6` chữ ký Lean 4).
+  - `/data/publicPapers/2026-random-rotar-trotter/submission/mới cập nhật sau resubmit cho VMSTA/` (bản chuẩn bị cho vòng revision tiếp theo của MSTA).
+  - `/data/publicPapers/2026-random-rotar-trotter/submission/arxiv_v2/` (`arxiv_2026-random-rotar-trotter_v2.tar.gz`, PDF, metadata kèm ORCID).
+- **LƯU Ý BẮT BUỘC KHI TẠP CHÍ MSTA (`VMSTA2612-014`) PHẢN HỒI:**
+  - Bản đã nộp ngày 18/12/2026 (`submission/VMSTA_resubmit/`) và bản arXiv v1 (`arXiv:2612.13046`) **chưa** có 3 cập nhật trên (vẫn còn `Ho Chi Minh City`, chưa có ORCID, và mục `\begin{funding}` đang ghi *"no specific external funding"*).
+  - Khi có **Major/Minor Revision** hoặc chậm nhất ở bước **Accepted / Galley Proof** của MSTA, **nhất định** cập nhật file `vmsta2.cls`:
+    - `\address[a]{\institution{Faculty of Data Science, University of Finance -- Marketing}, \cny{Vietnam}}` (bỏ `Ho Chi Minh City`),
+    - Bổ sung ORCID `0000-0002-0495-9388`,
+    - Ghi nguyên văn `This research is funded by University of Finance -- Marketing.` vào `\begin{acknowledgement}` (và đồng bộ mục `\begin{funding}`), kèm ghi chú ngắn trong response letter (*"updated affiliation, ORCID, and institutional funding acknowledgement per university policy"*).
+  - Khi phát hành **GitHub v2** (`tmtpapers/random--rotar-trotter`), nhớ bỏ `Ho Chi Minh City` và thêm ORCID trong `README.md` & `CITATION.cff`.
