@@ -34,7 +34,7 @@ _Last synced: `2026-12-27T08:36:21+00:00` | Manuscript hash: `91c4bc693a4380c5` 
 
 <!-- checklist-human:start -->
 - [x] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand. _(Confirmed by author: 2026-12-26)_
-- [ ] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: )_
+- [x] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: Journal of Theoretical Probability (JTP, Springer); sn-jnl template, <=250-word abstract, 4-6 keywords, double-anonymous review with separate title page + Declarations.)_
 - [ ] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-rotar-kblock-phase-transition --export` to `/mnt/data/publicPapers/2026-rotar-kblock-phase-transition/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
 - [ ] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: )_
 - [ ] **H5 — Journal submission:** Submitted manuscript to journal. _(Journal / Date / ID: )_
