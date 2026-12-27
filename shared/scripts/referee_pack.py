@@ -777,6 +777,66 @@ def _has_blind_heading(text: str) -> bool:
     return bool(re.search(r"^#{1,6}\s+.*blind\s+proof\s+reconstruction", text, re.I | re.M))
 
 
+def _archive_round_raw(
+    paper_dir: Path,
+    round_num: int | None,
+    reviews: list[tuple[Path, str]],
+    blinds: list[tuple[Path, str]],
+    merged: str,
+    *,
+    cur_hash: str,
+    pack_hash: str | None,
+    models: list[str],
+    families: list[str],
+    verdict: str | None,
+    status: str,
+    canary: str,
+) -> Path:
+    """Persist verbatim external reports and merged snapshot in git-tracked docs/referee_raw/round<N>/."""
+    raw_base = paper_dir / "docs" / "referee_raw"
+    if round_num is not None:
+        rnum = round_num
+    else:
+        existing: list[int] = []
+        if raw_base.exists():
+            for p in raw_base.iterdir():
+                if p.is_dir():
+                    m = ROUND_DIR_RE.match(p.name)
+                    if m:
+                        existing.append(int(m.group(1)))
+        rnum = (max(existing) + 1) if existing else 1
+    rdir = raw_base / f"round{rnum}"
+    rdir.mkdir(parents=True, exist_ok=True)
+
+    archived_files: list[str] = []
+    for src, _ in reviews + blinds:
+        dst = rdir / src.name
+        if src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
+        archived_files.append(dst.name)
+
+    merged_name = f"round{rnum}_merged.md"
+    (rdir / merged_name).write_text(merged, encoding="utf-8", newline="\n")
+    meta = {
+        "paper": paper_dir.name,
+        "round": rnum,
+        "archived_at": _utc_now(),
+        "pack_hash": pack_hash,
+        "manuscript_hash": cur_hash,
+        "models": models,
+        "families": families,
+        "verdict": verdict,
+        "status": status,
+        "canary": canary,
+        "merged_file": merged_name,
+        "source_files": archived_files,
+    }
+    (rdir / f"round{rnum}_manifest.json").write_text(
+        json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    return rdir
+
+
 def _pack_round_candidates(paper_dir: Path, round_num: int | None = None) -> list[Path]:
     base = paper_dir / "docs" / "referee_pack"
     cands: list[Path] = []
@@ -967,6 +1027,22 @@ def import_reports(
     except Exception:
         pass
 
+    verdict = _extract_verdict(merged)
+    archive_dir = _archive_round_raw(
+        paper_dir,
+        effective_round,
+        reviews,
+        blinds,
+        merged,
+        cur_hash=cur_hash,
+        pack_hash=pack_hashes[0] if pack_hashes else None,
+        models=all_models,
+        families=fams,
+        verdict=verdict,
+        status=status,
+        canary=canary_result,
+    )
+
     record_referee_event(
         paper_dir,
         kind="external_import",
@@ -978,7 +1054,7 @@ def import_reports(
         models="; ".join(all_models) or None,
         model_families=fams or None,
         round_num=effective_round,
-        verdict=_extract_verdict(merged),
+        verdict=verdict,
         source_files=[p.name for p, _ in reviews + blinds],
         status=status,
         canary=canary_result,
@@ -987,8 +1063,9 @@ def import_reports(
         shown_dest = str(dest.relative_to(paper_dir))
     except ValueError:
         shown_dest = str(dest)
+    shown_arch = str(archive_dir.relative_to(paper_dir))
     round_tag = f", round={effective_round}" if effective_round is not None else ""
-    print(f"Imported external referee report to {shown_dest} (status={status}{round_tag}, canary={canary_result})")
+    print(f"Imported external referee report to {shown_dest} (archived verbatim in {shown_arch}/, status={status}{round_tag}, canary={canary_result})")
     if problems or rubric_probs:
         print("NOTE: saved with --force despite issues:")
         for prob in problems + rubric_probs:

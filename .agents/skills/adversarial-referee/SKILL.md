@@ -49,7 +49,7 @@ When you want an external model family (e.g., Claude, GPT, o3, DeepSeek in anoth
    ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --export --round <N> [--include-lean] [--with-canary]
    ```
 2. Send `round<N>/full/01_full_review_pack.md` to one or more external models and send **only** `round<N>/blind/` to an isolated session; save their `.md` replies (named `round<N>_<role>_<model-slug>_<slug>.md`).
-3. **Import and validate** the external report(s) into `docs/referee_report.md` (blocks on missing/mismatched `referee-pack-hash`, round mismatch when `--round <N>` is passed, missing/placeholder model headers, missing `\label{...}` coverage in blind notes, or missing rubric headings; records `round`, `pack_hash`, `import_hash`, `strip_version`, and `canary` in hash-chained `docs/referee_events.jsonl`):
+3. **Import and validate** the external report(s) into `docs/referee_report.md` (blocks on missing/mismatched `referee-pack-hash`, round mismatch when `--round <N>` is passed, missing/placeholder model headers, missing `\label{...}` coverage in blind notes, or missing rubric headings; automatically archives every verbatim source `.md`, `round<N>_merged.md`, and `round<N>_manifest.json` in git-tracked `docs/referee_raw/round<N>/`, and records `round`, `pack_hash`, `import_hash`, `strip_version`, and `canary` in hash-chained `docs/referee_events.jsonl`):
    ```bash
    ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --import --round <N> --review <full_review.md> --blind <blind_notes.md> [--canary hit|miss]
    ```
