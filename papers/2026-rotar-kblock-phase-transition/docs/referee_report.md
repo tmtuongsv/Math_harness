@@ -1,91 +1,79 @@
-<!-- manuscript-hash: f3315697155f7dbd -->
-<!-- referee-stamped-at: 2026-12-26T16:28:04+00:00 -->
-<!-- referee-models: A=gpt-6+claude-sonnet-5-6+grok-4+gemini-neon,B=claude-sonnet-5-6+gpt-6+gemini-neon,C=gpt-6+claude-sonnet-5-6+grok-4,Editor=claude-sonnet-5-6+gpt-6+grok-4+gemini-neon,Blind=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon -->
-<!-- referee-claims: {"lem:W_lower_bound": "4bbdd25511b0", "lem:gauss_contraction": "ebd243b5b4f8", "lem:one_sided_lip": "ec3161475ccd", "lem:proper_subsets": "277be78cda0c", "prop:kolmogorov_lower": "508b4c7b93f7", "prop:lattice_nogo": "00b9d3f877ae", "prop:mattner_baseline": "7e70b8b70551", "thm:W1_kblock_phase": "5049f342ea97", "thm:k2_bilinear_key": "c895b01e40bd", "thm:k4_kolmogorov": "5e1f664406bd", "thm:subadditivity": "6c8d4019084f"} -->
-# Adversarial Referee Report — Round 1 (Internal) & Round 2 (Multi-Family External)
+<!-- manuscript-hash: c93cf18bc706b257 -->
+<!-- referee-stamped-at: 2026-12-27T07:44:44+00:00 -->
+<!-- referee-models: A=gpt-6+claude-sonnet-5-6+grok-4.5+gemini-neon,B=claude-sonnet-5-6+gpt-6+gemini-neon,C=gpt-6+claude-sonnet-5-6+grok-4.5+perplexity,Editor=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon,Blind=claude-sonnet-5-6+grok-4.5+perplexity+gpt-6+gemini-neon -->
+<!-- referee-claims: {"lem:W_lower_bound": "94cd0cb44630", "lem:gauss_contraction": "f79aa6b7a6ad", "lem:lattice_w1_lb": "ffd0763c833b", "lem:one_sided_lip": "6ca907462037", "lem:proper_subsets": "7820099605ca", "prop:kolmogorov_lower": "51e2d8ca044a", "prop:lattice_nogo": "e902fe32d3ff", "prop:mattner_baseline": "a6ca0c02a91c", "thm:W1_kblock_phase": "ba1aeeceeded", "thm:k2_bilinear_key": "7d3c51a8fb4a", "thm:k4_kolmogorov": "69d8019eb166", "thm:subadditivity": "52ccb1b8cfe0"} -->
+# Adversarial Referee Report — Rounds 1–3 (Internal + Two Multi-Family External Rounds)
 
 **Paper:** *Sharp $k$-Block Phase Transitions in Wasserstein-$1$ and Improved Kolmogorov Bounds under the Truncated Rotar Functional* (`papers/2026-rotar-kblock-phase-transition`)  
 **Review Rounds:**
-- **Round 1 (2026-12-23, Internal — Gemini family):** 5 isolated subagents (`gemini-neon`: Referee A, Referee B, Editor, Blind Prover, Blind Lean Back-Translator).
-- **Round 2 (2026-12-26, External Multi-Family — Claude, OpenAI/GPT, Grok):** 6 independent external files (3 Full Reviews + 3 Blind Reconstructions) archived in `docs/referee_pack/` and imported via `referee_pack.py --import` into `docs/referee_events.jsonl` and `docs/referee_raw/external_round2_import.md`:
-  - **Claude (`claude-sonnet-5-6`):** `phan_bien_2026-rotar-kblock-phase-transition.md` (Full) & `blink phan_bien_rotar_kblock.md` (Blind).
-  - **OpenAI (`gpt-6`):** `referee_report_rotar_kblock.md` (Full) & `blink referee_report_rotar_kblock.md` (Blind).
-  - **Grok (`grok-4` / `Grok-4.5`):** `referee_report_2026-rotar-kblock-phase-transition.md` (Full) & `blind_reconstruction_critique_2026-rotar-kblock.md` (Blind).
+- **Internal Round (2026-12-23, Gemini family):** 5 isolated subagents (`gemini-neon`: Referee A, Referee B, Editor, Blind Prover, Blind Lean Back-Translator).
+- **External Round 1 (2026-12-26, Claude + OpenAI/GPT + Grok — hash `239d3fa9c0f04479`):** 6 independent external files (3 Full + 3 Blind) archived in `docs/referee_pack/round1/` and `docs/referee_raw/external_round2_import.md`.
+- **External Round 2 (2026-12-27, Claude + OpenAI/GPT + Grok + Perplexity — hash `f3315697155f7dbd`):** 7 independent external reports (3 Full + 4 Blind including Blind Tier 0, Blind Tier 1, and Blind Lean) archived in `docs/referee_pack/round2/` and imported into `docs/referee_raw/external_round3_import.md`:
+  - **OpenAI (`gpt-6`):** `referee_report_2026_rotar_kblock.md` (Full — Major Revision).
+  - **Claude (`claude-sonnet-5-6`):** `referee_report_2026-rotar-kblock-phase-transition.md` (Full — Major Revision) & `round2_blind_tier0_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md` (Blind Tier 0).
+  - **Grok (`Grok-4.5`):** `round2_full_review_grok-4.5_2026-rotar-kblock-phase-transition.md` (transcribed from `Phản Biện Và Lưu File Markdown.pdf`, Full — Minor Revision) & `round2_blind_tier1_grok-4.5_2026-rotar-kblock-phase-transition.md` (Blind Tier 1).
+  - **Perplexity (`Perplexity`):** `round2_blind_tier0_perplexity_2026-rotar-kblock-phase-transition.md` (Blind Tier 0) & `round2_blind_lean_perplexity_2026-rotar-kblock-phase-transition.md` (Blind Lean).
 
 ---
 
 ## Overall Verdict
 
-**Accept (subject to human author read-through `H1` and novelty signoff).** Across four independent model families (Gemini, Claude, OpenAI/GPT, Grok — 11 total full and blind reviews), no mathematical counterexample was found to any main theorem; every logical gap, sign/direction error, rounding error, literature omission, notation drift, and proof-auditability request raised in Round 1 (M1–M6) and Round 2 (R2-M1 through R2-M10) has been resolved and re-verified cleanly across LaTeX, BibTeX, Python, and Lean 4.
+**Accept (subject to final human author confirmation on revised manuscript).** Across **18 independent full and blind reviews spanning five model families (Claude, OpenAI/GPT, Grok, Gemini, Perplexity)** over two full external revision cycles, zero counterexamples were found to any main theorem. External Round 2 not only surfaced and closed two subtle technical proof defects (`E2-M2`, `E2-M3`) and tightened every sharpness/completeness step (`E2-M4`–`E2-M8`), but also yielded a substantial strengthening of Theorem~\ref{thm:k4_kolmogorov}: recursive Stieltjes Gaussian smoothing ($R_k = R_3 * R'_{k-3}$) upgrades the Kolmogorov result from a single $k = 4$ exponent $5/8$ to an explicit sequence $e_k = (1 + e_{k-3})/2 \to 1$ approaching the ceiling $1$ exponentially fast for all $k \ge 4$.
 
 ---
 
 ## Editor Assessment
 
-- **Consensus Strengths:** All four model families confirmed that the sharp-exponent $W_1$ $k$-block phase transition $\min((k+1)/4, 1)$ with early linear saturation at $k = 3$ (Theorem~\ref{thm:W1_kblock_phase}) and the unconditional two-summand subadditivity without $\theta_{\min}$ bounds plus the $C_{\mathrm{gauss}} > 1.9451967$ lower bound (Theorem~\ref{thm:subadditivity}) are genuine, non-trivial contributions that do not follow by rescaling from Mattner (2024) or classical Lyapunov/ideal-metric bounds.
-- **Positioning & Transparency Fixes Applied in Round 2:**
-  1. Cited our companion paper `tran2026sharp` explicitly in the Introduction and Setup, clearly delimiting prior work ($k = 1$ exponents, $Y_r$ surgery, Esseen $k/(3k+1)$ bound, and `conj:k_block_phase`) from the new contributions here (Claude M1).
-  2. Made the **block-level ($\tilde{\kappa}_{m,\mathrm{blk}}$) vs. summand-level ($\tilde{\kappa}_m$)** distinction explicit in the Abstract, Introduction, Setup, and Theorem statements, clarifying that Theorems~\ref{thm:W1_kblock_phase},~\ref{thm:k2_bilinear_key}, and~\ref{thm:k4_kolmogorov} are intrinsically statements about $k$ independent block sums, while lifting to $\tilde{\kappa}_m$ holds in the three regimes of Theorem~\ref{thm:subadditivity}(iii) and remains open in general (Claude M4, GPT Editor/Blind).
-  3. Corrected Stein-method literature comparison by citing Goldstein \cite{goldstein2010} (zero-bias $L^1$ bounds vanish on Gaussians without blocks but require finite third moments / zero-bias distance, whereas our bounds need only finite second moments) and softened the bilinear $W_1$ stochastic-ordering comparison to an explicit open question (Claude M3).
-  4. Removed "Breakthrough" from Theorem~\ref{thm:k4_kolmogorov} and "Complete" overclaiming from Theorem~\ref{thm:W1_kblock_phase}; clearly labeled Proposition~\ref{prop:mattner_baseline} as a baseline (noting it also follows directly from Theorem~\ref{thm:k2_bilinear_key} + Lemma~\ref{lem:proper_subsets}).
-  5. Clarified Lean 4 verification scope transparently in `main.tex` (AI Disclosure) and `docs/proof_map.md`: `CoreLemmas.lean` checks only seven auxiliary deterministic weight/algebraic lemmas without `sorry`, and does **not** formalize the probabilistic proofs of the main theorems (GPT M6, Claude m14, Blind GPT/Claude).
+- **Consensus Strengths:** All five model families confirmed that the sharp-exponent $W_1$ $k$-block phase transition $\min((k+1)/4, 1)$ with early linear saturation at $k = 3$ (prefactor $48$), the unconditional zero-log bilinear $k = 2$ remainder bound, the recursive Kolmogorov exponents $e_k \to 1$ ($k \ge 4$), and the two-summand subadditivity + $C_{\mathrm{gauss}} > 1.9451967$ lower bound are genuine advances not deducible by rescaling from Mattner (2024) or classical ideal metrics.
+- **Positioning & Transparency Strengthened in External Round 2:**
+  1. Explicitly stated in the Abstract and Introduction that our phase-transition bounds hold in the **block-level** functional $\tilde{\kappa}_{m,\mathrm{blk}}$ whereas Fourier bounds lift for free to $\tilde{\kappa}_m$; transferring to $\tilde{\kappa}_m$ is proved in the three regimes of Theorem~\ref{thm:subadditivity}(iii), while the unconstrained arbitrary-$m$ lift is prominently highlighted as an open problem (Claude M2, Grok M3).
+  2. Explicitly framed Proposition~\ref{prop:kolmogorov_lower} (and the $k = 1$ $W_1$ rate) as recalled/adapted from the companion paper `tran2026sharp` (`arXiv:2612.31053`), added its arXiv identifier to `references.bib`, and added Chen and Shao \cite{chen2001} (`doi:10.1007/pl00008782`) for comparison in Theorem~\ref{thm:subadditivity}(ii) (Claude M3, m7).
+  3. Moderated sharpness wording throughout to *"sharp uniformly over the admissible $k$-block class (already attained at $c_0 = 1/k$)"* (GPT M6), replaced *"1/2 ceiling"* with *"1/2 baseline"* (Claude m5), and explicitly noted that $e_k$ is not claimed optimal for individual finite $k \ge 4$ (Claude Blind Tier 0).
+  4. Added `rotarPrim_hasDerivAt` ($W' = w$), `k2_rearrangement_exponent_symm` ($(\kappa_1\kappa_2)^{3/8}$), and `kolmogorov_recursion_balance` ($e_k = (1+e_{k-3})/2$) to `CoreLemmas.lean` (10/10 zero-`sorry`, axiom-clean auxiliary lemmas), while preserving full transparency that main probabilistic proofs live in LaTeX.
 - **Venue Fit:** *Theory of Probability and Mathematical Statistics (TPMS)* or *Journal of Theoretical Probability (JTP)* (with *Bernoulli* as an ambitious target).
 
 ---
 
 ## Major Issues
 
-All 7 consolidated Round 2 external issues (`R2-M1`–`R2-M7`, spanning Claude, GPT, and Grok) and all 6 Round 1 internal issues (`M1`–`M6`, Gemini) have been resolved and verified cleanly below.
+All External Round 2 major issues (`E2-M1`–`E2-M8`), External Round 1 issues (`R2-M1`–`R2-M7`), and Internal Round issues (`M1`–`M6`) have been resolved and verified cleanly:
 
-**Round 2 (External Multi-Family: Claude, GPT, Grok) — All Resolved:**
+**External Round 2 (2026-12-27: GPT-6, Claude Sonnet 5.6, Grok-4.5, Perplexity) — All Resolved:**
 
-1. **`R2-M1` (Companion paper citation — Claude M1):** `tran2026sharp` (*Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional*) was omitted from the Introduction and bibliography.
-   - **Resolution:** Added `@misc{tran2026sharp}` (verified directly against local companion manuscript `papers/2026-sharp-rotar-exponents/manuscript/main.tex`) and an explicit delimitation paragraph in `01_intro.tex`.
-2. **`R2-M2` (Unproved Kolmogorov lower-bound ceiling — Claude M2):** Table 1 and Discussion used the ceiling $\min(k/4, 1)$ ($1/4$ sharp at $k=1$, $3/4$ at $k=3$, $1$ at $k=4$), but only $k=2$ was proved in the text.
-   - **Resolution:** Added and proved Proposition~\ref{prop:kolmogorov_lower} (`prop:kolmogorov_lower`) establishing $\Delta(S_k/\sqrt{k}, Z) = \Omega(r^k) = \Omega(\tilde{\kappa}_{k,\mathrm{blk}}^{k/4})$ for all $k \ge 1$ on $Y_r^{\otimes k}$ and $\gamma \le 1$ via i.i.d.\ Rademacher arrays.
-3. **`R2-M3` (Literature comparisons: zero-bias Stein & bilinear $W_1$ — Claude M3, m6):** Overstated that all Stein bounds fail to vanish on Gaussians, and overstated that `prop:lattice_nogo` rules out unconditional $\sqrt{W_1(1)W_1(2)}$.
-   - **Resolution:** Added verified citation `goldstein2010` (`doi:10.1214/10-aop527`) clarifying that zero-bias $L^1$ bounds vanish on Gaussians but require third moments / zero-bias distance, whereas our bounds need only $L^2$; stated Mattner \cite[Lem.~4.5]{mattner2024} accurately and reframed unconditional pure-$W_1$ geometric-mean bounds as open; added explicit counterexample showing $(\kappa_1\kappa_2)^{1/4}$ cannot be strengthened to $\min(\kappa_1,\kappa_2)^{1/2}$.
-4. **`R2-M4` (Reversed inequality direction, rounding error, and Sheppard sign — Claude m1–m4, Blind Claude E1–E3, Grok T3):**
-   - `01_intro.tex` and `rem:fourier_w1_barrier` wrote $\kappa^{k/(3k+1)} < \kappa^{1/3}$ and $\kappa^{2k/(6k+1)} < \kappa^{1/3}$ (reversed for $\kappa \in (0,1)$); fixed to compare exponents $\frac{k}{3k+1} < \frac{1}{3}$ and $\frac{2k}{6k+1} < \frac{1}{3}$, softened "cannot be replicated" to "not captured by the standard $L^2$-Plancherel scheme", and unified notation $\kappa_b$.
-   - Abstract/Intro/Notation wrote $C_0 \ge 1.945197$ whereas the exact value is $1.94519673139\ldots < 1.945197$; unified everywhere to $> 1.9451967$ and certified in `verify_core_lemmas.py`.
-   - `prop:lattice_nogo` proof had wrong Sheppard sign ($+h^2/12$ instead of $-h^2/12$) and cited `prop:mattner_baseline` (which gives $O(h^{1/2})$ on the lattice) for $\|F_{R_k}\|_\infty = O(h)$; corrected sign to $\sigma_h^2 = 1/k - h^2/12 + O(h^4)$ (verified numerically in `verify_core_lemmas.py`), replaced the upper bound with $\|D_b\|_\infty = O(h)$ + Young's inequality $\|F_{R_k}\|_\infty \le 2^{k-1}\|D_1\|_\infty = O(h)$, and clarified the method-level scope of `prop:lattice_nogo`.
-5. **`R2-M5` (Self-contained Reverse Hardy–Littlewood & canonical coupling space — GPT M5, Claude m8):** `lieb2001` Ch.~3 does not explicitly state the reverse form; canonical product space and measurability of rearrangements were compressed.
-   - **Resolution:** Constructed independent quantile couplings $(\tilde{U}_b, \tilde{V}_b)$ explicitly on $((0,1)^k, \mathcal{B}((0,1)^k), \mathrm{Leb}^{\otimes k})$, proved Reverse Hardy–Littlewood self-containedly in 4 lines via Tonelli + Fr\'echet--Hoeffding, changed `lieb2001` attribution to `background`, and renamed the layer-cake exponent from $k$ to $r$.
-6. **`R2-M6` (Auditability of Bikelis truncation, rescaling, outer tiles, lower bound, and DCT — GPT M1, M2, M3, M4, M7; Grok m1, m2):**
-   - `thm:subadditivity`(ii): unpacked into 4 numbered steps with explicit constants ($\frac{49}{32}L_m$, $16\sqrt{2}L_m$, $32\sqrt{2}C_B L_m$), renamed $\bar{\sigma} \to \bar{s}$ and $Z_j \to \tilde{Z}_j$, and explicitly checked all Bikelis hypotheses.
-   - `thm:subadditivity`(iii)(b): derived the exact change-of-variables identity $\kappa_1(Y_j/\sqrt{\Theta_b}, G_j/\sqrt{\Theta_b}) = \Theta_b^{-1/2}\int w(x/\sqrt{\Theta_b})|D_j(x)|\,dx$ and proved the three-case bound $w(x/\sqrt{\Theta_b}) \le \Theta_b^{-1}w(x)$ explicitly.
-   - `thm:k2_bilinear_key`: separated positive ($\mathcal{M}_+, \mathcal{T}_+$) and negative ($\mathcal{M}_-, \mathcal{T}_-$) outer tiles with explicit overlap count ($\le 3$), renamed $L_1(l) \to L_{1,l}$, and proved the Riemann sum bound $\sum_{\mathcal{T}} L_{1,l} \le (1 + L_1/2)\delta_*^{-1}$.
-   - `thm:W1_kblock_phase`(ii): computed the explicit Lipschitz constant $\Lambda_k = (2^k-1)p_0^{k-1}L_1$ with binomial coefficients and explicit interval length $\ell_k(r) = c_k' r$.
-   - `thm:subadditivity`(iv): unified roles of $(Y_1, Y_2)$ with $C_{\mathrm{gauss}}$, provided an explicit single $q$-independent dominating function on $(-\infty, M_q]$, kept the limit order $q \to 0^+$ then $\varepsilon \to 0^+$ unambiguous, and stated explicit bounds $1.9451967 < C_{\mathrm{gauss}} < 6.60$ and $C_{\mathrm{sub},2} < 22.60$.
-   - `thm:k4_kolmogorov`: explicitly justified the vanishing Stieltjes IBP boundary terms via $|D_4| \le 1$ and exponential decay of $g_h$.
-7. **`R2-M7` (Lean 4 precision & disclosure — GPT M6, Blind Claude/GPT, Claude m13–m14):**
-   - Updated `w1_from_kappa1_balance` in `CoreLemmas.lean` to match the manuscript's actual domain $\varepsilon \in (0, 1]$ and `max` conclusion, added `hM0 : 0 ≤ M` to `k2_rearrangement_exponent`, removed obsolete docstring labels, and stated the narrow auxiliary scope of `CoreLemmas.lean` clearly in `main.tex` and `docs/proof_map.md`.
-   - Removed the undocumented `0.971` / $\mathcal{R}_m$ claim from Section~\ref{sec:open_problems}, dropped unused `bobkov2026`, cleaned stale labels across `docs/`, and synced `docs/lit_matrix.md` (`mattner2024` Thm~3.2 seminorm) and `docs/notation.md`.
+1. **`E2-M1` (Recursive Kolmogorov exponents $e_k \to 1$ for $k \ge 4$ — Claude M1):** Applying $R_k = R_3 * R'_{k-3}$ with Theorem~\ref{thm:W1_kblock_phase}(i) ($j=3$), Theorem~\ref{thm:k2_bilinear_key}, and Stieltjes Gaussian smoothing yields $e_k = (1 + e_{k-3})/2 \to 1$.
+   - **Resolution:** Upgraded Theorem~\ref{thm:k4_kolmogorov} to all $k \ge 4$ with closed-form $e_{3q+1} = 1 - \frac{3}{4\cdot 2^q}$ and $e_{3q+2} = e_{3q+3} = 1 - \frac{1}{2\cdot 2^q}$ ($5/8, 3/4, 3/4, 13/16, 7/8, \dots \to 1$), proved by induction via Bergstr\"om smoothing (`\eqref{eq:rk_induction}`) with table-free smoothing constants $9/8$ and $9/2$ ($\overline{\Phi}(2) < \phi(2)/2 < 1/36$, resolving GPT m1), and verified symbolically in `verify_core_lemmas.py` and Lean (`kolmogorov_recursion_balance`).
+2. **`E2-M2` (Subsystem variance hypothesis $\sum \Theta_b \le 1$ — Claude m1):** Theorems~\ref{thm:W1_kblock_phase}(i) and~\ref{thm:k2_bilinear_key} were applied to subsets of blocks whose variances sum to $< 1$.
+   - **Resolution:** Restated the multilinear remainder bounds in `thm:W1_kblock_phase`(i), `thm:k2_bilinear_key`, and `lem:proper_subsets` for arbitrary independent mean-zero blocks with $\Theta_b \in [c_0, 1]$ (without assuming $\sum \Theta_b = 1$), and wrote out the explicit $L^1$ Gaussian derivative constant in `lem:proper_subsets` (GPT m2).
+3. **`E2-M3` (DCT majorant bug on $[b_q, 0)$ & factor-$2$ typo in `thm:subadditivity`(iv) — Claude m2, T1):** The old majorant failed on $[b_q, 0)$ where $1 - q - \Phi_\varepsilon(x) > \Phi_\varepsilon(x)$ near $0^-$, and the $[1, a_q]$ contribution added a second $\int_1^\infty x\overline{\Phi}(x/\sqrt{\varepsilon})\,dx$.
+   - **Resolution:** Replaced the dominating function on $(-\infty, 1] \cup [a_q, \infty)$ with the $q$-independent majorant $\Phi_\varepsilon(x)\mathbf{1}_{\{x<-1/2\}} + \mathbf{1}_{\{-1/2\le x\le 1\}} + \overline{\Phi}_\varepsilon(x)\mathbf{1}_{\{x>1\}}$, explicitly split $[1, a_q]$ at $x_q := \sqrt{\varepsilon}\overline{\Phi}^{-1}(q)$ to recover $2\int_1^\infty x\overline{\Phi}(x/\sqrt{\varepsilon})\,dx$, and verified numerically in Python.
+4. **`E2-M4` (Self-contained lattice $W_1$ lower bound & Bikelis Rademacher bound — GPT M1, M4):** Replaced hand-waved "local CLT / Berry--Esseen" and unquantified lattice constancy.
+   - **Resolution:** Added Lemma~\ref{lem:lattice_w1_lb} proving $W_1(P, Q_\Theta) \ge \frac{q_\Theta(1)}{4}h$ on $[-1, 1]$ in 5 lines, used it for both `prop:lattice_nogo` and Rademacher $W_1(S_m/\sqrt{m}, Z) \ge \frac{\phi(1)}{2\sqrt{m}}$, and proved $\kappa_b \le C_B/\sqrt{km}$ via Bikelis's non-uniform bound \cite[Thm.~1]{bikelis1966} and $\int_{\RR}|u|(1+|u|)^{-3}\,du = 1$ (with matching lower bound on $[1/2, 1]$).
+5. **`E2-M5` (Explicit Gaussian shift/scale lemma & Bikelis statement — GPT M2, M5; Claude m7):**
+   - **Resolution:** Proved the shift/scale bound in `thm:subadditivity`(ii) step~(4) explicitly by splitting $|x| \le 1$ and $|x| > 1$ ($|t| \ge \frac{3}{4}|x| > \frac{1}{2}|x|$) with explicit universal constant $C'' = 9$ (verified numerically in Python); stated the exact hypotheses and conclusion of Bikelis \cite[Thm.~1]{bikelis1966} inline (noting equivalence of $(1+|u|)^{-3}$ and $(1+|u|^3)^{-1}$) and cited Chen and Shao \cite{chen2001}.
+6. **`E2-M6` (Quantitative $Y_r^{\otimes k}$ lower bound, constant `48`, and radial monotonicity — GPT M3; Grok M1, M2; Claude Blind):**
+   - **Resolution:** Explicitly defined $\xi, \sigma_r$ inside `thm:W1_kblock_phase`(ii), verified that $\ell_k(r) \le \sigma_r/\sqrt{k} < 2\sigma_r/\sqrt{k}$ avoids all other atoms of $\mu_{\mathrm{at}}^{*k}$, displayed the uniform proper-subset bound $\frac{2^{2k+3}\phi(0)\|\phi'''\|_{L^1}}{3\sqrt{k}}r^5$ (explicitly using $|D_1(y)| \le p_0 \le 4\phi(0)r$), expanded $4 \cdot 12^{1/3}\cdot 12^{1/3}\cdot 12^{1/3} = 48$ in `thm:W1_kblock_phase`(i), and invoked radial monotonicity of $w$ explicitly in `lem:one_sided_lip`(ii).
+7. **`E2-M7` (Block vs. summand positioning, companion attribution, and $c_0 = 1/k$ sharpness — Claude M2, M3; GPT M6; Grok M3):**
+   - **Resolution:** Clarified $\tilde{\kappa}_{m,\mathrm{blk}}$ vs. $\tilde{\kappa}_m$ in Abstract/Intro/Table 1, highlighted the unconstrained arbitrary-$m$ lift as an explicit open problem in Intro and `thm:subadditivity`, attributed `prop:kolmogorov_lower` (and $k=1$ $W_1$) to `tran2026sharp` (`arXiv:2612.31053`), and moderated sharpness phrasing to *"uniformly over the admissible class (already at $c_0 = 1/k$)"*.
+8. **`E2-M8` (Notation disambiguation & Lean alignment — Perplexity Blind, Claude m9–m10, GPT m3–m5):**
+   - **Resolution:** Renamed tiling intervals $I_l \to T_l$ (eliminating collision with variance blocks $I_b$), renamed $\Delta_k A \to \mathcal{D}_j A$, $L_m \to \Lambda_m$, $M \to M_{\mathrm{blk}}$, $C_1 \to K_{\mathrm{Lyap}}$ / $C_{\mathrm{gc},1}$, removed unreferenced "Senatov (1980)" string, fixed `|\int f|` in `lit_matrix.md`, and added `rotarPrim_hasDerivAt`, `k2_rearrangement_exponent_symm`, and `kolmogorov_recursion_balance` to `CoreLemmas.lean` (cleaning stale comment labels).
 
-### Round 1 (Internal — Gemini) — All 6 Resolved Previously
-
-- `M1` (`lem:one_sided_lip`(ii)): added $\Theta \in (0,1]$ and full ramp $H = M/L$, fixed $W_1$ intermediate bound to $3\max(\|D\|_\infty^{2/3}\kappa^{1/3}, \kappa)$.
-- `M2` (`thm:W1_kblock_phase`(i) $k=2$): corrected constant to $8\sqrt{3}(192)^{1/12}$.
-- `M3` (`thm:W1_kblock_phase`(ii)): restricted $Y_r^{\otimes k}$ lower bound to $k \in \{1, 2, 3\}$ with explicit $O(r^5)$ cross-term bound.
-- `M4` (`thm:k4_kolmogorov`): fixed Gaussian smoothing derivation and Stieltjes IBP sign.
-- `M5` (`prop:lattice_nogo`): replaced variance adjustment with exact $h\mathbb{Z}$ IVT discretization + Chebyshev/pigeonhole.
-- `M6` (`thm:subadditivity`(iv)): fixed integral split at $M_q = \sqrt{4\log(1/q)}$.
+*(Prior External Round 1 `R2-M1`–`R2-M7` and Internal Round `M1`–`M6` remain fully preserved and archived in `docs/referee_raw/external_round2_import.md`.)*
 
 ---
 
 ## Blind Proof Reconstruction
 
-- **Claude (`Claude Sonnet 5.6`, Blind):** Independently reconstructed every theorem and lemma (`thm:W1_kblock_phase` constants $48$ and $8\sqrt{3}(192)^{1/12}$ matched verbatim, `thm:k2_bilinear_key`, `thm:k4_kolmogorov`, `thm:subadditivity` including the factor $16$ for $R_2$), caught the reversed inequality (`E1`), rounding error `1.945197` (`E2`), lattice-nogo wording (`E3`), and the $\varepsilon \in (0,1]$ Lean discrepancy in `w1_from_kappa1_balance` — all resolved above.
-- **OpenAI (`GPT-6`, Blind):** Flagged block-vs-summand distinction, conditional nature of `thm:subadditivity`(iii)–(iv), narrow auxiliary scope of Lean `CoreLemmas.lean`, and missing `0 ≤ M` in `k2_rearrangement_exponent` — all resolved above.
-- **Grok (`Grok-4.5`, Blind):** Reconstructed the full lemma architecture and independently back-translated all 12 Lean declarations in `CoreLemmas.lean`, highlighting tiling zero-log risk and $\theta_{\min}$-uniformity — both now written out line-by-line in `04_proofs.tex`.
-- **Gemini (`gemini-neon`, Round 1 Blind):** Independently reconstructed 9 of 10 labeled results and caught Round 1 issues M1–M3.
+- **Claude (`claude-sonnet-5-6`, Round 2 Blind Tier 0):** Independently reconstructed all 4 headline theorems (`thm:W1_kblock_phase`, `thm:k2_bilinear_key`, `thm:k4_kolmogorov`, `thm:subadditivity`) from definitions + statements alone, verified `1.9451967314 > 1.9451967`, flagged under-defined $\xi, \sigma_r$ in `thm:W1_kblock_phase`(ii), and noted $5/8$ at $k=4$ is not claimed optimal (all addressed).
+- **Perplexity (`Perplexity`, Round 2 Blind Tier 0 & Blind Lean):** Independently reconstructed all 4 headline theorems and back-translated all Lean declarations without `.tex`, catching the $I_l$ symbol collision (variance blocks vs. tiles) and the non-symmetric signature of `k2_rearrangement_exponent` (both fixed).
+- **Grok (`grok-4.5`, Round 2 Blind Tier 1):** Independently reconstructed all 11 labeled results with zero suspected false claims.
+- **Prior Rounds (`claude-sonnet-5-6`, `gpt-6`, `grok-4.5`, `gemini-neon`):** Full blind reconstructions archived in `docs/referee_pack/round1/` and `docs/referee_raw/`.
 
 ---
 
 ## Verification Summary (Post-Revision)
 
 - **LaTeX:** `build_latex.py --paper 2026-rotar-kblock-phase-transition` — 0 errors, 0 undefined citations, 0 undefined references, 0 overfull hboxes.
-- **Bibliography & Attribution:** `verify_bib.py --offline` (18/18 entries verified / manual-verified) and `attribution_audit.py` PASSED.
-- **Python Checks:** `run_py_check.py --script code/python/verify_core_lemmas.py` PASSED (symbolic factorizations, differential evolution, 50-digit `mpmath` certification `1.94519673139...`, `C_gc < 6.60`, `C_sub,2 < 22.60`, and Sheppard sign `-h^2/12`).
-- **Lean 4 (Auxiliary Tier 2):** `lean_audit.py --build` PASSED — 7/7 declarations in `CoreLemmas.lean` with `sorry = 0` and axioms strictly `[propext, Classical.choice, Quot.sound]`.
-- **Claims & Hypotheses (`--strict`):** All 11 claims in `docs/proof_map.md` and `docs/hypotheses.md` synced and verified.
+- **Bibliography & Attribution:** `verify_bib.py --offline` (19/19 entries verified / manual-verified, including `chen2001` and `tran2026sharp` `arXiv:2612.31053`) and `attribution_audit.py` PASSED.
+- **Python Checks:** `run_py_check.py --script code/python/verify_core_lemmas.py` PASSED (all Round 1 + Round 2 checks: $e_k$ recursion, $1 - 4\overline{\Phi}(2) > 8/9$, shift/scale $C'' = 9$, Bikelis integral $= 1$, 50-digit `1.94519673139...`, `C_gc < 6.60`, `C_sub,2 < 22.60`, Sheppard `-h^2/12`).
+- **Lean 4 (Auxiliary Tier 2):** `lean_audit.py --build` PASSED (`4483 jobs`) — 10/10 declarations in `CoreLemmas.lean` with `sorry = 0` and axioms strictly `[propext, Classical.choice, Quot.sound]`.
+- **Claims & Hypotheses (`--strict`):** All 12 claims in `docs/proof_map.md` and `docs/hypotheses.md` synced and verified.

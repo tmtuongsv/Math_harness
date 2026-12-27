@@ -12,6 +12,7 @@ For real-valued random variables $U, V \in L^1(\PP)$ with right-continuous distr
 \[
 \Delta(U, V) := \sup_{x \in \RR} |F_U(x) - F_V(x)|, \qquad W_1(U, V) := \int_{\RR} |F_U(x) - F_V(x)|\,dx.
 \]
+By Vallender's identity \cite[Eq.~(1)]{vallender1974}, on the real line $W_1(U, V) = \EE|\tilde{U} - \tilde{V}|$ equals the minimal $L^1$ transport cost attained by the comonotone (quantile) coupling $(\tilde{U}, \tilde{V}) = (F_U^{-1}(\xi), F_V^{-1}(\xi))$ with $\xi \sim \mathrm{Unif}(0, 1)$, finite whenever $U, V \in L^1(\PP)$.
 Define the \emph{truncated Rotar weight} and its odd, strictly increasing primitive by
 \begin{align*}
 w(x) &:= x^2\ind_{\{|x|\le 1\}} + |x|\ind_{\{|x|>1\}}, \\

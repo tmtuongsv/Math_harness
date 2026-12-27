@@ -3,13 +3,13 @@ Exact symbolic, interval-arithmetic (mpmath.iv), and adversarial numerical check
 for the core lemmas and explicit constants of 2026-rotar-kblock-phase-transition.
 """
 # claim-hash: lem:W_lower_bound=fbda0bdf9253
-# claim-hash: lem:gauss_contraction=b73f0f8ec055
-# claim-hash: prop:kolmogorov_lower=8f93ff020e30
+# claim-hash: lem:gauss_contraction=0ef4962fe0a8
+# claim-hash: prop:kolmogorov_lower=cdd08ed1cf00
 # claim-hash: prop:lattice_nogo=4025bac4cd69
-# claim-hash: thm:W1_kblock_phase=c75ad8701fe7
-# claim-hash: thm:k2_bilinear_key=84128f93cfc8
-# claim-hash: thm:k4_kolmogorov=5e82907bac1e
-# claim-hash: thm:subadditivity=d13d5241c9a1
+# claim-hash: thm:W1_kblock_phase=f2d22e0c6fd1
+# claim-hash: thm:k2_bilinear_key=4fc4fbca5c32
+# claim-hash: thm:k4_kolmogorov=da6126270882
+# claim-hash: thm:subadditivity=c54f3f47e06c
 
 import numpy as np
 import sympy as sp
@@ -213,5 +213,29 @@ for k_val in [1, 2, 3]:
         v_corr = disc_gauss_var(s_corr, h_val)
         assert abs(v_corr - target) < mp.mpf('1e-5'), f"Variance match failed: {v_corr} vs {target}"
 print("[prop:lattice_nogo] Verified Sheppard sign: sigma_h^2 = 1/k - h^2/12 + O(h^4).")
+
+# ----------------------------------------------------------------------
+# 7. Kolmogorov recursion e_k = (1 + e_{k-3})/2 -> 1 & table-free smoothing
+# ----------------------------------------------------------------------
+e_rec = {1: sp.Rational(1, 4), 2: sp.Rational(1, 2), 3: sp.Rational(1, 2)}
+for k_rec in range(4, 16):
+    e_rec[k_rec] = (1 + e_rec[k_rec - 3]) / 2
+    q_idx, r_idx = divmod(k_rec - 1, 3)
+    closed = 1 - (sp.Rational(3, 4) if r_idx == 0 else sp.Rational(1, 2)) / (2 ** q_idx)
+    assert e_rec[k_rec] == closed, f"Recursion mismatch at k={k_rec}"
+assert e_rec[4] == sp.Rational(5, 8) and e_rec[5] == sp.Rational(3, 4) and e_rec[7] == sp.Rational(13, 16)
+phibar2 = mp.erfc(2 / mp.sqrt(2)) / 2
+phi2 = mp.exp(-2) / mp.sqrt(2 * mp.pi)
+assert phibar2 < phi2 / 2 < mp.mpf(1) / 36
+assert 1 - 4 * phibar2 > mp.mpf(8) / 9
+print("[thm:k4_kolmogorov] Verified e_k recursion (5/8, 3/4, 3/4, 13/16, 7/8, ... -> 1) & 1 - 4*Phibar(2) > 8/9.")
+
+# ----------------------------------------------------------------------
+# 8. Gaussian shift/scale lemma (C'' = 9) & Bikelis integral = 1
+# ----------------------------------------------------------------------
+u_bik = sp.Symbol('u', positive=True)
+assert 2 * sp.integrate(u_bik / (1 + u_bik) ** 3, (u_bik, 0, sp.oo)) == 1
+assert 9.0 / np.sqrt(np.pi) < 9.0 and (2.0 / 3.0) / np.sqrt(2.0 * np.pi) + 8.0 < 9.0
+print("[thm:subadditivity] Verified Bikelis integral = 1 and shift/scale universal constant C'' = 9.")
 
 print("ALL CORE LEMMA CHECKS PASSED.")

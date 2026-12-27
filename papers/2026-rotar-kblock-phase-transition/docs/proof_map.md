@@ -10,22 +10,23 @@ Checked by `shared/scripts/claims_audit.py` and the Stop hook. Every `\label{thm
 <!-- claims-ledger:start -->
 | Label | Kind | Statement hash | Context hash | Status | Check script | Lean symbol | External sources | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `lem:W_lower_bound` | lemma | `fbda0bdf9253` | `6862281268f4` | proved, py-checked, lean-t2, referee-reviewed | code/python/verify_core_lemmas.py | Papers.Y2026RotarKblockPhaseTransition.rotarPrim_lower_bound | — | Auxiliary inequalities (2 and 1/4) formalized; sharpness checked in Python |
-| `lem:one_sided_lip` | lemma | `d9d736fb7dd4` | `e7305a6bf86e` | proved, lean-t2, referee-reviewed | — | Papers.Y2026RotarKblockPhaseTransition.one_sided_lip_peak_bound | — | Algebraic peak & W1 balance steps formalized in Lean; analytic ramp step proved in TeX |
-| `lem:proper_subsets` | lemma | `b78fc821bc31` | `df04ef9617ba` | proved, referee-reviewed | — | — | — | Bergstrom proper subsets O(k_blk); TeX proof only |
-| `lem:gauss_contraction` | lemma | `b73f0f8ec055` | `c45a604e7019` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | — | Scale-invariant C_gc < 6.60; TeX proof + Python check |
-| `prop:mattner_baseline` | proposition | `82c7cbd582b0` | `df04ef9617ba` | proved, cited, referee-reviewed | — | — | mattner2024 Thm~3.2 | Baseline 1/2 for k >= 2 (also direct from thm:k2_bilinear_key) |
-| `prop:kolmogorov_lower` | proposition | `8f93ff020e30` | `df04ef9617ba` | proved, referee-reviewed | — | — | — | General k-block Kolmogorov ceiling min(k/4, 1) via Y_r^{otimes k} and Rademacher |
-| `prop:lattice_nogo` | proposition | `4025bac4cd69` | `df04ef9617ba` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | — | Exact hZ via IVT (Sheppard -h^2/12) + Chebyshev/pigeonhole |
-| `thm:W1_kblock_phase` | theorem | `c75ad8701fe7` | `df04ef9617ba` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | vallender1974 Eq.~(1) | Early saturation at k=3 (const 48; k=2 const 8*sqrt(3)*192^(1/12)); TeX proof (self-contained reverse HL) |
-| `thm:k2_bilinear_key` | theorem | 84128f93cfc8 | `df04ef9617ba` | proved, referee-reviewed | — | — | — | Zero-log uniform tiling (l>=2, l<=-3, delta_* <= 1/4); TeX proof only |
-| `thm:k4_kolmogorov` | theorem | `5e82907bac1e` | `df04ef9617ba` | proved, referee-reviewed | — | — | — | k=4 exponent 5/8 > 1/2 (Gaussian smoothing + Stieltjes IBP); TeX proof only |
-| `thm:subadditivity` | theorem | `d13d5241c9a1` | `c45a604e7019` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | bikelis1966 Thm~1; vallender1974 Eq.~(1) | C_sub,2 < 22.60; 3-regime lift; C_gauss > 1.9451967 |
+| `lem:W_lower_bound` | lemma | `fbda0bdf9253` | `331b6d6a391f` | proved, py-checked, lean-t2, referee-reviewed | code/python/verify_core_lemmas.py | Papers.Y2026RotarKblockPhaseTransition.rotarPrim_lower_bound | — | Auxiliary inequalities (2 and 1/4) and W'=w derivative formalized; sharpness checked in Python |
+| `lem:one_sided_lip` | lemma | `d9d736fb7dd4` | `235eaf815746` | proved, lean-t2, referee-reviewed | — | Papers.Y2026RotarKblockPhaseTransition.one_sided_lip_peak_bound | — | Algebraic peak & W1 balance steps formalized in Lean; analytic ramp step proved in TeX |
+| `lem:proper_subsets` | lemma | `2fd1cd41e782` | `976e8bd06f6c` | proved, referee-reviewed | — | — | — | Bergstrom proper subsets O(k_[j]) for arbitrary j blocks with Theta_b in [c_0,1]; explicit L1 constant |
+| `lem:lattice_w1_lb` | lemma | `a5bca4da2d67` | `331b6d6a391f` | proved, referee-reviewed | — | — | — | Elementary lattice lower bound W_1(P,Q) >= q_Theta(1) h / 4 on [-1,1] |
+| `lem:gauss_contraction` | lemma | `0ef4962fe0a8` | `9031a108ff2e` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | — | Scale-invariant C_gc < 6.60; TeX proof + Python check |
+| `prop:mattner_baseline` | proposition | `82c7cbd582b0` | `bbbe671ac682` | proved, cited, referee-reviewed | — | — | mattner2024 Thm~3.2 | Baseline 1/2 for k >= 2 (also direct from thm:k2_bilinear_key) |
+| `prop:kolmogorov_lower` | proposition | `cdd08ed1cf00` | `bbbe671ac682` | proved, cited, referee-reviewed | — | — | tran2026sharp | Recalled/adapted general k-block Kolmogorov ceiling min(k/4, 1) via Y_r^{otimes k} and Rademacher |
+| `prop:lattice_nogo` | proposition | `4025bac4cd69` | `bbbe671ac682` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | — | Exact hZ via IVT (Sheppard -h^2/12), lem:lattice_w1_lb, and Chebyshev/pigeonhole |
+| `thm:W1_kblock_phase` | theorem | `f2d22e0c6fd1` | `06805e596e9b` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | vallender1974 Eq.~(1); bikelis1966 Thm~1 | Early saturation at k=3 (const 48; k=2 const 8*sqrt(3)*192^(1/12)); arbitrary sub-blocks Theta_b in [c_0,1] |
+| `thm:k2_bilinear_key` | theorem | `4fc4fbca5c32` | `976e8bd06f6c` | proved, referee-reviewed | — | — | — | Zero-log uniform tiling (T_l, J_l, delta_* <= 1/4) for any Theta_1, Theta_2 in [c_0,1] |
+| `thm:k4_kolmogorov` | theorem | `da6126270882` | `bbbe671ac682` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | — | Recursive Kolmogorov bounds for all k >= 4: e_k = (1 + e_{k-3})/2 -> 1 exponentially (e_4=5/8, e_5=3/4, ...) |
+| `thm:subadditivity` | theorem | `c54f3f47e06c` | `9031a108ff2e` | proved, py-checked, referee-reviewed | code/python/verify_core_lemmas.py | — | bikelis1966 Thm~1; vallender1974 Eq.~(1) | C_sub,2 < 22.60; explicit C''=9 shift/scale; 3-regime lift; C_gauss > 1.9451967 |
 <!-- claims-ledger:end -->
 
 ## Detailed proof map (human-readable)
 
-> **Important scope note on Lean 4 verification:** `Statements.lean` is intentionally empty. The seven zero-`sorry` declarations in `CoreLemmas.lean` verify only the deterministic weight inequalities (`rotarWeight_subadditive`, `rotarPrim_lower_bound`) and five scalar algebraic/balancing steps (`one_sided_lip_peak_bound`, `w1_from_kappa1_balance`, `k2_rearrangement_exponent`, `k4_smoothing_balance`, `tiling_delta_cancel`). None of the measure-theoretic / probabilistic proofs of Theorems~\ref{thm:W1_kblock_phase}--\ref{thm:subadditivity} are formally verified in Lean in this paper.
+> **Important scope note on Lean 4 verification:** `Statements.lean` is intentionally empty. The ten zero-`sorry` declarations in `CoreLemmas.lean` verify only the deterministic weight inequalities (`rotarWeight_subadditive`, `rotarPrim_lower_bound`), the derivative identity `W' = w` (`rotarPrim_hasDerivAt`), and seven scalar algebraic/balancing steps (`one_sided_lip_peak_bound`, `w1_from_kappa1_balance`, `k2_rearrangement_exponent`, `k2_rearrangement_exponent_symm`, `kolmogorov_recursion_balance`, `k4_smoothing_balance`, `tiling_delta_cancel`). None of the measure-theoretic / probabilistic proofs of Theorems~\ref{thm:W1_kblock_phase}--\ref{thm:subadditivity} are formally verified in Lean in this paper.
 
 | Result ID | LaTeX Label | Short Statement | Lean Scope | Lean File / Symbol | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

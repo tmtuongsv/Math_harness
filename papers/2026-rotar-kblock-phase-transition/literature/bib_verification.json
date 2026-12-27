@@ -63,6 +63,39 @@
     "checked_at": "2026-12-26T16:22:53+00:00",
     "cmp_version": 2
   },
+  "chen2001": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A non-uniform Berry–Esseen bound via Stein's method",
+      "authors": [
+        "Louis H.Y. Chen",
+        "Qi-Man Shao"
+      ],
+      "years": [
+        2001,
+        2006
+      ],
+      "venue": "Probability Theory and Related Fields",
+      "volume": "120",
+      "pages": "236-254",
+      "ids": {
+        "doi": "10.1007/pl00008782"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "678e75e69dce08df",
+    "checked_at": "2026-12-27T07:29:51+00:00",
+    "cmp_version": 2
+  },
   "esseen1945": {
     "status": "verified",
     "method": "crossref",
@@ -415,10 +448,36 @@
     "cmp_version": 2
   },
   "tran2026sharp": {
-    "hash": "361f0a7327c5b5fe",
     "status": "manual-verified",
-    "manual_note": "Verified directly against local companion manuscript papers/2026-sharp-rotar-exponents/manuscript/main.tex",
-    "checked_at": "2026-12-26T16:22:53+00:00"
+    "method": "arxiv",
+    "remote": {
+      "source": "arxiv",
+      "title": "Sharp Exponents under the Truncated Rotar Functional Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional",
+      "authors": [
+        "Tran Manh Tuong"
+      ],
+      "years": [
+        2026
+      ],
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2612.31053"
+      }
+    },
+    "title_sim": 0.753,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [
+      "partial match (title_sim=0.753, year_delta=0); check translation/edition/title"
+    ],
+    "tried": [
+      "arxiv"
+    ],
+    "hash": "13cbb1bd2ab597be",
+    "checked_at": "2026-12-27T07:30:05+00:00",
+    "cmp_version": 2,
+    "manual_note": "Verified against arXiv:2612.31053 and local companion manuscript papers/2026-sharp-rotar-exponents (arXiv metadata concatenates running title + full title)"
   },
   "ulyanov1977": {
     "status": "manual-verified",

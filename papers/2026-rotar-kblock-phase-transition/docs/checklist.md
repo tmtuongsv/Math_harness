@@ -10,22 +10,22 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-26T16:50:55+00:00` | Manuscript hash: `f3315697155f7dbd` | Tier 1: `8/9`_
+_Last synced: `2026-12-27T07:47:04+00:00` | Manuscript hash: `c93cf18bc706b257` | Tier 1: `9/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
 | `T1` | LaTeX build & citations | **DONE** | fresh PDF (overfull hbox: 0) |
 | `T2` | Bibliography & attribution | **DONE** | bib verified; 5 attribution row(s) clean |
 | `T3` | Python verification scripts | **DONE** | 1 script(s) PASS |
-| `T4` | Lean 4 build & axioms | **DONE** | Papers.Y2026RotarKblockPhaseTransition fresh (7 decls axiom-clean) |
+| `T4` | Lean 4 build & axioms | **DONE** | Papers.Y2026RotarKblockPhaseTransition fresh (10 decls axiom-clean) |
 | `T5` | Human Lean signoffs | **N/A** | 0/0 required |
-| `T6` | Claims ledger & hypotheses (strict) | **DONE** | 11 claim(s) synced & strict-clean |
+| `T6` | Claims ledger & hypotheses (strict) | **DONE** | 12 claim(s) synced & strict-clean |
 | `T7` | Notation & metadata | **DONE** | notation clean; MSC/keywords/AI disclosure present |
-| `T8` | Referee report stamp | **DONE** | fresh for hash f3315697155f7dbd |
-| `T9` | Multi-family referee rigor | **DONE** | 4 model families (claude, gemini, grok, openai); external files=6 |
-| `T10` | Git milestone committed | **WARN** | 1 uncommitted path(s) in papers/2026-rotar-kblock-phase-transition |
+| `T8` | Referee report stamp | **DONE** | fresh for hash c93cf18bc706b257 |
+| `T9` | Multi-family referee rigor | **DONE** | 4 model families (claude, gemini, grok, openai); external files=13 |
+| `T10` | Git milestone committed | **DONE** | clean working tree for papers/2026-rotar-kblock-phase-transition |
 
-**Next step:** [T10] Review and commit `papers/2026-rotar-kblock-phase-transition/` locally
+**Next step:** [H2] Human step: Target venue & formatting
 <!-- checklist-auto:end -->
 
 ---

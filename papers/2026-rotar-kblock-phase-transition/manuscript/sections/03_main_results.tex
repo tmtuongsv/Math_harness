@@ -23,24 +23,24 @@ Let $X_1, \dots, X_m$ satisfy Assumption~\ref{ass:k_block} with $k \ge 1$ and $c
     \[
     W_1\!\left(\frac{S_m}{B_m}, Z\right) \le C_W(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{\min\!\left(\frac{k+1}{4},\, 1\right)}.
     \]
-    Specifically, the $k$-fold signed remainder satisfies the multilinear bounds
+    More generally, for any $j \ge 2$ independent mean-zero block variables $U_1, \dots, U_j \in L^2(\PP)$ with variances $\Theta_b \in [c_0, 1]$ (not necessarily summing to $1$) and $L_b := (2\pi\Theta_b)^{-1/2} \le (2\pi c_0)^{-1/2}$, the $j$-fold Gaussian-free signed remainder $R_j := *_{b=1}^j (P_b - Q_b)$ satisfies the multilinear bounds
     \begin{align*}
     \|F_{R_2}\|_{L^1} &\le 8\sqrt{3}\,(192)^{1/12}\prod_{b=1}^2 \Big(\max(2L_b, 1)\,L_b^{1/4}\Big)^{1/2} (\kappa_1\kappa_2)^{3/8}, \\
     \|F_{R_3}\|_{L^1} &\le 48 \prod_{b=1}^3 \Big(\max(4L_b^2, 1)\,\kappa_b\Big)^{1/3},
     \end{align*}
-    and $\|F_{R_k}\|_{L^1} \le 2^{k-3}\|F_{R_3}\|_{L^1}$ for all $k \ge 4$ (the numerical prefactors are explicit, not claimed to be optimal). In particular, the $W_1$ rate saturates to the linear order $\mathcal{O}(\tilde{\kappa}_{m,\mathrm{blk}})$ already at $k = 3$ blocks.
-    \item \emph{Sharp-exponent lower bounds:} For each fixed $k \ge 1$ and $c_0 = 1/k$, no inequality of the form $W_1(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^\gamma$ can hold uniformly over all arrays satisfying Assumption~\ref{ass:k_block} with $\gamma > \min((k+1)/4, 1)$. Specifically, for $k \in \{1, 2, 3\}$ on $m = k$ i.i.d.\ copies of the local surgery $Y_r$ ($r \to 0^+$), $W_1(S_k/\sqrt{k}, Z) = \Theta(r^{k+1}) = \Theta(\tilde{\kappa}_{k,\mathrm{blk}}^{(k+1)/4})$, while i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks enforce $\gamma \le 1$ for every $k \ge 1$.
+    and $\|F_{R_j}\|_{L^1} \le 2^{j-3}\|F_{R_3}\|_{L^1}$ for all $j \ge 4$ (the numerical prefactors are explicit, not claimed to be optimal; at $k=1$, the rate $W_1 \lesssim \kappa_1^{1/2}$ is recalled from \cite{tran2026sharp}, where a sharper single-variable prefactor $\sqrt{8}$ holds). In particular, the $W_1$ rate saturates to the linear order $\mathcal{O}(\tilde{\kappa}_{m,\mathrm{blk}})$ already at $k = 3$ blocks.
+    \item \emph{Sharp-exponent lower bounds (uniformly over the admissible class, already at $c_0 = 1/k$):} For each fixed $k \ge 1$ and $c_0 = 1/k$, no inequality of the form $W_1(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^\gamma$ can hold uniformly over all arrays satisfying Assumption~\ref{ass:k_block} with $\gamma > \min((k+1)/4, 1)$. Specifically, for $k \in \{1, 2, 3\}$ on $m = k$ i.i.d.\ copies of the local surgery $Y_r := Z\ind_{\{|Z|>2r\}} + \sigma_r\xi\ind_{\{|Z|\le 2r\}}$ (where $\xi \in \{-1, +1\}$ is symmetric Rademacher independent of $Z$, $\sigma_r^2 := \EE[Z^2 \mid |Z|\le 2r]$, and $r \to 0^+$), we have $W_1(S_k/\sqrt{k}, Z) = \Theta(r^{k+1}) = \Theta(\tilde{\kappa}_{k,\mathrm{blk}}^{(k+1)/4})$, while i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks enforce $\gamma \le 1$ for every $k \ge 1$.
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[Fourier $1/3$ barrier under standard $L^2$-Plancherel smoothing]
+\begin{remark}[Limitation of standard $L^2$-Plancherel Fourier smoothing]
 \label{rem:fourier_w1_barrier}
-The real-space rearrangement exponents of Theorem~\ref{thm:W1_kblock_phase} are not captured by the standard $L^2$-Plancherel Gaussian-smoothing scheme using only the characteristic-function estimate $|\delta_b(t)| \le \min(2, (\frac{1}{2}|t|^3 + 2t^2)\kappa_b)$ (where $\delta_b(t) := \widehat{P_b}(t) - e^{-\Theta_b t^2/2}$). Indeed, smoothing $F_{R_k}$ by a Gaussian kernel $\gamma_h$ of standard deviation $h > 0$ incurs smoothing error $\mathcal{O}(h)$, while the Plancherel bound on $G := F_{R_k}*\gamma_h$ using $|\widehat{G}(t)| \le |t|^{-1}\prod_{b=1}^k |\delta_b(t)| e^{-h^2 t^2/2}$ (and the analogous bound for $\widehat{G}'$) yields an integral of order $\lesssim \tilde{\kappa}_{m,\mathrm{blk}}^{2k} h^{-(6k-1)}$. Balancing $h$ against $\tilde{\kappa}_{m,\mathrm{blk}}^k h^{-(6k-1)/2}$ gives $h = \tilde{\kappa}_{m,\mathrm{blk}}^{2k/(6k+1)}$, stalling at exponent $\frac{2k}{6k+1} < \frac{1}{3}$ for every $k \ge 1$ (e.g., $4/13$ at $k=2$ and $6/19$ at $k=3$).
+The real-space rearrangement exponents of Theorem~\ref{thm:W1_kblock_phase} are not attained by the standard $L^2$-Plancherel Gaussian-smoothing scheme relying solely on the characteristic-function bound $|\delta_b(t)| \le \min(2, (\frac{1}{2}|t|^3 + 2t^2)\kappa_b)$ (where $\delta_b(t) := \widehat{P_b}(t) - e^{-\Theta_b t^2/2}$). Indeed, smoothing $F_{R_k}$ by a Gaussian kernel $\gamma_h$ of standard deviation $h > 0$ incurs smoothing error $\mathcal{O}(h)$, while bounding $\|G\|_{L^1}$ for $G := F_{R_k}*\gamma_h$ via Cauchy--Schwarz against $(1+x^2)^{1/2}$ and Plancherel requires both $\|\widehat{G}\|_{L^2}$ and $\|\widehat{G}'\|_{L^2}$. Even at the level of $\|\widehat{G}\|_{L^2}$ alone (using $|\widehat{G}(t)| \le |t|^{-1}\prod_{b=1}^k |\delta_b(t)| e^{-h^2 t^2/2}$, before estimating $\delta_b'$ in $\widehat{G}'$), the integral $\int |\widehat{G}(t)|^2\,dt$ scales as $\lesssim \tilde{\kappa}_{m,\mathrm{blk}}^{2k} h^{-(6k-1)}$. Balancing $h$ against $\tilde{\kappa}_{m,\mathrm{blk}}^k h^{-(6k-1)/2}$ gives $h = \tilde{\kappa}_{m,\mathrm{blk}}^{2k/(6k+1)}$, stalling at exponent $\frac{2k}{6k+1} < \frac{1}{3}$ for every $k \ge 1$ (e.g., $4/13$ at $k=2$ and $6/19$ at $k=3$). This reflects a limitation of that upper-bound route (which discards the one-sided regularity of $D_b$) rather than an intrinsic barrier for all Fourier arguments.
 \end{remark}
 
-\subsection{Kolmogorov bounds beyond exponent $1/2$}
+\subsection{Kolmogorov bounds beyond exponent $1/2$ and convergence to ceiling $1$}
 
-We first record the baseline Kolmogorov exponent $1/2$ for all $k \ge 2$ that follows from Mattner's real-space $W_1$-convolution inequality \cite[Thm.~3.2]{mattner2024}, together with the general $k$-block lower-bound ceiling $\min(k/4, 1)$ under $\tilde{\kappa}_{m,\mathrm{blk}}$.
+We first record the baseline Kolmogorov exponent $1/2$ for all $k \ge 2$ that follows from Mattner's real-space $W_1$-convolution inequality \cite[Thm.~3.2]{mattner2024}, together with the general $k$-block lower-bound ceiling $\min(k/4, 1)$ recalled and adapted from \cite{tran2026sharp}.
 
 \begin{proposition}[Baseline $1/2$ Exponent from Mattner's Convolution Inequality]
 \label{prop:mattner_baseline}
@@ -51,20 +51,20 @@ Under Assumption~\ref{ass:k_block} with $k \ge 2$, combining \cite[Thm.~3.2]{mat
 (Alternatively, the same $\tilde{\kappa}_{m,\mathrm{blk}}^{1/2}$ rate follows directly from Theorem~\ref{thm:k2_bilinear_key} and Lemma~\ref{lem:proper_subsets} without external citation.)
 \end{proposition}
 
-\begin{proposition}[Kolmogorov $k$-Block Lower-Bound Ceiling]
+\begin{proposition}[Kolmogorov $k$-Block Lower-Bound Ceiling; cf.\ \cite{tran2026sharp}]
 \label{prop:kolmogorov_lower}
-Fix $k \ge 1$ and $c_0 = 1/k$. No inequality of the form $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^\gamma$ can hold uniformly over all arrays satisfying Assumption~\ref{ass:k_block} with $\gamma > \min(k/4, 1)$. Specifically:
+Fix $k \ge 1$ and $c_0 = 1/k$. Adapting the lower-bound constructions of \cite{tran2026sharp} to the block-level functional $\tilde{\kappa}_{m,\mathrm{blk}}$, no inequality of the form $\Delta(S_m/B_m, Z) \le C(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^\gamma$ can hold uniformly over all arrays satisfying Assumption~\ref{ass:k_block} with $\gamma > \min(k/4, 1)$. Specifically:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-    \item On $m = k$ i.i.d.\ copies of the local surgery $Y_r$ ($r \to 0^+$) with singleton blocks, $\Delta(S_k/\sqrt{k}, Z) = \Omega(r^k) = \Omega(\tilde{\kappa}_{k,\mathrm{blk}}^{k/4})$ for every $k \ge 1$; in particular, the Kolmogorov exponents $1/4$ (at $k=1$, Lemma~\ref{lem:one_sided_lip}(ii)) and $1/2$ (at $k=2$, Proposition~\ref{prop:mattner_baseline}) are sharp.
-    \item On i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks, $\Delta(S_m/\sqrt{m}, Z) = \Theta(m^{-1/2})$ and $\tilde{\kappa}_{m,\mathrm{blk}} = \Theta(m^{-1/2})$, enforcing $\gamma \le 1$ for every $k \ge 1$.
+    \item On $m = k$ i.i.d.\ copies of the local surgery $Y_r$ ($r \to 0^+$) with singleton blocks (where $\tilde{\kappa}_{k,\mathrm{blk}} = \tilde{\kappa}_k$), $\Delta(S_k/\sqrt{k}, Z) = \Omega(r^k) = \Omega(\tilde{\kappa}_{k,\mathrm{blk}}^{k/4})$ for every $k \ge 1$; in particular, the Kolmogorov exponents $1/4$ (at $k=1$, Lemma~\ref{lem:one_sided_lip}(ii)) and $1/2$ (at $k=2$, Proposition~\ref{prop:mattner_baseline}) are sharp uniformly over the admissible class (already at $c_0 = 1/k$).
+    \item On i.i.d.\ Rademacher arrays of length $m = k\ell$ ($\ell \to \infty$) partitioned into $k$ equal blocks, $\Delta(S_m/\sqrt{m}, Z) = \Theta(m^{-1/2})$ while $\tilde{\kappa}_{m,\mathrm{blk}} = \Theta(m^{-1/2})$, enforcing $\gamma \le 1$ for every $k \ge 1$.
 \end{enumerate}
 \end{proposition}
 
-Our next two theorems go strictly beyond Proposition~\ref{prop:mattner_baseline} in two directions: an unconditional geometric-mean bilinear bound at $k = 2$ (requiring neither the arithmetic-mean loss of \cite[Thm.~3.2]{mattner2024} when $\kappa_1 \ll \kappa_2$ nor the stochastic-ordering hypothesis of \cite[Lem.~4.5]{mattner2024}), and a $k = 4$ Kolmogorov bound with exponent $5/8 > 1/2$.
+Our next two theorems go strictly beyond Proposition~\ref{prop:mattner_baseline} in two directions: an unconditional geometric-mean bilinear bound at $k = 2$ (requiring neither the arithmetic-mean loss of \cite[Thm.~3.2]{mattner2024} when $\kappa_1 \ll \kappa_2$ nor the stochastic-ordering hypothesis of \cite[Lem.~4.5]{mattner2024}), and a recursive family of Kolmogorov bounds for every $k \ge 4$ surpassing the $1/2$ baseline and converging exponentially to the ceiling $1$ as $k \to \infty$.
 
 \begin{theorem}[Zero-Log Bilinear $k=2$ Remainder Bound]
 \label{thm:k2_bilinear_key}
-Under Assumption~\ref{ass:k_block} with $k = 2$, there exists an explicitly computable constant $C_{\mathrm{bil}}(c_0) > 0$ depending only on $c_0$ such that
+Let $U_1, U_2 \in L^2(\PP)$ be independent mean-zero random variables with variances $\Theta_1, \Theta_2 \in [c_0, 1]$ for some $c_0 \in (0, 1/2]$ (in particular, under Assumption~\ref{ass:k_block} with $k = 2$, or for any two blocks of a larger $k$-block partition). Then there exists an explicitly computable constant $C_{\mathrm{bil}}(c_0) > 0$ depending only on $c_0$ such that
 \[
 \|F_{R_2}\|_\infty \le C_{\mathrm{bil}}(c_0)\,(\kappa_1 \kappa_2)^{1/4}.
 \]
@@ -72,15 +72,22 @@ Under Assumption~\ref{ass:k_block} with $k = 2$, there exists an explicitly comp
 
 Note that the geometric mean $(\kappa_1\kappa_2)^{1/4}$ cannot be strengthened to $\min(\kappa_1, \kappa_2)^{1/2}$: taking $U_1 = \sqrt{\Theta_1}\,Y_r$ ($r \to 0^+$) and $U_2 = \sqrt{\Theta_2}\,\xi$ (Rademacher) yields $\kappa_1 = \Theta(r^4)$, $\kappa_2 = \Theta(1)$, yet $\|F_{R_2}\|_\infty = \Theta(r) = \Theta(\kappa_1^{1/4}) \gg \kappa_1^{1/2}$ (because the atom of $P_2$ shifts the jump of $P_1$ without smoothing it).
 
-\begin{theorem}[$k=4$ Kolmogorov Bound Beyond Exponent $1/2$]
+\begin{theorem}[Kolmogorov Bounds Beyond $1/2$ and Convergence to Ceiling $1$ for $k \ge 4$]
 \label{thm:k4_kolmogorov}
-Under Assumption~\ref{ass:k_block} with $k = 4$, there exists an explicitly computable constant $C_4(c_0) > 0$ depending only on $c_0$ such that
+Define the recursive exponent sequence
 \[
-\Delta\!\left(\frac{S_m}{B_m}, Z\right) \le C_4(c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{5/8}.
+e_1 := \frac{1}{4}, \qquad e_2 = e_3 := \frac{1}{2}, \qquad e_k := \frac{1 + e_{k-3}}{2} \quad (k \ge 4),
 \]
+so that $e_4 = 5/8$, $e_5 = e_6 = 3/4$, $e_7 = 13/16$, $e_8 = e_9 = 7/8$, and in closed form $e_{3q+1} = 1 - \frac{3}{4\cdot 2^q}$ and $e_{3q+2} = e_{3q+3} = 1 - \frac{1}{2\cdot 2^q}$ for all $q \ge 0$ (hence $1 - e_k \le \frac{3}{4}\cdot 2^{-\lfloor (k-1)/3 \rfloor} \to 0$ as $k \to \infty$). Under Assumption~\ref{ass:k_block} with $k \ge 4$ and $c_0 \in (0, 1/k]$, there exists an explicitly computable constant $C_{\mathrm{Kol}}(k, c_0) > 0$ depending only on $(k, c_0)$ such that
+\[
+\Delta\!\left(\frac{S_m}{B_m}, Z\right) \le C_{\mathrm{Kol}}(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{e_k}.
+\]
+In particular, $\Delta(S_m/B_m, Z) \le C_{\mathrm{Kol}}(4, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{5/8}$ at $k = 4$, $\Delta(S_m/B_m, Z) \le C_{\mathrm{Kol}}(5, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{3/4}$ at $k = 5$, and the provable Kolmogorov exponents approach the lower-bound ceiling $1$ of Proposition~\ref{prop:kolmogorov_lower} exponentially fast as $k \to \infty$.
 \end{theorem}
 
-The next proposition clarifies the limitation of purely $W_1$-based convolution chaining: while on the lattice family below one has $W_1 \asymp \kappa_b \asymp h$, the family rules out any convolution inequality with total degree $\gamma > 1$ in $W_1$, and therefore shows that the method of composing such a pure $W_1$-bound with the single-block estimate $W_1 \lesssim \kappa^{1/2}$ cannot surpass exponent $1/2$ in $\tilde{\kappa}_{m,\mathrm{blk}}$.
+We do not claim that $e_k$ is optimal for individual finite $k \ge 4$ (for instance, closing the gap between $5/8$ and $1$ at $k = 4$---possibly via hybrid dyadic/Fourier smoothing---remains open; see Section~\ref{sec:open_problems}).
+
+The next proposition clarifies the limitation of purely $W_1$-based convolution chaining: while on the lattice family below one has $W_1 \asymp \kappa_b \asymp h$, the family rules out any convolution inequality with total degree $\gamma > 1$ in $W_1$, and therefore shows that the method of composing such a pure $W_1$-bound with the single-block estimate $W_1 \lesssim \kappa^{1/2}$ cannot surpass exponent $1/2$ in $\tilde{\kappa}_{m,\mathrm{blk}}$ (it does not rule out all Wasserstein-based methods).
 
 \begin{proposition}[Lattice No-Go for Pure $W_1$-Chaining]
 \label{prop:lattice_nogo}
@@ -102,16 +109,17 @@ Let $X_1, \dots, X_m$ be independent mean-zero random variables with finite posi
     \[
     \kappa_1\!\left(\frac{S_m}{B_m}, Z\right) \le \int_{\RR} |x|\,\Big|F_{S_m/B_m}(x) - \Phi(x)\Big|\,dx \le C_{\mathrm{Lyap}}\!\left(\tilde{\kappa}_m + \sum_{j=1}^m \theta_j^{3/2}\right).
     \]
-    \item \emph{Three-regime multi-summand block lift:} Under Assumption~\ref{ass:k_block}, $\tilde{\kappa}_{m,\mathrm{blk}} \le C_{\mathrm{lift}}\,\tilde{\kappa}_m$ holds uniformly in $m$ in each of the following regimes:
+    \item \emph{Three-regime multi-summand block lift:} Under Assumption~\ref{ass:k_block}, $\tilde{\kappa}_{m,\mathrm{blk}} \le C_{\mathrm{lift}}\,\tilde{\kappa}_m$ holds uniformly in $m$ in each of the following regimes (so Theorems~\ref{thm:W1_kblock_phase},~\ref{thm:k2_bilinear_key}, and~\ref{thm:k4_kolmogorov} transfer directly to $\tilde{\kappa}_m$):
     \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
-        \item \emph{Bounded block sizes:} $\max_{1\le b\le k}|I_b| \le M$, with $C_{\mathrm{lift}} = C(M)$ (arbitrary non-Feller variances, no $\theta_{\min}$ bound);
-        \item \emph{Lyapunov-dominated blocks:} $\sum_{j \in I_b} \theta_j^{3/2} \le C_1 \sum_{j\in I_b}\kappa_1(Y_j, G_j)$ for each $b$, with $C_{\mathrm{lift}} = C(c_0, C_1)$;
-        \item \emph{Hybrid blocks:} each $I_b = \mathcal{N}_b \sqcup \mathcal{F}_b$ with $|\mathcal{N}_b| \le M$, $\Theta_{\mathcal{F}_b} := \sum_{j\in\mathcal{F}_b}\theta_j \ge c_0' > 0$, and $\sum_{j\in\mathcal{F}_b}\theta_j^{3/2} \le C_1 \sum_{j\in\mathcal{F}_b}\kappa_1(Y_j, G_j)$, with $C_{\mathrm{lift}} = C(M, c_0', C_1)$.
+        \item \emph{Bounded block sizes:} $\max_{1\le b\le k}|I_b| \le M_{\mathrm{blk}}$, with $C_{\mathrm{lift}} = C(M_{\mathrm{blk}})$ (arbitrary non-Feller variances, no $\theta_{\min}$ bound);
+        \item \emph{Lyapunov-dominated blocks:} $\sum_{j \in I_b} \theta_j^{3/2} \le K_{\mathrm{Lyap}} \sum_{j\in I_b}\kappa_1(Y_j, G_j)$ for each $b$, with $C_{\mathrm{lift}} = C(c_0, K_{\mathrm{Lyap}})$;
+        \item \emph{Hybrid blocks:} each $I_b = \mathcal{N}_b \sqcup \mathcal{F}_b$ with $|\mathcal{N}_b| \le M_{\mathrm{blk}}$, $\Theta_{\mathcal{F}_b} := \sum_{j\in\mathcal{F}_b}\theta_j \ge c_0' > 0$, and $\sum_{j\in\mathcal{F}_b}\theta_j^{3/2} \le K_{\mathrm{Lyap}} \sum_{j\in\mathcal{F}_b}\kappa_1(Y_j, G_j)$, with $C_{\mathrm{lift}} = C(M_{\mathrm{blk}}, c_0', K_{\mathrm{Lyap}})$.
     \end{enumerate}
-    \item \emph{Explicit analytic lower bound and $\zeta_{2,3}$ contrast:} The sharp Gaussian contraction constant obeys $1.9451967 < C_{\mathrm{gauss}} < 6.60$; more precisely, if a universal constant $C_0 > 0$ satisfies $\kappa_1(S_m/B_m, Z) \le C_0 \tilde{\kappa}_m$ for all independent arrays (already at $m = 2$, any such constant satisfies $C_0 \ge C_{\mathrm{gauss}}$), then
+    Whether an unconstrained $m$-independent lift $\tilde{\kappa}_{m,\mathrm{blk}} \le C_0 \tilde{\kappa}_m$ holds outside these regimes remains open (Section~\ref{sec:open_problems}).
+    \item \emph{Explicit analytic lower bound and $\zeta_{2,3}$ contrast:} The sharp Gaussian contraction constant satisfies
     \[
-    C_0 \ge C_{\mathrm{gauss}} \ge 1 + 2\int_0^\infty w(x)x\phi(x)\,dx = 1 + 2\big(2\phi(0) - 2\phi(1) + \overline{\Phi}(1)\big) > 1.9451967,
+    6.60 > C_{\mathrm{gauss}} \ge 1 + 2\int_0^\infty w(x)x\phi(x)\,dx = 1 + 2\big(2\phi(0) - 2\phi(1) + \overline{\Phi}(1)\big) > 1.9451967,
     \]
-    approached in the limit at $m = 2$ via $Y_1 = \sqrt{\varepsilon}\,\mathrm{SkewBern}(q)$ and $Y_2 \sim \mathcal{N}(0, 1-\varepsilon)$ as $q \to 0^+$ and then $\varepsilon \to 0^+$ (existence of an $m$-independent universal $C_0$ remains open). By contrast, the truncated Zolotarev IPM satisfies exact constant-$1$ subadditivity $\zeta_{2,3}(S_m/B_m, Z) \le \sum_{j=1}^m \zeta_{2,3}(Y_j, G_j) \le 2\tilde{\kappa}_m$ for all $m \ge 1$.
+    approached in the limit at $m = 2$ via $Y_1 = \sqrt{\varepsilon}\,\mathrm{SkewBern}(q)$ and $Y_2 \sim \mathcal{N}(0, 1-\varepsilon)$ as $q \to 0^+$ and then $\varepsilon \to 0^+$. In particular, if a universal constant $C_0 > 0$ satisfies $\kappa_1(S_m/B_m, Z) \le C_0 \tilde{\kappa}_m$ for all independent arrays (already at $m = 2$), then necessarily $C_0 \ge C_{\mathrm{gauss}} > 1.9451967$ (existence of an $m$-independent universal $C_0$ remains open). By contrast, the truncated Zolotarev IPM satisfies exact constant-$1$ subadditivity $\zeta_{2,3}(S_m/B_m, Z) \le \sum_{j=1}^m \zeta_{2,3}(Y_j, G_j) \le 2\tilde{\kappa}_m$ for all $m \ge 1$.
 \end{enumerate}
 \end{theorem}
