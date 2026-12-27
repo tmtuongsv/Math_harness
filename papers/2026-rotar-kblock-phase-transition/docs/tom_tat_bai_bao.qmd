@@ -2,7 +2,7 @@
 title: "Tóm tắt Bài báo & Các Điểm mới Khoa học"
 subtitle: "Sharp $k$-Block Phase Transitions in Wasserstein-$1$ and Improved Kolmogorov Bounds under the Truncated Rotar Functional"
 author: "Trần Mạnh Tường"
-date: "2026-12-26"
+date: "2026-12-27"
 lang: vi
 format:
   pdf:
@@ -37,12 +37,12 @@ format:
         \newcommand{\ind}{\mathbf{1}}
 ---
 
-\begin{tcolorbox}[title=\textbf{Thông tin bản thảo hiện tại}]
+\begin{tcolorbox}[title=\textbf{Thông tin bản thảo hiện tại (cập nhật sau Phản biện ngoài Vòng 2)}]
 \begin{itemize}
   \item \textbf{Tên tiếng Anh:} \emph{Sharp $k$-Block Phase Transitions in Wasserstein-$1$ and Improved Kolmogorov Bounds under the Truncated Rotar Functional}.
-  \item \textbf{Phân loại MSC 2020:} 60F05, 60E15, 60G50.
+  \item \textbf{Phân loại MSC 2020:} 60F05, 60E15, 60G50. \textbf{Manuscript hash:} \texttt{c93cf18bc706b257}.
   \item \textbf{Tạp chí mục tiêu gợi ý:} \emph{Theory of Probability and Mathematical Statistics (TPMS)} hoặc \emph{Journal of Theoretical Probability (JTP)} (mục tiêu cao hơn: \emph{Bernoulli}).
-  \item \textbf{Trạng thái kiểm định:} Đã đạt chuẩn máy tính \textbf{Tier 1 = 9/9} (biên dịch LaTeX 0 lỗi / 0 overfull hbox, 18/18 trích dẫn xác thực, kiểm chứng Python PASS, 7 bổ đề đại số phụ trợ Lean~4 sạch tiên đề với 0 \texttt{sorry}, và đã hoàn tất phản biện chéo trên \textbf{4 họ mô hình độc lập}: Gemini, Claude, OpenAI/GPT, Grok).
+  \item \textbf{Trạng thái kiểm định:} Đã đạt chuẩn máy tính \textbf{Tier 1 = 9/9} (biên dịch LaTeX 0 lỗi / 0 overfull hbox, 19/19 trích dẫn xác thực gồm \texttt{arXiv:2612.31053} và \texttt{chen2001}, kiểm chứng Python PASS, \textbf{10 bổ đề phụ trợ Lean~4} sạch tiên đề với 0 \texttt{sorry} gồm cả $W' = w$, và đã qua \textbf{2 vòng phản biện ngoài độc lập} với 13 báo cáo ngoài + 5 báo cáo nội bộ trên các họ mô hình: Gemini, Claude, OpenAI/GPT, Grok, Perplexity).
 \end{itemize}
 \end{tcolorbox}
 
@@ -69,10 +69,10 @@ $$
 
 ## Kế thừa từ bài báo tiền thân và 3 rào cản kỹ thuật cần phá vỡ
 
-Trong bài báo tiền thân (*Sharp Non-Asymptotic Interpolation Exponents under the Truncated Rotar Functional*, đã nộp *TPMS*, 2026), tác giả đã xác định chính xác cặp số mũ tối ưu $(1/4, 1/2)$ ở trường hợp $k=1$ nhờ phép phẫu thuật Gauss cục bộ $Y_r$, chứng minh cận Kolmogorov bằng làm trơn Esseen đạt bậc $\tilde{\kappa}_m^{k/(3k+1)}$, chứng minh trần cận dưới $\min(k/4, 1)$ cho $\Delta$, và đặt giả thuyết rằng $\min(k/4, 1)$ là số mũ sắc nét. Tuy nhiên, lý thuyết lúc đó vấp phải **ba rào cản cấu trúc lớn**:
+Trong bài báo tiền thân (`arXiv:2612.31053`, đã nộp *TPMS*, 2026), tác giả đã xác định chính xác cặp số mũ tối ưu $(1/4, 1/2)$ ở trường hợp $k=1$ nhờ phép phẫu thuật Gauss cục bộ $Y_r$, chứng minh cận Kolmogorov bằng làm trơn Esseen đạt bậc $\tilde{\kappa}_m^{k/(3k+1)}$, chứng minh trần cận dưới $\min(k/4, 1)$ cho $\Delta$ dưới $\tilde{\kappa}_m$, và đặt giả thuyết rằng $\min(k/4, 1)$ là số mũ sắc nét. Tuy nhiên, lý thuyết lúc đó vấp phải **ba hạn chế lớn**:
 
-1. **Rào cản Fourier $1/3$:** Trong khai triển đa tuyến tính Bergström, mọi số hạng tập con thực sự đều có bậc tuyến tính $\mathcal{O}(\tilde{\kappa}_{m,\mathrm{blk}})$, toàn bộ nút thắt nằm ở phần dư tích chập có dấu không chứa nhân Gauss $R_k := *_{b=1}^k (P_b - Q_b)$. Nếu chỉ dùng ước lượng hàm đặc trưng $|\widehat{P_b - Q_b}(t)| \le \min(2, (\frac{1}{2}|t|^3 + 2t^2)\kappa_b)$, thì làm trơn Esseen cho $\Delta$ bị kẹt ở số mũ $\frac{k}{3k+1} < \frac{1}{3}$, còn làm trơn Gauss $L^2$-Plancherel cho $W_1$ bị kẹt ở số mũ $\frac{2k}{6k+1} < \frac{1}{3}$ với mọi $k \ge 1$ (`Remark 3.3`). Nguyên nhân gốc rễ: chặn Fourier bậc $|t|^3$ đúng cho mọi độ đo có dấu có 3 moment triệt tiêu, nên đã **vứt bỏ tính dương của luật xác suất $P_b$** — cụ thể là tính chất gia số Lipschitz một phía $D_b(x_2) - D_b(x_1) \ge -\int_{x_1}^{x_2} q_b(u)\,du$.
-2. **Trần $1/2$ của các bất đẳng thức tích chập thuần $W_1$:** Kết hợp định lý tích chập không gian thực của Mattner (2024, Thm. 3.2) với chặn đơn khối $W_1(P_b, Q_b) \lesssim \kappa_b^{1/2}$ ngay lập tức cho đường cơ sở $\Delta \lesssim \tilde{\kappa}_{m,\mathrm{blk}}^{1/2}$ cho mọi $k \ge 2$ (`Proposition 3.4`). Tuy nhiên, cách tiếp cận thuần $W_1$ không giải quyết được chuyển pha của chính $W_1$, và bị chặn bởi tổng bậc $1$ theo $W_1$, nên không thể vượt ngưỡng $1/2$ cho $\Delta$ ở $k \ge 3$.
+1. **Hạn chế $1/3$ của đường làm trơn Fourier tiêu chuẩn:** Trong khai triển đa tuyến tính Bergström, mọi số hạng tập con thực sự đều có bậc tuyến tính $\mathcal{O}(\tilde{\kappa}_{m,\mathrm{blk}})$, toàn bộ nút thắt nằm ở phần dư tích chập có dấu không chứa nhân Gauss $R_k := *_{b=1}^k (P_b - Q_b)$. Nếu chỉ dùng ước lượng hàm đặc trưng $|\widehat{P_b - Q_b}(t)| \le \min(2, (\frac{1}{2}|t|^3 + 2t^2)\kappa_b)$, thì làm trơn Esseen cho $\Delta$ bị kẹt ở số mũ $\frac{k}{3k+1} < \frac{1}{3}$, còn làm trơn Gauss $L^2$-Plancherel cho $W_1$ bị kẹt ở số mũ $\frac{2k}{6k+1} < \frac{1}{3}$ với mọi $k \ge 1$ (`Remark 3.3`), vì chặn $|t|^3$ bỏ qua tính chất gia số Lipschitz một phía $D_b(x_2) - D_b(x_1) \ge -\int_{x_1}^{x_2} q_b(u)\,du$ trong không gian thực. (Ngược lại, đường Fourier có lợi thế là nâng miễn phí từ khối sang từng số hạng qua $|\prod f_j - \prod g_j| \le \sum |f_j - g_j|$, trong khi các cận không gian thực ở bài này được chứng minh trước hết theo $\tilde{\kappa}_{m,\mathrm{blk}}$ rồi chuyển sang $\tilde{\kappa}_m$ qua định lý nâng khối.)
+2. **Đường cơ sở $1/2$ của các bất đẳng thức tích chập thuần $W_1$:** Kết hợp định lý tích chập không gian thực của Mattner (2024, Thm. 3.2) với chặn đơn khối $W_1(P_b, Q_b) \lesssim \kappa_b^{1/2}$ ngay lập tức cho đường cơ sở $\Delta \lesssim \tilde{\kappa}_{m,\mathrm{blk}}^{1/2}$ cho mọi $k \ge 2$ (`Proposition 3.4`). Tuy nhiên, cách tiếp cận thuần $W_1$ không giải quyết được chuyển pha của chính $W_1$, và bị chặn bởi tổng bậc $1$ theo $W_1$, nên không thể vượt đường cơ sở $1/2$ cho $\Delta$ ở $k \ge 3$.
 3. **Hạn chế của hướng Stein / vận chuyển cổ điển:** Các cận Berry–Esseen theo khoảng cách vận chuyển (Rio 2009, Bobkov 2018) và Stein cổ điển (Ross 2011, Gaunt–Li 2023) phụ thuộc vào tỷ số Lyapunov nên không triệt tiêu trên các số hạng Gauss; còn hướng Stein zero-bias trong chuẩn $L^1$ (Goldstein 2010) tuy triệt tiêu trên số hạng Gauss và không cần phân khối, nhưng lại đòi hỏi moment bậc ba hữu hạn (hoặc kiểm soát khoảng cách tới phân phối zero-bias).
 
 # Các kết quả chính và những điểm mới khoa học
@@ -92,69 +92,80 @@ Bài báo xây dựng một **bộ công cụ hoàn toàn trong không gian th�
   $$
   W_1\!\left(\frac{S_m}{B_m}, Z\right) \le C_W(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{\min\!\left(\frac{k+1}{4},\, 1\right)}.
   $$
-  Cụ thể, phần dư tích chập có dấu thỏa mãn các chặn đa tuyến tính tường minh:
+  Tổng quát hơn, với **mọi** bộ $j \ge 2$ biến khối độc lập kỳ vọng $0$ có phương sai $\Theta_b \in [c_0, 1]$ (không cần $\sum \Theta_b = 1$), phần dư tích chập có dấu thỏa mãn các chặn đa tuyến tính tường minh:
   $$
   \begin{aligned}
   \|F_{R_2}\|_{L^1} &\le 8\sqrt{3}\,(192)^{1/12}\prod_{b=1}^2 \Big(\max(2L_b,1)L_b^{1/4}\Big)^{1/2}(\kappa_1\kappa_2)^{3/8}, \\
   \|F_{R_3}\|_{L^1} &\le 48\prod_{b=1}^3 \Big(\max(4L_b^2,1)\kappa_b\Big)^{1/3},
   \end{aligned}
   $$
-  và $\|F_{R_k}\|_{L^1} \le 2^{k-3}\|F_{R_3}\|_{L^1}$ với mọi $k \ge 4$. Đặc biệt, tốc độ hội tụ theo $W_1$ **bão hòa về bậc tuyến tính $\mathcal{O}(\tilde{\kappa}_{m,\mathrm{blk}})$ ngay từ $k = 3$ khối** — vượt hoàn toàn rào cản Fourier $1/3$.
-- **Cận dưới khớp bậc sắc nét:** Trên $k \in \{1, 2, 3\}$ bản sao i.i.d. của phẫu thuật Gauss $Y_r$, ta có $W_1(S_k/\sqrt{k}, Z) = \Theta(r^{k+1}) = \Theta(\tilde{\kappa}_{k,\mathrm{blk}}^{(k+1)/4})$ (với kiểm soát tường minh hằng số Lipschitz của phần liên tục $\Lambda_k = (2^k-1)p_0^{k-1}L_1$ và sai số tập con thực sự $\mathcal{O}(r^5)$); kết hợp mảng Rademacher ép $\gamma \le 1$ với mọi $k \ge 1$.
-- **Ý tưởng chứng minh mới:** Biểu diễn $F_{R_k}(x) = \EE[\Delta_k A(x)]$ bằng sai phân hữu hạn bậc $k$ trên không gian tích chuẩn tắc $((0,1)^k, \mathrm{Leb}^{\otimes k})$ mang các ghép cặp phân vị (comonotone) độc lập $(\tilde{U}_b, \tilde{V}_b)$, đưa về $\EE[\min_b |\delta_b|]$ qua hàm sống sót $p_b(t) = \PP(|\delta_b| > t)$ (tránh hoàn toàn kỳ dị $\EE[w(\tilde{V}_b)^{-1/2}] = \infty$ khiến Hölder trực tiếp thất bại), kết hợp đồng nhất thức Vallender, Lemma 3.1, và một **chứng minh tự chứa 4 dòng cho bất đẳng thức sắp xếp lại Hardy–Littlewood ngược** bằng Tonelli + Fréchet–Hoeffding.
+  và $\|F_{R_j}\|_{L^1} \le 2^{j-3}\|F_{R_3}\|_{L^1}$ với mọi $j \ge 4$ (ở $k=1$, tốc độ $W_1 \lesssim \kappa_1^{1/2}$ được nhắc lại từ `arXiv:2612.31053`). Đặc biệt, tốc độ hội tụ theo $W_1$ **bão hòa về bậc tuyến tính $\mathcal{O}(\tilde{\kappa}_{m,\mathrm{blk}})$ ngay từ $k = 3$ khối** — vượt hoàn toàn hạn chế Fourier $1/3$.
+- **Cận dưới khớp bậc sắc nét (đều trên lớp chấp nhận được, đạt ngay tại $c_0 = 1/k$):** Trên $k \in \{1, 2, 3\}$ bản sao i.i.d. của phẫu thuật Gauss $Y_r = Z\ind_{\{|Z|>2r\}} + \sigma_r\xi\ind_{\{|Z|\le 2r\}}$ ($\xi$ Rademacher độc lập, $\sigma_r^2 = \EE[Z^2 \mid |Z|\le 2r]$), ta có $W_1(S_k/\sqrt{k}, Z) = \Theta(r^{k+1}) = \Theta(\tilde{\kappa}_{k,\mathrm{blk}}^{(k+1)/4})$ (với kiểm soát tường minh khoảng cách nguyên tử $2\sigma_r/\sqrt{k}$, hằng số Lipschitz phần liên tục $\Lambda_{\mathrm{cont},k} = (2^k-1)p_0^{k-1}L_1$ và cận tập con thực sự $\mathcal{O}_k(r^5)$). Trên mảng Rademacher i.i.d. độ dài $m = k\ell$, bổ đề lưới tự chứa (`Lemma 4.3` / `lem:lattice_w1_lb`: $W_1(P, Q_\Theta) \ge \frac{q_\Theta(1)}{4}h$ trên $[-1, 1]$) cho $W_1(S_m/\sqrt{m}, Z) \ge \frac{\phi(1)}{2\sqrt{m}}$, trong khi định lý Bikelis cùng $\int_{\RR} |u|(1+|u|)^{-3}\,du = 1$ cho $\kappa_b \le C_B/\sqrt{km}$ ($\tilde{\kappa}_{m,\mathrm{blk}} = \Theta(m^{-1/2})$), ép chặt $\gamma \le 1$ với mọi $k \ge 1$.
+- **Ý tưởng chứng minh mới:** Biểu diễn $F_{R_j}(x) = \EE[\mathcal{D}_j A(x)]$ bằng sai phân hữu hạn bậc $j$ trên không gian tích chuẩn tắc $((0,1)^j, \mathrm{Leb}^{\otimes j})$ mang các ghép cặp phân vị độc lập $(\tilde{U}_b, \tilde{V}_b)$, đưa về $\EE[\min_b |\delta_b|]$ qua hàm sống sót $p_b(t) = \PP(|\delta_b| > t)$ (tránh hoàn toàn kỳ dị $\EE[w(\tilde{V}_b)^{-1/2}] = \infty$), kết hợp đồng nhất thức Vallender, Lemma 3.1, và bất đẳng thức sắp xếp lại đối đơn điệu (Hardy–Littlewood ngược) chứng minh tự chứa trong 4 dòng bằng Tonelli + Fréchet–Hoeffding.
 
-## Điểm mới 2: Trần cận dưới Kolmogorov tổng quát & Cận song tuyến tính không log tại $k = 2$
+## Điểm mới 2: Trần cận dưới Kolmogorov & Cận song tuyến tính không log tại $k = 2$
 
-- **Trần cận dưới Kolmogorov cho mọi $k \ge 1$ (`Proposition 3.5`):** Chứng minh chặt chẽ rằng với $c_0 = 1/k$, không có bất đẳng thức dạng $\Delta(S_m/B_m, Z) \le C(k,c_0)\tilde{\kappa}_{m,\mathrm{blk}}^\gamma$ nào đúng đều với $\gamma > \min(k/4, 1)$ (nhờ bước nhảy nguyên tử $a_k/2 = \Omega(r^k)$ trên $Y_r^{\otimes k}$ và mảng Rademacher). Điều này khẳng định tính sắc nét ở $k=1$ ($1/4$) và $k=2$ ($1/2$), đồng thời đặt mục tiêu rõ ràng cho $k=3, 4$.
-- **Cận song tuyến tính trung bình nhân không log tại $k = 2$ (`Theorem 3.6`):**
+- **Trần cận dưới Kolmogorov cho mọi $k \ge 1$ (`Proposition 3.5`, chuyển thể từ `arXiv:2612.31053` sang $\tilde{\kappa}_{m,\mathrm{blk}}$):** Với $c_0 = 1/k$, không có bất đẳng thức dạng $\Delta(S_m/B_m, Z) \le C(k,c_0)\tilde{\kappa}_{m,\mathrm{blk}}^\gamma$ nào đúng đều với $\gamma > \min(k/4, 1)$ (nhờ bước nhảy nguyên tử $a_k/2 = \Omega(r^k)$ trên $Y_r^{\otimes k}$ và mảng Rademacher). Điều này xác nhận tính sắc nét tại $k=1$ ($1/4$) và $k=2$ ($1/2$) và đặt trần $1$ cho mọi $k \ge 4$.
+- **Cận song tuyến tính trung bình nhân không log tại $k = 2$ (`Theorem 3.6`):** Với mọi hai khối độc lập $U_1, U_2$ có $\Theta_1, \Theta_2 \in [c_0, 1]$ (không cần $\Theta_1 + \Theta_2 = 1$):
   $$
   \|F_{R_2}\|_\infty \le C_{\mathrm{bil}}(c_0)\,(\kappa_1\kappa_2)^{1/4}.
   $$
-  Điểm mới ở đây là tính **vô điều kiện** (không đòi hỏi giả thiết thứ tự ngẫu nhiên $P_i \le_{\mathrm{st}} Q_i$ như Mattner 2024 Lem. 4.5, và không bị mất giảm tốc sang trung bình cộng khi $\kappa_1 \ll \kappa_2$ như Mattner Thm. 3.2) và **không có thừa số log**. Chứng minh dùng kỹ thuật phủ lưới đều với bước $\delta_* = \|D_2\|_\infty / L_2$: trên vùng lõi $|u| \le 2\delta_*$ dùng chặn đỉnh toàn cục, trên vùng giữa dùng bổ đề Lipschitz một phía địa phương (`Lemma 4.1(i)`) + Cauchy–Schwarz có trọng $w$ để **triệt tiêu chính xác $\delta_*$**, và trên vùng đuôi dùng tính đơn đỉnh của mật độ chuẩn $q_1$ qua tổng Riemann hạ. Bài báo cũng chỉ ra phản ví dụ ($U_1 = \sqrt{\Theta_1}Y_r$, $U_2$ Rademacher) chứng minh dạng trung bình nhân $(\kappa_1\kappa_2)^{1/4}$ không thể làm mạnh thành $\min(\kappa_1,\kappa_2)^{1/2}$.
+  Điểm mới ở đây là tính **vô điều kiện** (không đòi hỏi giả thiết thứ tự ngẫu nhiên $P_i \le_{\mathrm{st}} Q_i$ như Mattner 2024 Lem. 4.5, và không bị mất giảm tốc sang trung bình cộng khi $\kappa_1 \ll \kappa_2$ như Mattner Thm. 3.2) và **không có thừa số log**. Chứng minh dùng kỹ thuật phủ lưới đều bằng các ô $T_l = [l\delta_*, (l+1)\delta_*]$ với bước $\delta_* = \|D_2\|_\infty / L_2$: trên vùng lõi $|u| \le 2\delta_*$ dùng chặn đỉnh toàn cục, trên vùng giữa $\mathcal{M}_\pm$ dùng bổ đề Lipschitz một phía địa phương (`Lemma 4.1(i)`) + Cauchy–Schwarz có trọng $w$ để **triệt tiêu chính xác $\delta_*$**, và trên vùng đuôi $\mathcal{T}_\pm$ dùng tính đơn đỉnh của mật độ chuẩn $q_1$ qua tổng Riemann hạ. Phản ví dụ ($U_1 = \sqrt{\Theta_1}Y_r$, $U_2$ Rademacher) chứng minh dạng trung bình nhân $(\kappa_1\kappa_2)^{1/4}$ không thể làm mạnh thành $\min(\kappa_1,\kappa_2)^{1/2}$.
 
-## Điểm mới 3: Vượt ngưỡng $1/2$ cho khoảng cách Kolmogorov tại $k = 4$ và Phản ví dụ Lưới
+## Điểm mới 3: Vượt đường cơ sở $1/2$ cho Kolmogorov & Hội tụ tiệm cận trần $1$ với mọi $k \ge 4$
 
-- **Cận Kolmogorov bậc $5/8 > 1/2$ tại $k = 4$ (`Theorem 3.7`):**
+Đây là nâng cấp đột phá nổi bật sau Phản biện Vòng 2 (**Theorem 3.7** và **Proposition 3.8**):
+
+- **Dãy số mũ Kolmogorov truy hồi hội tụ hàm mũ lên trần $1$ (`Theorem 3.7`):** Định nghĩa dãy số mũ tường minh:
   $$
-  \Delta\!\left(\frac{S_m}{B_m}, Z\right) \le C_4(c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{5/8}.
+  e_1 := \frac{1}{4}, \qquad e_2 = e_3 := \frac{1}{2}, \qquad e_k := \frac{1 + e_{k-3}}{2} \quad (k \ge 4),
   $$
-  Bằng cách tách $R_4 = R_3 * (P_4 - Q_4)$, áp dụng bão hòa tuyến tính $\|F_{R_3}\|_{L^1} \lesssim \tilde{\kappa}_{m,\mathrm{blk}}$ của `Theorem 3.2` ($k=3$), tích phân từng phần Lebesgue–Stieltjes với nhân làm trơn Gauss $g_h$ ($((P_4 - Q_4)*g_h) = D_4 * g_h'$), và tối ưu bước làm trơn tại $h = \tilde{\kappa}_{m,\mathrm{blk}}^{5/8}$, bài báo lần đầu tiên **vượt qua cả rào cản Fourier $1/3$ lẫn đường cơ sở $1/2$ của Mattner** dưới giả thiết thuần moment bậc hai.
-- **Phản ví dụ Lưới bác bỏ xâu chuỗi thuần $W_1$ (`Proposition 3.8`):** Xây dựng họ phân phối lưới đối xứng $P_h$ trên $h\mathbb{Z}$ bằng cách rời rạc hóa $\mathcal{N}(0, \sigma_h^2)$ với phương sai khớp chính xác $1/k$ nhờ định lý giá trị trung gian (hiệu chỉnh Sheppard $\sigma_h^2 = 1/k - h^2/12 + \mathcal{O}(h^4)$). Trên họ này, $W_1(P_h, Q_b) = \Theta(h)$ và $\|F_{R_k}\|_\infty = \Theta(h)$ (bước nhảy nguyên tử $\Omega(h)$ theo Chebyshev + nguyên lý Dirichlet không bị triệt tiêu bởi các số hạng liên tục). Hệ quả: không có bất đẳng thức tích chập nào dạng $\|F_{R_k}\|_\infty \le C(k)\sum_{b=1}^k W_1(P_b, Q_b)^\gamma$ đúng với $\gamma > 1$, nên phương pháp ghép một cận thuần $W_1$ như vậy với $W_1 \lesssim \kappa^{1/2}$ không bao giờ vượt được bậc $1/2$.
+  cho dạng đóng $e_{3q+1} = 1 - \frac{3}{4\cdot 2^q}$ và $e_{3q+2} = e_{3q+3} = 1 - \frac{1}{2\cdot 2^q}$ ($q \ge 0$), cụ thể:
+  $$
+  e_4 = \frac{5}{8}, \quad e_5 = e_6 = \frac{3}{4}, \quad e_7 = \frac{13}{16}, \quad e_8 = e_9 = \frac{7}{8}, \quad \dots, \qquad 1 - e_k \le \frac{3}{4}\cdot 2^{-\lfloor (k-1)/3\rfloor} \to 0.
+  $$
+  Khi đó, với mọi $k \ge 4$ và $c_0 \in (0, 1/k]$:
+  $$
+  \Delta\!\left(\frac{S_m}{B_m}, Z\right) \le C_{\mathrm{Kol}}(k, c_0)\,\tilde{\kappa}_{m,\mathrm{blk}}^{e_k}.
+  $$
+  **Kỹ thuật chứng minh:** Chứng minh quy nạp theo $j \ge 1$ chặn phần dư $\|F_{R_j}\|_\infty \le C_{\mathrm{rem}}(j, c_0)\tilde{\kappa}_{[j]}^{e_j}$ cho mọi bộ $j$ khối có $\Theta_b \in [c_0, 1]$, $\sum \Theta_b \le 1$. Ở bước quy nạp $j \ge 4$, tách $R_j = R_3 * R'_{j-3}$, áp dụng bất đẳng thức làm trơn Gauss với hằng số không cần tra bảng $9/8$ và $9/2$ (từ tỷ số Mills $\overline{\Phi}(2) < \phi(2)/2 < 1/36$), dùng tích phân từng phần Lebesgue–Stieltjes trên $(-R, R]$ cho $R'_{j-3} * g_h = F_{R'_{j-3}} * g_h'$, rồi kết hợp bão hòa tuyến tính $\|F_{R_3}\|_{L^1} \lesssim \tilde{\kappa}_{[j]}$ (`Theorem 3.2`, $j=3$) với giả thiết quy nạp $\|F_{R'_{j-3}}\|_\infty \lesssim \tilde{\kappa}_{[j]}^{e_{j-3}}$ và tối ưu $h = \tilde{\kappa}_{[j]}^{(1+e_{j-3})/2} = \tilde{\kappa}_{[j]}^{e_j}$. Kết quả không chỉ vượt qua cả hạn chế Fourier $1/3$ lẫn đường cơ sở $1/2$ của Mattner từ $k = 4$, mà còn **tiến sát trần tối ưu $1$ theo tốc độ hàm mũ khi $k \to \infty$** (lưu ý: $e_k$ không được tuyên bố là tối ưu cho từng $k \ge 4$ hữu hạn).
+- **Phản ví dụ Lưới bác bỏ xâu chuỗi thuần $W_1$ (`Proposition 3.8`):** Xây dựng họ phân phối lưới đối xứng $P_h$ trên $h\mathbb{Z}$ bằng cách rời rạc hóa $\mathcal{N}(0, \sigma_h^2)$ với phương sai khớp chính xác $1/k$ nhờ định lý giá trị trung gian (hiệu chỉnh Sheppard $\sigma_h^2 = 1/k - h^2/12 + \mathcal{O}(h^4)$). Nhờ `Lemma 4.3` (`lem:lattice_w1_lb`), ta có $W_1(P_h, Q_b) \ge \frac{q_{1/k}(1)}{4}h = \Omega(h)$ (nên $W_1 = \Theta(h)$), trong khi $\|F_{R_k}\|_\infty = \Theta(h)$ (bước nhảy nguyên tử $\Omega(h)$ theo Chebyshev + Dirichlet). Hệ quả: không có bất đẳng thức tích chập nào dạng $\|F_{R_k}\|_\infty \le C(k)\sum_{b=1}^k W_1(P_b, Q_b)^\gamma$ đúng với $\gamma > 1$, nên ghép cận thuần $W_1$ như vậy với $W_1 \lesssim \kappa^{1/2}$ không bao giờ vượt được bậc $1/2$.
 
 ## Điểm mới 4: Tính cộng dưới, Nâng 3 chế độ từ khối xuống số hạng, và Cận dưới $C_0 > 1.9451967$
 
-Vì các định lý chuyển pha ở trên phát biểu cho $\tilde{\kappa}_{m,\mathrm{blk}}$ (tức thực chất cho $k$ biến khối độc lập), cầu nối hạ xuống mức từng số hạng $\tilde{\kappa}_m$ là một bài toán độc lập phi tầm thường do $\kappa_1$ không phải metric lý tưởng. **Lemma 4.3** và **Theorem 3.9** đóng góp bốn kết quả sắc nét:
+Vì các định lý chuyển pha ở trên phát biểu cho $\tilde{\kappa}_{m,\mathrm{blk}}$, việc chuyển sang $\tilde{\kappa}_m$ (để so sánh trực diện với cận $\tilde{\kappa}_m^{k/(3k+1)}$ của bài tiền thân) cần lý thuyết cộng dưới cho $\kappa_1$. **Lemma 4.4** và **Theorem 3.9** đóng góp bốn kết quả sắc nét:
 
-1. **Co rút Gauss bất biến theo tỷ lệ (`Lemma 4.3`):** $\int w(x)|(D_1 * q_{\theta_2})(x)|\,dx \le C_{\mathrm{gc}}\kappa_1(Y_1, G_{\theta_1})$ với hằng số phổ quát $C_{\mathrm{gc}} < 6.60$ độc lập với $(\theta_1, \theta_2)$ ($\theta_1 + \theta_2 \le 1$).
+1. **Co rút Gauss bất biến theo tỷ lệ (`Lemma 4.4`):** $\int w(x)|(D_1 * q_{\theta_2})(x)|\,dx \le C_{\mathrm{gc}}\kappa_1(Y_1, G_{\theta_1})$ với hằng số phổ quát $C_{\mathrm{gc}} < 6.60$ độc lập với $(\theta_1, \theta_2)$ ($\theta_1 + \theta_2 \le 1$).
 2. **Cộng dưới phổ quát cho $m = 2$ không cần cận dưới $\theta_{\min}$ (`Theorem 3.9(i)`):**
    $$
    \kappa_1(Y_1 + Y_2, G_{\theta_1 + \theta_2}) \le C_{\mathrm{sub},2}\big(\kappa_1(Y_1, G_{\theta_1}) + \kappa_1(Y_2, G_{\theta_2})\big), \qquad C_{\mathrm{sub},2} = C_{\mathrm{gc}} + 16 < 22.60.
    $$
    Phần dư $R_2$ được chặn trực tiếp bằng $16(\kappa_1 + \kappa_2)$ qua ghép cặp phân vị và `Lemma 3.1`, hoàn toàn không phụ thuộc tỷ lệ phương sai nhỏ nhất $\theta_{\min}$.
-3. **Cộng dưới không log có chi phối Lyapunov cho $m$ tùy ý & Nâng 3 chế độ (`Theorem 3.9(ii)–(iii)`):** Qua cắt cụt tại $|Y_j| \le 1$, tách 4 bước tường minh và định lý Berry–Esseen phi đều Bikelis (1966), thu được $\kappa_1(S_m/B_m, Z) \le C_{\mathrm{Lyap}}(\tilde{\kappa}_m + \sum_{j=1}^m \theta_j^{3/2})$. Từ đó chứng minh phép nâng $\tilde{\kappa}_{m,\mathrm{blk}} \le C_{\mathrm{lift}}\tilde{\kappa}_m$ đều theo $m$ trong **3 chế độ**: (a) kích thước khối bị chặn $|I_b| \le M$, (b) khối bị chi phối Lyapunov (dùng phép đổi biến chính xác $w(x/\sqrt{\Theta_b}) \le \Theta_b^{-1}w(x)$), và (c) khối lai kết hợp (a)+(b).
-4. **Cận dưới giải tích tường minh bác bỏ hằng số $1$ (`Theorem 3.9(iv)`):** Nếu tồn tại hằng số cộng dưới phổ quát $C_0$ (điều này ở $m$ tùy ý còn mở, nhưng ở $m=2$ mọi hằng số như vậy đều bị chặn dưới bởi $C_{\mathrm{gauss}}$), thì:
+3. **Cộng dưới không log có chi phối Lyapunov cho $m$ tùy ý & Nâng 3 chế độ (`Theorem 3.9(ii)–(iii)`):** Qua cắt cụt tại $|Y_j| \le 1$, định lý Berry–Esseen phi đều Bikelis (1966, Thm. 1; đối chiếu Chen–Shao 2001) và bước so sánh dịch/co giãn Gauss chứng minh tường minh với hằng số phổ quát $C'' = 9$, thu được $\kappa_1(S_m/B_m, Z) \le C_{\mathrm{Lyap}}(\tilde{\kappa}_m + \sum_{j=1}^m \theta_j^{3/2})$. Từ đó chứng minh phép nâng $\tilde{\kappa}_{m,\mathrm{blk}} \le C_{\mathrm{lift}}\tilde{\kappa}_m$ đều theo $m$ trong **3 chế độ** (giúp chuyển trực tiếp Theorems 3.2, 3.6, 3.7 sang $\tilde{\kappa}_m$): (a) kích thước khối bị chặn $|I_b| \le M_{\mathrm{blk}}$, (b) khối bị chi phối Lyapunov với hằng số $K_{\mathrm{Lyap}}$ (dùng phép đổi biến chính xác $w(x/\sqrt{\Theta_b}) \le \Theta_b^{-1}w(x)$), và (c) khối lai kết hợp (a)+(b). Bài toán nâng không ràng buộc cho $m$ tùy ý được nêu minh bạch là bài toán mở.
+4. **Cận dưới giải tích tường minh bác bỏ hằng số $1$ (`Theorem 3.9(iv)`):** Hằng số co rút Gauss sắc nét thỏa mãn:
    $$
-   \begin{aligned}
-   C_0 \ge C_{\mathrm{gauss}} &\ge 1 + 2\int_0^\infty w(x)x\phi(x)\,dx \\
-   &= 1 + 2\big(2\phi(0) - 2\phi(1) + \overline{\Phi}(1)\big) = 1.945196731\ldots > 1.9451967,
-   \end{aligned}
+   6.60 > C_{\mathrm{gauss}} \ge 1 + 2\int_0^\infty w(x)x\phi(x)\,dx = 1 + 2\big(2\phi(0) - 2\phi(1) + \overline{\Phi}(1)\big) = 1.945196731\ldots > 1.9451967,
    $$
-   tiệm cận tại $m = 2$ với $Y_1 = \sqrt{\varepsilon}\,\mathrm{SkewBern}(q)$ và $Y_2 \sim \mathcal{N}(0, 1-\varepsilon)$ khi $q \to 0^+$ rồi $\varepsilon \to 0^+$ (kết hợp `Lemma 4.3` cho $1.9451967 < C_{\mathrm{gauss}} < 6.60$). Trái ngược hoàn toàn, metric lý tưởng Zolotarev cắt cụt $\zeta_{2,3}$ thỏa mãn tính cộng dưới hằng số đúng bằng $1$: $\zeta_{2,3}(S_m/B_m, Z) \le \sum_j \zeta_{2,3}(Y_j, G_j) \le 2\tilde{\kappa}_m$.
+   tiệm cận tại $m = 2$ với $Y_1 = \sqrt{\varepsilon}\,\mathrm{SkewBern}(q)$ và $Y_2 \sim \mathcal{N}(0, 1-\varepsilon)$ khi $q \to 0^+$ rồi $\varepsilon \to 0^+$. Đặc biệt, nếu tồn tại hằng số cộng dưới phổ quát $C_0$, thì bắt buộc $C_0 \ge C_{\mathrm{gauss}} > 1.9451967$. Trái ngược hoàn toàn, metric lý tưởng Zolotarev cắt cụt $\zeta_{2,3}$ thỏa mãn tính cộng dưới hằng số đúng bằng $1$: $\zeta_{2,3}(S_m/B_m, Z) \le \sum_j \zeta_{2,3}(Y_j, G_j) \le 2\tilde{\kappa}_m$.
 
 # Bảng tổng hợp thang số mũ và đối chiếu tài liệu
 
 | Số khối $k$ | Số mũ $W_1$ (`Thm 3.2`) | Đường cơ sở $\Delta$ (`Prop 3.4`) | $\Delta$ tốt nhất / trần (`Thm 3.6–3.7`, `Prop 3.5`) |
 | :---: | :---: | :---: | :---: |
-| $1$ | $1/2$ (sắc nét) | $1/4$ (sắc nét) | $1/4$ (sắc nét) |
+| $1$ | $1/2$ (sắc nét; `arXiv:2612.31053`) | $1/4$ (sắc nét) | $1/4$ (sắc nét) |
 | $2$ | $3/4$ (sắc nét) | $1/2$ (sắc nét) | $1/2$ (sắc nét; song tuyến tính $(\kappa_1\kappa_2)^{1/4}$) |
 | $3$ | **$1$ (sắc nét; bão hòa tuyến tính)** | $1/2$ | $[1/2,\; 3/4]$ (còn mở) |
-| $4$ | **$1$ (sắc nét; bão hòa tuyến tính)** | $1/2$ | $[5/8,\; 1]$ (**$5/8$ đã chứng minh**; $1$ còn mở) |
+| $4$ | **$1$ (sắc nét; bão hòa tuyến tính)** | $1/2$ | $[5/8,\; 1]$ (**$5/8$ đã chứng minh**) |
+| $5, 6$ | **$1$ (sắc nét; bão hòa tuyến tính)** | $1/2$ | $[3/4,\; 1]$ (**$3/4$ đã chứng minh**) |
+| $k \ge 7$ | **$1$ (sắc nét; bão hòa tuyến tính)** | $1/2$ | $[e_k,\; 1]$ (**$e_k = (1+e_{k-3})/2 \to 1$ theo hàm mũ**) |
+
+*(Mọi cận trên đều phát biểu theo $\tilde{\kappa}_{m,\mathrm{blk}}$ và chuyển trực tiếp sang $\tilde{\kappa}_m$ trong 3 chế độ của `Theorem 3.9(iii)`.)*
 
 So với các công trình gần nhất:
 
-- **So với bài tiền thân (`tran2026sharp`):** Mở rộng toàn bộ sang $W_1$ (đóng hoàn toàn thang chuyển pha với bão hòa sớm tại $k=3$), phá vỡ rào cản Fourier $1/3$ lẫn trần $1/2$ ở $\Delta$ (đạt $5/8$ tại $k=4$), bổ sung cận song tuyến tính không log, phản ví dụ lưới, lý thuyết cộng dưới + nâng 3 chế độ và cận dưới $C_{\mathrm{gauss}} > 1.9451967$.
-- **So với Mattner (2024) & Jonas–Mattner (2025):** Không bị kẹt ở trần $1/2$ của xâu chuỗi thuần $W_1$, đạt cận song tuyến tính $(\kappa_1\kappa_2)^{1/4}$ mà không cần thứ tự ngẫu nhiên, và chỉ cần moment bậc hai (không cần $r > 2$ hay i.i.d.).
-- **So với Goldstein (2010), Rio (2009), Bobkov (2018):** Tránh hoàn toàn giả thiết moment bậc ba và tỷ số Lyapunov cổ điển không triệt tiêu trên thành phần Gauss.
+- **So với bài tiền thân (`arXiv:2612.31053`):** Mở rộng toàn bộ sang $W_1$ (đóng hoàn toàn thang chuyển pha với bão hòa sớm tại $k=3$), phá vỡ cả hạn chế Fourier $1/3$ lẫn đường cơ sở $1/2$ ở $\Delta$ với dãy số mũ $e_k \to 1$ cho mọi $k \ge 4$, bổ sung cận song tuyến tính không log, phản ví dụ lưới, lý thuyết cộng dưới + nâng 3 chế độ và cận dưới $C_{\mathrm{gauss}} > 1.9451967$.
+- **So với Mattner (2024) & Jonas–Mattner (2025):** Không bị kẹt ở đường cơ sở $1/2$ của xâu chuỗi thuần $W_1$, đạt cận song tuyến tính $(\kappa_1\kappa_2)^{1/4}$ mà không cần thứ tự ngẫu nhiên, và chỉ cần moment bậc hai (không cần $r > 2$ hay i.i.d.).
+- **So với Goldstein (2010), Chen–Shao (2001), Rio (2009), Bobkov (2018):** Tránh hoàn toàn giả thiết moment bậc ba và tỷ số Lyapunov cổ điển không triệt tiêu trên thành phần Gauss.
 
 # Minh bạch kiểm chứng và các bài toán mở
 
@@ -162,11 +173,11 @@ So với các công trình gần nhất:
 
 Bài báo phân tách minh bạch 3 tầng kiểm chứng trong mục *Acknowledgments and AI Disclosure*:
 
-1. **Chứng minh giải tích & Phản biện đa mô hình:** Toàn bộ 11 định lý/bổ đề/mệnh đề đã được kiểm tra từng dòng và rà soát qua 2 vòng phản biện đối kháng trên **4 họ mô hình độc lập** (Gemini, Claude, OpenAI/GPT, Grok — gồm 6 báo cáo ngoài full + blind). Tất cả lỗi chiều bất đẳng thức, làm tròn hằng số, dấu Sheppard, trích dẫn bài tiền thân và độ chi tiết của chứng minh đã được sửa triệt để.
-2. **Kiểm chứng số & ký hiệu (`verify_core_lemmas.py`):** Xác minh bằng SymPy, tối ưu tiến hóa vi phân, số học chính xác 50 chữ số (`mpmath`) cho hằng số `1.94519673139...`, $C_{\mathrm{gc}} \approx 6.596$, $C_{\mathrm{sub},2} \approx 22.596$, và dấu hiệu chỉnh Sheppard $-h^2/12$.
-3. **Kiểm chứng Lean 4 phụ trợ (`CoreLemmas.lean`, Tier 2 — 0 `sorry`):** Chỉ hình thức hóa 7 bổ đề đại số/trọng số tất định (`rotarWeight_subadditive`, `rotarPrim_lower_bound`, `one_sided_lip_peak_bound`, `w1_from_kappa1_balance`, `k2_rearrangement_exponent`, `k4_smoothing_balance`, `tiling_delta_cancel`) với tập tiên đề chuẩn `[propext, Classical.choice, Quot.sound]`; **không** hình thức hóa các định lý xác suất chính (hình thức hóa toàn phần Tier 3 cùng thư viện quantile/rearrangement cho Mathlib4 được tách sang dự án Bài B).
+1. **Chứng minh giải tích & Phản biện đa mô hình:** Toàn bộ 12 định lý/bổ đề/mệnh đề đã được kiểm tra từng dòng và rà soát qua **1 vòng nội bộ + 2 vòng phản biện ngoài độc lập** (18 báo cáo full & blind trên 5 họ mô hình: Gemini, Claude, OpenAI/GPT, Grok, Perplexity). Toàn bộ các điểm kỹ thuật từ Vòng 1 & Vòng 2 (bao gồm nâng cấp $e_k \to 1$, hàm trội DCT, bổ đề lưới `lem:lattice_w1_lb`, bổ đề dịch/co giãn $C'' = 9$, và chuẩn hóa ký hiệu) đã được vá triệt để.
+2. **Kiểm chứng số & ký hiệu (`verify_core_lemmas.py`):** Xác minh bằng SymPy, tối ưu tiến hóa vi phân, và số học chính xác 50 chữ số (`mpmath`) cho hằng số `1.94519673139...`, $C_{\mathrm{gc}} \approx 6.596$, $C_{\mathrm{sub},2} \approx 22.596$, dấu Sheppard $-h^2/12$, dãy quy nạp $e_k$, hằng số làm trơn $1 - 4\overline{\Phi}(2) > 8/9$, tích phân Bikelis $= 1$, và $C'' = 9$.
+3. **Kiểm chứng Lean 4 phụ trợ (`CoreLemmas.lean`, Tier 2 — 0 `sorry`):** Hình thức hóa **10 bổ đề phụ trợ biến thực** (`rotarWeight_subadditive`, `rotarPrim_lower_bound`, `rotarPrim_hasDerivAt` chứng minh $W' = w$ trên toàn $\RR$, `one_sided_lip_peak_bound`, `w1_from_kappa1_balance`, `k2_rearrangement_exponent`, `k2_rearrangement_exponent_symm`, `kolmogorov_recursion_balance`, `k4_smoothing_balance`, `tiling_delta_cancel`) với tập tiên đề chuẩn `[propext, Classical.choice, Quot.sound]`; **không** hình thức hóa các định lý xác suất chính (hình thức hóa toàn phần Tier 3 cùng thư viện quantile/rearrangement cho Mathlib4 được tách sang dự án Bài B).
 
 ## Hai bài toán mở còn lại
 
-1. **Đóng khoảng trống số mũ Kolmogorov tại $k = 3$ và $k = 4$:** Thu hẹp khoảng $[1/2, 3/4]$ tại $k=3$ và $[5/8, 1]$ tại $k=4$ để đạt trần $\min(k/4, 1)$ (theo khung lát ô, mấu chốt là liệu có thể kiểm soát tổng đỉnh ngoài $\sum_{|l|\ge 2}\sup_{I_l}|F_{R_2}|$ mà không mất thừa số $\delta_*^{-1}$ hay không).
-2. **Tính cộng dưới phổ quát độc lập với $m$ ở chế độ trung gian:** Xác định xem có tồn tại hằng số phổ quát $C_0 < \infty$ độc lập với $m$ sao cho $\kappa_1(S_m/B_m, Z) \le C_0 \tilde{\kappa}_m$ khi $m \to \infty$ và $\tilde{\kappa}_m \ll \sum_j \theta_j^{3/2}$ hay không (và thu hẹp khoảng $1.9451967 < C_{\mathrm{gauss}} < 6.60$).
+1. **Đóng khoảng trống số mũ Kolmogorov cho từng $k \ge 3$ hữu hạn:** Dù `Theorem 3.7` đã chứng minh $e_k \to 1$ theo tốc độ hàm mũ khi $k \to \infty$, khoảng trống giữa số mũ đã chứng minh ($1/2$ tại $k=3$, $5/8$ tại $k=4$, $e_k = (1+e_{k-3})/2$ với $k \ge 5$) và trần cận dưới $\min(k/4, 1)$ ($3/4$ tại $k=3$, $1$ cho mọi $k \ge 4$) vẫn còn mở — đặc biệt câu hỏi liệu bão hòa tuyến tính $\Delta \lesssim \tilde{\kappa}_{m,\mathrm{blk}}$ có xảy ra ngay từ $k = 4$ (hay tại một $k_0 \ge 4$ hữu hạn nào đó) hay không.
+2. **Tính cộng dưới phổ quát độc lập với $m$ ở chế độ trung gian:** Xác định xem có tồn tại hằng số phổ quát $C_0 < \infty$ độc lập với $m$ sao cho $\kappa_1(S_m/B_m, Z) \le C_0 \tilde{\kappa}_m$ khi $m \to \infty$ và $\tilde{\kappa}_m \ll \sum_j \theta_j^{3/2}$ (ngoài 3 chế độ của `Theorem 3.9(iii)`) hay không, và thu hẹp khoảng $1.9451967 < C_{\mathrm{gauss}} < 6.60$ (hoặc $C_{\mathrm{sub},2} < 22.60$ tại $m = 2$).
