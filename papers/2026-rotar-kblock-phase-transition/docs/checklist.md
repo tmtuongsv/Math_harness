@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-27T08:36:21+00:00` | Manuscript hash: `91c4bc693a4380c5` | Tier 1: `9/9`_
+_Last synced: `2026-12-27T09:57:52+00:00` | Manuscript hash: `863f5e0e992ae258` | Tier 1: `9/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -21,11 +21,11 @@ _Last synced: `2026-12-27T08:36:21+00:00` | Manuscript hash: `91c4bc693a4380c5` 
 | `T5` | Human Lean signoffs | **N/A** | 0/0 required |
 | `T6` | Claims ledger & hypotheses (strict) | **DONE** | 12 claim(s) synced & strict-clean |
 | `T7` | Notation & metadata | **DONE** | notation clean; MSC/keywords/AI disclosure present |
-| `T8` | Referee report stamp | **DONE** | fresh for hash 91c4bc693a4380c5 |
+| `T8` | Referee report stamp | **DONE** | fresh for hash 863f5e0e992ae258 |
 | `T9` | Multi-family referee rigor | **DONE** | 4 model families (claude, gemini, grok, openai); external files=17 |
 | `T10` | Git milestone committed | **DONE** | clean working tree for papers/2026-rotar-kblock-phase-transition |
 
-**Next step:** [H2] Human step: Target venue & formatting
+**Next step:** [H3] Human step: Public release staged
 <!-- checklist-auto:end -->
 
 ---

@@ -1,5 +1,5 @@
-<!-- manuscript-hash: 91c4bc693a4380c5 -->
-<!-- referee-stamped-at: 2026-12-27T08:34:41+00:00 -->
+<!-- manuscript-hash: 863f5e0e992ae258 -->
+<!-- referee-stamped-at: 2026-12-27T09:56:06+00:00 -->
 <!-- referee-models: A=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon,B=claude-sonnet-5-6+gpt-6+gemini-neon,C=claude-sonnet-5-6+gpt-6+grok-4.5+perplexity,Editor=claude-sonnet-5-6+gpt-6+grok-4.5+gemini-neon,Blind=gpt-6+claude-sonnet-5-6+grok-4.5+perplexity+gemini-neon -->
 <!-- referee-claims: {"lem:W_lower_bound": "7d0998168faf", "lem:gauss_contraction": "ad4bc547364d", "lem:lattice_w1_lb": "75f6eb7b95ce", "lem:one_sided_lip": "f0be060f528b", "lem:proper_subsets": "d8c5376c48af", "prop:kolmogorov_lower": "dded732fd1cb", "prop:lattice_nogo": "987780ab9355", "prop:mattner_baseline": "4fe71ee4eb3a", "thm:W1_kblock_phase": "1d6e1d718c7d", "thm:k2_bilinear_key": "715b850b1112", "thm:k4_kolmogorov": "f198970bdeec", "thm:subadditivity": "e02000e51021"} -->
 # Adversarial Referee Report — Rounds 1–3 (Internal + Two Multi-Family External Rounds)
