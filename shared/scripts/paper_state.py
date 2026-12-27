@@ -342,6 +342,7 @@ def record_referee_event(
     strip_version: str | None = None,
     role: str | None = None,
     model_families: list[str] | None = None,
+    round_num: int | None = None,
     status: str = "ok",
     canary: str = "none",
 ) -> dict:
@@ -356,6 +357,8 @@ def record_referee_event(
         "status": status,
         "canary": canary,
     }
+    if round_num is not None:
+        entry["round"] = round_num
     if pack_hash:
         entry["pack_hash"] = pack_hash
     if strip_version:

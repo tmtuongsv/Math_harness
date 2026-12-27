@@ -4,7 +4,7 @@
     ".agents/hooks/post_edit_verify.py": "b9b35ecbbf066cb179622b2557810961a4a7c3a0e0789b9f96ed2ebcb01d4599",
     ".agents/hooks/pre_tool_guard.py": "365feba18c20a3dfecb3c6eb5042bbf03ec2823c566e1f2617c1d5b56c957cc0",
     ".agents/hooks/stop_gate.py": "66c0d6cfcbfd7025e4c01250ecc3522d3d5f5dc811dc698a80ae415ff94ce8da",
-    ".agents/skills/adversarial-referee/SKILL.md": "d1046100573ad00e6e1df4c9732a7e121373c2d3bc3bc7df86c3309dd7ca0fd9",
+    ".agents/skills/adversarial-referee/SKILL.md": "56a1cbdf992ee33559ce576d6cc43db34eb2a591b7839577967161953c501961",
     ".agents/skills/adversarial-referee/references/referee_rubric.md": "0ad265799b2976439d557282c0dd480027fd37f21034cd0e64e1eb4031592020",
     ".agents/skills/idea-brainstorm/SKILL.md": "3473b1fc7ddf385e05c12a27e4cad76486e8a9187d7c072490eb26bf3f9de416",
     ".agents/skills/idea-brainstorm/references/reasoning_toolbox.md": "2001d0f7435a62e4892b4efaac9eac18625990c6edcdb38aa97352e2b5d2ac5a",
@@ -29,10 +29,10 @@
     "shared/scripts/new_idea.py": "e182e84e05eb8ae6a22700c4966948f3f783bb7786e8b5530e8dc9de6de9fcac",
     "shared/scripts/new_paper.py": "ccf89bab69f95e94a154ede5fddf7824b366dc5c6c0042020d382e00cb646cdf",
     "shared/scripts/notation_audit.py": "0792674b54fa69ddd97bef0fa574a84c27f3ee1493fc898b5285a169296471ec",
-    "shared/scripts/paper_state.py": "3bd148c81694786cf09b3ddacf96ed063b1ce41013e08b7d9ada80c339319f24",
-    "shared/scripts/referee_assurance.py": "8a5b1ba9fde8bd0ff2a5af56aaedf7819a8a140bbb603568d9cfd9b01456cf3c",
+    "shared/scripts/paper_state.py": "176b4e9938f2ba258f90064f8b75501e03d6679652a974879257ff9c32007cfb",
+    "shared/scripts/referee_assurance.py": "3428854dce97a29c7c933b8efecf712e40faa1a45a741e82667c6181b0d1a740",
     "shared/scripts/referee_findings.py": "5d543c291394a381620a8bb89c9abdc331d2676bdf195b6eb91d0014ea414990",
-    "shared/scripts/referee_pack.py": "67cc55ad88553a5d3cf79fc7dbdb551dfd1db1ba96f97f57ef40641fd921ab4f",
+    "shared/scripts/referee_pack.py": "2efe0583c2b8ddc73a0c8d1aadcec86f38c2a0f12b600233380101d9f7e587c8",
     "shared/scripts/release_gate.py": "9ab436c55922a64a67a18f94f9071c31e46197ed735149723a437d78fd4f8c65",
     "shared/scripts/run_py_check.py": "28887395c7ce74c745df1d5cd5d018a9ba17736043c1976752d55b24cb22aef6",
     "shared/scripts/signoff.py": "276cece45ddf195567ae3d2be155b63d9add5074e2513b5e94d2037d24459eb5",
@@ -60,5 +60,5 @@
     "shared/templates/paper_template/manuscript/sections/03_main_results.tex": "4c9a3558ecb81785393aa5efe418d32c8203f43258c2f688c6a18f46747954b4",
     "shared/templates/paper_template/manuscript/sections/04_proofs.tex": "7ed3bc7cb26df1a36a862b3f23781364129550a28a52391532812d326671955b"
   },
-  "generated_at": "2026-12-19T11:07:52+00:00"
+  "generated_at": "2026-12-27T04:49:59+00:00"
 }

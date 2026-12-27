@@ -14,9 +14,9 @@ Directory layout created by ``--export`` (separates full vs. blind packs so send
       manifest.json
 
 Usage:
-    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export [--include-lean] [--with-canary]
-    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export --theorem thm:main
-    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --import \\
+    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export [--round N] [--include-lean] [--with-canary]
+    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --export [--round N] --theorem thm:main
+    ~/.venv/bin/python shared/scripts/referee_pack.py --paper <slug> --import [--round N] \\
         --review <full_review.md> [--review <second_review.md>] [--blind <blind_notes.md>] [--canary hit|miss]
 """
 
@@ -53,6 +53,8 @@ IFFALSE_RE = re.compile(r"\\iffalse\b.*?\\fi\b", re.S)
 COMMENT_ENV_RE = re.compile(r"\\begin\{comment\}.*?\\end\{comment\}", re.S)
 BLIND_KEEP_RE = re.compile(r"%[ \t]*BLIND-KEEP:start\b(.*?)%[ \t]*BLIND-KEEP:end\b", re.S)
 PACK_HASH_RE = re.compile(r"<!--\s*referee-pack-hash:\s*([0-9a-f]{8,64})\s*-->", re.I)
+ROUND_RE = re.compile(r"<!--\s*referee-round:\s*(\d+)\s*-->", re.I)
+ROUND_DIR_RE = re.compile(r"^round(\d+)$", re.I)
 STRIP_VER_RE = re.compile(r"<!--\s*referee-strip-version:\s*([^\s>]+)\s*-->", re.I)
 # Matches full value including `<YOUR_MODEL_NAME>` so placeholders are caught instead of dropped.
 MODEL_HEADER_RE = re.compile(r"<!--\s*(?:referee-models?|blind-model):\s*(.+?)\s*-->", re.I)
@@ -330,22 +332,62 @@ def _read_optional(path: Path) -> str | None:
     return path.read_text(encoding="utf-8", errors="ignore").strip()
 
 
-def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
+def _existing_round_dirs(paper_dir: Path) -> list[tuple[int, Path]]:
+    base = paper_dir / "docs" / "referee_pack"
+    if not base.exists():
+        return []
+    found: list[tuple[int, Path]] = []
+    for p in base.iterdir():
+        if p.is_dir():
+            m = ROUND_DIR_RE.match(p.name)
+            if m:
+                found.append((int(m.group(1)), p))
+    return sorted(found, key=lambda x: x[0])
+
+
+def _resolve_round(paper_dir: Path, explicit_round: int | None, out_dir: Path | None) -> int:
+    if explicit_round is not None:
+        if explicit_round < 1:
+            raise SystemExit("--round must be a positive integer (>= 1).")
+        return explicit_round
+    if out_dir is not None:
+        m = ROUND_DIR_RE.match(out_dir.name)
+        if m:
+            return int(m.group(1))
+    existing = _existing_round_dirs(paper_dir)
+    if existing:
+        return existing[-1][0] + 1
+    legacy_manifest = paper_dir / "docs" / "referee_pack" / "manifest.json"
+    if legacy_manifest.exists():
+        try:
+            data = json.loads(legacy_manifest.read_text(encoding="utf-8"))
+            prev = int(data.get("round") or 1)
+            return prev + 1
+        except Exception:
+            return 2
+    return 1
+
+
+def build_full_review_pack(paper_dir: Path, include_lean: bool = False, *, round_num: int = 1) -> str:
     mh = manuscript_hash(paper_dir)
     now = _utc_now()
     main_tex = paper_dir / "manuscript" / "main.tex"
     tex_files = collect_tex_files(main_tex) if main_tex.exists() else []
+    out_filename = f"round{round_num}_full_review_<model-slug>_{paper_dir.name}.md"
+    ex_filename = f"round{round_num}_full_review_claude-sonnet-5-6_{paper_dir.name}.md"
 
     parts = [
         f"<!-- referee-pack-paper: {paper_dir.name} -->",
+        f"<!-- referee-round: {round_num} -->",
         f"<!-- referee-pack-hash: {mh} -->",
         f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         f"<!-- referee-pack-generated-at: {now} -->",
         "",
-        f"# External Adversarial Referee Pack — `{paper_dir.name}`",
+        f"# External Adversarial Referee Pack (Round {round_num}) — `{paper_dir.name}`",
         "",
         "## Instructions for the External Referee",
         "",
+        f"This is **External Review Round {round_num}** for manuscript `{paper_dir.name}`.",
         "You are an independent, adversarial journal referee for a pure probability / mathematical statistics manuscript.",
         "Audit the manuscript below rigorously from four perspectives:",
         "1. **Proof Rigor (Referee A):** Check every step line-by-line for logical leaps, quantifier errors, missing measurability/integrability/tightness/positivity conditions, unjustified limit-integral swaps (MCT/Fatou/DCT/Fubini-Tonelli), and wrong constants or bound directions.",
@@ -353,13 +395,19 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
         "3. **Notation, Citations & Ledger Sync (Referee C):** Cross-check `docs/notation.md`, `docs/proof_map.md`, `docs/lit_matrix.md`, `literature/references.bib`, and the manuscript for notation drift, unverified theorem attributions, or overclaimed statuses.",
         "4. **Editor Assessment:** Judge novelty relative to `docs/lit_matrix.md` (and independently known literature — flag any missing prior work!), check whether the main result is a trivial corollary of known theorems via rescaling, flag any overclaiming in the abstract/introduction, and assess venue fit.",
         "",
-        "### Mandatory Output Format",
+        "### Mandatory File Deliverable & Output Format",
         "",
-        "Start your reply with the exact metadata comment below (do not modify the hash; replace `<YOUR_MODEL_NAME>` with your exact model name, e.g. `claude-opus-4` or `gpt-5` — do not leave angle brackets):",
+        f"- **Always save/export your full report as a `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
+        f"  `{out_filename}`",
+        f"  (example: `{ex_filename}`).",
+        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (do not modify the round or hash; replace `<YOUR_MODEL_NAME>` with your exact model name, e.g. `claude-sonnet-5-6` or `gpt-6` — do not leave angle brackets):",
         "",
         "```markdown",
+        f"<!-- referee-round: {round_num} -->",
         f"<!-- referee-pack-hash: {mh} -->",
         "<!-- referee-model: <YOUR_MODEL_NAME> -->",
+        "",
+        f"# External Referee Report — Round {round_num} (`<YOUR_MODEL_NAME>`)",
         "",
         "# Overall Verdict",
         "<One of: Accept / Minor Revision / Major Revision / Reject, plus 2-3 sentence rationale>",
@@ -385,6 +433,7 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False) -> str:
         "",
         "## Automated Verification Status at Export Time",
         "",
+        f"- **Review round:** `Round {round_num}`",
         _verification_snapshot(paper_dir),
         "",
         "---",
@@ -438,6 +487,7 @@ def build_blind_pack(
     *,
     tier: int = 1,
     theorem_filter: str | None = None,
+    round_num: int = 1,
 ) -> str:
     mh = manuscript_hash(paper_dir)
     now = _utc_now()
@@ -452,18 +502,22 @@ def build_blind_pack(
     )
     if theorem_filter:
         tier_label += f" — focused on `{theorem_filter}`"
+    out_filename = f"round{round_num}_blind_tier{tier}_<model-slug>_{paper_dir.name}.md"
+    ex_filename = f"round{round_num}_blind_tier{tier}_claude-sonnet-5-6_{paper_dir.name}.md"
 
     parts = [
         f"<!-- referee-pack-paper: {paper_dir.name} -->",
+        f"<!-- referee-round: {round_num} -->",
         f"<!-- referee-pack-hash: {mh} -->",
         f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         f"<!-- referee-blind-tier: {tier} -->",
         f"<!-- referee-pack-generated-at: {now} -->",
         "",
-        f"# Blind Proof Reconstruction Pack ({tier_label}) — `{paper_dir.name}`",
+        f"# Blind Proof Reconstruction Pack (Round {round_num} — {tier_label}) — `{paper_dir.name}`",
         "",
         "## Instructions for the Blind Prover",
         "",
+        f"This is **External Review Round {round_num}** (Blind Tier {tier}) for manuscript `{paper_dir.name}`.",
         "All proofs (and LaTeX comments / `\\iffalse` blocks) have been stripped from the manuscript below.",
         "You are given **only** the definitions, standing assumptions, notation, and statements.",
         "For **every** labelled theorem/lemma/proposition/corollary present below:",
@@ -471,14 +525,20 @@ def build_blind_pack(
         "2. Explicitly list every **hidden hypothesis, side condition, or non-trivial technical step** required.",
         "3. Flag any statement that looks **false, too strong, reversed, or missing a hypothesis**.",
         "",
-        "### Mandatory Output Format (include every `\\label{...}`)",
+        "### Mandatory File Deliverable & Output Format (include every `\\label{...}`)",
+        "",
+        f"- **Always save/export your complete notes as a `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
+        f"  `{out_filename}`",
+        f"  (example: `{ex_filename}`).",
+        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (replace `<YOUR_MODEL_NAME>` — do not leave angle brackets):",
         "",
         "```markdown",
+        f"<!-- referee-round: {round_num} -->",
         f"<!-- referee-pack-hash: {mh} -->",
         f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         "<!-- blind-model: <YOUR_MODEL_NAME> -->",
         "",
-        "# Blind Proof Reconstruction Notes",
+        f"# Blind Proof Reconstruction Notes — Round {round_num} (`<YOUR_MODEL_NAME>`)",
         "- **Theorem/Lemma `<label>`:**",
         "  - Strategy: <outline>",
         "  - Hidden assumptions: <H1, H2, ... or none>",
@@ -519,7 +579,7 @@ def build_blind_pack(
     return "\n".join(parts).rstrip() + "\n"
 
 
-def build_lean_blind_pack(paper_dir: Path) -> str | None:
+def build_lean_blind_pack(paper_dir: Path, *, round_num: int = 1) -> str | None:
     """Build a Lean-only blind back-translation pack (docstrings & comments stripped, zero .tex)."""
     mod = lean_module(paper_dir)
     if not mod:
@@ -530,29 +590,39 @@ def build_lean_blind_pack(paper_dir: Path) -> str | None:
 
     mh = manuscript_hash(paper_dir)
     now = _utc_now()
+    out_filename = f"round{round_num}_blind_lean_<model-slug>_{paper_dir.name}.md"
+    ex_filename = f"round{round_num}_blind_lean_grok-4.5_{paper_dir.name}.md"
     parts = [
         f"<!-- referee-pack-paper: {paper_dir.name} -->",
+        f"<!-- referee-round: {round_num} -->",
         f"<!-- referee-pack-hash: {mh} -->",
         f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         f"<!-- referee-pack-generated-at: {now} -->",
         "",
-        f"# Blind Lean-to-English Back-Translation Pack — `{paper_dir.name}`",
+        f"# Blind Lean-to-English Back-Translation Pack (Round {round_num}) — `{paper_dir.name}`",
         "",
         "## Instructions",
         "",
+        f"This is **External Review Round {round_num}** (Blind Lean Back-Translation) for `{paper_dir.name}`.",
         "Do NOT read any `.tex` file. Translate each public Lean declaration below back into precise",
         "mathematical English strictly from its **formal type signature and definitions** (ignore suggestive names).",
         "Watch specifically for coercions (`ℕ → ℝ`), junk values (`x / 0 = 0`), hidden typeclass hypotheses,",
         "filter semantics (`∀ᶠ`), finite vs. σ-finite measures, and `sorry` / non-standard axioms.",
         "",
-        "### Mandatory Output Format",
+        "### Mandatory File Deliverable & Output Format",
+        "",
+        f"- **Always save/export your complete notes as a `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
+        f"  `{out_filename}`",
+        f"  (example: `{ex_filename}`).",
+        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (replace `<YOUR_MODEL_NAME>` — do not leave angle brackets):",
         "",
         "```markdown",
+        f"<!-- referee-round: {round_num} -->",
         f"<!-- referee-pack-hash: {mh} -->",
         f"<!-- referee-strip-version: {STRIP_VERSION} -->",
         "<!-- blind-model: <YOUR_MODEL_NAME> -->",
         "",
-        "# Blind Lean Back-Translation Notes",
+        f"# Blind Lean Back-Translation Notes — Round {round_num} (`<YOUR_MODEL_NAME>`)",
         "- **Lean declaration `<name>`:**",
         "  - Quantifiers & domains: ...",
         "  - Hypotheses (incl. typeclass/implicit): H1, H2, ...",
@@ -582,6 +652,7 @@ def export_pack(
     paper_dir: Path,
     out_dir: Path,
     *,
+    round_num: int = 1,
     include_lean: bool = False,
     with_canary: bool = False,
     theorem_filter: str | None = None,
@@ -595,7 +666,11 @@ def export_pack(
     manifest_files: list[dict] = []
 
     full_path = full_dir / "01_full_review_pack.md"
-    full_path.write_text(build_full_review_pack(paper_dir, include_lean=include_lean), encoding="utf-8", newline="\n")
+    full_path.write_text(
+        build_full_review_pack(paper_dir, include_lean=include_lean, round_num=round_num),
+        encoding="utf-8",
+        newline="\n",
+    )
     manifest_files.append({"path": "full/01_full_review_pack.md", "role": "full"})
 
     pdf = paper_dir / "manuscript" / "main.pdf"
@@ -604,7 +679,7 @@ def export_pack(
         shutil.copy2(pdf, dst_pdf)
         manifest_files.append({"path": f"full/{dst_pdf.name}", "role": "full"})
 
-    blind_t1 = build_blind_pack(paper_dir, tier=1, theorem_filter=theorem_filter)
+    blind_t1 = build_blind_pack(paper_dir, tier=1, theorem_filter=theorem_filter, round_num=round_num)
     canary_info: dict | None = None
     canary_id: str | None = None
     if with_canary:
@@ -612,6 +687,7 @@ def export_pack(
         if canary_info:
             content_hash = hashlib.sha256(blind_t1.encode("utf-8")).hexdigest()[:16]
             canary_id = f"canary-{content_hash[:8]}"
+            canary_info["round"] = round_num
             canary_info["canary_id"] = canary_id
             canary_info["pack_content_hash"] = content_hash
             canary_info["pack_hash_sent"] = content_hash
@@ -629,7 +705,7 @@ def export_pack(
         "pack_content_hash": t1_content_hash,
     })
 
-    blind_t0 = build_blind_pack(paper_dir, tier=0, theorem_filter=theorem_filter)
+    blind_t0 = build_blind_pack(paper_dir, tier=0, theorem_filter=theorem_filter, round_num=round_num)
     blind_t0_path = blind_dir / "02_blind_tier0_pack.md"
     blind_t0_path.write_text(blind_t0, encoding="utf-8", newline="\n")
     manifest_files.append({
@@ -639,7 +715,7 @@ def export_pack(
         "pack_content_hash": hashlib.sha256(blind_t0.encode("utf-8")).hexdigest()[:16],
     })
 
-    lean_blind = build_lean_blind_pack(paper_dir)
+    lean_blind = build_lean_blind_pack(paper_dir, round_num=round_num)
     if lean_blind is not None:
         lb_path = blind_dir / "03_lean_backtranslation_pack.md"
         lb_path.write_text(lean_blind, encoding="utf-8", newline="\n")
@@ -662,6 +738,7 @@ def export_pack(
 
     manifest = {
         "paper": paper_dir.name,
+        "round": round_num,
         "manuscript_hash": mh,
         "strip_version": STRIP_VERSION,
         "generated_at": _utc_now(),
@@ -682,6 +759,11 @@ def _extract_pack_hash(text: str) -> str | None:
     return m.group(1).lower() if m else None
 
 
+def _extract_round(text: str) -> int | None:
+    m = ROUND_RE.search(text)
+    return int(m.group(1)) if m else None
+
+
 def _extract_strip_version(text: str) -> str | None:
     m = STRIP_VER_RE.search(text)
     return m.group(1).strip() if m else None
@@ -695,14 +777,27 @@ def _has_blind_heading(text: str) -> bool:
     return bool(re.search(r"^#{1,6}\s+.*blind\s+proof\s+reconstruction", text, re.I | re.M))
 
 
-def _blind_pack_labels(paper_dir: Path) -> set[str]:
-    for cand in (
-        paper_dir / "docs" / "referee_pack" / "blind" / "02_blind_reconstruction_pack.md",
-        paper_dir / "docs" / "referee_pack" / "02_blind_reconstruction_pack.md",
-    ):
-        if cand.exists():
-            txt = cand.read_text(encoding="utf-8", errors="ignore")
-            return set(LABEL_RE.findall(txt))
+def _pack_round_candidates(paper_dir: Path, round_num: int | None = None) -> list[Path]:
+    base = paper_dir / "docs" / "referee_pack"
+    cands: list[Path] = []
+    if round_num is not None:
+        cands.append(base / f"round{round_num}")
+    for _, rdir in reversed(_existing_round_dirs(paper_dir)):
+        if rdir not in cands:
+            cands.append(rdir)
+    cands.append(base)
+    return cands
+
+
+def _blind_pack_labels(paper_dir: Path, round_num: int | None = None) -> set[str]:
+    for root in _pack_round_candidates(paper_dir, round_num):
+        for cand in (
+            root / "blind" / "02_blind_reconstruction_pack.md",
+            root / "02_blind_reconstruction_pack.md",
+        ):
+            if cand.exists():
+                txt = cand.read_text(encoding="utf-8", errors="ignore")
+                return set(LABEL_RE.findall(txt))
     return set()
 
 
@@ -713,10 +808,12 @@ def import_reports(
     dest: Path,
     force: bool = False,
     canary_result: str = "none",
+    round_num: int | None = None,
 ) -> int:
     cur_hash = manuscript_hash(paper_dir)
     problems: list[str] = []
     pack_hashes: list[str] = []
+    found_rounds: list[int] = []
     all_models: list[str] = []
     strip_versions: list[str] = []
 
@@ -732,6 +829,13 @@ def import_reports(
             if ph != cur_hash.lower():
                 problems.append(
                     f"{p.name}: pack hash `{ph}` differs from current manuscript hash `{cur_hash}`"
+                )
+        rn = _extract_round(txt)
+        if rn is not None:
+            found_rounds.append(rn)
+            if round_num is not None and rn != round_num:
+                problems.append(
+                    f"{p.name}: declared `referee-round: {rn}` differs from `--round {round_num}`"
                 )
         sv = _extract_strip_version(txt)
         if sv:
@@ -749,9 +853,11 @@ def import_reports(
     if not reviews:
         raise SystemExit("At least one --review <file.md> is required for --import.")
 
+    effective_round = round_num if round_num is not None else (found_rounds[0] if found_rounds else None)
+
     # P6: check that blind notes cover every label in the exported blind pack
     if blinds:
-        expected_labels = _blind_pack_labels(paper_dir)
+        expected_labels = _blind_pack_labels(paper_dir, effective_round)
         if expected_labels:
             notes = "\n".join(txt for _, txt in blinds)
             missing = sorted(lbl for lbl in expected_labels if lbl not in notes)
@@ -768,7 +874,8 @@ def import_reports(
         return 1
 
     provenance_lines = [
-        f"<!-- import-source: {p.name} pack_hash={_extract_pack_hash(txt) or 'missing'} "
+        f"<!-- import-source: {p.name} round={_extract_round(txt) or effective_round or 'unspecified'} "
+        f"pack_hash={_extract_pack_hash(txt) or 'missing'} "
         f"models={','.join(_extract_model_headers(txt)) or 'missing'} -->"
         for p, txt in reviews + blinds
     ]
@@ -824,8 +931,11 @@ def import_reports(
 
     # T2: Auto-score canary if canary_key.json exists and caller did not explicitly pass --canary
     if canary_result == "none" and blinds:
-        ckey_path = paper_dir / "docs" / "referee_pack" / "canary_key.json"
-        if ckey_path.exists():
+        ckey_path = next(
+            (root / "canary_key.json" for root in _pack_round_candidates(paper_dir, effective_round) if (root / "canary_key.json").exists()),
+            None,
+        )
+        if ckey_path is not None:
             try:
                 ck = json.loads(ckey_path.read_text(encoding="utf-8"))
                 target_lbl = str(ck.get("label", ""))
@@ -867,6 +977,7 @@ def import_reports(
         role="full+blind" if blinds else "full",
         models="; ".join(all_models) or None,
         model_families=fams or None,
+        round_num=effective_round,
         verdict=_extract_verdict(merged),
         source_files=[p.name for p, _ in reviews + blinds],
         status=status,
@@ -876,7 +987,8 @@ def import_reports(
         shown_dest = str(dest.relative_to(paper_dir))
     except ValueError:
         shown_dest = str(dest)
-    print(f"Imported external referee report to {shown_dest} (status={status}, canary={canary_result})")
+    round_tag = f", round={effective_round}" if effective_round is not None else ""
+    print(f"Imported external referee report to {shown_dest} (status={status}{round_tag}, canary={canary_result})")
     if problems or rubric_probs:
         print("NOTE: saved with --force despite issues:")
         for prob in problems + rubric_probs:
@@ -895,7 +1007,8 @@ def main() -> int:
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--export", action="store_true", help="Export full/ + blind/ review packs")
     mode.add_argument("--import", dest="do_import", action="store_true", help="Import external report(s) into referee_report.md")
-    ap.add_argument("--out", help="Output directory for --export (default: papers/<slug>/docs/referee_pack)")
+    ap.add_argument("--round", type=int, default=None, help="External review round number (1, 2, ...). Auto-increments on --export when omitted; default output dir is docs/referee_pack/round<N>.")
+    ap.add_argument("--out", help="Output directory for --export (default: papers/<slug>/docs/referee_pack/round<N>)")
     ap.add_argument("--include-lean", action="store_true", help="Include the paper's .lean files in full/01_full_review_pack.md")
     ap.add_argument("--with-canary", action="store_true", help="Inject one controlled inequality flip into blind/02_blind_reconstruction_pack.md and save answer key outside blind/")
     ap.add_argument("--theorem", help="Export blind packs focused on a single claim label (e.g. thm:main)")
@@ -908,15 +1021,18 @@ def main() -> int:
 
     paper_dir = resolve_paper_dir(args.paper)
     if args.export:
-        out_dir = Path(args.out).resolve() if args.out else paper_dir / "docs" / "referee_pack"
+        explicit_out = Path(args.out).resolve() if args.out else None
+        round_num = _resolve_round(paper_dir, args.round, explicit_out)
+        out_dir = explicit_out if explicit_out is not None else paper_dir / "docs" / "referee_pack" / f"round{round_num}"
         dest = export_pack(
             paper_dir,
             out_dir,
+            round_num=round_num,
             include_lean=args.include_lean,
             with_canary=args.with_canary,
             theorem_filter=args.theorem,
         )
-        print(f"Exported external referee pack to {dest} (strip_version={STRIP_VERSION})")
+        print(f"Exported external referee pack (Round {round_num}) to {dest} (strip_version={STRIP_VERSION})")
         for f in sorted(dest.rglob("*")):
             if f.is_file():
                 print(f"  - {f.relative_to(dest)}")
@@ -930,6 +1046,7 @@ def main() -> int:
         dest_file,
         force=args.force,
         canary_result=args.canary,
+        round_num=args.round,
     )
 
 

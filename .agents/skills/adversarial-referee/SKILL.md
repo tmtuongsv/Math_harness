@@ -44,13 +44,13 @@ Evaluate the manuscript with strict journal-referee standards using isolated con
 
 When you want an external model family (e.g., Claude, GPT, o3, DeepSeek in another UI or CLI) to review the draft without sharing context with the authoring agent:
 
-1. **Export separated `full/` and `blind/` packs** (`full/` holds `01_full_review_pack.md` + `<slug>.pdf`; `blind/` holds **only** proof-stripped `02_blind_reconstruction_pack.md`, `02_blind_tier0_pack.md`, and `03_lean_backtranslation_pack.md` if Lean files exist; optional `--with-canary` writes `canary_key.json` strictly outside `blind/`):
+1. **Export separated `full/` and `blind/` packs with explicit review round number** (`--round N`; auto-increments to `docs/referee_pack/round<N>/` when omitted. `full/` holds `01_full_review_pack.md` + `<slug>.pdf`; `blind/` holds **only** proof-stripped `02_blind_reconstruction_pack.md`, `02_blind_tier0_pack.md`, and `03_lean_backtranslation_pack.md` if Lean files exist; optional `--with-canary` writes `canary_key.json` strictly outside `blind/`. Every exported prompt embeds `<!-- referee-round: N -->` and requires the external model to save its reply as `round<N>_<role>_<model-slug>_<slug>.md` with the exact round number and model name):
    ```bash
-   ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --export [--include-lean] [--with-canary]
+   ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --export --round <N> [--include-lean] [--with-canary]
    ```
-2. Send `full/01_full_review_pack.md` to one or more external models and send **only** the `blind/` directory to an isolated session; save their Markdown replies.
-3. **Import and validate** the external report(s) into `docs/referee_report.md` (blocks on missing/mismatched `referee-pack-hash`, missing/placeholder model headers, missing `\label{...}` coverage in blind notes, or missing rubric headings; records `pack_hash`, `import_hash`, `strip_version`, and `canary` in hash-chained `docs/referee_events.jsonl`):
+2. Send `round<N>/full/01_full_review_pack.md` to one or more external models and send **only** `round<N>/blind/` to an isolated session; save their `.md` replies (named `round<N>_<role>_<model-slug>_<slug>.md`).
+3. **Import and validate** the external report(s) into `docs/referee_report.md` (blocks on missing/mismatched `referee-pack-hash`, round mismatch when `--round <N>` is passed, missing/placeholder model headers, missing `\label{...}` coverage in blind notes, or missing rubric headings; records `round`, `pack_hash`, `import_hash`, `strip_version`, and `canary` in hash-chained `docs/referee_events.jsonl`):
    ```bash
-   ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --import --review <full_review.md> --blind <blind_notes.md> [--canary hit|miss]
+   ~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --import --round <N> --review <full_review.md> --blind <blind_notes.md> [--canary hit|miss]
    ```
 4. Address all `Major` issues (`M1, M2, ...`), re-run the full audit suite, and stamp `docs/referee_report.md` with the exact external model names (`--models "A=...,Blind=..."`).

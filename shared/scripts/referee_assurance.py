@@ -121,10 +121,21 @@ def evaluate_assurance(paper_dir: Path) -> dict:
     contexts = extract_claim_contexts(paper_dir)
     abs_claims = _abstract_claims(paper_dir)
 
-    # T1: Load exported per-claim fingerprint snapshot if manifest.json has it
+    # T1: Load exported per-claim fingerprint snapshot from latest round<N>/manifest.json or legacy manifest.json
     manifest_claims: dict[str, dict] = {}
-    manifest_path = paper_dir / "docs" / "referee_pack" / "manifest.json"
-    if manifest_path.exists():
+    pack_base = paper_dir / "docs" / "referee_pack"
+    manifest_cands: list[Path] = []
+    if pack_base.exists():
+        rdirs = []
+        for p in pack_base.iterdir():
+            if p.is_dir():
+                m_rd = re.fullmatch(r"round(\d+)", p.name, re.I)
+                if m_rd and (p / "manifest.json").exists():
+                    rdirs.append((int(m_rd.group(1)), p / "manifest.json"))
+        manifest_cands.extend(mp for _, mp in sorted(rdirs, key=lambda x: x[0], reverse=True))
+    manifest_cands.append(pack_base / "manifest.json")
+    manifest_path = next((p for p in manifest_cands if p.exists()), None)
+    if manifest_path is not None:
         try:
             mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
             if isinstance(mdata.get("claims"), dict):
