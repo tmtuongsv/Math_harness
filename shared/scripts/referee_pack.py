@@ -648,6 +648,95 @@ def build_lean_blind_pack(paper_dir: Path, *, round_num: int = 1) -> str | None:
     return "\n".join(parts).rstrip() + "\n"
 
 
+def _fmt_size_kb(path: Path) -> str:
+    if not path.exists():
+        return "—"
+    sz = path.stat().st_size
+    if sz < 1024:
+        return f"{sz} B"
+    return f"{sz / 1024:.1f} KB"
+
+
+def build_send_guide(
+    paper_dir: Path,
+    out_dir: Path,
+    *,
+    round_num: int,
+    mh: str,
+    include_lean: bool,
+    has_pdf: bool,
+    has_lean_blind: bool,
+    has_canary: bool,
+    claim_count: int,
+    theorem_filter: str | None = None,
+) -> str:
+    """Build a human-friendly per-round guide explaining each exported file and how to send 1 file per model."""
+    slug = paper_dir.name
+    now = _utc_now()
+    full_md = out_dir / "full" / "01_full_review_pack.md"
+    full_pdf = out_dir / "full" / f"{slug}.pdf"
+    blind_t1 = out_dir / "blind" / "02_blind_reconstruction_pack.md"
+    blind_t0 = out_dir / "blind" / "02_blind_tier0_pack.md"
+    blind_lean = out_dir / "blind" / "03_lean_backtranslation_pack.md"
+
+    lean_note = "có nhúng mã nguồn Lean 4" if include_lean else "không nhúng Lean 4"
+    filter_note = f" (lọc riêng `{theorem_filter}`)" if theorem_filter else ""
+
+    lines = [
+        f"# Hướng dẫn gửi Phản biện ngoài — Round {round_num} (`{slug}`)",
+        "",
+        f"- **Bài báo:** `{slug}`",
+        f"- **Vòng phản biện:** `Round {round_num}`",
+        f"- **Manuscript hash:** `{mh}` | **Tổng số claims:** `{claim_count}` | **Thời điểm xuất:** `{now}`",
+        f"- **Nguyên tắc vàng (1 phiên chat = 1 tệp duy nhất):** Mọi chế độ phản biện bên dưới đều đã được đóng gói thành **đúng 1 tệp `.md` tự chứa 100%**. Nếu model chỉ cho upload 1 tệp, bạn chỉ cần gửi đúng 1 tệp `.md` tương ứng là đủ toàn bộ nội dung.",
+        "",
+        "---",
+        "",
+        "## 1. Giải thích từng tệp trong thư mục `round" + str(round_num) + "/`",
+        "",
+        "| Tệp | Dung lượng | Chế độ phản biện | Cách gửi & Quy tắc | Tên tệp `.md` model sẽ trả về |",
+        "| :--- | :---: | :--- | :--- | :--- |",
+        f"| `full/01_full_review_pack.md` | {_fmt_size_kb(full_md)} | **Phản biện Toàn văn (Full Review)** | **Chỉ gửi 1 mình tệp này** (đã chứa trọn bộ `.tex` đánh số dòng, `.bib`, `notation`, `proof_map`, `lit_matrix`, {lean_note}). Dùng để kiểm tra chi tiết từng dòng chứng minh, hằng số, trích dẫn và tính mới. | `round{round_num}_full_review_<model>_{slug}.md` |",
+    ]
+    if has_pdf:
+        lines.append(
+            f"| `full/{slug}.pdf` | {_fmt_size_kb(full_pdf)} | **PDF tham khảo (tùy chọn)** | **Không bắt buộc.** Chỉ gửi kèm `01_full_review_pack.md` nếu model cho phép đính kèm 2 tệp và bạn muốn kiểm tra hiển thị PDF; nếu model chỉ nhận 1 tệp thì **bỏ qua** tệp này. | *(không cần trả file riêng)* |"
+        )
+    lines.extend([
+        f"| `blind/02_blind_reconstruction_pack.md` | {_fmt_size_kb(blind_t1)} | **Phản biện Mù Đầy đủ (Blind Tier 1)**{filter_note} | **Chỉ gửi 1 mình tệp này trong 1 phiên chat mới hoàn toàn độc lập.** Chứa định nghĩa + tất cả định lý/mệnh đề/bổ đề, đã xóa sạch toàn bộ chứng minh để model tự dựng lại chiến lược chứng minh và săn giả thiết ẩn. **KHÔNG gửi kèm `full/` hay `02_blind_tier0_pack.md`.** | `round{round_num}_blind_tier1_<model>_{slug}.md` |",
+        f"| `blind/02_blind_tier0_pack.md` | {_fmt_size_kb(blind_t0)} | **Phản biện Mù Gọn (Blind Tier 0)**{filter_note} | **Thay thế gọn cho Tier 1** (chỉ chứa định nghĩa + các định lý chính, đã xóa cả bổ đề trung gian). Gửi **1 mình tệp này** trong phiên chat độc lập nếu chỉ muốn kiểm tra cốt lõi các định lý chính. **KHÔNG gửi chung với Tier 1 hay `full/`.** | `round{round_num}_blind_tier0_<model>_{slug}.md` |",
+    ])
+    if has_lean_blind:
+        lines.append(
+            f"| `blind/03_lean_backtranslation_pack.md` | {_fmt_size_kb(blind_lean)} | **Phản biện Mù Lean 4 (Lean-only)** | **Chỉ gửi 1 mình tệp này trong 1 phiên chat riêng biệt.** Đã xóa sạch comment/docstring và không có bất kỳ chữ `.tex` nào, để model dịch ngược chữ ký Lean sang tiếng Anh toán học nhằm kiểm tra lệch nghĩa. **TUYỆT ĐỐI không gửi kèm `.tex`/`.pdf`.** | `round{round_num}_blind_lean_<model>_{slug}.md` |"
+        )
+    lines.append(
+        "| `manifest.json` | " + _fmt_size_kb(out_dir / "manifest.json") + " | **Tệp kỹ thuật nội bộ** | **KHÔNG GỬI** cho model phản biện (chỉ dùng cho script đối chiếu hash & claims). | — |"
+    )
+    if has_canary:
+        lines.append(
+            "| `canary_key.json` | " + _fmt_size_kb(out_dir / "canary_key.json") + " | **Đáp án Canary bí mật** | **TUYỆT ĐỐI KHÔNG GỬI** cho model phản biện (dùng tự chấm điểm khi `--import`). | — |"
+        )
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 2. Quy trình 3 bước nhanh cho mỗi đợt gửi",
+        "",
+        "1. **Gửi phản biện (1 phiên = 1 tệp `.md`):**",
+        "   - Mở phiên chat mới trên model ngoài (ví dụ Claude, GPT, Grok, Perplexity…), đính kèm **đúng 1 tệp `.md`** theo bảng trên và gõ ngắn: *\"Hãy thực hiện đầy đủ theo hướng dẫn trong tệp đính kèm và xuất kết quả thành tệp Markdown đúng tên quy định.\"*",
+        "   - Nếu muốn phản biện mù thật sự, **bắt buộc mở phiên chat hoàn toàn mới** (không chung hội thoại với Full Review).",
+        "2. **Lưu tệp kết quả trả về:**",
+        f"   - Tải/lưu tất cả các tệp `.md` phản biện nhận được vào ngay thư mục `docs/referee_pack/round{round_num}/` này (đúng quy ước `round{round_num}_<role>_<model>_{slug}.md`).",
+        "3. **Nhập và lưu trữ vĩnh viễn vào Git:**",
+        f"   - Báo lại cho trợ lý chạy `referee_pack.py --paper {slug} --import --round {round_num} --review ... --blind ...`.",
+        f"   - Script sẽ tự kiểm tra hash/round/model và tự động sao lưu nguyên văn toàn bộ báo cáo của vòng này vào `docs/referee_raw/round{round_num}/` (được lưu trong Git, tách bạch hoàn toàn từng vòng).",
+        "",
+    ])
+    return "\n".join(lines)
+
+
 def export_pack(
     paper_dir: Path,
     out_dir: Path,
@@ -751,6 +840,21 @@ def export_pack(
         "files": manifest_files,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    guide_name = f"00_HUONG_DAN_GUI_PHAN_BIEN_ROUND{round_num}.md"
+    guide_text = build_send_guide(
+        paper_dir,
+        out_dir,
+        round_num=round_num,
+        mh=mh,
+        include_lean=include_lean,
+        has_pdf=pdf.exists(),
+        has_lean_blind=lean_blind is not None,
+        has_canary=bool(canary_info),
+        claim_count=len(claim_snap),
+        theorem_filter=theorem_filter,
+    )
+    (out_dir / guide_name).write_text(guide_text, encoding="utf-8", newline="\n")
     return out_dir
 
 
