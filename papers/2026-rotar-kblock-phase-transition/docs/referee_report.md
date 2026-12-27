@@ -7,8 +7,8 @@
 **Paper:** *Sharp $k$-Block Phase Transitions in Wasserstein-$1$ and Improved Kolmogorov Bounds under the Truncated Rotar Functional* (`papers/2026-rotar-kblock-phase-transition`)  
 **Review Rounds:**
 - **Internal Round (2026-12-23, Gemini family):** 5 isolated subagents (`gemini-neon`: Referee A, Referee B, Editor, Blind Prover, Blind Lean Back-Translator).
-- **External Round 1 (2026-12-26, Claude + OpenAI/GPT + Grok — hash `239d3fa9c0f04479`):** 6 independent external files (3 Full + 3 Blind) archived in `docs/referee_pack/round1/` and `docs/referee_raw/external_round2_import.md`.
-- **External Round 2 (2026-12-27, Claude + OpenAI/GPT + Grok + Perplexity — hash `f3315697155f7dbd`):** 7 independent external reports (3 Full + 4 Blind including Blind Tier 0, Blind Tier 1, and Blind Lean) archived in `docs/referee_pack/round2/` and imported into `docs/referee_raw/external_round3_import.md`:
+- **External Round 1 (2026-12-26, Claude + OpenAI/GPT + Grok — hash `239d3fa9c0f04479`):** 6 independent external files (3 Full + 3 Blind) archived in `docs/referee_pack/round1/` and git-tracked in `docs/referee_raw/round1/`.
+- **External Round 2 (2026-12-27, Claude + OpenAI/GPT + Grok + Perplexity — hash `f3315697155f7dbd`):** 7 independent external reports (3 Full + 4 Blind including Blind Tier 0, Blind Tier 1, and Blind Lean) archived in `docs/referee_pack/round2/` and git-tracked in `docs/referee_raw/round2/`:
   - **OpenAI (`gpt-6`):** `referee_report_2026_rotar_kblock.md` (Full — Major Revision).
   - **Claude (`claude-sonnet-5-6`):** `referee_report_2026-rotar-kblock-phase-transition.md` (Full — Major Revision) & `round2_blind_tier0_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md` (Blind Tier 0).
   - **Grok (`Grok-4.5`):** `round2_full_review_grok-4.5_2026-rotar-kblock-phase-transition.md` (transcribed from `Phản Biện Và Lưu File Markdown.pdf`, Full — Minor Revision) & `round2_blind_tier1_grok-4.5_2026-rotar-kblock-phase-transition.md` (Blind Tier 1).
@@ -57,7 +57,7 @@ All External Round 2 major issues (`E2-M1`–`E2-M8`), External Round 1 issues (
 8. **`E2-M8` (Notation disambiguation & Lean alignment — Perplexity Blind, Claude m9–m10, GPT m3–m5):**
    - **Resolution:** Renamed tiling intervals $I_l \to T_l$ (eliminating collision with variance blocks $I_b$), renamed $\Delta_k A \to \mathcal{D}_j A$, $L_m \to \Lambda_m$, $M \to M_{\mathrm{blk}}$, $C_1 \to K_{\mathrm{Lyap}}$ / $C_{\mathrm{gc},1}$, removed unreferenced "Senatov (1980)" string, fixed `|\int f|` in `lit_matrix.md`, and added `rotarPrim_hasDerivAt`, `k2_rearrangement_exponent_symm`, and `kolmogorov_recursion_balance` to `CoreLemmas.lean` (cleaning stale comment labels).
 
-*(Prior External Round 1 `R2-M1`–`R2-M7` and Internal Round `M1`–`M6` remain fully preserved and archived in `docs/referee_raw/external_round2_import.md`.)*
+*(Prior External Round 1 `R2-M1`–`R2-M7` and Internal Round `M1`–`M6` remain fully preserved and git-tracked in `docs/referee_raw/round1/`.)*
 
 ---
 

@@ -1,0 +1,29 @@
+{
+  "paper": "2026-rotar-kblock-phase-transition",
+  "round": 2,
+  "archived_at": "2026-12-27T07:44:44+00:00",
+  "pack_hash": "f3315697155f7dbd",
+  "post_revision_hash": "c93cf18bc706b257",
+  "models": [
+    "gpt-6",
+    "claude-sonnet-5-6",
+    "Grok-4.5",
+    "grok-4.5",
+    "Perplexity"
+  ],
+  "families": [
+    "claude",
+    "grok",
+    "openai"
+  ],
+  "merged_file": "round2_merged.md",
+  "source_files": [
+    "referee_report_2026-rotar-kblock-phase-transition.md",
+    "referee_report_2026_rotar_kblock.md",
+    "round2_blind_lean_perplexity_2026-rotar-kblock-phase-transition.md",
+    "round2_blind_tier0_claude-sonnet-5-6_2026-rotar-kblock-phase-transition.md",
+    "round2_blind_tier0_perplexity_2026-rotar-kblock-phase-transition.md",
+    "round2_blind_tier1_grok-4.5_2026-rotar-kblock-phase-transition.md",
+    "round2_full_review_grok-4.5_2026-rotar-kblock-phase-transition.md"
+  ]
+}

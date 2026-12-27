@@ -14,7 +14,7 @@ Record hypotheses, symbolic checks, counterexamples, dead ends, and breakthrough
 
 ## 2026-12-26 — Round 2 External Multi-Family Referee Revision & Submit Gate Passed
 
-- **Imported 6 external review files** (`claude-sonnet-5-6`, `gpt-6`, `grok-4` / `Grok-4.5`, full + blind) into `docs/referee_events.jsonl` and `docs/referee_raw/external_round2_import.md`.
+- **Imported 6 external review files** (`claude-sonnet-5-6`, `gpt-6`, `grok-4` / `Grok-4.5`, full + blind) into `docs/referee_events.jsonl` and `docs/referee_raw/round1/`.
 - **Key mathematical & audit fixes resolved:**
   - Fixed reversed inequality directions in `01_intro.tex` and `rem:fourier_w1_barrier` (compare exponents $k/(3k+1) < 1/3$ and $2k/(6k+1) < 1/3$).
   - Unified $C_0 \ge C_{\mathrm{gauss}} > 1.9451967$ (`1.94519673139...`, 50-digit `mpmath` verified; removed erroneous rounding `1.945197`).
@@ -26,7 +26,7 @@ Record hypotheses, symbolic checks, counterexamples, dead ends, and breakthrough
 
 ## 2026-12-27 — External Round 2 Revision (`e_k -> 1` Kolmogorov Recursion & Proof Hardening)
 
-- **Imported 7 external Round 2 review reports** (`gpt-6`, `claude-sonnet-5-6`, `Grok-4.5`, `Perplexity` — 3 full + 4 blind including Tier 0, Tier 1, and Blind Lean) archived in `docs/referee_pack/round2/` and `docs/referee_raw/external_round3_import.md`.
+- **Imported 7 external Round 2 review reports** (`gpt-6`, `claude-sonnet-5-6`, `Grok-4.5`, `Perplexity` — 3 full + 4 blind including Tier 0, Tier 1, and Blind Lean) archived in `docs/referee_pack/round2/` and git-tracked in `docs/referee_raw/round2/`.
 - **Headline mathematical upgrade:** Upgraded `thm:k4_kolmogorov` via recursive Stieltjes Gaussian smoothing ($R_k = R_3 * R'_{k-3}$) to all $k \ge 4$ with explicit exponents $e_k = (1 + e_{k-3})/2$ ($e_4 = 5/8$, $e_5 = e_6 = 3/4$, $e_7 = 13/16$, $e_8 = 7/8$, $\dots \to 1$ exponentially fast: $1 - e_k \le \frac{3}{4}\cdot 2^{-\lfloor (k-1)/3\rfloor}$), with table-free smoothing constants $9/8, 9/2$ ($\overline{\Phi}(2) < \phi(2)/2 < 1/36$).
 - **Technical fixes & proof hardening:**
   - Restated multilinear remainder bounds (`thm:W1_kblock_phase`(i), `thm:k2_bilinear_key`, `lem:proper_subsets`) for arbitrary independent blocks with $\Theta_b \in [c_0, 1]$ (not requiring $\sum \Theta_b = 1$) and wrote out the explicit $L^1$ Gaussian derivative bound in `lem:proper_subsets`.
