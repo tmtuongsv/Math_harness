@@ -5,7 +5,7 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
-## [2026-12-30 20:36] Chuyển đích nộp & hoàn tất nộp `2026-rotar-kblock-phase-transition` lên ALEA (IMPA, mã `ALEA2612-029`), xóa gói JTP cũ
+## [2026-12-30 22:12] Nộp `2026-rotar-kblock-phase-transition` lên ALEA (`ALEA2612-029`), mở rộng harness sang Bất đẳng thức/PDE + phản biện tính mới vòng ý tưởng, và chốt blueprint Dunkl Hardy
 
 - **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
 - **Tệp liên quan:** [checklist.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/checklist.md), [research_log.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/research_log.md), [README_SUBMISSION.md](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/README_SUBMISSION.md), [alea_manuscript.pdf](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_manuscript.pdf), [alea_manuscript.tex](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_manuscript.tex), [cover_letter_alea.txt](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/cover_letter_alea.txt), [alea_2026-rotar-kblock-phase-transition_source.zip](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_2026-rotar-kblock-phase-transition_source.zip)
@@ -135,19 +135,3 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
   - **Ưu tiên 1 (`T9` — phản biện ngoài đa họ mô hình):** Gửi [full/01_full_review_pack.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/referee_pack/full/01_full_review_pack.md) và [blind/02_blind_reconstruction_pack.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/referee_pack/blind/02_blind_reconstruction_pack.md) sang model họ khác (Claude / OpenAI), nhập kết quả bằng `referee_pack.py --import` và chạy `release_gate.py`.
   - **Ưu tiên 2 (Bài B — Lean 4 Tier 3):** Sau khi Bài A ổn định, khởi động Bước 0–1 cho [ideas/2026-lean4-quantile-rearrangement-rotar/](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/brief.md) (hạ tầng quantile coupling + reverse Hardy–Littlewood trong Mathlib4).
-
-## [2026-12-19 14:38] Cập nhật trạng thái nộp arXiv + TPMS cho `2026-sharp-rotar-exponents`
-
-- **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
-- **Tệp liên quan:** [checklist.md](file:///data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/checklist.md)
-- **Mục tiêu phiên:** Xác nhận lại trạng thái các bài báo trong workspace và cập nhật mốc hoàn thành thực tế cho `2026-sharp-rotar-exponents`.
-- **Nội dung đã hoàn thành:**
-
-  - Xác nhận không còn bài báo thật nào đang dở dang: `2026-random-rotar-trotter` đã nộp lại MSTA (`VMSTA2612-014`); `2026-stochastic-darcy-reflected-sdes` là bài thử nghiệm harness; `2026-smoke-test` là bài kiểm thử kỹ thuật.
-  - Theo xác nhận của tác giả, đánh dấu `[x]` cho **`H2`–`H5`** (TPMS `tpms-l.cls`, export staging, đăng **arXiv**, nộp **TPMS**) trong [checklist.md](file:///data/Harness/Math_harness/papers/2026-sharp-rotar-exponents/docs/checklist.md) và chạy `checklist.py --paper 2026-sharp-rotar-exponents --sync` (`T1–T9` DONE, `H=5/6`).
-
-- **Tồn đọng & Bước tiếp theo:**
-
-  - Chờ phản biện tạp chí (`H6`) cho hai bài đã nộp (`2026-random-rotar-trotter` và `2026-sharp-rotar-exponents`).
-  - Có thể khởi động một bài/ý tưởng mới (ví dụ từ `ideas/2026-meshfree-feynman-kac-darcy-uq`) để kiểm nghiệm bộ phản biện & chứng minh vừa nâng cấp.
-
