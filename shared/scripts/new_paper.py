@@ -136,11 +136,18 @@ def import_idea_artifacts(idea_dir: Path, paper_dir: Path) -> list[str]:
     for src_name, dst_name in [
         ("blueprint.md", "idea_blueprint.md"),
         ("brainstorm_log.md", "brainstorm_log.md"),
+        ("novelty_report.md", "idea_novelty_report.md"),
+        ("future_directions.md", "future_directions.md"),
     ]:
         src = idea_dir / src_name
         if src.is_file():
             shutil.copy2(src, docs_dir / dst_name)
             imported.append(f"docs/{dst_name}")
+
+    nov_raw = idea_dir / "novelty_raw"
+    if nov_raw.is_dir():
+        shutil.copytree(nov_raw, docs_dir / "idea_novelty_raw", dirs_exist_ok=True)
+        imported.append("docs/idea_novelty_raw/")
 
     exp_src = idea_dir / "experiments"
     if exp_src.is_dir():

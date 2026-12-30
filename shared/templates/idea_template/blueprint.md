@@ -18,13 +18,15 @@
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | Option A | - | - | - | - | Selected / Backup / Dropped |
 
+<!-- blind-theorems:start -->
 ## 3. Target Main Theorem(s) & Standing Assumptions
 
-- **Probability space & objects:** $(\Omega, \mathcal{F}, \mathbb{P})$, ...
+- **Ambient setting & objects:** (e.g., probability space $(\Omega, \mathcal{F}, \mathbb{P})$ or domain $\Omega \subset \mathbb{R}^N$, operators, function spaces)
 - **Standing assumptions `(A1)–(Ak)`:**
   - `(A1)` ...
 - **Candidate Theorem 1:** ...
 - **Candidate Theorem 2 / Sharpness / Lower Bound (optional):** ...
+<!-- blind-theorems:end -->
 
 ## 4. Preliminary Proof Strategy & Technical Bottlenecks
 
@@ -42,9 +44,11 @@
 
 - **Suggested Paper Slug:** `{{IDEA_SLUG}}`
 - **Working English Title:** `{{IDEA_TITLE}}`
+- **Domain:** `probability` (`probability` | `analysis`)
 - **Target Documentclass / Journal:** `amsart` (target journal: ...)
-- **Recommended Lean 4 Tier:** `1` (`1` | `2` | `3`)
+- **Recommended Lean 4 Tier:** `2` (`1` | `2` | `3`)
+- **Step-0 External Novelty Audit:** Run `idea_novelty_pack.py --idea "{{IDEA_SLUG}}" --export` before promoting.
 - **Promote Command:**
   ```bash
-  ~/.venv/bin/python shared/scripts/new_paper.py --from-idea "{{IDEA_SLUG}}" --journal amsart --lean-tier 1
+  ~/.venv/bin/python shared/scripts/new_paper.py --from-idea "{{IDEA_SLUG}}" --domain probability --journal amsart --lean-tier 2
   ```

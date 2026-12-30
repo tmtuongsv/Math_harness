@@ -68,10 +68,21 @@ Launch isolated subagents via `invoke_subagent` (in parallel where appropriate) 
    - Preliminary proof strategy & key technical bottlenecks,
    - Summary of toy experiments / dead ends to avoid,
    - Concrete promotion settings (`slug`, working English title, target journal/documentclass, target Lean tier).
-3. **CHECKPOINT — Pause for user & human-expert review:** Present the finalized `blueprint.md`. Before committing heavy proof/Lean effort on an ambitious direction, explicitly recommend sharing `blueprint.md` with a **human domain expert** to sanity-check novelty against folklore and monograph results. Ask whether to:
-   - Refine further,
+3. **Round 3b — External Multi-Family Novelty Audit (`idea_novelty_pack.py`, strongly recommended before promotion):**
+   Export a ruthless, iron-tight external novelty referee pack (`full/01_hostile_novelty_editor.md` + anti-anchoring `blind/02_blind_novelty_probe.md` + Vietnamese guide `00_HUONG_DAN_GUI_PHAN_BIEN_Y_TUONG_ROUND<N>.md`) requiring each external model (e.g., Claude, GPT/o3, Perplexity, Grok) to return a self-contained `.md` file stamped with its exact model name, round number, and `idea-pack-hash`:
+   ```bash
+   ~/.venv/bin/python shared/scripts/idea_novelty_pack.py --idea "<yyyy-slug>" --export [--round N]
+   ```
+   After collecting replies from `>= 2` independent model families, validate and archive them into `ideas/<yyyy-slug>/novelty_raw/round<N>/` and `ideas/<yyyy-slug>/novelty_report.md`:
+   ```bash
+   ~/.venv/bin/python shared/scripts/idea_novelty_pack.py --idea "<yyyy-slug>" --import --round <N> \
+     --review <editor1.md> [--review <editor2.md>] [--blind <blind.md>]
+   ```
+   Address every fatal flaw, overlap warning, or scope revision flagged before promoting.
+4. **CHECKPOINT — Pause for user & human-expert review:** Present the finalized `blueprint.md` (and `novelty_report.md` if Round 3b was run). Before committing heavy proof/Lean effort on an ambitious direction, explicitly recommend sharing `blueprint.md` with a **human domain expert** to sanity-check novelty against folklore and monograph results. Ask whether to:
+   - Refine further or run another Round 3b novelty audit,
    - Park the idea in `ideas/<yyyy-slug>/` for later, or
    - Promote immediately to a paper workspace via `paper-bootstrap`:
      ```bash
-     ~/.venv/bin/python shared/scripts/new_paper.py --from-idea "<yyyy-slug>" --journal amsart --lean-tier 1
+     ~/.venv/bin/python shared/scripts/new_paper.py --from-idea "<yyyy-slug>" --domain <probability|analysis> --journal amsart --lean-tier <1|2|3>
      ```
