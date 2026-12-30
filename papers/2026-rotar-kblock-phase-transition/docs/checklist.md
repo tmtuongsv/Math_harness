@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-30T12:08:36+00:00` | Manuscript hash: `863f5e0e992ae258` | Tier 1: `9/9`_
+_Last synced: `2026-12-30T13:37:23+00:00` | Manuscript hash: `863f5e0e992ae258` | Tier 1: `9/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -37,6 +37,6 @@ _Last synced: `2026-12-30T12:08:36+00:00` | Manuscript hash: `863f5e0e992ae258` 
 - [x] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: Switched on 2026-12-30 from JTP/Springer [due to Springer Nature/SNAPP outage] to ALEA — Latin American Journal of Probability and Mathematical Statistics [IMPA, affiliated with IMS; Diamond OA CC BY 4.0, EJMS portal]. Formatted with official `alea_template.zip` [`amsart.cls` + `alea3.bst` + `logo.pdf`, unmodified 1in margins / 11pt font, `natbib` author-year citations with DOIs]; old JTP package removed.)_
 - [ ] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-rotar-kblock-phase-transition --export` to `/mnt/data/publicPapers/2026-rotar-kblock-phase-transition/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
 - [ ] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: )_
-- [ ] **H5 — Journal submission:** Submitted manuscript to journal. _(Journal / Date / ID: )_
+- [x] **H5 — Journal submission:** Submitted manuscript to journal. _(Journal / Date / ID: ALEA — Latin American Journal of Probability and Mathematical Statistics (IMPA) / 2026-12-30 / `ALEA2612-029`; Editor: Víctor Rivero; tracked via https://www.e-publications.org/ims/submission/ALEA/)_
 - [ ] **H6 — Journal referee revisions:** Completed post-submission referee round(s) or marked N/A. _(Status: )_
 <!-- checklist-human:end -->
