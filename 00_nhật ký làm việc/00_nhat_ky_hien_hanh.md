@@ -5,6 +5,21 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-30 18:05] Chuyển đích nộp `2026-rotar-kblock-phase-transition` sang ALEA (IMPA), đóng gói chuẩn `alea_template` và xóa gói JTP cũ
+
+- **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
+- **Tệp liên quan:** [checklist.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/checklist.md), [research_log.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/research_log.md), [README_SUBMISSION.md](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/README_SUBMISSION.md), [alea_manuscript.pdf](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_manuscript.pdf), [alea_manuscript.tex](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_manuscript.tex), [cover_letter_alea.txt](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/cover_letter_alea.txt), [alea_2026-rotar-kblock-phase-transition_source.zip](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_2026-rotar-kblock-phase-transition_source.zip)
+- **Mục tiêu phiên:** Do cổng nộp bài SNAPP / đăng nhập của Springer Nature đang ngừng hoạt động sau sự cố an ninh mạng ngày 24/12/2026, tác giả quyết định chuyển mục tiêu nộp bài `2026-rotar-kblock-phase-transition` sang **ALEA — Latin American Journal of Probability and Mathematical Statistics** (IMPA, liên kết IMS, Diamond OA CC BY 4.0, cổng EJMS), xóa gói JTP cũ để tránh nhầm lẫn và cập nhật lịch sử bài báo.
+- **Nội dung đã hoàn thành:**
+
+  - **Đóng gói chuẩn mẫu chính thức ALEA (`/data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/`):** Tải `alea_template.zip` chính thức từ `alea.impa.br` (`amsart.cls`, `alea3.bst`, `logo.pdf`), giữ nguyên tuyệt đối lề `1in` và cỡ chữ `11pt` theo yêu cầu ALEA; chuyển toàn bộ 39 trích dẫn sang chuẩn `natbib` tác giả–năm (`\cite`/`\citep`/`\citealp`) không trùng tên tác giả, hiển thị đủ 19 DOI qua `alea3.bst`, giữ nguyên thông tin chuẩn UFM `2165/TB-ĐHTCM` và tuyên bố AI. Biên dịch sạch [alea_manuscript.pdf](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_manuscript.pdf) (`25 trang`, `0 lỗi`, `0 overfull hbox`, `0 cảnh báo trích dẫn/tham chiếu`), soạn [cover_letter_alea.txt](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/cover_letter_alea.txt) và đóng gói [alea_2026-rotar-kblock-phase-transition_source.zip](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_2026-rotar-kblock-phase-transition_source.zip) cho bước gửi nguồn về `alea@impa.br` sau khi được chấp nhận.
+  - **Xóa gói JTP cũ & đồng bộ lịch sử:** Xóa hoàn toàn thư mục `submission/JTP/`, cập nhật [README_SUBMISSION.md](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/README_SUBMISSION.md), cập nhật `H2` trong [checklist.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/checklist.md) và ghi nhật ký chi tiết vào [research_log.md](file:///data/Harness/Math_harness/papers/2026-rotar-kblock-phase-transition/docs/research_log.md). Giữ nguyên bản thảo gốc SSOT trong `Math_harness` (`hash = 863f5e0e992ae258`, `Tier 1 = 9/9`).
+
+- **Tồn đọng & Bước tiếp theo:**
+
+  - **Ưu tiên 1 (`2026-rotar-kblock-phase-transition` — `H3–H5`):** Đăng [arxiv_2026-rotar-kblock-phase-transition.tar.gz](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/arxiv_2026-rotar-kblock-phase-transition.tar.gz) lên arXiv (`math.PR`), nộp [alea_manuscript.pdf](file:///data/publicPapers/2026-rotar-kblock-phase-transition/submission/ALEA/alea_manuscript.pdf) lên cổng IMS EJMS (`https://www.e-publications.org/ims/submission/`) cho ALEA (IMPA), rồi đánh dấu `H3–H5` trong `checklist.md`.
+  - **Ưu tiên 2 (Bài B — `2026-lean4-quantile-rearrangement-rotar`):** Hoàn thiện Vòng 3 `idea-brainstorm` và khởi tạo mô-đun Lean 4 Tier 3 / Mathlib4.
+
 ## [2026-12-27 23:20] Áp chuẩn thông tin UFM (Thông báo `2165/TB-ĐHTCM`) cho hạ tầng `Math_harness` & 3 bài báo, tái đóng gói arXiv/JTP và quy hoạch thư mục `Trần Lộc Hùng/`
 
 - **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)

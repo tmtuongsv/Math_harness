@@ -10,7 +10,7 @@ Managed jointly by `shared/scripts/checklist.py` (Tier 1 machine-verified snapsh
 ## Tier 1 — Machine-Verified Status (Auto-Generated)
 
 <!-- checklist-auto:start -->
-_Last synced: `2026-12-27T09:57:52+00:00` | Manuscript hash: `863f5e0e992ae258` | Tier 1: `9/9`_
+_Last synced: `2026-12-30T12:08:36+00:00` | Manuscript hash: `863f5e0e992ae258` | Tier 1: `9/9`_
 
 | ID | Check | Status | Details |
 | :--- | :--- | :---: | :--- |
@@ -34,7 +34,7 @@ _Last synced: `2026-12-27T09:57:52+00:00` | Manuscript hash: `863f5e0e992ae258` 
 
 <!-- checklist-human:start -->
 - [x] **H1 — Author read-through:** Author personally read `manuscript/main.pdf` and verified every proof, constant, and citation by hand. _(Confirmed by author: 2026-12-26)_
-- [x] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: Journal of Theoretical Probability (JTP, Springer); sn-jnl template, <=250-word abstract, 4-6 keywords, double-anonymous review with separate title page + Declarations.)_
+- [x] **H2 — Target venue & formatting:** Target journal/venue chosen and formatting/page-limit rules checked. _(Notes: Switched on 2026-12-30 from JTP/Springer [due to Springer Nature/SNAPP outage] to ALEA — Latin American Journal of Probability and Mathematical Statistics [IMPA, affiliated with IMS; Diamond OA CC BY 4.0, EJMS portal]. Formatted with official `alea_template.zip` [`amsart.cls` + `alea3.bst` + `logo.pdf`, unmodified 1in margins / 11pt font, `natbib` author-year citations with DOIs]; old JTP package removed.)_
 - [ ] **H3 — Public release staged:** Ran `release_gate.py --paper 2026-rotar-kblock-phase-transition --export` to `/mnt/data/publicPapers/2026-rotar-kblock-phase-transition/` and reviewed `README.md` / `LICENSE` / `CITATION.cff`.
 - [ ] **H4 — arXiv preprint:** Posted preprint on arXiv. _(arXiv ID: )_
 - [ ] **H5 — Journal submission:** Submitted manuscript to journal. _(Journal / Date / ID: )_
