@@ -4,7 +4,7 @@
 Reads:
   * ``papers/<slug>/manuscript/main.tex`` (for ``\\subjclass[2020]{...}``)
   * ``papers/<slug>/literature/references.bib`` (real ``journal = {...}`` entries cited by the paper)
-  * ``shared/data/venues_probability.json`` (curated seed catalog with official URLs and access notes)
+  * ``shared/data/venues_*.json`` (curated seed catalogs with official URLs and access notes)
 
 Writes ``papers/<slug>/docs/venue_options.md`` (or prints to stdout with ``--stdout`` / ``--json``).
 
@@ -23,7 +23,7 @@ from pathlib import Path
 from check_citations import resolve_paper_dir
 from paper_state import REPO_ROOT
 
-CATALOG_PATH = REPO_ROOT / "shared" / "data" / "venues_probability.json"
+DATA_DIR = REPO_ROOT / "shared" / "data"
 SUBJCLASS_RE = re.compile(r"\\subjclass(?:\[[^\]]*\])?\{([^}]+)\}")
 MSC_CODE_RE = re.compile(r"\b(\d{2}[A-Z]\d{2})\b")
 BIB_ENTRY_RE = re.compile(r"@\w+\s*\{\s*([^,\s]+)(.*?)(?=\n@|\Z)", re.S)
@@ -63,15 +63,30 @@ def extract_cited_journals(paper_dir: Path) -> tuple[Counter[str], dict[str, lis
     return counts, keys_by_journal
 
 
+def load_catalog_venues() -> list[dict]:
+    venues: list[dict] = []
+    seen_ids: set[str] = set()
+    for path in sorted(DATA_DIR.glob("venues_*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for v in data.get("venues", []):
+            vid = v.get("id")
+            if vid and vid in seen_ids:
+                continue
+            if vid:
+                seen_ids.add(vid)
+            venues.append(v)
+    return venues
+
+
 def score_venues(paper_dir: Path) -> dict:
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    catalog_venues = load_catalog_venues()
     msc_codes = extract_msc(paper_dir)
     msc_prefixes = {c[:2] for c in msc_codes} | {c[:3] for c in msc_codes}
     cited_counts, cited_keys = extract_cited_journals(paper_dir)
 
     ranked: list[dict] = []
     matched_bib_journals: set[str] = set()
-    for v in catalog.get("venues", []):
+    for v in catalog_venues:
         aliases = [v["name"]] + list(v.get("aliases") or [])
         norm_aliases = {_norm(a) for a in aliases}
 
@@ -127,12 +142,16 @@ def render_markdown(res: dict) -> str:
         "- **Note:** No volatile metrics (IF, SJR, APC, turnaround) are estimated here. Verify current policies, page limits, and AI-disclosure rules on each journal's official page before submitting.",
         "",
     ]
+    has_positive = any(v["score"] > 0 for v in res["ranked"])
     for tier, heading in (
         ("reach", "Reach (Top-Tier)"),
         ("target", "Target (Strong Match)"),
         ("safe", "Safe / Short-Note Venues"),
     ):
-        items = [v for v in res["ranked"] if v["tier"] == tier][:5]
+        items = [
+            v for v in res["ranked"]
+            if v["tier"] == tier and (v["score"] > 0 or not has_positive)
+        ][:5]
         if not items:
             continue
         lines.extend([
@@ -173,7 +192,7 @@ def render_markdown(res: dict) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Suggest candidate probability/statistics journals from MSC + references.bib.")
+    ap = argparse.ArgumentParser(description="Suggest candidate mathematics journals from MSC + references.bib.")
     ap.add_argument("--paper", required=True)
     ap.add_argument("--stdout", action="store_true", help="Print Markdown to stdout instead of writing docs/venue_options.md")
     ap.add_argument("--json", action="store_true", help="Print JSON to stdout")

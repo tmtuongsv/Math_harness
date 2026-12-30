@@ -35,7 +35,7 @@ def replace_placeholders(root: Path, mapping: dict[str, str]) -> None:
         path.write_text(content, encoding="utf-8", newline="\n")
 
 
-def init_lean_module(lean_root: Path, module_leaf: str, title: str) -> Path:
+def init_lean_module(lean_root: Path, module_leaf: str, title: str, domain: str = "probability") -> Path:
     papers_lean_dir = lean_root / "Papers"
     mod_dir = papers_lean_dir / module_leaf
     mod_dir.mkdir(parents=True, exist_ok=True)
@@ -51,9 +51,19 @@ def init_lean_module(lean_root: Path, module_leaf: str, title: str) -> Path:
 
     defs_file = mod_dir / "Definitions.lean"
     if not defs_file.exists():
+        if domain == "analysis":
+            lean_imports = (
+                "import Mathlib.MeasureTheory.Integral.Bochner.Basic\n"
+                "import Mathlib.MeasureTheory.Function.LpSpace.Basic\n"
+                "import Mathlib.Analysis.MeanInequalities\n\n"
+            )
+        else:
+            lean_imports = (
+                "import Mathlib.Probability.Independence.Basic\n"
+                "import Mathlib.MeasureTheory.Integral.Bochner.Basic\n\n"
+            )
         defs_file.write_text(
-            f"import Mathlib.Probability.Independence.Basic\n"
-            f"import Mathlib.MeasureTheory.Integral.Bochner.Basic\n\n"
+            f"{lean_imports}"
             f"/-!\n# Definitions for: {title}\n-/\n\n"
             f"namespace Papers.{module_leaf}\n\n"
             f"end Papers.{module_leaf}\n",
@@ -155,11 +165,43 @@ def import_idea_artifacts(idea_dir: Path, paper_dir: Path) -> list[str]:
     return imported
 
 
+def apply_domain_macros(paper_dir: Path, domain: str) -> None:
+    if domain != "analysis":
+        return
+    preamble = paper_dir / "manuscript" / "preamble.tex"
+    if not preamble.is_file():
+        return
+    text = preamble.read_text(encoding="utf-8")
+    prob_block = (
+        "\\newcommand{\\PP}{\\mathbb{P}}\n"
+        "\\newcommand{\\EE}{\\mathbb{E}}\n"
+        "\\newcommand{\\Var}{\\mathrm{Var}}\n"
+        "\\newcommand{\\Cov}{\\mathrm{Cov}}\n"
+        "\\newcommand{\\RR}{\\mathbb{R}}\n"
+        "\\newcommand{\\NN}{\\mathbb{N}}\n"
+        "\\newcommand{\\ind}{\\mathbf{1}}"
+    )
+    analysis_block = (
+        "\\newcommand{\\RR}{\\mathbb{R}}\n"
+        "\\newcommand{\\NN}{\\mathbb{N}}\n"
+        "\\newcommand{\\ZZ}{\\mathbb{Z}}\n"
+        "\\newcommand{\\ind}{\\mathbf{1}}\n"
+        "\\newcommand{\\divg}{\\operatorname{div}}\n"
+        "\\newcommand{\\supp}{\\operatorname{supp}}\n"
+        "\\newcommand{\\dist}{\\operatorname{dist}}\n"
+        "\\newcommand{\\Cc}{C_c^{\\infty}}\n"
+        "\\newcommand{\\dx}{\\,\\mathrm{d}x}"
+    )
+    if prob_block in text:
+        preamble.write_text(text.replace(prob_block, analysis_block, 1), encoding="utf-8", newline="\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Create a new paper workspace from template.")
     parser.add_argument("--slug", default="", help="Lowercase hyphenated slug (e.g., concentration-martingales)")
     parser.add_argument("--from-idea", default="", help="Promote an existing idea folder under ideas/ (e.g., 2026-my-idea)")
     parser.add_argument("--title", default="", help="Working paper title")
+    parser.add_argument("--domain", default="probability", choices=["probability", "analysis"], help="Research domain macros & Lean imports (probability or analysis/PDE)")
     parser.add_argument("--journal", default="amsart", choices=["amsart", "article"], help="LaTeX documentclass")
     parser.add_argument("--lean-tier", default="1", choices=["1", "2", "3"], help="Default Lean verification tier")
     parser.add_argument("--year", default=str(dt.date.today().year), help="Year prefix for folder")
@@ -206,15 +248,16 @@ def main() -> int:
         "{{DATE}}": dt.date.today().isoformat(),
     }
     replace_placeholders(paper_dir, mapping)
+    apply_domain_macros(paper_dir, args.domain)
 
     imported: list[str] = []
     if idea_dir is not None:
         imported = import_idea_artifacts(idea_dir, paper_dir)
 
     lean_root = Path(args.lean_root).expanduser()
-    mod_dir = init_lean_module(lean_root, module_leaf, title)
+    mod_dir = init_lean_module(lean_root, module_leaf, title, domain=args.domain)
 
-    print(f"Created paper workspace: {paper_dir}")
+    print(f"Created paper workspace: {paper_dir} (domain={args.domain})")
     print(f"Created Lean module:     {mod_dir} ({lean_module})")
     if imported:
         print(f"Imported from idea:      {idea_dir} -> {', '.join(imported)}")

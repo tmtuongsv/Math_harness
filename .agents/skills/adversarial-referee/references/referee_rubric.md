@@ -1,7 +1,7 @@
 # Journal Referee Rubric (Mathematics & Statistics)
 
 Classify every finding as:
-- **Major:** Logical gap, missing side condition (e.g. measurability/integrability/tightness/continuity/compactness/positivity), incorrect constant or bound direction, unjustified limit/integral/expectation swap, fabricated or mismatched citation, overclaimed contribution not backed by proofs, or Lean–LaTeX semantic mismatch (autoformalization drift, coercion `ℕ → ℝ`, junk values like `x / 0 = 0`, hidden typeclass binders, filter semantics `∀ᶠ`).
+- **Major:** Logical gap, missing side condition (e.g. measurability/integrability/tightness/continuity/compactness/positivity; or for inequalities/PDEs: domain regularity, function-space density at critical exponents, unjustified vanishing of boundary/singularity terms in integration by parts, or unproved sharpness/attainability claims), incorrect constant or bound direction, unjustified limit/integral/expectation swap, fabricated or mismatched citation, overclaimed contribution not backed by proofs, or Lean–LaTeX semantic mismatch (autoformalization drift, coercion `ℕ → ℝ`, junk values like `x / 0 = 0`, hidden typeclass binders, filter semantics `∀ᶠ`).
 - **Minor:** Ambiguous notation, missing intuition/remark for boundary cases, weak examples, or overfull boxes / unclear cross-references.
 - **Typo:** Spelling, punctuation, or minor LaTeX formatting issues.
 

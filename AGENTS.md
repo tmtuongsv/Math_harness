@@ -1,6 +1,6 @@
 # Math Research Harness — Core Rules
 
-This workspace (`Math_harness/`) is a shared research harness for **pure probability theory** (with modular support for future expansion into mathematical statistics).
+This workspace (`Math_harness/`) is a shared research harness for **pure probability theory, functional inequalities, and partial differential equations (PDEs)** (with modular support for mathematical statistics).
 
 ## 1. Language & Scope Separation
 
@@ -12,7 +12,10 @@ This workspace (`Math_harness/`) is a shared research harness for **pure probabi
 
 - **Zero fabricated citations:** Every entry in `literature/references.bib` must come from verified API lookups (`literature-search-arxiv`, `literature-search-openalex`, or official DOI/publisher metadata). Never invent authors, years, venues, or DOIs.
 - **Verify symbolic and numeric claims:** Never assert non-trivial algebraic simplifications, asymptotic expansions, derivatives, integrals, or concentration constants without checking them via `~/.venv/bin/python` (`sympy`, `mpmath`, `numpy`, `scipy`).
-- **Rigor in probability proofs:** Every theorem/lemma must explicitly state the probability space $(\Omega, \mathcal{F}, \mathbb{P})$, filtration $(\mathcal{F}_t)$ if applicable, measurability, integrability ($\mathbb{E}|X| < \infty$, $L^p$), $\sigma$-finiteness, and mode of convergence ($\xrightarrow{a.s.}$, $\xrightarrow{p}$, $\xrightarrow{d}$, $L^p$). Explicitly name convergence/interchange theorems (MCT, Fatou, DCT, Fubini–Tonelli) whenever used.
+- **Rigor in proofs (domain-specific):**
+  - *Probability & statistics:* Every theorem/lemma must explicitly state the probability space $(\Omega, \mathcal{F}, \mathbb{P})$, filtration $(\mathcal{F}_t)$ if applicable, measurability, integrability ($\mathbb{E}|X| < \infty$, $L^p$), $\sigma$-finiteness, and mode of convergence ($\xrightarrow{a.s.}$, $\xrightarrow{p}$, $\xrightarrow{d}$, $L^p$).
+  - *Functional inequalities & PDEs (Hardy, Sobolev, Rellich, CKN, weighted $L^p$):* Explicitly state the ambient domain $\Omega \subset \mathbb{R}^N$ (regularity, boundedness, punctures), exact function spaces ($C_c^\infty(\Omega)$, $C_c^\infty(\Omega \setminus \{0\})$, $W_0^{1,p}(\Omega)$, $D^{1,p}(\mathbb{R}^N)$), density at critical exponents, explicit cutoff justification for vanishing boundary/singularity terms during integration by parts, local integrability, and distinction between sharp constants vs. attainability of extremizers.
+  - Explicitly name convergence/compactness/interchange theorems (MCT, Fatou, DCT, Vitali, Fubini–Tonelli, Brezis–Lieb, Rellich–Kondrachov) whenever used.
 
 ## 3. Multi-Paper Isolation & Shared Infrastructure
 

@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "note": "Curated seed catalog for real/functional analysis, Hardy/Sobolev-type inequalities, and PDEs. Intentionally omits volatile metrics (IF, SJR, turnaround, APC amounts); verify live policies on each journal's official page before submitting.",
+  "venues": [
+    {
+      "id": "adv_math",
+      "name": "Advances in Mathematics",
+      "aliases": ["Adv. Math.", "Advances in Mathematics"],
+      "tier": "reach",
+      "msc_prefixes": ["26", "26D", "35", "35A", "35B", "35J", "35K", "35R", "42", "42B", "46", "46E"],
+      "access": "hybrid",
+      "notes": "Top-tier broad pure mathematics journal; strong on breakthrough sharp inequalities and PDE analysis.",
+      "url": "https://www.sciencedirect.com/journal/advances-in-mathematics"
+    },
+    {
+      "id": "jfa",
+      "name": "Journal of Functional Analysis",
+      "aliases": ["J. Funct. Anal.", "Journal of Functional Analysis"],
+      "tier": "reach",
+      "msc_prefixes": ["26D", "35", "35A", "35B", "35J", "35K", "35P", "35R", "42B", "46", "46E", "47"],
+      "access": "hybrid",
+      "notes": "Premier venue for functional inequalities (Hardy, Sobolev, CKN, spectral/heat-kernel bounds) and operator theory.",
+      "url": "https://www.sciencedirect.com/journal/journal-of-functional-analysis"
+    },
+    {
+      "id": "cvpde",
+      "name": "Calculus of Variations and Partial Differential Equations",
+      "aliases": ["Calc. Var. Partial Differential Equations", "Calc. Var. PDE"],
+      "tier": "reach",
+      "msc_prefixes": ["26D", "35", "35A", "35B", "35J", "35K", "35R", "46E", "49"],
+      "access": "hybrid",
+      "notes": "Top Springer journal for variational methods, sharp functional/geometric inequalities, extremizers, and nonlinear PDEs.",
+      "url": "https://link.springer.com/journal/526"
+    },
+    {
+      "id": "cpde",
+      "name": "Communications in Partial Differential Equations",
+      "aliases": ["Comm. Partial Differential Equations", "CPDE"],
+      "tier": "reach",
+      "msc_prefixes": ["35", "35A", "35B", "35J", "35K", "35L", "35Q", "35R"],
+      "access": "hybrid",
+      "notes": "Flagship specialized PDE journal for deep a priori estimates, regularity, and nonlinear PDE theory.",
+      "url": "https://www.tandfonline.com/journals/lpde20"
+    },
+    {
+      "id": "jde",
+      "name": "Journal of Differential Equations",
+      "aliases": ["J. Differential Equations", "JDE"],
+      "tier": "target",
+      "msc_prefixes": ["26D", "35", "35A", "35B", "35J", "35K", "35P", "35R", "46E"],
+      "access": "hybrid",
+      "notes": "Strong core Elsevier journal for elliptic/parabolic PDEs, Hardy/Sobolev remainder terms, and existence/blow-up.",
+      "url": "https://www.sciencedirect.com/journal/journal-of-differential-equations"
+    },
+    {
+      "id": "na",
+      "name": "Nonlinear Analysis",
+      "aliases": ["Nonlinear Anal.", "Nonlinear Analysis"],
+      "tier": "target",
+      "msc_prefixes": ["26D", "35", "35A", "35B", "35J", "35K", "35R", "46E", "49"],
+      "access": "hybrid",
+      "notes": "Well-established journal for nonlinear elliptic/parabolic PDEs, variational inequalities, and weighted Sobolev embeddings.",
+      "url": "https://www.sciencedirect.com/journal/nonlinear-analysis"
+    },
+    {
+      "id": "pams",
+      "name": "Proceedings of the American Mathematical Society",
+      "aliases": ["Proc. Amer. Math. Soc.", "Proc. AMS"],
+      "tier": "target",
+      "msc_prefixes": ["26", "26D", "35", "35A", "35B", "35J", "35R", "42", "42B", "46", "46E"],
+      "access": "subscription / green OA",
+      "notes": "Respected AMS venue for sharp, concise pure math papers (typically up to ~15 pages; verify current limit).",
+      "url": "https://www.ams.org/publications/journals/journalsframework/proc"
+    },
+    {
+      "id": "jmaa",
+      "name": "Journal of Mathematical Analysis and Applications",
+      "aliases": ["J. Math. Anal. Appl.", "JMAA"],
+      "tier": "target",
+      "msc_prefixes": ["26", "26D", "35", "35A", "35B", "35J", "35K", "35R", "42B", "46", "46E"],
+      "access": "hybrid",
+      "notes": "Broad, widely read Elsevier journal very receptive to sharp Hardy/Rellich/Sobolev inequalities and PDE estimates.",
+      "url": "https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications"
+    },
+    {
+      "id": "pot_anal",
+      "name": "Potential Analysis",
+      "aliases": ["Potential Anal.", "Potential Analysis"],
+      "tier": "target",
+      "msc_prefixes": ["26D", "31", "35J", "35K", "35R", "46E", "60J"],
+      "access": "hybrid",
+      "notes": "Strong Springer venue bridging potential theory, nonlocal/fractional Hardy inequalities, and elliptic/parabolic operators.",
+      "url": "https://link.springer.com/journal/11118"
+    },
+    {
+      "id": "forum_math",
+      "name": "Forum Mathematicum",
+      "aliases": ["Forum Math.", "Forum Mathematicum"],
+      "tier": "target",
+      "msc_prefixes": ["26D", "35", "35J", "35K", "35R", "42B", "46E"],
+      "access": "hybrid",
+      "notes": "Respected De Gruyter pure mathematics journal covering analysis, functional inequalities, and PDEs.",
+      "url": "https://www.degruyter.com/journal/key/form/html"
+    },
+    {
+      "id": "math_nachr",
+      "name": "Mathematische Nachrichten",
+      "aliases": ["Math. Nachr.", "Mathematische Nachrichten"],
+      "tier": "target",
+      "msc_prefixes": ["26D", "35", "35A", "35B", "35J", "35K", "35P", "46E"],
+      "access": "hybrid",
+      "notes": "Classic pure analysis & PDE journal strong on weighted Sobolev spaces, spectral bounds, and Hardy-type inequalities.",
+      "url": "https://onlinelibrary.wiley.com/journal/15222616"
+    },
+    {
+      "id": "rmi",
+      "name": "Revista Matemática Iberoamericana",
+      "aliases": ["Rev. Mat. Iberoam.", "Revista Matematica Iberoamericana"],
+      "tier": "reach",
+      "msc_prefixes": ["26D", "35", "35B", "35J", "35K", "35R", "42", "42B", "46E"],
+      "access": "subscribe-to-open / EMS",
+      "notes": "Top EMS analysis journal specializing in harmonic analysis, sharp inequalities, and PDEs.",
+      "url": "https://ems.press/journals/rmi"
+    },
+    {
+      "id": "mia",
+      "name": "Mathematical Inequalities & Applications",
+      "aliases": ["Math. Inequal. Appl.", "Mathematical Inequalities & Applications"],
+      "tier": "safe",
+      "msc_prefixes": ["26", "26D", "35A", "46E"],
+      "access": "subscription / OA options",
+      "notes": "Dedicated journal specifically for classical and functional inequalities (Hardy, Opial, Copson, weighted Lp).",
+      "url": "https://mia.ele-math.com/"
+    },
+    {
+      "id": "arch_math",
+      "name": "Archiv der Mathematik",
+      "aliases": ["Arch. Math.", "Arch. Math. (Basel)", "Archiv der Mathematik"],
+      "tier": "safe",
+      "msc_prefixes": ["26", "26D", "35", "35J", "42B", "46E"],
+      "access": "hybrid",
+      "notes": "Classic Birkhäuser/Springer venue for crisp, concise pure mathematics papers (typically shorter page budget).",
+      "url": "https://link.springer.com/journal/13"
+    },
+    {
+      "id": "ejde",
+      "name": "Electronic Journal of Differential Equations",
+      "aliases": ["Electron. J. Differential Equations", "EJDE"],
+      "tier": "safe",
+      "msc_prefixes": ["35", "35A", "35B", "35J", "35K", "35R"],
+      "access": "diamond OA (free to read & publish)",
+      "notes": "Diamond OA PDE journal (Texas State University) for elliptic, parabolic, and variational PDE papers.",
+      "url": "https://ejde.math.txstate.edu/"
+    }
+  ]
+}
