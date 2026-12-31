@@ -63,3 +63,21 @@
 ## Dead Ends & Lessons Learned (Do Not Repeat)
 
 - ...
+
+
+---
+
+## Round 3b — External Multi-Family Novelty Audit & Blueprint Revision (2026-12-31)
+
+- **Imported 6 external Round-1 reviews** across 3 independent model families (`claude`, `openai`, `grok`) via `idea_novelty_pack.py --import --round 1` (archived in `novelty_raw/round1/`, stamped in `novelty_report.md`):
+  - **Hostile Novelty Editors (3/3):** `claude-sonnet-5-6`, `GPT-6`, `grok-4` — all **`GO WITH SCOPE REVISION`**.
+  - **Blind Novelty Probes (3/3):** `Claude Sonnet 5.6`, `GPT-6`, `grok-4.5` — all **`PARTIALLY KNOWN`** (`0 SUSPECTED FALSE`, `0 LIKELY FOLKLORE`).
+- **Key verified outcomes & proof upgrades:**
+  1. Zero false theorems found; verified gap confirmed for the exact sharp threshold $rV' \le \alpha_{\mathrm{crit}}(R,k) V$, strict gap $1 = \alpha_{\mathrm{BD}} < \alpha_{\mathrm{crit}}(R,k)$ ($N \ge 2$), and failure of necessity for $W \ge 0$.
+  2. **Bottleneck 1 eliminated:** Replaced raw cross-root cancellation with the 5-line carré du champ derivation crediting Velicu (*J. Funct. Anal.* 2020, `10.1016/j.jfa.2020.108695`, Lemma 3.1) — verified to `1e-14` for complex $u$ on $\mathbb{Z}_2^2, A_2, B_2$ in `experiments/verify_round3_upgrades.py`.
+  3. **Bottleneck 2 eliminated:** Replaced numerical FEM evidence for Theorem 3(3) with a purely analytic, self-contained proof via Lax–Milgram + weak maximum principle + concavity in $s(r) = \int_{r_1}^r dt/p(t)$ + universal Harnack bound + 1D FTC/Cauchy–Schwarz + MCT, upgrading it to **every $N \ge 1$, every $R$ with $k \not\equiv 0$, every shell $A_N(r_1, r_2)$, and every measurable $W \ge 0$**.
+  4. **Beurling–Deny necessity upgraded:** Explicit bump $u(x) = \phi(|x-x_0|) - \phi(|x+x_0|)$ gives $|u| \in C_c^\infty(\Omega)$ and **identically zero** contamination from every $\beta \in R^+ \setminus \{\alpha\}$ (verified to `0.00e+00` on $A_2, B_2$).
+  5. **Literature verified via Crossref / arXiv / zbMATH Open:** Added Velicu (JFA 2020), Do–Lam–Lu (JGA 2024, `10.1007/s12220-024-01812-5`), Cazacu–Fidel (2024), and Dao–Do–Duy (Dec 2026, `arXiv:2612.43311`, confirmed Euclidean cones/antisymmetric Hardy–Rellich, non-overlapping with first-order Dunkl).
+- **Strategic Decision (Approved by User):**
+  - **Paper 1 (Direction A — Current Blueprint):** Revised `blueprint.md` around Main Theorems 1–2 and Propositions 1–2 with honest venue calibration (*J. Geom. Anal.* reach; *ANS* / *JMAA* / *CCM* target; *Arch. Math.* / *Proc. AMS* safe) and trimmed Lean 4 Tier 2 scope.
+  - **Paper 2 (Direction C — Parked in `future_directions.md`):** Second-order weighted Dunkl Hardy–Rellich symmetrization thresholds and symmetry breaking, to be initiated immediately after completing Paper 1.

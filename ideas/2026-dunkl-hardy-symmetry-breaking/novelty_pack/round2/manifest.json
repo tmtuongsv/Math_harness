@@ -1,0 +1,11 @@
+{
+  "idea": "2026-dunkl-hardy-symmetry-breaking",
+  "round": 2,
+  "blueprint_hash": "f2e60d681153",
+  "created_at": "2026-12-31T02:47:36+00:00",
+  "files": {
+    "editor": "full/01_hostile_novelty_editor.md",
+    "blind": "blind/02_blind_novelty_probe.md",
+    "guide": "00_HUONG_DAN_GUI_PHAN_BIEN_Y_TUONG_ROUND2.md"
+  }
+}
