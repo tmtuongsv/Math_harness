@@ -495,6 +495,42 @@
     "checked_at": "2026-12-31T14:08:26+00:00",
     "cmp_version": 2
   },
+  "MazyaVerbitsky2002": {
+    "status": "manual-verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "The Schrödinger operator on the energy space: boundedness and compactness criteria",
+      "authors": [
+        "Vladimir G. Maz'ya",
+        "Igor E. Verbitsky"
+      ],
+      "years": [
+        2002,
+        2006
+      ],
+      "venue": "Acta Mathematica",
+      "volume": "188",
+      "pages": "263-302",
+      "ids": {
+        "doi": "10.1007/bf02392684"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": false,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [
+      "identifier resolves to a different work (title_sim=1.0, author_ok=False)"
+    ],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "1b18ea1ce3e30fd6",
+    "checked_at": "2026-12-31T16:53:32+00:00",
+    "cmp_version": 2,
+    "manual_note": "Verified exact metadata via Crossref DOI 10.1007/BF02392684 (Vladimir G. Maz'ya and Igor E. Verbitsky, Acta Mathematica 188(2), 2002, 263-302, title_sim=1.0, year_delta=0); author_ok=False caused solely by apostrophe tokenization in Maz'ya."
+  },
   "NguyenNguyenPham2025": {
     "status": "verified",
     "method": "crossref",
@@ -721,6 +757,37 @@
     ],
     "hash": "cff173de34bbbf19",
     "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Velicu2022EJP": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Logarithmic Sobolev inequalities for Dunkl operators with applications to functional inequalities for singular Boltzmann-Gibbs measures",
+      "authors": [
+        "Andrei Velicu"
+      ],
+      "years": [
+        2022
+      ],
+      "venue": "Electronic Journal of Probability",
+      "volume": "27",
+      "pages": "1-25",
+      "ids": {
+        "doi": "10.1214/22-ejp810"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "f991ed79e9617a6d",
+    "checked_at": "2026-12-31T16:50:09+00:00",
     "cmp_version": 2
   },
   "Wang2022ANS": {

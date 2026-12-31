@@ -14,13 +14,13 @@ For $j \in \{1, \dots, N\}$ and $u \in C^1(\RR^N; \CC)$, the rational Dunkl oper
 \[
   T_j u(x) := \partial_j u(x) + \sum_{\alpha \in R^+} k(\alpha)\,\alpha_j\,\frac{u(x) - u(\sigma_\alpha x)}{\langle \alpha, x\rangle}.
 \]
-Write $\nabla_k u := (T_1 u, \dots, T_N u)$, $|\nabla_k u|^2 := \sum_{j=1}^N |T_j u|^2$, $\Delta_k u := \sum_{j=1}^N T_j^2 u$, and $\Rad u(x) := \frac{x}{|x|} \cdot \nabla u(x) = \partial_r u(x)$ for $x \neq 0$. All expressions are independent of the choice of $R^+$ and of rescaling individual roots.
+Write $\nabla_k u := (T_1 u, \dots, T_N u)$, $|\nabla_k u|^2 := \sum_{j=1}^N |T_j u|^2$, $\Delta_k u := \sum_{j=1}^N T_j^2 u$, and $\Rad u(x) := \frac{x}{|x|} \cdot \nabla u(x) = \partial_r u(x)$ for $x \neq 0$. All operators above are independent of the choice of $R^+$ and of rescaling individual roots (while $h_k$ changes only by a positive scalar factor under root rescaling).
 
 We work on radially symmetric $G$-invariant open domains
 \[
   \Omega := \{x \in \RR^N : r_1 < |x| < r_2\}, \qquad 0 \le r_1 < r_2 \le \infty,
 \]
-which encompass punctured balls $B_R \setminus \{0\}$ ($r_1 = 0, r_2 = R$), the whole punctured space $\RR^N \setminus \{0\}$ ($r_1 = 0, r_2 = \infty$), and finite spherical shells $A_N(r_1, r_2) := \{r_1 < |x| < r_2\}$ when $0 < r_1 < r_2 < \infty$. In dimension $N = 1$, $A_1(r_1, r_2) = (-r_2, -r_1) \cup (r_1, r_2)$, $\Sph^0 = \{\pm 1\}$ carries counting measure $\sigma(\{+1\}) = \sigma(\{-1\}) = 1$, and $h_k(\pm 1) = 1$ (up to root-length normalization).
+which encompass punctured balls $B_{R_0} \setminus \{0\}$ ($r_1 = 0, r_2 = R_0$), the whole punctured space $\RR^N \setminus \{0\}$ ($r_1 = 0, r_2 = \infty$), and finite spherical shells $A_N(r_1, r_2) := \{r_1 < |x| < r_2\}$ when $0 < r_1 < r_2 < \infty$. In dimension $N = 1$, $A_1(r_1, r_2) = (-r_2, -r_1) \cup (r_1, r_2)$, $\Sph^0 = \{\pm 1\}$ carries counting measure $\sigma(\{+1\}) = \sigma(\{-1\}) = 1$, and $h_k(\pm 1) = 1$ (up to root-length normalization).
 % ctx:end
 
 \begin{definition}[Weighted Dunkl Sobolev spaces]\label{def:dunkl_sobolev}
@@ -28,17 +28,17 @@ Let $0 < r_1 < r_2 < \infty$ and $A_N = A_N(r_1, r_2)$. Define $H_{k,0}^1(A_N)$ 
 \[
   \|u\|_{H_k^1(A_N)}^2 := \int_{A_N} \bigl(|\nabla_k u|^2 + |u|^2\bigr)\dmu.
 \]
-For $V \in C^1([r_1, r_2])$ with $V > 0$, since $0 < \min_{[r_1, r_2]} V \le V \le \max_{[r_1, r_2]} V < \infty$, the weighted quadratic form $\Eform(u) := \int_{A_N} V(|x|)\,|\nabla_k u|^2 \dmu$ is closed and nonnegative on $L^2(A_N, \dmu)$ with form domain $H_{k,0}^1(A_N)$. Its real subspace is denoted $H_{k,0}^1(A_N; \RR)$.
+By Lemma~\ref{lem:weighted_identities}(3) below, the canonical contractive map $H_{k,0}^1(A_N) \to L^2(A_N, \dmu)$ is injective for every $k \ge 0$ (including non-$A_2$ weights with $k(\alpha) > 1/2$), so $H_{k,0}^1(A_N)$ identifies with a dense linear subspace of $L^2(A_N, \dmu)$ and the unweighted form $\int_{A_N} |\nabla_k u|^2 \dmu$ is closable on $L^2(A_N, \dmu)$. Consequently, for any $V \in C([r_1, r_2])$ (in particular $V \in C^1([r_1, r_2])$) with $V > 0$, since $0 < \min_{[r_1, r_2]} V \le V \le \max_{[r_1, r_2]} V < \infty$, the weighted quadratic form $\Eform(u) := \int_{A_N} V(|x|)\,|\nabla_k u|^2 \dmu$ is closed and nonnegative on $L^2(A_N, \dmu)$ with form domain $H_{k,0}^1(A_N)$. Its real subspace is denoted $H_{k,0}^1(A_N; \RR)$.
 
-More generally, for any radially symmetric open set $U = \{r_1 < |x| < r_2\} \subset \RR^N \setminus \{0\}$, define $H_{k,\mathrm{loc}}^1(U)$ as the space of functions $u \in L^2_{\mathrm{loc}}(U, \dmu)$ such that $\chi u \in H_{k,0}^1(A_N(a, b))$ for every radial cutoff $\chi \in \Cc(U)$ and every finite shell $A_N(a, b) \Subset U$ containing $\supp(\chi)$. By Lemma~\ref{lem:weighted_identities}(3) below, every $u \in H_{k,\mathrm{loc}}^1(U)$ admits a well-defined weak gradient $\nabla u$ on $U \setminus \Sigma_R$ and well-defined $L^2_{\mathrm{loc}}(U, \dmu)$ reflection quotients $(u - u \circ \sigma_\alpha)/\langle \alpha, \cdot \rangle$ (for active $\alpha$), hence a well-defined Dunkl gradient $\nabla_k u \in L^2_{\mathrm{loc}}(U, \dmu; \CC^N)$.
+More generally, for any radially symmetric open set $U = \{r_1 < |x| < r_2\} \subset \RR^N \setminus \{0\}$, define $H_{k,\mathrm{loc}}^1(U)$ as the space of functions $u \in L^2_{\mathrm{loc}}(U, \dmu)$ such that $\chi u \in H_{k,0}^1(A_N(a, b))$ for every radial cutoff $\chi \in \Cc(U)$ and every finite shell $A_N(a, b) \Subset U$ containing $\supp(\chi)$. By Lemma~\ref{lem:weighted_identities}(3) below, every $u \in H_{k,\mathrm{loc}}^1(U)$ admits a well-defined weak gradient $\nabla u$ on $U \setminus \Sigma_R$ and well-defined $L^2_{\mathrm{loc}}(U, \dmu)$ reflection quotients $(u - u \circ \sigma_\alpha)/\langle \alpha, \cdot \rangle$ for all active roots $\alpha \in \Ract^+ := \{\alpha \in R^+ : k(\alpha) > 0\}$, hence a well-defined Dunkl gradient $\nabla_k u \in L^2_{\mathrm{loc}}(U, \dmu; \CC^N)$.
 \end{definition}
 
 % ctx:start
-Let $\mathcal{H}_n(k)$ denote the space of complex homogeneous polynomials of degree $n \ge 0$ on $\RR^N$ satisfying $\Delta_k P = 0$, and let $\mathcal{P}_n := \{P|_{\Sph^{N-1}} : P \in \mathcal{H}_n(k)\}$ be the space of spherical $h$-harmonics of degree $n$~\cite[Chapter~5]{DaiXu2015}. In polar coordinates $x = r\xi$ ($r > 0$, $\xi \in \Sph^{N-1}$),
+Let $\mathcal{H}_n(k)$ denote the space of complex homogeneous polynomials of degree $n \ge 0$ on $\RR^N$ satisfying $\Delta_k P = 0$, and let $\mathcal{P}_n := \{P|_{\Sph^{N-1}} : P \in \mathcal{H}_n(k)\}$ be the space of spherical $h$-harmonics of degree $n$~\cite[Chapter~3, Section~3.1]{DaiXu2015}. In polar coordinates $x = r\xi$ ($r > 0$, $\xi \in \Sph^{N-1}$),
 \[
   \Delta_k = \partial_r^2 + \frac{d_k - 1}{r}\partial_r + \frac{1}{r^2}\Delta_{k,0},
 \]
-and $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma) = \bigoplus_{n=0}^\infty \mathcal{P}_n$ orthogonally, where $-\Delta_{k,0} Y = \lambda_n Y$ with $\lambda_n := n(n + d_k - 2)$ for $Y \in \mathcal{P}_n$. When $N = 1$, $\mathcal{P}_0 = \Span\{1\}$ ($\lambda_0 = 0$), $\mathcal{P}_1 = \Span\{\sgn\}$ ($\lambda_1 = 2k = d_k - 1$), and $\mathcal{P}_n = \{0\}$ for $n \ge 2$. Let $\widehat{G}$ denote the set of irreducible complex characters of $G$. Since $G$ commutes with $\Delta_{k,0}$, each $\mathcal{P}_n$ decomposes orthogonally into $\chi$-isotypic subspaces $\mathcal{P}_n = \bigoplus_{\chi \in \widehat{G}} \mathcal{P}_{n,\chi}$ with $d(n, \chi) := \dim_{\CC} \mathcal{P}_{n,\chi}$. Fix an $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma)$-orthonormal basis $\{Y_{n,\chi,j}\}_{j=1}^{d(n,\chi)}$ of each nonzero $\mathcal{P}_{n,\chi}$. For $u \in \Cc(\Omega; \CC)$, define the radial mode coefficients
+and $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma) = \bigoplus_{n=0}^\infty \mathcal{P}_n$ orthogonally, where $-\Delta_{k,0} Y = \lambda_n Y$ with $\lambda_n := n(n + d_k - 2)$ for $Y \in \mathcal{P}_n$. When $N = 1$, $\mathcal{P}_0 = \Span\{1\}$ ($\lambda_0 = 0$), $\mathcal{P}_1 = \Span\{\sgn\}$ ($\lambda_1 = 2k = d_k - 1$), and $\mathcal{P}_n = \{0\}$ for $n \ge 2$. Let $\widehat{G}$ denote the set of irreducible complex characters of $G$, and write $\mathbf{1} \in \widehat{G}$ for the trivial character ($\mathbf{1}(g) \equiv 1$, so $\mathcal{P}_{0,\mathbf{1}} = \mathcal{P}_0 = \Span\{1\}$). Since $G$ commutes with $\Delta_{k,0}$, each $\mathcal{P}_n$ decomposes orthogonally into $\chi$-isotypic subspaces $\mathcal{P}_n = \bigoplus_{\chi \in \widehat{G}} \mathcal{P}_{n,\chi}$ with $d(n, \chi) := \dim_{\CC} \mathcal{P}_{n,\chi}$. Fix an $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma)$-orthonormal basis $\{Y_{n,\chi,j}\}_{j=1}^{d(n,\chi)}$ of each nonzero $\mathcal{P}_{n,\chi}$. For $u \in \Cc(\Omega; \CC)$, define the radial mode coefficients
 \[
   u_{n,\chi,j}(r) := \int_{\Sph^{N-1}} u(r\xi)\,\overline{Y_{n,\chi,j}(\xi)}\,h_k(\xi)\,\mathrm{d}\sigma(\xi) \in \Cc((r_1, r_2); \CC).
 \]
@@ -75,20 +75,20 @@ For every $u \in \Cc(\Omega; \CC)$:
   \end{aligned}
   \end{equation}
   where each integrand on the right-hand side belongs to $L^1(\Omega, \dmu)$.
-  \item \emph{(Lipschitz and $H_{k,0}^1$ extension for arbitrary $k \ge 0$).} Identity~\eqref{eq:jump_kernel} holds for every $u \in \Lipc(\Omega; \CC)$ (with $\nabla u$ understood almost everywhere by Rademacher's theorem). On any finite shell $A_N(r_1, r_2)$ ($0 < r_1 < r_2 < \infty$), $\Lipc(A_N; \CC) \subset H_{k,0}^1(A_N)$, and for every $u \in H_{k,0}^1(A_N)$ and every $k \ge 0$ (including $k(\alpha) > 1/2$), the weak gradient $\nabla u$ on $A_N \setminus \Sigma_R$ and the reflection difference quotients $(u - u \circ \sigma_\alpha)/\langle \alpha, \cdot \rangle$ (for $\alpha \in R^+$ with $k(\alpha) > 0$) lie in $L^2(A_N, \dmu)$ and satisfy
+  \item \emph{(Lipschitz and $H_{k,0}^1$ extension for arbitrary $k \ge 0$).} Identity~\eqref{eq:jump_kernel} holds for every $u \in \Lipc(\Omega; \CC)$ (with $\nabla u$ understood almost everywhere by Rademacher's theorem). On any finite shell $A_N(r_1, r_2)$ ($0 < r_1 < r_2 < \infty$), $\Lipc(A_N; \CC) \subset H_{k,0}^1(A_N)$, and the canonical map $H_{k,0}^1(A_N) \to L^2(A_N, \dmu)$ is injective, so the unweighted Dunkl form is closable on $L^2(A_N, \dmu)$ for every $k \ge 0$ (including non-$A_2$ weights $k(\alpha) > 1/2$). Moreover, for every $u \in H_{k,0}^1(A_N)$, the weak gradient $\nabla u$ on $A_N \setminus \Sigma_R$ and the active reflection difference quotients $(u - u \circ \sigma_\alpha)/\langle \alpha, \cdot \rangle$ ($\alpha \in \Ract^+ := \{\alpha \in R^+ : k(\alpha) > 0\}$) lie in $L^2(A_N, \dmu)$ and satisfy
   \begin{equation}\label{eq:unweighted_H1}
     \int_{A_N} |\nabla_k u|^2 \dmu
     = \int_{A_N} |\nabla u|^2 \dmu
-    + \frac{1}{2}\sum_{\alpha \in R^+} k(\alpha)\int_{A_N} \frac{|\alpha|^2}{\langle \alpha, x\rangle^2}|u(x) - u(\sigma_\alpha x)|^2 \dmu.
+    + \frac{1}{2}\sum_{\alpha \in \Ract^+} k(\alpha)\int_{A_N} \frac{|\alpha|^2}{\langle \alpha, x\rangle^2}|u(x) - u(\sigma_\alpha x)|^2 \dmu.
   \end{equation}
-  Consequently, for any $V \in C^1([r_1, r_2])$ with $V > 0$, both~\eqref{eq:mode_diag} and~\eqref{eq:jump_kernel} extend by density to all $u \in H_{k,0}^1(A_N(r_1, r_2))$.
+  Moreover, each radial mode coefficient $u_{n,\chi,j}$ belongs to $H_0^1((r_1, r_2), r^{d_k-1}\dr)$, and for any $V \in C^1([r_1, r_2])$ with $V > 0$, both~\eqref{eq:mode_diag} and~\eqref{eq:jump_kernel} (with reflection sum restricted to $\alpha \in \Ract^+$) extend by density to all $u \in H_{k,0}^1(A_N(r_1, r_2))$.
 \end{enumerate}
 \end{lemma}
 
 \begin{lemma}[First-mode spectral threshold]\label{lem:spectral_threshold}
-Let $\Ract := \{\alpha \in R : k(\alpha) > 0\}$ be the active root subsystem, and let $\Ract = \bigsqcup_{\ell=1}^r R_\ell$ be its unique decomposition into mutually orthogonal irreducible root subsystems spanning subspaces $W_1, \dots, W_r \subset \RR^N$ of dimensions $N_\ell := \dim W_\ell \ge 1$ with $\gamma_\ell := \sum_{\alpha \in R_\ell^+} k(\alpha) > 0$ \cite[Section~2.2]{Humphreys1990}. Set $V_0 := (\Span \Ract)^\perp$. Then:
+Let $\Ract := \{\alpha \in R : k(\alpha) > 0\}$ be the active root subsystem, and let $\Ract = \bigsqcup_{\ell=1}^r R_\ell$ be its unique decomposition into mutually orthogonal irreducible root subsystems spanning subspaces $E_1, \dots, E_r \subset \RR^N$ of dimensions $N_\ell := \dim E_\ell \ge 1$ with $\gamma_\ell := \sum_{\alpha \in R_\ell^+} k(\alpha) > 0$ \cite[Section~2.2]{Humphreys1990}. Set $E_0 := (\Span \Ract)^\perp$. Then:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-  \item $M_k$ is $G$-invariant, $M_k|_{V_0} = 0$, and $M_k|_{W_\ell} = \frac{2\gamma_\ell}{N_\ell}\,I_{W_\ell}$ for each $\ell = 1, \dots, r$; in particular,
+  \item $M_k$ is $G$-invariant, $M_k|_{E_0} = 0$, and $M_k|_{E_\ell} = \frac{2\gamma_\ell}{N_\ell}\,I_{E_\ell}$ for each $\ell = 1, \dots, r$; in particular,
   \[
     \opnorm{M_k} = \max_{1 \le \ell \le r} \frac{2\gamma_\ell}{N_\ell}
   \]
@@ -102,11 +102,11 @@ Let $\Ract := \{\alpha \in R : k(\alpha) > 0\}$ be the active root subsystem, an
   \[
     \acrit(R, k) = \frac{d_k - 1}{\opnorm{M_k}} \ge 1
   \]
-  is attained exclusively in degree $n = 1$, precisely on the top eigenspace
+  is attained exclusively in degree $n = 1$, precisely on the complexified top eigenspace
   \[
-    E_{\max}(M_k) := \bigoplus_{\ell \,:\, 2\gamma_\ell/N_\ell = \opnorm{M_k}} W_\ell \subset \RR^N \cong \mathcal{P}_1
+    E_{\max}(M_k) := \bigoplus_{\ell \,:\, 2\gamma_\ell/N_\ell = \opnorm{M_k}} (E_\ell \otimes_{\RR} \CC) \subset \CC^N \cong \mathcal{P}_1
   \]
-  (which is $G$-invariant, even though individual $W_\ell$ need not be $G$-invariant when $R \neq \Ract$), with strict inequality $\lambda_n / \mu_\chi > \acrit(R, k)$ for all $n \ge 2$ when $N \ge 2$. Moreover, for $k \not\equiv 0$:
+  (which is $G$-invariant, even though individual $E_\ell$ need not be $G$-invariant when $R \neq \Ract$), with strict inequality $\lambda_n / \mu_\chi > \acrit(R, k)$ for all $n \ge 2$ when $N \ge 2$. Moreover, for $k \not\equiv 0$:
   \[
     \acrit(R, k) = 1 \iff N = 1, \qquad
     \text{while } \acrit(R, k) \ge 1 + \frac{N - 1}{2\gamma_k} > 1 \quad \text{for every } N \ge 2.
