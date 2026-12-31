@@ -766,20 +766,77 @@ def build_send_guide(
             "| `canary_key.json` | " + _fmt_size_kb(out_dir / "canary_key.json") + " | **Đáp án Canary bí mật** | **TUYỆT ĐỐI KHÔNG GỬI** cho model phản biện (dùng tự chấm điểm khi `--import`). | — |"
         )
 
+    anti_band_aid_clause = (
+        f" (4) `Round {round_num} Anti-Band-Aid Audit` kiểm tra xem các bản vá từ vòng trước có che lỗi bằng giả thiết gượng ép, làm yếu định lý chính hay tạo mâu thuẫn mới không,"
+        if round_num >= 2
+        else ""
+    )
+    tag_idx = "(5)" if round_num >= 2 else "(4)"
+
     lines.extend([
         "",
         "---",
         "",
-        "## 2. Quy trình 3 bước nhanh cho mỗi đợt gửi",
+        "## 2. Câu prompt copy-paste sẵn cho từng chế độ",
         "",
-        "1. **Gửi phản biện (1 phiên = 1 tệp `.md` — chuẩn đóng đinh chặt sắt):**",
-        "   - Mở phiên chat mới trên model ngoài (ví dụ Claude, GPT, Grok, Perplexity…), đính kèm **đúng 1 tệp `.md`** theo bảng trên và gõ ngắn: *\"Hãy phản biện thật gay gắt theo đúng tinh thần đóng đinh chặt sắt trong tệp đính kèm (cấm khen xã giao, bắt buộc đủ Top 3 Kill-Shots, Bảng kiểm phủ 100% định lý và tự kiểm lượng từ trước khi cáo buộc lỗi), rồi xuất kết quả thành đúng 1 tệp Markdown đúng tên quy định ghi rõ số vòng và tên mô hình thật.\"*",
-        "   - Nếu muốn phản biện mù thật sự, **bắt buộc mở phiên chat hoàn toàn mới** (không chung hội thoại với Full Review).",
-        "2. **Lưu tệp kết quả trả về:**",
-        f"   - Tải/lưu tất cả các tệp `.md` phản biện nhận được vào ngay thư mục `docs/referee_pack/round{round_num}/` này (đúng quy ước `round{round_num}_<role>_<model>_{slug}.md`).",
-        "3. **Nhập và lưu trữ vĩnh viễn vào Git:**",
-        f"   - Báo lại cho trợ lý chạy `referee_pack.py --paper {slug} --import --round {round_num} --review ... --blind ...`.",
-        f"   - Script sẽ tự kiểm tra hash/round/model và tự động sao lưu nguyên văn toàn bộ báo cáo của vòng này vào `docs/referee_raw/round{round_num}/` (được lưu trong Git, tách bạch hoàn toàn từng vòng).",
+        "> **Lưu ý:** Mỗi chế độ mở **1 phiên chat hoàn toàn mới** trên mô hình ngoài (ví dụ Claude, GPT, Grok, Perplexity…), đính kèm **đúng 1 tệp `.md`** tương ứng và dán nguyên khối prompt bên dưới.",
+        "",
+        "### 2.1. Phản biện Toàn văn (Full Review)",
+        "",
+        (
+            f"- **Đính kèm:** `full/01_full_review_pack.md` *(tùy chọn kèm `full/{slug}.pdf` nếu nền tảng cho phép 2 tệp)*"
+            if has_pdf
+            else "- **Đính kèm duy nhất:** `full/01_full_review_pack.md`"
+        ),
+        "",
+        "```text",
+        f"Hãy đóng vai phản biện đối kháng gay gắt nhất của tạp chí toán học hàng đầu và thực hiện đúng toàn bộ hướng dẫn trong tệp đính kèm (Round {round_num}, hash `{mh}`). Cấm khen xã giao, mặc định giả định bác bỏ cho đến khi kiểm chứng từng dòng; bắt buộc có đủ: (1) `# Top 3 Kill-Shots`, (2) Bảng kiểm phủ 100% toàn bộ {claim_count} định lý/bổ đề/mệnh đề/hệ quả (`VERIFIED`/`GAP`/`BROKEN`/`UNVERIFIED`), (3) Active Falsification trên các miền biên cực trị và tự kiểm tra thứ tự lượng từ (`∀` vs `∃`) trước khi gọi bất kỳ kết quả nào là `BROKEN`,{anti_band_aid_clause} {tag_idx} gắn thẻ trích dẫn `[Verified DOI/arXiv/URL]` hoặc `[From Memory — Needs API Check]`. Giữ nguyên đầy đủ các thẻ metadata ở đầu báo cáo (`<!-- referee-round: {round_num} -->`, `<!-- referee-pack-hash: {mh} -->`, `<!-- referee-model: <tên-mô-hình-thật-của-bạn> -->`), và xuất toàn bộ báo cáo thành đúng 1 tệp Markdown có tên `round{round_num}_full_review_<model>_{slug}.md`.",
+        "```",
+        "",
+        "### 2.2. Phản biện Mù Đầy đủ (Blind Tier 1 — phiên chat mới, KHÔNG gửi kèm `full/`)",
+        "",
+        "- **Đính kèm duy nhất:** `blind/02_blind_reconstruction_pack.md`",
+        "",
+        "```text",
+        f"Hãy thực hiện phản biện mù (Blind Proof Reconstruction — Tier 1, Round {round_num}, hash `{mh}`) theo đúng hướng dẫn trong tệp đính kèm. Đừng tin mặc định bất kỳ bất đẳng thức, chiều dấu, hằng số hay giả thiết nào — hãy chủ động kiểm tra bằng tay trên các trường hợp biên cực trị để săn lỗi sai, dấu đảo ngược hoặc giả thiết ẩn. Bắt buộc có `# Top 3 Kill-Shots (Blind Tier 1)`, phân tích đủ 5 trường (`Strategy`, `Hidden assumptions`, `Stuck at`, `Confidence`, `Suspected false / too strong`) cho MỌI nhãn `\\label{{...}}` có trong tệp, tự kiểm tra lượng từ trước khi gọi `BROKEN`, và Bảng kiểm phủ 100% nhãn. Giữ nguyên thẻ metadata đầu file (`<!-- referee-round: {round_num} -->`, `<!-- referee-pack-hash: {mh} -->`, `<!-- blind-model: <tên-mô-hình-thật-của-bạn> -->`), xuất đúng 1 tệp Markdown tên `round{round_num}_blind_tier1_<model>_{slug}.md`.",
+        "```",
+        "",
+        "### 2.3. Phản biện Mù Gọn (Blind Tier 0 — phiên chat mới, KHÔNG gửi kèm Tier 1 hay `full/`)",
+        "",
+        "- **Đính kèm duy nhất:** `blind/02_blind_tier0_pack.md`",
+        "",
+        "```text",
+        f"Hãy thực hiện phản biện mù chỉ từ các định nghĩa và định lý chính (Blind Proof Reconstruction — Tier 0, Round {round_num}, hash `{mh}`) theo đúng hướng dẫn trong tệp đính kèm. Cấm bỏ qua bước hay dùng lập luận \"hiển nhiên/tiêu chuẩn\"; bắt buộc có `# Top 3 Kill-Shots (Blind Tier 0)`, phân tích đủ 5 trường (`Strategy`, `Hidden assumptions`, `Stuck at`, `Confidence`, `Suspected false / too strong`) cho MỌI nhãn `\\label{{...}}` trong tệp, tự kiểm tra lượng từ trước khi gọi `BROKEN`, và Bảng kiểm phủ 100% nhãn. Giữ nguyên thẻ metadata đầu file (`<!-- referee-round: {round_num} -->`, `<!-- referee-pack-hash: {mh} -->`, `<!-- blind-model: <tên-mô-hình-thật-của-bạn> -->`), xuất đúng 1 tệp Markdown tên `round{round_num}_blind_tier0_<model>_{slug}.md`.",
+        "```",
+    ])
+    if has_lean_blind:
+        lines.extend([
+            "",
+            "### 2.4. Dịch ngược Mù Lean 4 (Blind Lean — phiên chat mới, TUYỆT ĐỐI không gửi kèm `.tex`/`.pdf`)",
+            "",
+            "- **Đính kèm duy nhất:** `blind/03_lean_backtranslation_pack.md`",
+            "",
+            "```text",
+            f"Hãy thực hiện dịch ngược mù mã Lean 4 sang tiếng Anh toán học (Blind Lean Back-Translation, Round {round_num}, hash `{mh}`) theo đúng hướng dẫn trong tệp đính kèm. Chỉ dịch đúng nghĩa hình thức mà chữ ký Lean thực sự chứng minh (không suy đoán theo tên định lý); bắt buộc liệt kê đủ 6 mục (`Quantifiers & domains`, `Hypotheses`, `Conclusion`, `Coercions / junk-value risks`, `Vacuity witness`, `Axioms / sorry`) cho TỪNG khai báo trong tệp và chỉ rõ mọi giả thiết thừa/biến không dùng/file rỗng. Giữ nguyên thẻ metadata đầu file (`<!-- referee-round: {round_num} -->`, `<!-- referee-pack-hash: {mh} -->`, `<!-- blind-model: <tên-mô-hình-thật-của-bạn> -->`), xuất đúng 1 tệp Markdown tên `round{round_num}_blind_lean_<model>_{slug}.md`.",
+            "```",
+        ])
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 3. Lưu tệp trả về & Nhập kết quả vào Harness",
+        "",
+        f"1. **Lưu tệp kết quả:** Tải/lưu tất cả các tệp `.md` phản biện nhận được vào ngay thư mục `docs/referee_pack/round{round_num}/` này (đúng quy ước `round{round_num}_<role>_<model>_{slug}.md`).",
+        "2. **Nhập và lưu trữ vĩnh viễn vào Git:** Chạy (hoặc báo trợ lý chạy):",
+        "",
+        "```bash",
+        f"~/.venv/bin/python shared/scripts/referee_pack.py --paper {slug} --import --round {round_num} \\",
+        f"  --review docs/referee_pack/round{round_num}/round{round_num}_full_review_<model>_{slug}.md \\",
+        f"  --blind docs/referee_pack/round{round_num}/round{round_num}_blind_tier1_<model>_{slug}.md",
+        "```",
+        "",
+        f"Script sẽ tự kiểm tra hash/round/model/canary và tự động sao lưu nguyên văn toàn bộ báo cáo của vòng này vào `docs/referee_raw/round{round_num}/` (được lưu trong Git, tách bạch hoàn toàn từng vòng).",
         "",
     ])
     return "\n".join(lines)

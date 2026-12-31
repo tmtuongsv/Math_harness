@@ -23,7 +23,7 @@
     "shared/scripts/check_citations.py": "ab3ef869c79984b462bff25e663a93164d93cba17bec184e524dc57e9ecc3e89",
     "shared/scripts/checklist.py": "c2bbd003150142cf8a139283d989f8bd59312937a64e14646f14183064dd9fe8",
     "shared/scripts/claims_audit.py": "44b55985bd49b2bafcc2cb2d19f04af75ed897e18cdb713241e89b24be683de8",
-    "shared/scripts/idea_novelty_pack.py": "bb4bb9310c308d60bfd935aa19b2f595590ff743b1c3954c9a1e5f910f780ab4",
+    "shared/scripts/idea_novelty_pack.py": "49678224deb1ec34b123376692f2512e971ebedb9f607890d98d8a3cec8e6e8e",
     "shared/scripts/integrity.py": "d77e24c3f99ef814dcf183aa45623acc717264a8aaf15e55bfcab35e84bbcea1",
     "shared/scripts/lean_audit.py": "4344465545a9248666f2b4ae912afe6d602fd79bfff18666ea8b29abd70483b9",
     "shared/scripts/lean_statement.py": "a79f4a59cfcf9bfdb4cab258a629e5311482c958a5ac30ac22c594ec9f47c9e3",
@@ -34,7 +34,7 @@
     "shared/scripts/paper_state.py": "176b4e9938f2ba258f90064f8b75501e03d6679652a974879257ff9c32007cfb",
     "shared/scripts/referee_assurance.py": "3428854dce97a29c7c933b8efecf712e40faa1a45a741e82667c6181b0d1a740",
     "shared/scripts/referee_findings.py": "5d543c291394a381620a8bb89c9abdc331d2676bdf195b6eb91d0014ea414990",
-    "shared/scripts/referee_pack.py": "7f65d95f571848dc15471f891b41df85c154cbc18f683829f7b21fa5be962c6e",
+    "shared/scripts/referee_pack.py": "9416b7dfaeee0c0a11b29818009cc4d18c1338025337f429c30118dc1eacbdc9",
     "shared/scripts/release_gate.py": "9ab436c55922a64a67a18f94f9071c31e46197ed735149723a437d78fd4f8c65",
     "shared/scripts/run_py_check.py": "28887395c7ce74c745df1d5cd5d018a9ba17736043c1976752d55b24cb22aef6",
     "shared/scripts/signoff.py": "276cece45ddf195567ae3d2be155b63d9add5074e2513b5e94d2037d24459eb5",
@@ -62,5 +62,5 @@
     "shared/templates/paper_template/manuscript/sections/03_main_results.tex": "4c9a3558ecb81785393aa5efe418d32c8203f43258c2f688c6a18f46747954b4",
     "shared/templates/paper_template/manuscript/sections/04_proofs.tex": "7ed3bc7cb26df1a36a862b3f23781364129550a28a52391532812d326671955b"
   },
-  "generated_at": "2026-12-31T15:31:57+00:00"
+  "generated_at": "2026-12-31T17:11:26+00:00"
 }

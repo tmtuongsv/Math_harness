@@ -285,6 +285,11 @@ def build_vietnamese_guide(
     bp_hash: str,
 ) -> str:
     slug = idea_dir.name
+    anti_band_aid_clause = (
+        f" (5) `Round {round_num} Anti-Band-Aid Audit` kiểm tra xem các bản sửa từ vòng trước có che lỗ hổng bằng giả thiết gượng ép hay làm suy yếu định lý chính không,"
+        if round_num >= 2
+        else ""
+    )
     return f"""# Hướng Dẫn Gửi Phản Biện Tính Mới Vòng Ý Tưởng — Round {round_num}
 
 - **Ý tưởng:** `{slug}`
@@ -295,18 +300,29 @@ def build_vietnamese_guide(
 
 ## 1. Gửi Phản Biện Đầy Đủ (*Hostile Novelty Editor*)
 
-- **Tệp gửi đi:** `full/01_hostile_novelty_editor.md`
+- **Đính kèm duy nhất:** `full/01_hostile_novelty_editor.md`
 - **Gợi ý mô hình:**
-  - **Chat 1 (Claude Opus/Sonnet hoặc GPT-6/o3):** Tải/dán toàn bộ `full/01_hostile_novelty_editor.md` và nhắn thêm:
-    > *"Hãy phản biện thật gay gắt theo đúng tiêu chuẩn đóng đinh chặt sắt trong file này (cấm khen xã giao, bắt buộc đủ Top 3 Kill-Shots, Rename/Folklore Test, Vacuity Test, Bảng phủ 100% định lý và tự kiểm lượng từ trước khi cáo buộc lỗi), rồi trả về đúng 1 file Markdown đặt tên theo mẫu `round{round_num}_novelty_editor_<model-slug>_{slug}.md`."*
-  - **Chat 2 (Perplexity / GPT có tìm kiếm web — khuyên dùng để quét tài liệu 2023–2026):** Gửi cùng tệp `full/01_hostile_novelty_editor.md` để quét trùng lặp trực tiếp trên arXiv / MathSciNet / tạp chí.
-- **Lưu file trả về** (ví dụ đặt ngay vào `ideas/{slug}/novelty_pack/round{round_num}/replies/`):
+  - **Chat 1 (Claude Opus/Sonnet hoặc GPT/o3):** Thẩm định sâu cấu trúc toán học, phản ví dụ, Rename/Folklore Test và Vacuity Test.
+  - **Chat 2 (Perplexity / mô hình có tìm kiếm web — khuyên dùng để quét tài liệu 2023–2026):** Gửi cùng tệp `full/01_hostile_novelty_editor.md` để quét trùng lặp trực tiếp trên arXiv / MathSciNet / tạp chí.
+- **Câu prompt copy-paste sẵn:**
+
+```text
+Hãy đóng vai Tổng biên tập phản biện tính mới gay gắt nhất (Hostile Novelty Editor, Round {round_num}, hash `{bp_hash}`) và thực hiện đúng toàn bộ hướng dẫn trong tệp đính kèm. Cấm khen xã giao, mặc định giả định từ chối (KILL) cho đến khi kiểm chứng; bắt buộc có đủ: (1) `# Top 3 Kill-Shots`, (2) Rename/Folklore Test dịch sang ngôn ngữ các nhánh lân cận để săn trùng lặp tài liệu, (3) Vacuity & Triviality Test + Active Falsification trên các miền biên cực trị (tự kiểm tra thứ tự lượng từ `∀` vs `∃` trước khi gọi bất kỳ phát biểu nào là `BROKEN`), (4) Bảng kiểm phủ 100% toàn bộ định lý đề xuất (`VERIFIED`/`GAP`/`BROKEN`/`UNVERIFIED`),{anti_band_aid_clause} và gắn thẻ trích dẫn `[Verified DOI/arXiv/URL]` hoặc `[From Memory — Needs API Check]`. Giữ nguyên đầy đủ các thẻ metadata ở đầu file (`<!-- idea-pack-slug: {slug} -->`, `<!-- idea-round: {round_num} -->`, `<!-- idea-pack-hash: {bp_hash} -->`, `<!-- reviewer-role: novelty_editor -->`, `<!-- reviewer-model: <tên-mô-hình-thật-của-bạn> -->`), xuất đúng 1 tệp Markdown tên `round{round_num}_novelty_editor_<model-slug>_{slug}.md`.
+```
+
+- **Lưu file trả về** (đặt ngay vào `ideas/{slug}/novelty_pack/round{round_num}/replies/`):
   - `round{round_num}_novelty_editor_<model-slug>_{slug}.md`
 
 ## 2. Gửi Phản Biện Mù Tài Liệu (*Blind Novelty Probe* — Chống Thiên Kiến Neo)
 
-- **Tệp gửi đi:** `blind/02_blind_novelty_probe.md` *(đã cắt sạch danh sách tài liệu & lời tự đánh giá tính mới của tác giả)*
+- **Đính kèm duy nhất:** `blind/02_blind_novelty_probe.md` *(đã cắt sạch danh sách tài liệu & lời tự đánh giá tính mới của tác giả)*
 - **Quan trọng:** Mở **một phiên chat hoàn toàn mới** (tốt nhất ở họ mô hình khác) và **CHỈ** gửi tệp `blind/02_blind_novelty_probe.md`, tuyệt đối không gửi kèm `blueprint.md` hay tệp ở mục 1.
+- **Câu prompt copy-paste sẵn:**
+
+```text
+Hãy thực hiện kiểm tra tính mới mù tài liệu (Blind Novelty Probe, Round {round_num}, hash `{bp_hash}`) theo đúng hướng dẫn trong tệp đính kèm. Đừng tin mặc định bất kỳ phát biểu nào là mới hay đúng; bắt buộc có đủ: (1) `## 1. Blind Verdict` (`GENUINELY NEW` | `PARTIALLY KNOWN` | `LIKELY FOLKLORE` | `SUSPECTED FALSE`), (2) `## 2. Top 3 Kill-Shots (Blind)`, (3) `## 3. Independent Prior-Art Recognition (Rename / Folklore Test)` (gắn thẻ `[Verified DOI/arXiv/URL]` hoặc `[From Memory — Needs API Check]`), (4) `## 4. Theorem-by-Theorem Triviality, Vacuity & Counterexample Audit` phủ 100% định lý (tự kiểm tra lượng từ trước khi gọi `BROKEN`), và (5) `## 5. Most Surprising vs. Weakest Claim`. Giữ nguyên đầy đủ các thẻ metadata đầu file (`<!-- idea-pack-slug: {slug} -->`, `<!-- idea-round: {round_num} -->`, `<!-- idea-pack-hash: {bp_hash} -->`, `<!-- reviewer-role: blind_novelty -->`, `<!-- reviewer-model: <tên-mô-hình-thật-của-bạn> -->`), xuất đúng 1 tệp Markdown tên `round{round_num}_blind_novelty_<model-slug>_{slug}.md`.
+```
+
 - **Lưu file trả về:**
   - `round{round_num}_blind_novelty_<model-slug>_{slug}.md`
 
