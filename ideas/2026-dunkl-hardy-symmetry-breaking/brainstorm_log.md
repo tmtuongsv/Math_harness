@@ -81,3 +81,24 @@
 - **Strategic Decision (Approved by User):**
   - **Paper 1 (Direction A — Current Blueprint):** Revised `blueprint.md` around Main Theorems 1–2 and Propositions 1–2 with honest venue calibration (*J. Geom. Anal.* reach; *ANS* / *JMAA* / *CCM* target; *Arch. Math.* / *Proc. AMS* safe) and trimmed Lean 4 Tier 2 scope.
   - **Paper 2 (Direction C — Parked in `future_directions.md`):** Second-order weighted Dunkl Hardy–Rellich symmetrization thresholds and symmetry breaking, to be initiated immediately after completing Paper 1.
+
+
+---
+
+## Round 3c — External Multi-Family Novelty Audit (Round 2) & Concave-Envelope Upgrade (2026-12-31)
+
+- **Imported Round 2 external reviews (`idea_novelty_pack.py --import --round 2`):**
+  - 5 formatted reviews imported across 3 independent model families (`claude`, `grok`, `openai`) into `novelty_raw/round2/` and `novelty_report.md`:
+    - Editor verdicts: Claude Sonnet 5.6 (`GO WITH SCOPE REVISION`), Grok 4.5 (`GO WITH SCOPE REVISION`), GPT-6 (`PIVOT`).
+    - Blind verdicts: Claude Sonnet 5.6 (`PARTIALLY KNOWN`), Grok 4.5 (`PARTIALLY KNOWN`), plus 6th combined GPT-6 report archived at `novelty_raw/round2/bao_cao_phan_bien_4_tai_lieu_gpt-6_2026-12-31.md` (`SUSPECTED FALSE` due to a quantifier error: testing $V = r^\beta$ everywhere against the existential statement $\exists V$, which is in fact the complementary everywhere-crossing half of the $W \ge 0$ dichotomy).
+- **Literature & rigor upgrades incorporated into `blueprint.md` (`hash = a7d103d275f7`):**
+  - Added Crossref- and PDF-verified references **Dao–Duy–Lam–Nguyen (2023)** (*Acta Math. Vietnam.* 48(1), 133–149, `10.1007/s40306-022-00494-x`) and **Anoop–Parui (2019)** (*Collect. Math.* 70(3), 367–398, `10.1007/s13348-018-0235-9`); clarified **Duy–Lam–Lu (2022)** monomial weights and NNP Theorem 1.1 vs 1.2 regularity; replaced `(C) <=> (B)` with the 3-line radial slicing argument $v_\xi(x) = u(|x|\xi)$; honestly scoped $rV' \le V$ vs the genuinely new spectral window $V < rV' \le \alpha_{\mathrm{crit}} V$ (non-empty iff $N \ge 2$).
+  - Closed all functional-analytic gaps: $\operatorname{Lip}_c \subset H_{k,0}^1$ via MVT + DCT, $H_{k,0}^1$ control of $\nabla u$ and jump quotients for all $k \ge 0$ directly from $V \equiv 1$, normal-contraction closure $T \circ u \in H_{k,0}^1$ via weak compactness + lower semicontinuity, and logarithmic cutoff non-attainment for Corollary 2(1).
+  - Fixed all wording bugs: "top eigenspace of $M_k$" (for reducible $R_{\mathrm{act}}$ such as $B_2$ with $k_s = 0$), "attained exclusively in degree $n = 1$", "integrated dominance" (not pointwise), real-valued sign-changing, within-degree ties in Example 1, and zero citation leaks inside `<!-- blind-theorems -->`.
+- **Breakthrough upgrade (Main Theorem 2 — Exact Concave-Envelope Variational Characterization for $W \ge 0$):**
+  - Directly solved Claude's open "tier-raising upgrade": proved the 1D concave-envelope duality $\sup\{\int w |f|^2 : w \ge 0, -d^2/ds^2 \ge w\} = \int |(\widehat{|f|})'|^2\,ds$ and exact NSC $\int |(\widehat{f} - f)'|^2 + \int \tilde{q}_{n,\chi} f^2 \ge 0$ for all $(n, \chi)$ and $f \in C_c^\infty((S_-, S_+))$ on **any** radial domain $\Omega = \{r_1 < |x| < r_2\}$ ($0 \le r_1 < r_2 \le \infty$).
+  - Yields in one stroke: (a) everywhere-crossing breakdown for constant $W = \Lambda_1 > 0$; (b) narrow local crossing persistence on arbitrary radial domains via a 10-line concave-Harnack argument; and (c) **strict insufficiency of the Dirichlet Green's-function / concave-only condition** $\int \tilde{q}_{1,\chi} \varphi^2 > 0$, verified numerically on real smooth Dunkl weights on $[1, 2]$ for $\mathbb{Z}_2^2$, $A_2$, and $A_1$ in `experiments/verify_round4_concave_nsc.py` (`ALL ROUND 4 CONCAVE-ENVELOPE & EDGE-CASE CHECKS PASSED`).
+- **Exported Round 3 Novelty Pack (`hash = a7d103d275f7`, `0` blind leaks):**
+  - `novelty_pack/round3/full/01_hostile_novelty_editor.md`
+  - `novelty_pack/round3/blind/02_blind_novelty_probe.md`
+  - `novelty_pack/round3/00_HUONG_DAN_GUI_PHAN_BIEN_Y_TUONG_ROUND3.md`

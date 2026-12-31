@@ -1,0 +1,45 @@
+{
+  "idea": "2026-dunkl-hardy-symmetry-breaking",
+  "round": 3,
+  "blueprint_hash": "a7d103d275f7",
+  "imported_at": "2026-12-31T14:00:51+00:00",
+  "families": [
+    "grok",
+    "openai",
+    "perplexity"
+  ],
+  "reviews": [
+    {
+      "file": "round3_novelty_editor_gpt-6_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "editor",
+      "model": "GPT-6",
+      "family": "openai",
+      "verdict": "KILL",
+      "sha256": "6d213b4a539e"
+    },
+    {
+      "file": "round3_novelty_editor_perplexity_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "editor",
+      "model": "perplexity",
+      "family": "perplexity",
+      "verdict": "GO WITH SCOPE REVISION",
+      "sha256": "f7bc8352a990"
+    },
+    {
+      "file": "round3_blind_novelty_gpt-6_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "blind",
+      "model": "GPT-6",
+      "family": "openai",
+      "verdict": "PARTIALLY KNOWN",
+      "sha256": "e15b73ef6945"
+    },
+    {
+      "file": "round3_blind_novelty_grok-4-5_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "blind",
+      "model": "Grok 4.5 (xAI)",
+      "family": "grok",
+      "verdict": "PARTIALLY KNOWN",
+      "sha256": "975fd121b7a0"
+    }
+  ]
+}

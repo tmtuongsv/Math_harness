@@ -1,0 +1,760 @@
+{
+  "AnoopParui2019": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Hardy inequality and trace Hardy inequality for Dunkl gradient",
+      "authors": [
+        "V. P. Anoop",
+        "Sanjay Parui"
+      ],
+      "years": [
+        2018,
+        2019
+      ],
+      "venue": "Collectanea Mathematica",
+      "volume": "70",
+      "pages": "367-398",
+      "ids": {
+        "doi": "10.1007/s13348-018-0235-9"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "9b5b7ff08f394296",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "CazacuFidel2024": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "WEIGHTED HARDY–RELLICH TYPE INEQUALITIES:\nIMPROVED BEST CONSTANTS AND SYMMETRY BREAKING",
+      "authors": [
+        "Faculty of Mathematics and Computer Science\nUniversity of Bucharest\n14 Academiei Street\n010014 Bucharest, Romania",
+        "CRISTIAN CAZACU",
+        "IRINA FIDEL",
+        "Faculty of Mathematics and Computer Science\nUniversity of Bucharest\n14 Academiei Street\n010014 Bucharest, Romania\nirina.fidel@s.unibuc.ro"
+      ],
+      "years": [
+        2024,
+        2025
+      ],
+      "venue": "Revue Roumaine Mathematiques Pures Appliquees",
+      "volume": "LXIX",
+      "pages": "397-413",
+      "ids": {
+        "doi": "10.59277/rrmpa.2024.397.413"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "67adbfc24e697f88",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "DaiXu2015": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Analysis on h-Harmonics and Dunkl Transforms",
+      "authors": [
+        "Feng Dai",
+        "Yuan Xu"
+      ],
+      "years": [
+        2015
+      ],
+      "venue": "Advanced Courses in Mathematics - CRM Barcelona",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1007/978-3-0348-0887-3"
+      }
+    },
+    "title_sim": 0.977,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "36da7d8939da2d78",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "DaoDoDuy2026": {
+    "status": "verified",
+    "method": "arxiv",
+    "remote": {
+      "source": "arxiv",
+      "title": "Sharp Hardy-Rellich inequalities with remainder terms on cones and for antisymmetric functions",
+      "authors": [
+        "Nguyen Anh Dao",
+        "Anh Xuan Do",
+        "Nguyen Tuan Duy"
+      ],
+      "years": [
+        2026
+      ],
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2612.43311"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "arxiv"
+    ],
+    "hash": "05641dcc163dc958",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "DaoDuyLamNguyen2023": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Hardy-Sobolev Inequalities with Dunkl Weights",
+      "authors": [
+        "Dao Nguyen Anh",
+        "Nguyen Tuan Duy",
+        "Lam Hoang Nguyen",
+        "Nguyen Van Phong"
+      ],
+      "years": [
+        2023
+      ],
+      "venue": "Acta Mathematica Vietnamica",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1007/s40306-022-00494-x"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "18662966d00013ae",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "DevyverFraasPinchover2014": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Optimal hardy weight for second-order elliptic operator: An answer to a problem of Agmon",
+      "authors": [
+        "Baptiste Devyver",
+        "Martin Fraas",
+        "Yehuda Pinchover"
+      ],
+      "years": [
+        2014
+      ],
+      "venue": "Journal of Functional Analysis",
+      "volume": "266",
+      "pages": "4422-4489",
+      "ids": {
+        "doi": "10.1016/j.jfa.2014.01.017"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "03460dcac111dc28",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "DoLamLu2024": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A New Approach to Weighted Hardy-Rellich Inequalities: Improvements, Symmetrization Principle and Symmetry Breaking",
+      "authors": [
+        "Anh Xuan Do",
+        "Nguyen Lam",
+        "Guozhen Lu"
+      ],
+      "years": [
+        2024
+      ],
+      "venue": "The Journal of Geometric Analysis",
+      "volume": "34",
+      "pages": null,
+      "ids": {
+        "doi": "10.1007/s12220-024-01812-5"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "2273da976191a586",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Dunkl1989": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Differential-difference operators associated to reflection groups",
+      "authors": [
+        "Charles F. Dunkl"
+      ],
+      "years": [
+        1989,
+        2010
+      ],
+      "venue": "Transactions of the American Mathematical Society",
+      "volume": "311",
+      "pages": "167-183",
+      "ids": {
+        "doi": "10.1090/s0002-9947-1989-0951883-8"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "fc5f01364e68b4c2",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "DuyLamLu2022": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "p-Bessel Pairs, Hardy’s Identities and Inequalities and Hardy–Sobolev Inequalities with Monomial Weights",
+      "authors": [
+        "Nguyen Tuan Duy",
+        "Nguyen Lam",
+        "Guozhen Lu"
+      ],
+      "years": [
+        2022
+      ],
+      "venue": "The Journal of Geometric Analysis",
+      "volume": "32",
+      "pages": null,
+      "ids": {
+        "doi": "10.1007/s12220-021-00847-2"
+      }
+    },
+    "title_sim": 0.99,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "ce06b3cc3900b9cd",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "FukushimaOshimaTakeda2011": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Dirichlet Forms and Symmetric Markov Processes",
+      "authors": [
+        "Masatoshi Fukushima",
+        "Yoichi Oshima",
+        "Masayoshi Takeda"
+      ],
+      "years": [
+        2010,
+        2017
+      ],
+      "venue": "",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1515/9783110218091"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 1,
+    "loc_diff": [],
+    "notes": [
+      "year differs by 1 (online/print, translation, or edition)"
+    ],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "174aa557621ea0ca",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "GesztesyPang2025": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Optimal power‐weighted Birman–Hardy–Rellich‐type inequalities on finite intervals and annuli",
+      "authors": [
+        "Fritz Gesztesy",
+        "Michael M. H. Pang"
+      ],
+      "years": [
+        2025
+      ],
+      "venue": "Bulletin of the London Mathematical Society",
+      "volume": "57",
+      "pages": "1819-1840",
+      "ids": {
+        "doi": "10.1112/blms.70063"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "d153df9ff1f4ac30",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "GhoussoubMoradifam2011": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Bessel pairs and optimal Hardy and Hardy–Rellich inequalities",
+      "authors": [
+        "Nassif Ghoussoub",
+        "Amir Moradifam"
+      ],
+      "years": [
+        2010,
+        2011
+      ],
+      "venue": "Mathematische Annalen",
+      "volume": "349",
+      "pages": "1-57",
+      "ids": {
+        "doi": "10.1007/s00208-010-0510-x"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "21f57a612f3e5691",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "GhoussoubMoradifam2013": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Functional Inequalities: New Perspectives and New Applications",
+      "authors": [
+        "Nassif Ghoussoub",
+        "Amir Moradifam"
+      ],
+      "years": [
+        2013,
+        2014
+      ],
+      "venue": "Mathematical Surveys and Monographs",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1090/surv/187"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "77276b622db31bf0",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Humphreys1990": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Reflection Groups and Coxeter Groups",
+      "authors": [
+        "James E. Humphreys"
+      ],
+      "years": [
+        1990,
+        2012
+      ],
+      "venue": "",
+      "volume": null,
+      "pages": null,
+      "ids": {
+        "doi": "10.1017/cbo9780511623646"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "397c1136268b024c",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "LyuJinShenTang2023": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Weighted Hardy–Rellich Inequality for Dunkl Operators",
+      "authors": [
+        "Jielin Lyu",
+        "Yongyang Jin",
+        "Shoufeng Shen",
+        "Li Tang"
+      ],
+      "years": [
+        2023
+      ],
+      "venue": "Mathematics",
+      "volume": "11",
+      "pages": "1487",
+      "ids": {
+        "doi": "10.3390/math11061487"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "6cc12b58b514ea52",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "NguyenNguyenPham2025": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Hardy inequalities with Bessel pair for Dunkl operator",
+      "authors": [
+        "Duy Tuan Nguyen",
+        "Phong Van Nguyen",
+        "Hien Thi Thu Pham"
+      ],
+      "years": [
+        2025
+      ],
+      "venue": "Advanced Nonlinear Studies",
+      "volume": "25",
+      "pages": "1127-1141",
+      "ids": {
+        "doi": "10.1515/ans-2023-0198"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "e18787cabff3a376",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "PinchoverTintarev2006": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "A ground state alternative for singular Schrödinger operators",
+      "authors": [
+        "Yehuda Pinchover",
+        "Kyril Tintarev"
+      ],
+      "years": [
+        2005,
+        2006
+      ],
+      "venue": "Journal of Functional Analysis",
+      "volume": "230",
+      "pages": "65-77",
+      "ids": {
+        "doi": "10.1016/j.jfa.2005.05.015"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "f6808fde7be3de75",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Rosler2003": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Dunkl Operators: Theory and Applications",
+      "authors": [
+        "Margit Rösler"
+      ],
+      "years": [
+        2003,
+        2007
+      ],
+      "venue": "Lecture Notes in Mathematics Orthogonal Polynomials and Special Functions",
+      "volume": null,
+      "pages": "93-135",
+      "ids": {
+        "doi": "10.1007/3-540-44945-0_3"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "1f9929d9b10de301",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "RoslerVoit1998": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Markov Processes Related with Dunkl Operators",
+      "authors": [
+        "Margit Rösler",
+        "Michael Voit"
+      ],
+      "years": [
+        1998,
+        2002
+      ],
+      "venue": "Advances in Applied Mathematics",
+      "volume": "21",
+      "pages": "575-643",
+      "ids": {
+        "doi": "10.1006/aama.1998.0609"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "1fe9f3ce902c70a6",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "TangChenShenJin2022": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Hardy-Rellich Type Inequalities Associated with Dunkl Operators",
+      "authors": [
+        "Li Tang",
+        "Haiting Chen",
+        "Shoufeng Shen",
+        "Yongyang Jin"
+      ],
+      "years": [
+        2022
+      ],
+      "venue": "Chinese Annals of Mathematics, Series B",
+      "volume": "43",
+      "pages": "281-294",
+      "ids": {
+        "doi": "10.1007/s11401-022-0317-6"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "d3524f3ba9996fe6",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Velicu2020JFA": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Sobolev-type inequalities for Dunkl operators",
+      "authors": [
+        "Andrei Velicu"
+      ],
+      "years": [
+        2020
+      ],
+      "venue": "Journal of Functional Analysis",
+      "volume": "279",
+      "pages": "108695",
+      "ids": {
+        "doi": "10.1016/j.jfa.2020.108695"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "e8cfce664ebfaa82",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Velicu2021CCM": {
+    "status": "verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "Hardy-type inequalities for Dunkl operators with applications to many-particle Hardy inequalities",
+      "authors": [
+        "Andrei Velicu"
+      ],
+      "years": [
+        2020,
+        2021
+      ],
+      "venue": "Communications in Contemporary Mathematics",
+      "volume": "23",
+      "pages": "2050024",
+      "ids": {
+        "doi": "10.1142/s0219199720500248"
+      }
+    },
+    "title_sim": 1.0,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "cff173de34bbbf19",
+    "checked_at": "2026-12-31T14:08:26+00:00",
+    "cmp_version": 2
+  },
+  "Wang2022ANS": {
+    "status": "manual-verified",
+    "method": "crossref",
+    "remote": {
+      "source": "crossref",
+      "title": "<i>L</i>\n                    <sup>\n                      <i>p</i>\n                    </sup>\n                    Hardy's identities and inequalities for Dunkl operators",
+      "authors": [
+        "Jianxiong Wang"
+      ],
+      "years": [
+        2022
+      ],
+      "venue": "Advanced Nonlinear Studies",
+      "volume": "22",
+      "pages": "416-435",
+      "ids": {
+        "doi": "10.1515/ans-2022-0020"
+      }
+    },
+    "title_sim": 0.846,
+    "author_ok": true,
+    "year_delta": 0,
+    "loc_diff": [],
+    "notes": [
+      "partial match (title_sim=0.846, year_delta=0); check translation/edition/title"
+    ],
+    "tried": [
+      "crossref-doi"
+    ],
+    "hash": "a5f67297f1c83343",
+    "checked_at": "2026-12-31T14:14:09+00:00",
+    "cmp_version": 2,
+    "manual_note": "Verified exact metadata via Crossref DOI 10.1515/ans-2022-0020 (Jianxiong Wang, Adv. Nonlinear Stud. 22(1), 2022, 416-435); weak score was caused solely by HTML <i>L</i><sup><i>p</i></sup> tags in Crossref XML."
+  }
+}

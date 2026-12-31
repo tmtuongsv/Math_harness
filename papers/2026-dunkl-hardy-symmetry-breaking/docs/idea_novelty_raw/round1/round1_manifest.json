@@ -1,0 +1,61 @@
+{
+  "idea": "2026-dunkl-hardy-symmetry-breaking",
+  "round": 1,
+  "blueprint_hash": "d2d130725bee",
+  "imported_at": "2026-12-31T02:11:01+00:00",
+  "families": [
+    "claude",
+    "grok",
+    "openai"
+  ],
+  "reviews": [
+    {
+      "file": "round1_novelty_editor_claude-sonnet-5-6_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "editor",
+      "model": "claude-sonnet-5-6",
+      "family": "claude",
+      "verdict": "GO WITH SCOPE REVISION",
+      "sha256": "c80c8d9d33cf"
+    },
+    {
+      "file": "round1_novelty_editor_gpt-6_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "editor",
+      "model": "GPT-6",
+      "family": "openai",
+      "verdict": "GO WITH SCOPE REVISION",
+      "sha256": "74ecf98de556"
+    },
+    {
+      "file": "round1_novelty_editor_grok-4_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "editor",
+      "model": "grok-4",
+      "family": "grok",
+      "verdict": "GO WITH SCOPE REVISION",
+      "sha256": "822d46fce10f"
+    },
+    {
+      "file": "round1_blind_novelty_claude-sonnet-5-6_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "blind",
+      "model": "Claude Sonnet 5.6",
+      "family": "claude",
+      "verdict": "PARTIALLY KNOWN",
+      "sha256": "dfcae19b98da"
+    },
+    {
+      "file": "round1_blind_novelty_gpt-6_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "blind",
+      "model": "GPT-6",
+      "family": "openai",
+      "verdict": "PARTIALLY KNOWN",
+      "sha256": "19db89ad00e6"
+    },
+    {
+      "file": "round1_blind_novelty_grok-4.5_2026-dunkl-hardy-symmetry-breaking.md",
+      "role": "blind",
+      "model": "grok-4.5",
+      "family": "grok",
+      "verdict": "PARTIALLY KNOWN",
+      "sha256": "6f11666a9f8a"
+    }
+  ]
+}

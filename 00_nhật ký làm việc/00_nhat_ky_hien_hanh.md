@@ -5,6 +5,22 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
 
 ---
 
+## [2026-12-31 21:54] [703abab7] Hoàn tất Vòng 2–3 Phản biện Tính Mới, thăng cấp & viết trọn bản thảo LaTeX + Python + Lean 4 Tier 2 cho `2026-dunkl-hardy-symmetry-breaking`
+
+- **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
+- **Tệp liên quan:** [main.pdf](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/manuscript/main.pdf), [03_main_results.tex](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/manuscript/sections/03_main_results.tex), [04_proofs.tex](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/manuscript/sections/04_proofs.tex), [references.bib](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/literature/references.bib), [verify_symbolic.py](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/code/python/verify_symbolic.py), [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026DunklHardySymmetryBreaking/CoreLemmas.lean), [proof_map.md](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/docs/proof_map.md), [checklist.md](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/docs/checklist.md)
+- **Mục tiêu phiên:** Xử lý trọn vẹn Phản biện Tính Mới Vòng 2–3, thăng cấp ý tưởng `2026-dunkl-hardy-symmetry-breaking` sang không gian bài báo hoàn chỉnh, viết bản thảo LaTeX AMS đầy đủ (đóng giải tích 100% Định lý 3.3(3)(c)), và kiểm chứng sạch toàn bộ thư mục tham khảo, Python và Lean 4 Tier 2.
+- **Nội dung đã hoàn thành:**
+
+  - **Đóng Vòng 2–3 Phản biện Tính Mới (`16` báo cáo ngoài, `4` họ mô hình, `0` định lý sai) & thăng cấp:** Nhập đủ Vòng 2 (Claude, GPT-6, Grok) và Vòng 3 (Grok, GPT-6, Perplexity), khám phá & chứng minh Định lý Đặc trưng Bao Lõm cho $W \ge 0$, xác thực `arXiv:2603.02381` và `arXiv:2612.43311`, rồi khởi tạo `papers/2026-dunkl-hardy-symmetry-breaking/` và mô-đun Lean `Papers.Y2026DunklHardySymmetryBreaking` (`--domain analysis --journal amsart --lean-tier 2`).
+  - **Viết trọn bản thảo 28 trang chuẩn AMS + UFM `2165/TB-ĐHTCM` (`build_latex`: `0` lỗi, `0` trích dẫn/tham chiếu thiếu, `0` overfull hbox):** Hoàn thiện đủ 5 chương (`01_intro` đến `05_applications`, `hash = 5662a22c46b0f0c0`), thay hoàn toàn ví dụ số bằng **chứng minh giải tích dạng đóng 100%** cho Định lý 3.3(3)(c) đúng với mọi $N \ge 1, k \not\equiv 0$ (chặn dưới lõm 2 dấu 3 dòng cho $I_{\mathrm{bound}} \ge \frac{1}{2}\mu_1\kappa_0^2 e^H(1+o(1)) > 0$ và hàm lều $f_0$ cho $\mathrm{NSC}(f_0) \le -0.25\mu_1 < 0$); `23/23` tài liệu xác thực (`verify_bib`), `attribution_audit` & `notation_audit` (`17/17` macro) đều đạt.
+  - **Kiểm chứng Python & Lean 4 Tier 2 + Dịch ngược mù (`0 sorry`, `13/13` khai báo sạch axiom):** Ghi nhận chạy đạt [verify_symbolic.py](file:///data/Harness/Math_harness/papers/2026-dunkl-hardy-symmetry-breaking/code/python/verify_symbolic.py) (`8/8` hash) qua `run_py_check.py`; chứng minh 10 bổ đề lõi đại số/phổ/Harnack + 3 chứng nhân không rỗng trong [CoreLemmas.lean](file:///home/tmt/lean_workspace/Papers/Y2026DunklHardySymmetryBreaking/CoreLemmas.lean) (`lean_audit --build` đạt `6761 jobs`, sạch axiom `[propext, Classical.choice, Quot.sound]`); dịch ngược mù độc lập (`0d841baa`) đạt và đã tối giản `concave_harnack_bound`; `claims_audit` đạt (`0` lỗi), `checklist.md` đạt `T1, T2, T3, T4, T7, T10`.
+
+- **Tồn đọng & Bước tiếp theo:**
+
+  - **Ưu tiên 1:** Chạy vòng phản biện đối kháng (`adversarial-referee`: nội bộ A/B/C + Editor + Blind Reconstruction và xuất gói phản biện ngoài đa họ mô hình `referee_pack.py`) để đóng `T8–T9` và `T6 --strict`.
+  - **Ưu tiên 2:** Tác giả chạy `signoff.py --paper 2026-dunkl-hardy-symmetry-breaking` trên terminal tương tác để ký 2 nhãn `R_lean` trong Abstract (`lem:spectral_threshold`, `cor:power_weights`) nhằm đóng `T5`.
+
 ## [2026-12-31 09:58] [b5622661] Xử lý trọn vẹn Phản biện Tính Mới Vòng 1 cho Dunkl Hardy, chốt chiến lược 2 bài & xuất Gói Phản Biện Vòng 2
 
 - **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
@@ -118,20 +134,3 @@ Tệp này tự động lưu vết 5–7 phiên làm việc gần nhất để t
   - **Ưu tiên 1 (`2026-rotar-kblock-phase-transition` — nợ `[T9]`):** Gửi gói phản biện ngoài của `2026-rotar-kblock-phase-transition` sang họ mô hình độc lập thứ 2 (Claude / OpenAI) để hoàn tất `[T9]`.
   - **Ưu tiên 2 (`2026-random-rotar-trotter` — arXiv v2 & MSTA `VMSTA2612-014`):** Khi cần, cập nhật bản v2 lên `arXiv:2612.13046` và dùng bản sửa này (cùng tùy chọn tối ưu hằng số `~1.22 / ~2.22` trong `research_log.md` nếu cần) cho vòng phản biện từ MSTA.
   - **Ưu tiên 3 (`2026-lean4-quantile-rearrangement-rotar`):** Tiếp tục Vòng 3 `idea-brainstorm` hoàn thiện `blueprint.md` cho Bài B Lean 4 / Mathlib4.
-
-## [2026-12-24 11:18] Brainstorm Vòng 1–2 cho ý tưởng Bài B Lean 4 / Mathlib4 (`2026-lean4-quantile-rearrangement-rotar`) — Chốt Hướng 3 & Đồng bộ GitHub
-
-- **Môi trường:** Linux — nhánh `main` (`/data/Harness/Math_harness`)
-- **Tệp liên quan:** [brief.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/brief.md), [brainstorm_log.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/brainstorm_log.md), [stress_test_dir3.py](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/experiments/stress_test_dir3.py), [blueprint.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/blueprint.md)
-- **Mục tiêu phiên:** Rà soát các ý tưởng chưa viết trong `ideas/` (còn `2026-meshfree-feynman-kac-darcy-uq` và `2026-lean4-quantile-rearrangement-rotar`), triển khai `idea-brainstorm` Vòng 1–2 cho `2026-lean4-quantile-rearrangement-rotar` để xây dựng thiết kế sâu về Lean 4 / Mathlib4.
-- **Nội dung đã hoàn thành:**
-
-  - **Vòng 1 (Ideator + Literature Scout + kiểm tra `Mathlib4 v4.36.0` cục bộ):** Xác nhận Mathlib4 `v4.36.0` đã có `Probability/CDF.lean`, `Stieltjes.lean`, `Layercake.lean`, `Group/Convolution.lean`, nhưng **hoàn toàn chưa có** `quantile`, `wasserstein`, hay `rearrangement` theo độ đo. Định vị rõ khoảng trống tính mới so với **Miller (2026, `arXiv:2607.08986`)** (chỉ làm $W_1$/KR tổng quát cho Vlasov, chưa có 1D quantile/Vallender) và khẳng định đây là thư viện Continuous/Reverse Hardy–Littlewood đầu tiên trên mọi ITP. Người dùng chọn **Hướng 3** (Thư viện nền tảng 1D Optimal Transport $W_p$ & chi phí lồi, Rearrangement, Weighted Ideal-Metric cho Mathlib4 + kiểm chứng Tier 3 cho Paper A).
-  - **Vòng 2 (Skeptic + Proof Architect + Python LP stress-test):** Chạy [stress_test_dir3.py](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/experiments/stress_test_dir3.py) (đạt 100%, sai số `~1e-16` trên $W_1, W_{1.5}, W_2, W_3$, hàm không trơn $(|x-y|-0.8)_+$, Weighted Vallender, Reverse HL, đồng nhất thức đuôi lũy thừa $k=1..4$, và hằng số sắc nét $c_W=1/4$). Bóc tách 6 bẫy Lean 4 / toán học (`sInf` tại $u\in\{0,1\}$, lệch kiểu `Order.GaloisConnection`, phản ví dụ $h(t)=(t-1)^2$ không đơn điệu, bẫy tích phân Bochner trả về `0` khi $X=Y=u^{-1/2}$ nên phải viết lớp lõi trên `ℝ≥0∞` `∫⁻`, độc lập tiên đề `c_W`, và phạm vi `AdmissibleWeight`). Thiết kế kiến trúc 6 module (~3.85k–4.85k LOC: 4 PR Mathlib4 thượng nguồn + 2 module Tier 3 kiểm chứng Paper A), thống nhất toàn bộ bởi một bổ đề lõi `coupling_sub_pos_ge_comonotone` (~40 dòng).
-  - **Cửa sổ trượt nhật ký:** Lưu trữ 4 phiên cũ (`2026-12-12` đến `2026-12-14`) sang [2026-12_nhat_ky.md](file:///data/Harness/Math_harness/00_nhật%20ký%20làm%20việc/2026-12_nhat_ky.md) để giữ `00_nhat_ky_hien_hanh.md` gọn trong 7 phiên gần nhất.
-  - **Đồng bộ & lưu trữ GitHub:** Hoàn tất rà soát, commit và push lên `origin/main` toàn bộ thay đổi tồn đọng (`2026-random-rotar-trotter` bản sửa nộp lại MSTA, `venue_finder.py`, `md_to_pdf.py`, `2026-lean4-quantile-rearrangement-rotar` Vòng 1–2 và nhật ký làm việc).
-
-- **Tồn đọng & Bước tiếp theo (tối làm tiếp):**
-
-  - Chạy **Vòng 3 (`idea-brainstorm`)**: chấm điểm Hướng 3 và hoàn thiện [blueprint.md](file:///data/Harness/Math_harness/ideas/2026-lean4-quantile-rearrangement-rotar/blueprint.md) với đầy đủ chữ ký Lean 4 & kế hoạch PR Mathlib4.
-  - Sau khi duyệt `blueprint.md`, chạy `new_paper.py --from-idea "2026-lean4-quantile-rearrangement-rotar" --lean-tier 3` để bắt đầu code từ Module 1 (`Probability.Quantile`).

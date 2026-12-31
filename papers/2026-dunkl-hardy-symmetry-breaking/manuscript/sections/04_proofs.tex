@@ -1,0 +1,634 @@
+\section{Proofs}\label{sec:proofs}
+
+\subsection{Proof of Lemma~\ref{lem:weighted_identities}}\label{subsec:proof_weighted_identities}
+
+\begin{proof}[Proof of Lemma~\ref{lem:weighted_identities}]
+Since $k$ is $G$-invariant and $g \sigma_\alpha g^{-1} = \sigma_{g\alpha}$ for every $g \in G$ and $\alpha \in R$, the element $S_k = \sum_{\alpha \in R^+} k(\alpha)(I - \sigma_\alpha) = \frac{1}{2}\sum_{\alpha \in R} k(\alpha)(I - \sigma_\alpha)$ lies in the center $Z(\RR[G])$ of the group algebra and commutes with the $G$-invariant operator $\Delta_{k,0}$. By Schur's lemma, $S_k$ acts on each complex irreducible representation of character $\chi \in \widehat{G}$ (and hence on the entire isotypic component $\mathcal{P}_{n,\chi}$) as multiplication by the scalar
+\[
+  \mu_\chi = \frac{1}{\chi(1)}\operatorname{tr}_\chi(S_k)
+  = \sum_{\alpha \in R^+} k(\alpha)\!\left(1 - \frac{\chi(\sigma_\alpha)}{\chi(1)}\right).
+\]
+Because each reflection $\sigma_\alpha$ is an involution ($\sigma_\alpha^2 = I$), its eigenvalues in any complex representation lie in $\{\pm 1\}$, so $\chi(\sigma_\alpha) \in [-\chi(1), \chi(1)]$ is real and therefore $\mu_\chi \in [0, 2\gamma_k]$.
+
+\medskip
+\noindent\textbf{Step 1: Direct derivation of~\eqref{eq:jump_kernel} and~\eqref{eq:mode_diag} for $V \in C^1((r_1, r_2))$.}
+Let $u \in \Cc(\Omega; \CC)$ and assume first that $V \in C^1((r_1, r_2))$ is real-valued. Since $V(|x|)$ is radial (hence $G$-invariant), the Dunkl product rule~\cite[Section~2]{Rosler2003} gives
+\[
+  T_j(V u) = V T_j u + (\partial_j V) u = V T_j u + V'(|x|)\frac{x_j}{|x|}u.
+\]
+Using the skew-symmetry $\int_\Omega (T_j f)\bar{g}\dmu = -\int_\Omega f \overline{T_j g}\dmu$~\cite[Section~2]{Rosler2003} (valid for $f, g \in C^1(\Omega)$ with compact support in $\Omega$, since $V \in C^1$ and $u \in \Cc(\Omega)$) and summing over $j = 1, \dots, N$, we obtain
+\begin{align*}
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu
+  &= \sum_{j=1}^N \int_\Omega (V T_j u)\,\overline{T_j u}\dmu
+  = -\sum_{j=1}^N \int_\Omega T_j(V T_j u)\,\bar{u}\dmu \\
+  &= -\int_\Omega V\,\bar{u}\,\Delta_k u \dmu - \int_\Omega \frac{V'(|x|)}{|x|}\,\bar{u}\,(x \cdot \nabla_k u)\dmu.
+\end{align*}
+From the definition of $T_j$, we compute directly
+\[
+  x \cdot \nabla_k u(x) = \sum_{j=1}^N x_j \partial_j u(x) + \sum_{\alpha \in R^+} k(\alpha)\frac{\langle x, \alpha\rangle}{\langle \alpha, x\rangle}\bigl(u(x) - u(\sigma_\alpha x)\bigr)
+  = r\partial_r u(x) + S_k u(x).
+\]
+Taking real parts (as the left-hand side is real) and noting $\operatorname{Re}(\bar{u}\,\partial_r u) = \frac{1}{2}\partial_r(|u|^2)$, we obtain
+\begin{equation}\label{eq:energy_pre_decomp}
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu
+  = -\int_\Omega V\operatorname{Re}(\bar{u}\Delta_k u)\dmu
+  - \frac{1}{2}\int_\Omega V'(|x|)\,\partial_r(|u|^2)\dmu
+  - \int_\Omega \frac{V'(|x|)}{|x|}\operatorname{Re}(\bar{u} S_k u)\dmu.
+\end{equation}
+
+To deduce~\eqref{eq:jump_kernel}, recall Dunkl's explicit formula for $\Delta_k$~\cite{Dunkl1989, Rosler2003}:
+\[
+  \Delta_k f(x) = \Delta f(x) + 2\sum_{\alpha \in R^+} k(\alpha)\!\left(\frac{\langle \nabla f(x), \alpha\rangle}{\langle \alpha, x\rangle} - \frac{|\alpha|^2}{2}\frac{f(x) - f(\sigma_\alpha x)}{\langle \alpha, x\rangle^2}\right).
+\]
+Forming the Dunkl carr\'e du champ $\Gamma_k(u) := \frac{1}{2}\Delta_k(|u|^2) - \operatorname{Re}(\bar{u}\Delta_k u)$ directly from this formula—using $\frac{1}{2}\Delta(|u|^2) - \operatorname{Re}(\bar{u}\Delta u) = |\nabla u|^2$, $\frac{1}{2}\nabla(|u|^2) - \operatorname{Re}(\bar{u}\nabla u) = 0$, and the algebraic identity
+\[
+  -\frac{1}{2}\bigl(|u(x)|^2 - |u(\sigma_\alpha x)|^2\bigr) + \operatorname{Re}\!\bigl(\overline{u(x)}(u(x) - u(\sigma_\alpha x))\bigr)
+  = \frac{1}{2}|u(x) - u(\sigma_\alpha x)|^2
+\]
+—yields the pointwise identity (cf.~\cite[Lemma~3.1]{Velicu2020JFA})
+\begin{equation}\label{eq:carre_du_champ}
+  \Gamma_k(u)(x) = \frac{1}{2}\Delta_k(|u|^2)(x) - \operatorname{Re}(\overline{u(x)}\Delta_k u(x))
+  = |\nabla u(x)|^2 + \frac{1}{2}\sum_{\alpha \in R^+} k(\alpha)\frac{|\alpha|^2}{\langle \alpha, x\rangle^2}|u(x) - u(\sigma_\alpha x)|^2.
+\end{equation}
+Since $|u|^2 \in \Cc(\Omega)$, applying skew-symmetry of $T_j$ once gives
+\[
+  \frac{1}{2}\int_\Omega V(|x|)\,\Delta_k(|u|^2)\dmu
+  = -\frac{1}{2}\int_\Omega \nabla_k V \cdot \nabla_k(|u|^2)\dmu
+  = -\frac{1}{2}\int_\Omega \frac{V'(|x|)}{|x|}\bigl(r\partial_r(|u|^2) + S_k(|u|^2)\bigr)\dmu.
+\]
+By $G$-invariance of $V'(|x|)/|x|$ and $\dmu$, $\int_\Omega \frac{V'(|x|)}{|x|}(|u(x)|^2 - |u(\sigma_\alpha x)|^2)\dmu = 0$ for each $\alpha \in R^+$, so the $S_k(|u|^2)$ term vanishes identically and
+\[
+  -\frac{1}{2}\int_\Omega V'(|x|)\,\partial_r(|u|^2)\dmu = \frac{1}{2}\int_\Omega V(|x|)\,\Delta_k(|u|^2)\dmu.
+\]
+Substituting this and~\eqref{eq:carre_du_champ} into~\eqref{eq:energy_pre_decomp} gives
+\[
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu
+  = \int_\Omega V(|x|)\,\Gamma_k(u)\dmu - \int_\Omega \frac{V'(|x|)}{|x|}\operatorname{Re}(\bar{u}S_k u)\dmu.
+\]
+Finally, by $G$-invariance of $V'(|x|)/|x|$ and $\dmu$ (changing variables $x \mapsto \sigma_\alpha x$),
+\[
+  \int_\Omega \frac{V'(|x|)}{|x|}\operatorname{Re}\!\bigl(\overline{u(x)}(u(x) - u(\sigma_\alpha x))\bigr)\dmu
+  = \frac{1}{2}\int_\Omega \frac{V'(|x|)}{|x|}|u(x) - u(\sigma_\alpha x)|^2 \dmu,
+\]
+which immediately yields~\eqref{eq:jump_kernel}. For $u \in \Cc(\Omega; \CC)$, Taylor's theorem gives $|u(x) - u(\sigma_\alpha x)| \le \frac{2\|\nabla u\|_\infty}{|\alpha|}|\langle \alpha, x\rangle|$, so each term on the right-hand side of~\eqref{eq:jump_kernel} is bounded on the compact support of $u$ and hence in $L^1(\Omega, \dmu)$.
+
+To deduce~\eqref{eq:mode_diag} for $V \in C^1((r_1, r_2))$, write $x = r\xi$ in polar coordinates, so that $d\mu_k(x) = r^{d_k-1} h_k(\xi)\dr\,\mathrm{d}\sigma(\xi)$, and expand $u(r\xi) = \sum_{n,\chi,j} u_{n,\chi,j}(r) Y_{n,\chi,j}(\xi)$ orthogonally~\cite[Chapter~5]{DaiXu2015}. Because $u \in \Cc(\Omega; \CC)$ is smooth and compactly supported in $(r_1, r_2)$, repeated integration by parts with the self-adjoint spherical operator $-\Delta_{k,0}$ yields, for every integer $m \ge 1$,
+\[
+  \lambda_n^m \|u_{n,\chi,j}\|_{L^2(\rho\dr)}
+  \le \left\|(-\Delta_{k,0})^m u\right\|_{L^2(\Omega, \dmu)},
+\]
+and likewise for $\partial_r u$ and $\partial_r^2 u$; since $\lambda_n = n(n + d_k - 2) \sim n^2$ and $\dim \mathcal{P}_n = O(n^{N-1})$, the mode norms decay super-polynomially in $n$, ensuring absolute convergence of all three series in~\eqref{eq:mode_diag} and justifying term-by-term polar integration in~\eqref{eq:energy_pre_decomp}. In polar coordinates, $-\Delta_k u$ has $(n, \chi, j)$-coefficient $-u''_{n,\chi,j} - \frac{d_k-1}{r}u'_{n,\chi,j} + \lambda_n r^{-2} u_{n,\chi,j}$, while $S_k u$ has $(n, \chi, j)$-coefficient $\mu_\chi u_{n,\chi,j}$. For each mode $f = u_{n,\chi,j} \in \Cc((r_1, r_2); \CC)$, radial integration by parts (avoiding $V''$) gives
+\begin{align*}
+  &-\int_{r_1}^{r_2} V(r)\operatorname{Re}\!\left(\bar{f}\bigl(f'' + \tfrac{d_k-1}{r}f'\bigr)\right)r^{d_k-1}\dr
+  - \frac{1}{2}\int_{r_1}^{r_2} V'(r)\,\bigl(|f|^2\bigr)'\,r^{d_k-1}\dr \\
+  &\qquad = \int_{r_1}^{r_2} \operatorname{Re}\!\left((r^{d_k-1}V)'\bar{f}f' + r^{d_k-1}V|f'|^2 - (d_k-1)r^{d_k-2}V\bar{f}f'\right)\dr
+  - \int_{r_1}^{r_2} V'\operatorname{Re}(\bar{f}f')r^{d_k-1}\dr \\
+  &\qquad = \int_{r_1}^{r_2} V(r)|f'(r)|^2 r^{d_k-1}\dr.
+\end{align*}
+Combining this with the angular term $\lambda_n\frac{V}{r^2}|f|^2$ and the reflection term $-\mu_\chi \frac{V'}{r}|f|^2$ yields~\eqref{eq:mode_diag} for $V \in C^1((r_1, r_2))$.
+
+\medskip
+\noindent\textbf{Step 2: Extension to $V \in \ACloc((r_1, r_2))$.}
+Fix $u \in \Cc(\Omega; \CC)$, whose radial support lies in a compact subinterval $[a, b] \subset (r_1, r_2)$. Mollifying $V$ on a neighborhood of $[a, b]$ yields a sequence $V_m \in C^\infty([a, b])$ such that $V_m \to V$ uniformly on $[a, b]$ and $V_m' \to V'$ in $L^1([a, b])$. Passing to the limit $m \to \infty$ in~\eqref{eq:jump_kernel} is immediate because $|\nabla_k u|^2$, $|\nabla u|^2$, and $|u(x) - u(\sigma_\alpha x)|^2/\langle \alpha, x\rangle^2$ are bounded on $\supp(u)$. In~\eqref{eq:mode_diag}, since $\sum_{n,\chi,j} \|u_{n,\chi,j}\|_{L^\infty([a,b])}^2 < \infty$ (by the super-polynomial spherical decay and 1D Sobolev embedding) and $0 \le \mu_\chi \le 2\gamma_k$, dominated convergence passes~\eqref{eq:mode_diag} from $V_m$ to $V$.
+
+\medskip
+\noindent\textbf{Step 3: Proof of (3) ($\Lipc$ and $H_{k,0}^1$ extension for arbitrary $k \ge 0$).}
+Let $u \in \Lipc(\Omega; \CC)$, with compact support $K := \supp(u) \Subset \Omega$ at distance $\delta_0 := \dist(K, \partial\Omega) > 0$ (where $\delta_0 := \infty$ if $\Omega = \RR^N \setminus \{0\}$ is replaced by $K \Subset \RR^N \setminus \{0\}$; in all cases $\delta_0 > 0$ since $0 \notin \Omega$). Extend $u$ by zero outside $K$ to a globally Lipschitz function on $\RR^N$, still denoted $u$, with global Lipschitz constant $L := \operatorname{Lip}_{\RR^N}(u) < \infty$. Let $\rho_\varepsilon \in \Cc(B_\varepsilon(0))$ be a standard nonnegative mollifier and set $u_\varepsilon := u * \rho_\varepsilon$. For $0 < \varepsilon < \delta_0/2$, we have $u_\varepsilon \in \Cc(\Omega; \CC)$ with $\supp(u_\varepsilon) \subset K' := \{x \in \Omega : \dist(x, K) \le \delta_0/2\} \Subset \Omega$, $u_\varepsilon \to u$ uniformly on $\RR^N$, $\nabla u_\varepsilon \to \nabla u$ almost everywhere on $\RR^N$, and $\|\nabla u_\varepsilon\|_{L^\infty(\RR^N)} \le L$. For every $x \in \RR^N$ and $\alpha \in R^+$, applying the Mean Value Theorem to $u_\varepsilon$ along the straight line segment from $x$ to $\sigma_\alpha x$ in $\RR^N$ (of Euclidean length $|x - \sigma_\alpha x| = 2|\langle \alpha, x\rangle|/|\alpha|$) gives
+\[
+  \left|\frac{u_\varepsilon(x) - u_\varepsilon(\sigma_\alpha x)}{\langle \alpha, x\rangle}\right| \le \frac{2L}{|\alpha|} \qquad \text{for all } x \notin \alpha^\perp,
+\]
+uniformly in $\varepsilon \in (0, \delta_0/2)$. On the compact set $K' \Subset \Omega$, $r \in [a, b] \subset (r_1, r_2)$ is bounded away from $0$ and $\infty$, $V$ is bounded, and $V' \in L^1([a, b])$. Moreover, $(u_\varepsilon(x) - u_\varepsilon(\sigma_\alpha x))/\langle \alpha, x\rangle \to (u(x) - u(\sigma_\alpha x))/\langle \alpha, x\rangle$ for every $x \notin \alpha^\perp$. By the Dominated Convergence Theorem, $u_\varepsilon \to u$ in $L^2(\Omega, \dmu)$, $\nabla u_\varepsilon \to \nabla u$ in $L^2(\Omega, \dmu; \CC^N)$, and $(u_\varepsilon - u_\varepsilon \circ \sigma_\alpha)/\langle \alpha, \cdot \rangle \to (u - u \circ \sigma_\alpha)/\langle \alpha, \cdot \rangle$ in $L^2(\Omega, \dmu)$. Hence $T_j u_\varepsilon \to T_j u$ in $L^2(\Omega, \dmu)$ for each $j$, so $u_\varepsilon \to u$ in $H_{k,0}^1(A_N)$ whenever $\Omega = A_N(r_1, r_2)$ is a finite shell (proving $\Lipc(A_N; \CC) \subset H_{k,0}^1(A_N)$), and both sides of~\eqref{eq:jump_kernel} converge to give~\eqref{eq:jump_kernel} for $u \in \Lipc(\Omega; \CC)$.
+
+Now let $A_N = A_N(r_1, r_2)$ ($0 < r_1 < r_2 < \infty$) and $u \in H_{k,0}^1(A_N)$, approximated by $(u_m) \subset \Cc(A_N; \CC)$ in $H_{k,0}^1(A_N)$. Applying~\eqref{eq:jump_kernel} with $V \equiv 1$ to the differences $u_m - u_\ell$ gives
+\begin{align*}
+  \int_{A_N} |\nabla_k(u_m - u_\ell)|^2 \dmu
+  &= \int_{A_N} |\nabla(u_m - u_\ell)|^2 \dmu \\
+  &\quad + \frac{1}{2}\sum_{\alpha \in R^+} k(\alpha)\int_{A_N} \frac{|\alpha|^2}{\langle \alpha, x\rangle^2}\bigl|(u_m - u_\ell)(x) - (u_m - u_\ell)(\sigma_\alpha x)\bigr|^2 \dmu.
+\end{align*}
+Since every term on the left-hand side is nonnegative, $(\nabla u_m)$ is Cauchy in $L^2(A_N, \dmu; \CC^N)$ and, for every active root $\alpha \in R^+$ ($k(\alpha) > 0$), the difference quotients $D_\alpha u_m(x) := (u_m(x) - u_m(\sigma_\alpha x))/\langle \alpha, x\rangle$ are Cauchy in $L^2(A_N, \dmu)$. Let $g \in L^2(A_N, \dmu; \CC^N)$ and $q_\alpha \in L^2(A_N, \dmu)$ be their respective limits. On every compact set $K \Subset A_N \setminus \Sigma_R$, the weight $h_k$ is bounded above and away from zero, so $u_m \to u$ in $L^2(K, \dx)$ and $\nabla u_m \to g$ in $L^2(K, \dx; \CC^N)$; hence $g$ coincides with the weak gradient $\nabla u$ on $A_N \setminus \Sigma_R$ (and $\mu_k(\Sigma_R) = 0$). Passing to a subsequence converging $\mu_k$-a.e.\ (hence also $u_{m_j} \circ \sigma_\alpha \to u \circ \sigma_\alpha$ $\mu_k$-a.e.\ by $G$-invariance of $\mu_k$), we identify $q_\alpha(x) = (u(x) - u(\sigma_\alpha x))/\langle \alpha, x\rangle$ $\mu_k$-a.e.\ on $A_N$. Passing $m \to \infty$ in~\eqref{eq:jump_kernel} at $V \equiv 1$ yields~\eqref{eq:unweighted_H1}. Finally, if $V \in C^1([r_1, r_2])$ with $V > 0$, then $V$ and $|V'(r)/r|$ are bounded on $[r_1, r_2]$, so the reflection integral $\int_{A_N} \frac{V'(|x|)}{|x|}|u(x) - u(\sigma_\alpha x)|^2 \dmu$ is continuous in $L^2(A_N, \dmu)$, and both~\eqref{eq:jump_kernel} and~\eqref{eq:mode_diag} pass by density from $\Cc(A_N; \CC)$ to $H_{k,0}^1(A_N)$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:spectral_threshold}}\label{subsec:proof_spectral_threshold}
+
+\begin{proof}[Proof of Lemma~\ref{lem:spectral_threshold}]
+Since $k$ is $G$-invariant, $\Ract = \{\alpha \in R : k(\alpha) > 0\}$ is $G$-invariant, hence a reduced finite Coxeter root subsystem of $R$. Let $\Ract = \bigsqcup_{\ell=1}^r R_\ell$ be its unique decomposition into mutually orthogonal irreducible root subsystems~\cite[Section~2.2]{Humphreys1990}, with $W_\ell := \Span R_\ell$, $N_\ell := \dim W_\ell \ge 1$, and $V_0 := (\Span \Ract)^\perp$. Then $\RR^N = V_0 \oplus W_1 \oplus \cdots \oplus W_r$ is an orthogonal decomposition, and each subgroup $G_\ell := G(R_\ell)$ acts irreducibly on $W_\ell$ and trivially on $W_\ell^\perp$.
+
+\medskip
+\noindent\textbf{Part (1).} For any $g \in G$, $g M_k g^{-1} = 2\sum_{\alpha \in R^+} k(\alpha)\frac{(g\alpha) \otimes (g\alpha)}{|g\alpha|^2} = M_k$ by $G$-invariance of $k$ and orthogonality of $g$. Clearly $M_k = \sum_{\ell=1}^r M_{k,\ell}$, where $M_{k,\ell} := 2\sum_{\alpha \in R_\ell^+} k(\alpha)\frac{\alpha \otimes \alpha}{|\alpha|^2}$ vanishes on $W_\ell^\perp$ and maps $W_\ell$ into itself. Thus $M_k|_{V_0} = 0$. On each $W_\ell$, $M_{k,\ell}|_{W_\ell}$ is a real symmetric operator commuting with the real irreducible representation $G_\ell$ on $W_\ell$. Every eigenspace of $M_{k,\ell}|_{W_\ell}$ in $W_\ell$ is a nonzero $G_\ell$-invariant subspace of $W_\ell$, hence equals $W_\ell$; thus $M_{k,\ell}|_{W_\ell} = c_\ell I_{W_\ell}$ for a real scalar $c_\ell$. Taking traces gives
+\[
+  N_\ell c_\ell = \operatorname{tr}(M_{k,\ell}|_{W_\ell}) = 2\sum_{\alpha \in R_\ell^+} k(\alpha) = 2\gamma_\ell
+  \implies c_\ell = \frac{2\gamma_\ell}{N_\ell}.
+\]
+Therefore $\opnorm{M_k} = \max_{1 \le \ell \le r} \frac{2\gamma_\ell}{N_\ell}$ (and $0$ when $k \equiv 0$).
+
+\medskip
+\noindent\textbf{Part (2).} Let $n \ge 1$. Restriction to $\Sph^{N-1}$ gives a $G$-equivariant linear isomorphism $\mathcal{H}_n(k) \xrightarrow{\sim} \mathcal{P}_n$~\cite[Chapter~5]{DaiXu2015}. Moreover, identifying homogeneous polynomials of degree $n$ with symmetric tensors via polarization yields a $G$-equivariant linear embedding $\mathcal{H}_n(k) \hookrightarrow \operatorname{Sym}^n(\CC^N) \hookrightarrow (\CC^N)^{\otimes n}$, where $G$ acts diagonally on $(\CC^N)^{\otimes n}$ by $g \mapsto g^{\otimes n}$. Equip $(\CC^N)^{\otimes n}$ with the standard $O(N)$-invariant Hermitian inner product induced from the Euclidean inner product on $\RR^N$. Since $S_k$ acts on every $\mathcal{P}_{n,\chi}$ as the scalar $\mu_\chi$, every eigenvalue $\mu_\chi$ with $d(n, \chi) > 0$ is bounded above by the largest eigenvalue of the self-adjoint operator $S_k^{(n)} := \sum_{\alpha \in R^+} k(\alpha)(I - \sigma_\alpha^{\otimes n})$ on $(\CC^N)^{\otimes n}$.
+
+Fix $\alpha \in R^+$. Write $\sigma_\alpha^{(m)} := I \otimes \cdots \otimes \sigma_\alpha \otimes \cdots \otimes I$ (acting on the $m$-th factor of $(\CC^N)^{\otimes n}$). The $n$ self-adjoint involutions $\sigma_\alpha^{(1)}, \dots, \sigma_\alpha^{(n)}$ pairwise commute and satisfy $\sigma_\alpha^{\otimes n} = \prod_{m=1}^n \sigma_\alpha^{(m)}$. For any $\varepsilon_1, \dots, \varepsilon_n \in \{\pm 1\}$, induction on $n$ gives the elementary inequality
+\begin{equation}\label{eq:involution_union}
+  1 - \prod_{m=1}^n \varepsilon_m \le \sum_{m=1}^n (1 - \varepsilon_m)
+\end{equation}
+(since the right-hand side is an even nonnegative integer and vanishes only when all $\varepsilon_m = 1$, while the left-hand side lies in $\{0, 2\}$). By simultaneous diagonalization of the commuting involutions $\sigma_\alpha^{(1)}, \dots, \sigma_\alpha^{(n)}$, inequality~\eqref{eq:involution_union} implies the Loewner operator inequality
+\[
+  I - \sigma_\alpha^{\otimes n} \preceq \sum_{m=1}^n \bigl(I - \sigma_\alpha^{(m)}\bigr) \qquad \text{on } (\CC^N)^{\otimes n}.
+\]
+Multiplying by $k(\alpha) \ge 0$ and summing over $\alpha \in R^+$ yields
+\[
+  S_k^{(n)} \preceq \sum_{m=1}^n \left(\sum_{\alpha \in R^+} k(\alpha)(I - \sigma_\alpha)\right)^{(m)} = \sum_{m=1}^n M_k^{(m)},
+\]
+because on $\RR^N$ we have $(I - \sigma_\alpha)x = 2\frac{\langle \alpha, x\rangle}{|\alpha|^2}\alpha = \bigl(2\frac{\alpha \otimes \alpha}{|\alpha|^2}\bigr)x$, so $\sum_{\alpha \in R^+} k(\alpha)(I - \sigma_\alpha) = M_k$ on $\CC^N$. Since $M_k^{(m)} \preceq \opnorm{M_k} I$ on $(\CC^N)^{\otimes n}$ for each $m = 1, \dots, n$, we conclude that $S_k^{(n)} \preceq n\,\opnorm{M_k}\,I$, hence $\mu_\chi \le n\,\opnorm{M_k}$ for every $\chi \in \widehat{G}$ with $d(n, \chi) > 0$.
+
+\medskip
+\noindent\textbf{Part (3).} Assume $k \not\equiv 0$, so $\gamma_k > 0$, $d_k > 1$, and $\opnorm{M_k} > 0$. For every $n \ge 1$ and $\chi \in \widehat{G}$ with $d(n, \chi) > 0$ and $\mu_\chi > 0$, Part (2) yields
+\[
+  \frac{\lambda_n}{\mu_\chi} = \frac{n(n + d_k - 2)}{\mu_\chi} \ge \frac{n + d_k - 2}{\opnorm{M_k}}.
+\]
+At degree $n = 1$, every linear functional $\ell_a(x) := \langle a, x\rangle$ ($a \in \RR^N$) is $h$-harmonic (since $T_j \ell_a$ is constant and $T_i T_j \ell_a = 0$), so $\mathcal{P}_1 \cong \CC^N$, and
+\[
+  (S_k \ell_a)(x) = \sum_{\alpha \in R^+} k(\alpha)\langle a, x - \sigma_\alpha x\rangle = \langle M_k a, x\rangle = \ell_{M_k a}(x).
+\]
+Hence the eigenvalues of $S_k$ on $\mathcal{P}_1$ are precisely the eigenvalues of $M_k$, and the maximum eigenvalue $\mu_\chi = \opnorm{M_k}$ is realized on the top eigenspace $E_{\max}(M_k) = \bigoplus_{\ell : 2\gamma_\ell/N_\ell = \opnorm{M_k}} W_\ell$, which is $G$-invariant because $M_k$ commutes with $G$. On $E_{\max}(M_k)$ we achieve $\lambda_1/\mu_\chi = (d_k - 1)/\opnorm{M_k}$. For $n \ge 2$ (which occurs only when $N \ge 2$), $n + d_k - 2 > d_k - 1$, giving strict inequality $\lambda_n/\mu_\chi > (d_k - 1)/\opnorm{M_k}$.
+
+Finally, since $\opnorm{M_k} = \max_\ell \frac{2\gamma_\ell}{N_\ell} \le 2\sum_\ell \gamma_\ell = 2\gamma_k$, we have
+\[
+  \acrit(R, k) = \frac{N - 1 + 2\gamma_k}{\opnorm{M_k}} \ge \frac{N - 1 + 2\gamma_k}{2\gamma_k} = 1 + \frac{N - 1}{2\gamma_k}.
+\]
+Thus $\acrit(R, k) > 1$ for every $N \ge 2$, while for $N = 1$ we have $R^+ = \{e_1\}$, $\opnorm{M_k} = 2k = 2\gamma_k = d_k - 1$, and $\acrit(R, k) = 1$. If $G$ acts irreducibly on $\RR^N$, then $r = 1$, $N_1 = N$, $\gamma_1 = \gamma_k$, and $\opnorm{M_k} = 2\gamma_k/N$, giving $\acrit(R, k) = N(1 + \frac{N-1}{2\gamma_k})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:signed_symmetrization}}\label{subsec:proof_signed_symmetrization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:signed_symmetrization}]
+\textbf{Part (1).} Clearly \eqref{eq:ineqA} $\Rightarrow$ \eqref{eq:ineqC} by restriction. For a radial function $v(x) = f(|x|)$, $v(\sigma_\alpha x) = v(x)$ so $\nabla_k v = \nabla v = (\Rad v)\frac{x}{|x|}$ and $|\nabla_k v| = |\Rad v|$; hence \eqref{eq:ineqB} $\Rightarrow$ \eqref{eq:ineqC}. Conversely, assume \eqref{eq:ineqC} holds for a given $W \in \Lloc((r_1, r_2))$, and let $u \in \Cc(\Omega; \CC)$. For each fixed $\xi \in \Sph^{N-1}$, define the radial function $v_\xi(x) := u(|x|\xi)$. Because $\supp(u) \Subset \Omega$ avoids $0$, $v_\xi \in \Cc(\Omega; \CC)$ is radial and $|\nabla_k v_\xi(x)| = |(\partial_r u)(|x|\xi)|$. Applying~\eqref{eq:ineqC} to $v_\xi$ and dividing by $\omega_k := \int_{\Sph^{N-1}} h_k\,\mathrm{d}\sigma > 0$ gives
+\[
+  \int_{r_1}^{r_2} V(r)\,|(\partial_r u)(r\xi)|^2 r^{d_k-1}\dr
+  \ge \int_{r_1}^{r_2} W(r)\,|u(r\xi)|^2 r^{d_k-1}\dr \quad \forall \xi \in \Sph^{N-1}.
+\]
+Both sides are integrable over $\Sph^{N-1}$ against $h_k(\xi)\,\mathrm{d}\sigma(\xi)$ (as $u$ is smooth with compact radial support $[a, b] \subset (r_1, r_2)$ and $W \in L^1([a, b])$). Integrating in $\xi$ and invoking Fubini's theorem yields~\eqref{eq:ineqB}.
+
+\medskip
+\noindent\textbf{Part (2).} Clearly (ii) $\Rightarrow$ (iii).
+
+\emph{Proof of \textup{(i)} $\Rightarrow$ \textup{(ii)}.} Assume $r V'(r) \le \acrit(R, k)\,V(r)$ on $(r_1, r_2)$, let $W \in \Lloc((r_1, r_2))$, and assume~\eqref{eq:ineqC} holds. By Part (1), \eqref{eq:ineqB} holds as well. Let $u \in \Cc(\Omega; \CC)$. By Lemma~\ref{lem:spectral_threshold}(3), for every $n \ge 0$ and $\chi \in \widehat{G}$ with $d(n, \chi) > 0$, we have $\lambda_n V(r)/r^2 - \mu_\chi V'(r)/r \ge 0$ on $(r_1, r_2)$ (trivial when $\mu_\chi = 0$, and equivalent to $rV'/V \le \lambda_n/\mu_\chi$ when $\mu_\chi > 0$). By Lemma~\ref{lem:weighted_identities}(1) and Parseval's identity on $\Sph^{N-1}$,
+\begin{align*}
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu
+  &\ge \sum_{n,\chi,j} \int_{r_1}^{r_2} V(r)\,|u'_{n,\chi,j}(r)|^2 r^{d_k-1}\dr \\
+  &= \int_\Omega V(|x|)\,|\Rad u|^2 \dmu
+  \ge \int_\Omega W(|x|)\,|u|^2 \dmu.
+\end{align*}
+Hence \eqref{eq:ineqA} holds.
+
+\emph{Proof of \textup{(iii)} $\Rightarrow$ \textup{(i)}.} Suppose (i) fails; then necessarily $k \not\equiv 0$ and there exists $r_0 \in (r_1, r_2)$ such that $r_0 V'(r_0) > \acrit(R, k)\,V(r_0)$. Let $\mu_1 := \opnorm{M_k} > 0$, so $\lambda_1 = d_k - 1 = \acrit(R, k)\mu_1$. By continuity of $V$ and $V'$, there exist a compact interval $I = [a, b] \subset (r_1, r_2)$ containing $r_0$ and a constant $\varepsilon_0 > 0$ such that
+\[
+  q_1(r) := \lambda_1 \frac{V(r)}{r^2} - \mu_1 \frac{V'(r)}{r} \le -\varepsilon_0 \qquad \forall r \in I.
+\]
+Pick a real-valued function $\psi \in \Cc((a, b))$ satisfying $0 \le \psi \le 1$ on $I$ and $\psi \equiv 1$ on a non-empty subinterval $J \subset (a, b)$ of positive length $|J| > 0$. Set $\rho(r) := r^{d_k-1}$ and $p(r) := \rho(r)V(r) \in C^1((r_1, r_2))$, with $0 < \rho_{\min} \le \rho(r) \le \rho_{\max}$ and $0 < p_{\min} \le p(r) \le p_{\max}$ on $I$. For each parameter $T > 0$, define the positive function $\varphi_T(r) := e^{T\psi(r)} \in C^\infty((r_1, r_2))$ (which equals $1$ outside $\supp(\psi) \subset (a, b)$) and the continuous compactly supported potential
+\[
+  W_T(r) := -\frac{(p\varphi_T')'(r)}{\rho(r)\varphi_T(r)}
+  = -\frac{p'(r)T\psi'(r) + p(r)\bigl(T\psi''(r) + T^2(\psi'(r))^2\bigr)}{\rho(r)} \in C_c((a, b)).
+\]
+To obtain a \emph{smooth} compactly supported potential $\widetilde{W}_T \in \Cc((a, b))$ preserving~\eqref{eq:ineqC}, fix a nonnegative bump $\eta \in \Cc((a, b))$ with $\eta \equiv 1$ on $\supp(\psi)$, and set $\delta_T := \frac{1}{4}\varepsilon_0 |J| \rho_{\min} e^{-T/2} / \int_I \eta \rho \dr > 0$. By uniform continuity of $W_T \in C_c((a, b))$, convolving $W_T$ with a sufficiently narrow mollifier yields $w_T \in \Cc((a, b))$ such that $|w_T(r) - W_T(r)| \le \frac{1}{2}\delta_T$ for all $r \in I$ and $\supp(w_T) \subset \{\eta = 1\}$. Define
+\[
+  \widetilde{W}_T(r) := w_T(r) - \delta_T \eta(r) \in \Cc((a, b)).
+\]
+Then $\widetilde{W}_T(r) \le W_T(r)$ for all $r \in (r_1, r_2)$, and $0 \le W_T(r) - \widetilde{W}_T(r) \le \frac{3}{2}\delta_T \eta(r)$ on $I$.
+
+We verify first that $\widetilde{W}_T$ satisfies~\eqref{eq:ineqC}. For any radial $v(x) = f(|x|) \in \Cc(\Omega; \RR)$, the one-dimensional Picone identity (integrating by parts $(p\varphi_T')' \frac{f^2}{\varphi_T}$ with $p\varphi_T' \in C^1((r_1, r_2))$) gives
+\begin{align*}
+  \int_{r_1}^{r_2} p(r)|f'(r)|^2 \dr - \int_{r_1}^{r_2} \rho(r)\widetilde{W}_T(r)|f(r)|^2 \dr
+  &\ge \int_{r_1}^{r_2} p(r)|f'(r)|^2 \dr - \int_{r_1}^{r_2} \rho(r)W_T(r)|f(r)|^2 \dr \\
+  &= \int_{r_1}^{r_2} p(r)\varphi_T(r)^2 \left|\left(\frac{f}{\varphi_T}\right)'\right|^2 \dr \ge 0.
+\end{align*}
+Multiplying by $\omega_k$ confirms~\eqref{eq:ineqC} for $\widetilde{W}_T$.
+
+Next we show that~\eqref{eq:ineqA} fails for $\widetilde{W}_T$ when $T$ is sufficiently large. By Lemma~\ref{lem:spectral_threshold}(3), there exists a unit-norm real-valued spherical $h$-harmonic $Y_1 \in \mathcal{P}_1 \cap E_{\max}(M_k)$ (for $N = 1$, $Y_1 = \omega_k^{-1/2}\sgn$; for $N \ge 2$, any $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma)$-normalized linear functional $\langle a, \xi\rangle$ with $a \in E_{\max}(M_k) \setminus \{0\}$) satisfying $S_k Y_1 = \mu_1 Y_1$ and $-\Delta_{k,0} Y_1 = \lambda_1 Y_1$. Fix a smooth cutoff $\theta \in C^\infty(\RR)$ with $0 \le \theta \le 1$, $\theta(t) = 0$ for $t \le 1/4$, and $\theta(t) = 1$ for $t \ge 1/2$, and define the test function
+\[
+  u_T(r\xi) := f_T(r)\,Y_1(\xi) \in \Cc(\Omega; \RR), \qquad f_T(r) := \theta(\psi(r))\,\varphi_T(r) \in \Cc((a, b)).
+\]
+Applying Lemma~\ref{lem:weighted_identities}(1) and the 1D Picone identity for $W_T$ gives
+\begin{align*}
+  &\int_\Omega V(|x|)\,|\nabla_k u_T|^2 \dmu - \int_\Omega \widetilde{W}_T(|x|)\,|u_T|^2 \dmu \\
+  &\quad = \int_a^b p(r)\varphi_T(r)^2 \left|\bigl(\theta(\psi(r))\bigr)'\right|^2 \dr
+  + \int_a^b \rho(r)\bigl(W_T(r) - \widetilde{W}_T(r)\bigr) f_T(r)^2 \dr
+  + \int_a^b \rho(r) q_1(r) f_T(r)^2 \dr.
+\end{align*}
+We bound the three integrals on the right-hand side explicitly:
+\begin{enumerate}[label=(\alph*)]
+  \item Since $\theta'(\psi(r))$ is supported in $\{\frac{1}{4} \le \psi \le \frac{1}{2}\}$, where $\varphi_T(r)^2 = e^{2T\psi(r)} \le e^T$, the first integral is bounded above by $C_1 e^T$, where $C_1 := p_{\max}\|\theta'\|_\infty^2 \|\psi'\|_\infty^2 |I|$ is independent of $T$.
+  \item Since $0 \le f_T(r) \le e^T$ on $I$ and $0 \le W_T - \widetilde{W}_T \le \frac{3}{2}\delta_T \eta$, the second integral is bounded above by
+  \[
+    \frac{3}{2}\delta_T e^{2T} \int_I \eta \rho \dr = \frac{3}{8}\varepsilon_0 |J| \rho_{\min} e^{3T/2}.
+  \]
+  \item Since $q_1(r) \le -\varepsilon_0 < 0$ everywhere on $I$ and $f_T(r) = e^T$ on $J \subset \{\psi = 1\}$, the third integral is bounded above by
+  \[
+    \int_J \rho(r) q_1(r) e^{2T} \dr \le -\varepsilon_0 |J| \rho_{\min} e^{2T}.
+  \]
+\end{enumerate}
+Summing (a)--(c) gives
+\[
+  \int_\Omega V|\nabla_k u_T|^2 \dmu - \int_\Omega \widetilde{W}_T |u_T|^2 \dmu
+  \le C_1 e^T + \frac{3}{8}\varepsilon_0 |J| \rho_{\min} e^{3T/2} - \varepsilon_0 |J| \rho_{\min} e^{2T} < 0
+\]
+for all sufficiently large $T$, contradicting (iii). This proves (iii) $\Rightarrow$ (i).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:concave_nsc}}\label{subsec:proof_concave_nsc}
+
+\begin{proof}[Proof of Theorem~\ref{thm:concave_nsc}]
+\textbf{Part (1): Concave-envelope duality.}
+Let $f \in \Cc(I; \CC)$ on $I = (S_-, S_+)$ with $-\infty \le S_- < S_+ \le +\infty$. Set $F := |f| \in \Lipc(I; [0, \infty))$ and assume $F \not\equiv 0$ (the case $F \equiv 0$ is trivial). Let $\mathcal{C}_F$ be the family of all concave functions $\varphi : I \to [0, \infty)$ with $\varphi \ge F$ on $I$; note $\mathcal{C}_F$ is non-empty since the constant function $\|F\|_\infty$ belongs to $\mathcal{C}_F$. The pointwise infimum $\widehat{F}(s) := \inf_{\varphi \in \mathcal{C}_F} \varphi(s)$ is concave on $I$ (as a pointwise infimum of concave functions) and satisfies $0 \le F \le \widehat{F} \le \|F\|_\infty$ on $I$.
+
+Let $[c_1, c_2] \subset I$ be a compact subinterval containing $\supp(F)$. We determine the endpoint behavior of $\widehat{F}$ explicitly in all cases:
+\begin{itemize}
+  \item If $S_- > -\infty$, consider $\ell_-(s) := \frac{\|F\|_\infty}{c_1 - S_-}(s - S_-)$ on $(S_-, c_1]$, extended by $\|F\|_\infty$ on $[c_1, S_+)$. Then $\ell_- \in \mathcal{C}_F$, so $0 \le \widehat{F}(s) \le \ell_-(s) \to 0$ as $s \to S_-^+$. Moreover, since $F \equiv 0$ on $(S_-, c_1]$ and $\widehat{F}$ is minimal in $\mathcal{C}_F$, $\widehat{F}$ must be strictly linear on $(S_-, a_*]$ where $a_* := \inf\{s \in [c_1, c_2] : \widehat{F}(s) = F(s)\} \ge c_1$ (otherwise replacing $\widehat{F}$ on $(S_-, a_*]$ by the chord from $(S_-, 0)$ to $(a_*, \widehat{F}(a_*))$ would yield a strictly smaller element of $\mathcal{C}_F$).
+  \item If $S_- = -\infty$, every nonnegative concave function $\varphi$ on $(-\infty, S_+)$ is nonincreasing (if $\varphi'(s_0^+) > 0$ at some $s_0 \in I$, concavity would give $\varphi(s) \le \varphi(s_0) + \varphi'(s_0^+)(s - s_0) \to -\infty$ as $s \to -\infty$, contradicting $\varphi \ge 0$). In particular, $\varphi(s) \ge \sup_I F = \|F\|_\infty$ for all $s \le a_*$, where $a_* \in [c_1, c_2]$ is the leftmost global maximizer of $F$. Thus $\widehat{F}(s) \equiv \|F\|_\infty$ is constant on $(-\infty, a_*]$.
+  \item Symmetrically, if $S_+ < +\infty$, then $\lim_{s \to S_+^-} \widehat{F}(s) = 0$ and $\widehat{F}$ is strictly linear on $[b_*, S_+)$ where $b_* := \sup\{s \in [c_1, c_2] : \widehat{F}(s) = F(s)\} \le c_2$; if $S_+ = +\infty$, then $\widehat{F}$ is nondecreasing on $(S_-, +\infty)$ and constant equal to $\|F\|_\infty$ on $[b_*, +\infty)$.
+\end{itemize}
+In particular, if $S_- = -\infty$ and $S_+ = +\infty$, then $\widehat{F} \equiv \|F\|_\infty$ everywhere on $\RR$.
+
+We now prove~\eqref{eq:concave_pythagoras}. Because $\widehat{F}$ is concave on $I$, it is locally Lipschitz on $I$, hence locally absolutely continuous and differentiable a.e.\ on $I$. Let $K := \{s \in I : F(s) = \widehat{F}(s)\}$ (closed in $I$) and let $U := I \setminus K = \{s \in I : F(s) < \widehat{F}(s)\}$ be the open non-contact set, written as a countable disjoint union of open intervals $U = \bigsqcup_j (a_j, b_j)$.
+\begin{itemize}
+  \item On $K$, both $F$ and $\widehat{F}$ are locally Lipschitz on $I$ and coincide on $K$, so by Stampacchia's lemma $(\widehat{F})' = F'$ a.e.\ on $K$.
+  \item On each component $(a_j, b_j) \subset U$, $\widehat{F}$ is affine (otherwise a chord on a subinterval strictly inside $(a_j, b_j)$ would lower $\widehat{F}$ while staying above $F$, by compactness and continuity). If both $a_j, b_j \in I$ are finite, then $\widehat{F}(a_j) = F(a_j)$ and $\widehat{F}(b_j) = F(b_j)$, so $\int_{a_j}^{b_j} (\widehat{F})'(F - \widehat{F})'\ds = (\widehat{F})'|_{\text{const}} \cdot [(F - \widehat{F})]_{a_j}^{b_j} = 0$. The same holds if $a_j = S_- > -\infty$ (since both $F$ and $\widehat{F}$ vanish at $S_-$) or $b_j = S_+ < +\infty$. If $a_j = S_- = -\infty$ or $b_j = S_+ = +\infty$, then $\widehat{F}$ is constant on $(a_j, b_j)$, so $(\widehat{F})' \equiv 0$ on $(a_j, b_j)$ and again $\int_{a_j}^{b_j} (\widehat{F})'(F - \widehat{F})'\ds = 0$.
+\end{itemize}
+Consequently, on every component $(a_j, b_j)$,
+\[
+  \int_{a_j}^{b_j} |F'|^2 \ds - \int_{a_j}^{b_j} |(\widehat{F})'|^2 \ds = \int_{a_j}^{b_j} |(\widehat{F} - F)'|^2 \ds \ge 0.
+\]
+Summing over $K$ (where $(\widehat{F} - F)' = 0$ a.e.) and the countably many disjoint components $(a_j, b_j)$ via monotone convergence gives $\widehat{F} \in \dot{H}^1(I)$ with $\int_I |(\widehat{F})'|^2 \ds \le \int_I |F'|^2 \ds < \infty$ and establishes the first equality in~\eqref{eq:concave_pythagoras} (with $\int_I |f'|^2 \ds \ge \int_I |F'|^2 \ds$ for complex $f$ by the diamagnetic inequality $|(|f|)'| \le |f'|$ a.e.).
+
+For the second equality in~\eqref{eq:concave_pythagoras}, note that $\widehat{F} > 0$ everywhere on $I$ (since $F \not\equiv 0$ and $\widehat{F} \ge 0$ is concave on $I$). Thus $F/\widehat{F}$ is locally Lipschitz on $I$, equals $1$ on $K$ (so $(F/\widehat{F})' = 0$ a.e.\ on $K$), and on each component $(a_j, b_j)$ satisfies
+\[
+  \int_{a_j}^{b_j} \widehat{F}^2 \left|\left(\frac{F}{\widehat{F}}\right)'\right|^2 \ds
+  = \int_{a_j}^{b_j} \left(|F'|^2 - \frac{(\widehat{F})'}{\widehat{F}}(F^2)' + \frac{((\widehat{F})')^2}{\widehat{F}^2} F^2\right)\ds.
+\]
+On $(a_j, b_j)$, $\widehat{F}$ is affine ($(\widehat{F})'' = 0$) and positive. If $(a_j, b_j)$ is an unbounded end component, $(\widehat{F})' \equiv 0$ so both sides equal $\int_{a_j}^{b_j} |F'|^2 \ds$. Otherwise, both $a_j, b_j$ are finite, and integrating $-\frac{(\widehat{F})'}{\widehat{F}}(F^2)'$ by parts on $[a_j + \delta, b_j - \delta]$ (using $\bigl(-\frac{(\widehat{F})'}{\widehat{F}}\bigr)' = \frac{((\widehat{F})')^2}{\widehat{F}^2}$) gives
+\[
+  \int_{a_j+\delta}^{b_j-\delta} \widehat{F}^2 \left|\left(\frac{F}{\widehat{F}}\right)'\right|^2 \ds
+  = \int_{a_j+\delta}^{b_j-\delta} |F'|^2 \ds - \left[\frac{(\widehat{F})'}{\widehat{F}} F^2\right]_{a_j+\delta}^{b_j-\delta}.
+\]
+As $\delta \to 0^+$, if $a_j \in I$ then $F(a_j) = \widehat{F}(a_j) > 0$, so $\frac{(\widehat{F})'}{\widehat{F}} F^2 \to (\widehat{F})'\widehat{F}$; if $a_j = S_- > -\infty$, then $F \equiv 0$ near $S_-$, so $\frac{(\widehat{F})'}{\widehat{F}} F^2 = 0 = (\widehat{F})'(a_j)\widehat{F}(a_j)$ (since $\widehat{F}(S_-) = 0$). The same holds at $b_j$. Hence
+\[
+  \int_{a_j}^{b_j} \widehat{F}^2 \left|\left(\frac{F}{\widehat{F}}\right)'\right|^2 \ds
+  = \int_{a_j}^{b_j} |F'|^2 \ds - \bigl[(\widehat{F})'\widehat{F}\bigr]_{a_j}^{b_j}
+  = \int_{a_j}^{b_j} |F'|^2 \ds - \int_{a_j}^{b_j} |(\widehat{F})'|^2 \ds
+  = \int_{a_j}^{b_j} |(\widehat{F} - F)'|^2 \ds.
+\]
+Summing over all components proves~\eqref{eq:concave_pythagoras}.
+
+We now prove the duality identity~\eqref{eq:concave_duality}. First, let $w : I \to [0, \infty]$ be any measurable potential such that $\int_I |g'|^2 \ds \ge \int_I w|g|^2 \ds$ for all $g \in \Cc(I)$. We construct cutoffs $\chi_m \in \Lipc(I)$ ($0 \le \chi_m \le 1$, $\chi_m \uparrow 1$ pointwise on $I$) such that $g_m := \chi_m \widehat{F} \in \Lipc(I)$ satisfies $\int_I |g_m'|^2 \ds \to \int_I |(\widehat{F})'|^2 \ds$:
+\begin{itemize}
+  \item Near a finite left endpoint $S_- > -\infty$, where $\widehat{F}(s) = c_- (s - S_-)$ on $(S_-, a_*]$, choose $\chi_m(s) = 0$ on $(S_-, S_- + \frac{1}{2m}]$, linear on $[S_- + \frac{1}{2m}, S_- + \frac{1}{m}]$, and $1$ to the right of $S_- + \frac{1}{m}$; then
+  \[
+    \int_{S_-}^{S_- + 1/m} |(\chi_m \widehat{F})'|^2 \ds
+    \le 2c_-^2\!\left(\frac{1}{m} + 4m^2 \int_0^{1/m} t^2 \dt\right) = \frac{14c_-^2}{3m} \to 0.
+  \]
+  \item Near an infinite left endpoint $S_- = -\infty$, where $\widehat{F} \equiv \|F\|_\infty$ on $(-\infty, a_*]$, choose $\chi_m(s) = 0$ for $s \le -2m$, linear on $[-2m, -m]$, and $1$ for $s \ge -m$; then $\int_{-2m}^{-m} |(\chi_m \widehat{F})'|^2 \ds = \|F\|_\infty^2 / m \to 0$.
+\end{itemize}
+Apply the symmetric construction at $S_+$. Mollifying each $g_m \in \Lipc(I)$ into $\Cc(I)$ (preserving convergence in $H^1(I)$ and uniform convergence on compact subsets) and applying Fatou's lemma to the nonnegative integrands $w |g_m|^2$, we obtain
+\[
+  \int_I w F^2 \ds \le \int_I w \widehat{F}^2 \ds \le \liminf_{m \to \infty} \int_I w |g_m|^2 \ds \le \lim_{m \to \infty} \int_I |g_m'|^2 \ds = \int_I |(\widehat{F})'|^2 \ds.
+\]
+This proves the upper bound ($\le$) in~\eqref{eq:concave_duality}.
+
+For the reverse inequality ($\ge$) via smooth compactly supported $w \in \Cc(I)$: if $S_- = -\infty$ and $S_+ = +\infty$, then $(\widehat{F})' \equiv 0$, so $w \equiv 0 \in \Cc(\RR)$ achieves equality $0 = 0$. Otherwise, at least one endpoint is finite, and the distributional second derivative $\mu := -\widehat{F}''$ is a finite nonnegative Radon measure on $I$ whose support satisfies $\supp(\mu) \subset [a_*, b_*] \cap K \Subset I$ (because $\widehat{F}$ is affine—or constant—on $(S_-, a_*)$ and $(b_*, S_+)$). Since $\widehat{F} > 0$ is continuous on $I$, $m_0 := \min_{[a_* - \eta_0, b_* + \eta_0]} \widehat{F} > 0$ for $\eta_0 := \frac{1}{4}\min(a_* - S_-, S_+ - b_*) > 0$ (treating $\infty$ as $+\infty$). Extend $\widehat{F}$ outside $[a_* - \eta_0, b_* + \eta_0]$ by its exact endpoint affine/constant continuations to all of $\RR$, and for $0 < \eta < \eta_0$ define $\varphi_\eta := \widehat{F} * \rho_\eta \in C^\infty(I)$ using a standard nonnegative mollifier $\rho_\eta \in \Cc((-\eta, \eta))$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $\varphi_\eta$ is concave on $I$ (so $-\varphi_\eta'' \ge 0$), positive on $I$ (with $\varphi_\eta \ge m_0/2$ on $[a_* - \eta_0, b_* + \eta_0]$ for small $\eta$), and coincides with $\widehat{F}$ outside $[a_* - \eta, b_* + \eta]$, hence $\supp(-\varphi_\eta'') \subset [a_* - \eta, b_* + \eta] \Subset I$;
+  \item $w_\eta(s) := -\varphi_\eta''(s)/\varphi_\eta(s) \in \Cc(I)$ is nonnegative, and by the 1D Picone identity for $\varphi_\eta > 0$, every $g \in \Cc(I)$ satisfies $\int_I |g'|^2 \ds - \int_I w_\eta |g|^2 \ds = \int_I \varphi_\eta^2 |(g/\varphi_\eta)'|^2 \ds \ge 0$;
+  \item as $\eta \to 0^+$, $\varphi_\eta \to \widehat{F}$ uniformly on $[a_* - \eta_0, b_* + \eta_0]$, so $F^2/\varphi_\eta \to F^2/\widehat{F}$ uniformly on $[a_* - \eta_0, b_* + \eta_0]$, while the nonnegative measures $(-\varphi_\eta'')\ds = (\mu * \rho_\eta)\ds$ converge weakly-$*$ to $\mu$. Since $\supp(\mu) \subset K = \{F = \widehat{F}\}$,
+  \[
+    \int_I w_\eta(s)\,F(s)^2 \ds
+    = \int_{a_* - \eta_0}^{b_* + \eta_0} \frac{F(s)^2}{\varphi_\eta(s)}\,(-\varphi_\eta''(s))\ds
+    \xrightarrow{\eta \to 0^+} \int_{a_*}^{b_*} \frac{F(s)^2}{\widehat{F}(s)}\,\mathrm{d}\mu(s)
+    = \int_{a_*}^{b_*} \widehat{F}(s)\,\mathrm{d}\mu(s).
+  \]
+\end{enumerate}
+Finally, integrating by parts $\int_{a_*}^{b_*} \widehat{F}\,\mathrm{d}(-\widehat{F}'')$ against the endpoint slopes (note $\widehat{F}'$ is constant on $(S_-, a_*)$ and $(b_*, S_+)$, with $\widehat{F}(S_\pm) = 0$ at finite endpoints and $\widehat{F}' = 0$ at infinite endpoints) gives $\int_{a_*}^{b_*} \widehat{F}\,\mathrm{d}\mu = \int_I |(\widehat{F})'|^2 \ds$. Thus $\lim_{\eta \to 0^+} \int_I w_\eta F^2 \ds = \int_I |(\widehat{F})'|^2 \ds$, proving~\eqref{eq:concave_duality}.
+
+\medskip
+\noindent\textbf{Part (2): Exact variational criterion for $W \ge 0$.}
+Clearly (i) $\Rightarrow$ (ii). Under the change of variable $s = s(r)$ ($\ds = \dr/p(r)$), a radial function $g(r) = \tilde{g}(s(r))$ and a measurable potential $W : (r_1, r_2) \to [0, \infty]$ with $w(s) := p(r(s))\rho(r(s))W(r(s))$ satisfy
+\[
+  \int_{r_1}^{r_2} p(r)|g'(r)|^2 \dr = \int_{S_-}^{S_+} |\tilde{g}'(s)|^2 \ds, \qquad
+  \int_{r_1}^{r_2} \rho(r)W(r)|g(r)|^2 \dr = \int_{S_-}^{S_+} w(s)|\tilde{g}(s)|^2 \ds.
+\]
+Thus $W \ge 0$ satisfies~\eqref{eq:ineqC} if and only if $w \ge 0$ satisfies $\int_I |\tilde{g}'|^2 \ds \ge \int_I w|\tilde{g}|^2 \ds$ for all $\tilde{g} \in \Cc(I)$ (since $s'(r) = 1/p(r) \in C^1((r_1, r_2))$, the pullback $\tilde{g} \mapsto \tilde{g} \circ s$ maps $\Cc(I)$ into $C_c^2((r_1, r_2))$, which is dense in the weighted 1D form norm and admissible in~\eqref{eq:ineqC} by mollification and Fatou's lemma).
+
+\emph{Proof of \textup{(iii)} $\Rightarrow$ \textup{(i)}.} Assume~\eqref{eq:concave_nsc} holds for all $(n, \chi)$ with $d(n, \chi) > 0$ and all nonnegative $f \in \Cc(I)$. To extend~\eqref{eq:concave_nsc} to any nonnegative $F \in \Lipc(I)$, put $f_m := F * \rho_{1/m} \in \Cc(I)$ ($f_m \ge 0$); then $f_m \to F$ uniformly on $I$ and in $H^1(I)$, so $\int_I \tilde{q}_{n,\chi} f_m^2 \ds \to \int_I \tilde{q}_{n,\chi} F^2 \ds$ and $\int_I |f_m'|^2 \ds \to \int_I |F'|^2 \ds$. For any fixed $w \in \Cc(I)$ with $w \ge 0$ and $-d^2/ds^2 \ge w$,
+\[
+  \int_I |F'|^2 \ds + \int_I \tilde{q}_{n,\chi} F^2 \ds - \int_I w F^2 \ds
+  = \lim_{m \to \infty} \left(\int_I |f_m'|^2 \ds + \int_I \tilde{q}_{n,\chi} f_m^2 \ds - \int_I w f_m^2 \ds\right) \ge 0,
+\]
+because by~\eqref{eq:concave_pythagoras}--\eqref{eq:concave_duality} each parenthetical term is at least $\int_I |(\widehat{f_m} - f_m)'|^2 \ds + \int_I \tilde{q}_{n,\chi} f_m^2 \ds \ge 0$. Taking the supremum over $w$ via~\eqref{eq:concave_duality} confirms~\eqref{eq:concave_nsc} for every nonnegative $F \in \Lipc(I)$. Now let $W : (r_1, r_2) \to [0, \infty]$ be measurable and satisfy~\eqref{eq:ineqC}, and let $u \in \Cc(\Omega; \CC)$. For each mode $(n, \chi, j)$, set $g(s) := u_{n,\chi,j}(r(s)) \in C_c^2(I; \CC)$ and $F := |g| \in \Lipc(I; [0, \infty))$. By the diamagnetic inequality $|g'|^2 \ge |F'|^2$, Part (1), and~\eqref{eq:concave_nsc} for $F$,
+\[
+  \int_I |g'|^2 \ds + \int_I \tilde{q}_{n,\chi}|g|^2 \ds - \int_I w|g|^2 \ds
+  \ge \int_I |(\widehat{F} - F)'|^2 \ds + \int_I \tilde{q}_{n,\chi} F^2 \ds \ge 0.
+\]
+Summing over all $(n, \chi, j)$ via Lemma~\ref{lem:weighted_identities}(1) and monotone convergence (as $\sum |u_{n,\chi,j}|^2$ converges monotonically to $\int_{\Sph^{N-1}} |u|^2 h_k\,\mathrm{d}\sigma$) yields~\eqref{eq:ineqA} (even confirming $\int_\Omega W|u|^2 \dmu < \infty$).
+
+\emph{Proof of \textup{(ii)} $\Rightarrow$ \textup{(iii)}.} Suppose~\eqref{eq:concave_nsc} fails for some $(n, \chi)$ with $d(n, \chi) > 0$ and some nonnegative $f \in \Cc(I)$:
+\[
+  \int_I |(\widehat{f} - f)'|^2 \ds + \int_I \tilde{q}_{n,\chi} f^2 \ds = -\delta_1 < 0.
+\]
+By Part (1), there exists $w_\eta \in \Cc(I)$ with $w_\eta \ge 0$ and $-d^2/ds^2 \ge w_\eta$ such that
+\[
+  \int_I |f'|^2 \ds + \int_I \tilde{q}_{n,\chi} f^2 \ds - \int_I w_\eta f^2 \ds \le -\frac{\delta_1}{2} < 0.
+\]
+Pulling back to $r \in (r_1, r_2)$, let $K_0 := \supp(w_\eta \circ s) \Subset (r_1, r_2)$. Since $V \in C^1((r_1, r_2))$ is positive, $a(r) := p(r)\rho(r) \in C^1((r_1, r_2))$ is bounded below by a positive constant on $K_0$, and $W_\eta(r) := w_\eta(s(r))/a(r) \in C_c^1((r_1, r_2))$ is nonnegative and satisfies~\eqref{eq:ineqC}. To obtain a \emph{smooth} compactly supported potential $\widetilde{W}_\eta \in \Cc((r_1, r_2))$ with $0 \le \widetilde{W}_\eta \le W_\eta$, choose a nonnegative smooth function $M_\varepsilon \in C^\infty((r_1, r_2))$ with $a(r) \le M_\varepsilon(r) \le (1 + \varepsilon)a(r)$ on $K_0$ and a nonnegative smooth approximation $0 \le \tilde{w}_\varepsilon \in \Cc((r_1, r_2))$ with $w_\eta(s(r)) - \varepsilon \le \tilde{w}_\varepsilon(r) \le w_\eta(s(r))$ on $K_0$ (constructed by mollifying $(w_\eta \circ s - \frac{\varepsilon}{2})_+$ with sufficiently small mollifier radius, noting that $w_\eta \circ s$ is continuous and compactly supported). Setting $\widetilde{W}_\varepsilon(r) := \tilde{w}_\varepsilon(r)/M_\varepsilon(r) \in \Cc((r_1, r_2))$ gives $0 \le \widetilde{W}_\varepsilon \le W_\eta$ (hence $\widetilde{W}_\varepsilon$ satisfies~\eqref{eq:ineqC}), while $\widetilde{W}_\varepsilon \to W_\eta$ uniformly on $K_0$ as $\varepsilon \to 0^+$. Finally, approximating $f \circ s \in C_c^1((r_1, r_2))$ in $H_0^1((r_1, r_2))$ by a radial profile $g \in \Cc((r_1, r_2))$ and testing~\eqref{eq:ineqA} on $u(r\xi) := g(r) Y_{n,\chi,1}(\xi) \in \Cc(\Omega; \CC)$ yields a strictly negative value for small $\varepsilon$, contradicting (ii).
+
+\medskip
+\noindent\textbf{Part (3)(a): Everywhere crossing breaks symmetrization.}
+Let $A_N(r_1, r_2)$ ($0 < r_1 < r_2 < \infty$) and $V \in C^1([r_1, r_2])$, $V > 0$, satisfy $rV'(r) > \acrit(R, k)\,V(r)$ for all $r \in [r_1, r_2]$. Then $p = \rho V$ and $\rho$ are bounded above and away from zero on $[r_1, r_2]$, so the regular Sturm--Liouville problem $-(p\varphi')' = \Lambda \rho \varphi$ on $(r_1, r_2)$ with Dirichlet boundary conditions $\varphi(r_1) = \varphi(r_2) = 0$ has a simple principal eigenvalue $\Lambda_1 > 0$ and a positive eigenfunction $\varphi_1 \in H_0^1(r_1, r_2)$ normalized by $\int_{r_1}^{r_2} \rho \varphi_1^2 \dr = 1$. By the variational characterization of $\Lambda_1$, the constant potential $W \equiv \Lambda_1 > 0$ satisfies~\eqref{eq:ineqC}. On the other hand, taking a unit-norm $Y_1 \in \mathcal{P}_1 \cap E_{\max}(M_k)$ (so $\mu_1 = \opnorm{M_k}$), the hypothesis gives $q_1(r) := \lambda_1 V(r)/r^2 - \mu_1 V'(r)/r \le -c_0 < 0$ on $[r_1, r_2]$. Hence $u_1(r\xi) := \varphi_1(r) Y_1(\xi) \in H_{k,0}^1(A_N)$ satisfies
+\[
+  \int_{A_N} V|\nabla_k u_1|^2 \dmu - \Lambda_1 \int_{A_N} |u_1|^2 \dmu
+  = \int_{r_1}^{r_2} \rho(r) q_1(r) \varphi_1(r)^2 \dr \le -c_0 < 0.
+\]
+Approximating $\varphi_1$ in $H_0^1(r_1, r_2)$ by $f_m \in \Cc((r_1, r_2))$ yields $u_m(r\xi) = f_m(r) Y_1(\xi) \in \Cc(A_N)$ violating~\eqref{eq:ineqA} for $W \equiv \Lambda_1$.
+
+\medskip
+\noindent\textbf{Part (3)(b): Narrow local crossing preserves symmetrization on every radial domain.}
+Let $0 \le r_1 < r_2 \le \infty$ and $k \not\equiv 0$ (so $\gamma_k > 0$ and $d_k - 1 > 0$). Fix nested compact subintervals
+\[
+  r_1 < a < a' < r_0 < b' < b < r_2.
+\]
+Fix a nondecreasing function $\eta \in C^\infty(\RR)$ with $\eta \equiv 0$ on $(-\infty, -1]$, $\eta \equiv 1$ on $[1, \infty)$, and $\eta'(0) = 1$, and fix a constant $A > \acrit(R, k)$. For $0 < \varepsilon < \varepsilon_0 := \min\!\bigl(\frac{r_0 - a'}{2}, \frac{b' - r_0}{2}, \frac{r_0}{A}\bigr)$, define
+\[
+  V_\varepsilon(r) := 1 + \delta(\varepsilon)\,\eta\!\left(\frac{r - r_0}{\varepsilon}\right), \qquad \delta(\varepsilon) := \frac{A\varepsilon}{r_0} \in (0, 1).
+\]
+Then $V_\varepsilon \in C^\infty((r_1, r_2))$, $1 \le V_\varepsilon(r) \le 2$ everywhere on $(r_1, r_2)$, $V'_\varepsilon(r) \ge 0$ is supported in $I_\varepsilon := [r_0 - \varepsilon, r_0 + \varepsilon] \subset (a', b')$, $\int_{I_\varepsilon} V'_\varepsilon(r)\dr = \delta(\varepsilon)$, and at $r = r_0$,
+\[
+  \frac{r_0 V'_\varepsilon(r_0)}{V_\varepsilon(r_0)} = \frac{A}{1 + \delta(\varepsilon)\eta(0)} > \acrit(R, k)
+\]
+for all sufficiently small $\varepsilon > 0$.
+
+We verify criterion~\eqref{eq:concave_nsc} of Part (2) uniformly for all $(n, \chi)$ with $d(n, \chi) > 0$ and all nonnegative $f \in \Cc(I)$. For $n = 0$, $\tilde{q}_{0,1} \equiv 0$ so~\eqref{eq:concave_nsc} is trivial. Fix $n \ge 1$ and $\chi$ with $d(n, \chi) > 0$, and fix $f \in \Cc(I; [0, \infty))$. Let $\varphi := \widehat{f} \in \dot{H}^1(I)$. If $\varphi \equiv 0$ on $[s(a), s(b)]$, then $f \equiv 0$ on $I_\varepsilon$ and $\tilde{q}_{n,\chi} \ge 0$ outside $I_\varepsilon$, so~\eqref{eq:concave_nsc} holds trivially. Assume therefore that $M_J := \max_{r \in [a, b]} \varphi(s(r)) > 0$.
+
+On the fixed compact interval $[a, b]$, we have $c_p \le p_\varepsilon(r) := r^{d_k-1}V_\varepsilon(r) \le C_p$ where $c_p := \min(a^{d_k-1}, b^{d_k-1}) > 0$ and $C_p := 2\max(a^{d_k-1}, b^{d_k-1})$ are completely independent of $\varepsilon, f, r_1, r_2$. Consequently, for every $r \in [a', b']$,
+\[
+  s(r) - s(a) \ge \frac{a' - a}{C_p}, \qquad s(b) - s(r) \ge \frac{b - b'}{C_p}, \qquad s(b) - s(a) \le \frac{b - a}{c_p}.
+\]
+Because $\varphi \ge 0$ is concave on $[s(a), s(b)]$ and attains its maximum $M_J$ at some $s_* \in [s(a), s(b)]$, comparing $\varphi(s)$ with the chord from $(s(a), 0)$ to $(s_*, M_J)$ (when $s \le s_*$) or from $(s_*, M_J)$ to $(s(b), 0)$ (when $s \ge s_*$) yields the explicit Harnack bound
+\begin{equation}\label{eq:concave_harnack}
+  \kappa M_J \le \varphi(s(r)) \le M_J \qquad \forall r \in [a', b'], \qquad
+  \kappa := \frac{c_p \min(a' - a, b - b')}{C_p (b - a)} \in (0, 1).
+\end{equation}
+In particular, $\varphi > 0$ on $[s(a'), s(b')]$, so $g := f/\varphi$ is Lipschitz on $[s(a'), s(b')]$. For every $r \in I_\varepsilon$ and every $t \in [a', r_0 - \varepsilon]$, the Fundamental Theorem of Calculus and Cauchy--Schwarz on $[s(a'), s(b')]$ give
+\[
+  |g(s(r))|^2 \le 2|g(s(t))|^2 + 2\bigl(s(b') - s(a')\bigr)\int_{s(a')}^{s(b')} |g'(s)|^2 \ds.
+\]
+Multiplying by $\varphi(s(r))^2 \le M_J^2$ and using $\varphi \ge \kappa M_J$ on $[s(a'), s(b')]$ from~\eqref{eq:concave_harnack} yields
+\[
+  f(s(r))^2 \le \frac{2}{\kappa^2}\,f(s(t))^2 + \frac{2(b' - a')}{c_p \kappa^2}\int_{s(a')}^{s(b')} \varphi(s)^2 |g'(s)|^2 \ds.
+\]
+Averaging $t$ over $[a', r_0 - \varepsilon]$ (of length $L_- := r_0 - \varepsilon - a' \ge \frac{1}{2}(r_0 - a')$) gives
+\begin{equation}\label{eq:ftc_absorb}
+  \sup_{r \in I_\varepsilon} f(s(r))^2
+  \le \frac{4}{\kappa^2 (r_0 - a')}\int_{a'}^{r_0 - \varepsilon} f(s(t))^2 \dt
+  + \frac{2(b' - a')}{c_p \kappa^2}\int_{s(a')}^{s(b')} \varphi(s)^2 |g'(s)|^2 \ds.
+\end{equation}
+Now bound the angular integral in $r$-coordinates ($\tilde{q}_{n,\chi}(s)\ds = \rho(r)(\lambda_n V_\varepsilon/r^2 - \mu_\chi V'_\varepsilon/r)\dr$). Outside $I_\varepsilon$, $V'_\varepsilon = 0$, $V_\varepsilon \ge 1$, and $\lambda_n \ge \lambda_1 = d_k - 1 > 0$, so $\tilde{q}_{n,\chi}(s)\ds \ge \rho(r)\frac{d_k - 1}{r^2}\dr \ge c_\rho \frac{d_k - 1}{(b')^2}\dr$ on $[a', r_0 - \varepsilon]$ (where $c_\rho := \min((a')^{d_k-1}, (b')^{d_k-1})$ and $C_\rho := \max((a')^{d_k-1}, (b')^{d_k-1})$). Inside $I_\varepsilon$, since $\mu_\chi \le 2\gamma_k$ and $V'_\varepsilon \ge 0$,
+\[
+  \int_{s(I_\varepsilon)} \bigl(\tilde{q}_{n,\chi}(s)\bigr)_- f(s)^2 \ds
+  \le \int_{I_\varepsilon} \rho(r)\frac{2\gamma_k}{r} V'_\varepsilon(r)\,f(s(r))^2 \dr
+  \le \frac{2\gamma_k C_\rho}{a'}\,\delta(\varepsilon)\,\sup_{r \in I_\varepsilon} f(s(r))^2.
+\]
+Inserting~\eqref{eq:ftc_absorb} and recalling from Part (1) that $\int_I |(\widehat{f} - f)'|^2 \ds = \int_I \varphi^2 |g'|^2 \ds \ge \int_{s(a')}^{s(b')} \varphi^2 |g'|^2 \ds$, we see that
+\[
+  \int_I |(\widehat{f} - f)'|^2 \ds + \int_I \tilde{q}_{n,\chi} f^2 \ds \ge 0
+\]
+holds simultaneously for all $n \ge 1$, all $\chi$, and all $f \in \Cc(I; [0, \infty))$ as soon as $\delta(\varepsilon) = A\varepsilon/r_0$ satisfies
+\[
+  \frac{2\gamma_k C_\rho}{a'}\,\delta(\varepsilon)\,\frac{4}{\kappa^2(r_0 - a')} \le c_\rho \frac{d_k - 1}{(b')^2}
+  \qquad \text{and} \qquad
+  \frac{2\gamma_k C_\rho}{a'}\,\delta(\varepsilon)\,\frac{2(b' - a')}{c_p \kappa^2} \le 1.
+\]
+Choosing $\varepsilon > 0$ small enough for both inequalities and for $r_0 V'_\varepsilon(r_0)/V_\varepsilon(r_0) > \acrit(R, k)$ completes the proof of Part (3)(b).
+
+\medskip
+\noindent\textbf{Part (3)(c): Analytic proof of strict insufficiency of concave-only tests.}
+That~\eqref{eq:concave_nsc} implies~\eqref{eq:concave_only} follows by approximating any nonnegative concave $\varphi \in \dot{H}^1(I)$ (vanishing at finite endpoints) by cutoffs and testing~\eqref{eq:concave_nsc} on $\varphi$ itself (where $\widehat{\varphi} = \varphi$).
+
+To prove strict insufficiency analytically for \emph{every} $N \ge 1$ and $k \not\equiv 0$, let $\lambda_1 := d_k - 1 > 0$, $\mu_1 := \opnorm{M_k} > 0$, and
+\[
+  B := \lambda_1 + \mu_1(d_k - 2) > 0
+\]
+(for $N \ge 2$, $d_k \ge 2$ and $\lambda_1 \ge 1$, so $B > 0$; for $N = 1$ and $k > 0$, $\lambda_1 = \mu_1 = 2k$ and $d_k - 2 = 2k - 1$, giving $B = 4k^2 > 0$). We work on a finite shell $A_N(1, e^L)$ in the logarithmic variable $s = \ln r \in [0, L]$ and set $V(r) := r^{2 - d_k} e^{h(\ln r)}$ for a smooth profile $h \in C^\infty([0, L])$. Then $p(r) = r^{d_k-1}V(r) = r e^{h(s)}$, so the natural scale coordinate is
+\[
+  t(s) := \int_0^s e^{-h(u)}\,\mathrm{d}u \in [0, T], \qquad T := t(L),
+\]
+and for any maximizing degree-one character $\chi$ ($\mu_\chi = \mu_1$), the transformed angular potential~\eqref{eq:qtilde_def} satisfies
+\begin{equation}\label{eq:log_qtilde}
+  \tilde{q}_{1,\chi}(t)\dt = e^{h(s)}\bigl(B - \mu_1 h'(s)\bigr)\ds, \qquad
+  \tilde{q}_{1,\chi}(t(s)) = e^{2h(s)}\bigl(B - \mu_1 h'(s)\bigr).
+\end{equation}
+
+We first note a three-line concavity lower bound for any \emph{two-sign} potential: if there exists $t_0 \in (0, T)$ such that $\tilde{q}_{1,\chi}(t) \le 0$ on $[0, t_0]$ and $\tilde{q}_{1,\chi}(t) \ge 0$ on $[t_0, T]$, then every nonzero nonnegative concave function $\varphi \in H_0^1(0, T)$ satisfies $\varphi(t_0) > 0$ and, by concavity with $\varphi(T) = 0$,
+\[
+  \varphi(t) \le \varphi(t_0)\frac{T - t}{T - t_0} \quad \forall t \in [0, t_0], \qquad
+  \varphi(t) \ge \varphi(t_0)\frac{T - t}{T - t_0} \quad \forall t \in [t_0, T].
+\]
+Multiplying by the signed potential $\tilde{q}_{1,\chi}(t)$ therefore yields the universal bound
+\begin{equation}\label{eq:twosign_concave_lb}
+  \int_0^T \tilde{q}_{1,\chi}(t)\,\varphi(t)^2 \dt
+  \ge \varphi(t_0)^2 I_{\mathrm{bound}}, \qquad
+  I_{\mathrm{bound}} := \int_0^T \tilde{q}_{1,\chi}(t)\left(\frac{T - t}{T - t_0}\right)^2 \dt.
+\end{equation}
+
+We now construct an explicit piecewise-linear profile $h_0$ (and its smooth perturbation $h_\delta \in C^\infty([0, L])$) for which $I_{\mathrm{bound}} > 0$ while~\eqref{eq:concave_nsc} fails. Fix the constants depending only on $(B, \mu_1)$:
+\[
+  \kappa_0 := \left(\frac{10 B}{\mu_1^2}\right)^{1/4}, \qquad
+  \Delta := \frac{3\mu_1 \kappa_0^2}{2B} = \frac{3\sqrt{10}}{2\sqrt{B}} > 0, \qquad
+  \beta := \max\!\left(10,\; \frac{20 B}{\mu_1}\right), \qquad
+  \gamma := \kappa_0 \beta,
+\]
+and set $A := \mu_1 \beta - B \in \bigl[\frac{19}{20}\mu_1 \beta,\; \mu_1 \beta\bigr]$. Given a large parameter $H > 0$, define $s_1 := H/\beta$, $s_2 := s_1 + \Delta$, $L := s_2 + \frac{H}{2\gamma}$, and the continuous piecewise-linear profile $h_0$ on $[0, L]$ by
+\[
+  h_0(s) := \begin{cases}
+    \beta s, & s \in [0, s_1], \\
+    H, & s \in [s_1, s_2], \\
+    H - \gamma(s - s_2), & s \in [s_2, L].
+  \end{cases}
+\]
+Note that $h_0'(s) = \beta > B/\mu_1$ on $(0, s_1)$ (so $\tilde{q}_{1,\chi} < 0$), $h_0'(s) = 0$ on $(s_1, s_2)$ (so $\tilde{q}_{1,\chi} = B e^{2H} > 0$), and $h_0'(s) = -\gamma < 0$ on $(s_2, L)$ (so $\tilde{q}_{1,\chi} > 0$). Thus $\tilde{q}_{1,\chi}$ changes sign once, at $t_1 := t(s_1) = \frac{1 - e^{-H}}{\beta}$. The right subintervals have scale lengths
+\[
+  \Delta t_{\mathrm{buf}} := t(s_2) - t_1 = \Delta e^{-H}, \qquad
+  \Delta t_{\mathrm{drop}} := T - t(s_2) = \frac{e^{H/2} - 1}{\gamma}e^{-H} = \frac{e^{-H/2}}{\gamma}\bigl(1 - e^{-H/2}\bigr),
+\]
+so $u := T - t_1 = \Delta t_{\mathrm{buf}} + \Delta t_{\mathrm{drop}} = \frac{e^{-H/2}}{\gamma}\bigl(1 + O(e^{-H/2})\bigr)$ as $H \to \infty$.
+
+\emph{Lower bound on $I_{\mathrm{bound}}$ as $H \to \infty$.}
+On $[0, s_1]$, $\frac{T - t(s)}{u} = 1 + \frac{e^{-\beta s} - e^{-H}}{\beta u} = \frac{\gamma}{\beta} e^{H/2 - \beta s}\bigl(1 + O(e^{-H/2})\bigr) + O(1)$. Hence the negative integral satisfies
+\begin{align*}
+  I_- &:= \int_0^{t_1} \tilde{q}_{1,\chi}(t)\left(\frac{T - t}{u}\right)^2 \dt
+  = -A \int_0^{H/\beta} e^{\beta s}\left(1 + \frac{e^{-\beta s} - e^{-H}}{\beta u}\right)^2 \ds \\
+  &= -\frac{A \gamma^2}{\beta^2 u^2 e^{H}} \int_0^{H/\beta} e^{-\beta s}\ds \cdot e^{H}\bigl(1 + o(1)\bigr)
+  = -\frac{A \gamma^2}{\beta^3}\,e^{H}\bigl(1 + o(1)\bigr) \\
+  &\ge -\mu_1 \kappa_0^2\,e^H\bigl(1 + o(1)\bigr).
+\end{align*}
+On $[t_1, t(s_2)]$, we have $\frac{T - t}{u} \to 1$ uniformly as $H \to \infty$ (since $\Delta t_{\mathrm{buf}}/u = O(e^{-H/2})$), so
+\[
+  I_{\mathrm{buf}} := \int_{t_1}^{t(s_2)} B e^{2H} \left(\frac{T - t}{u}\right)^2 \dt
+  = B \Delta\,e^H\bigl(1 + O(e^{-H/2})\bigr)
+  = \frac{3}{2}\mu_1 \kappa_0^2\,e^H\bigl(1 + O(e^{-H/2})\bigr).
+\]
+Since $I_{\mathrm{drop}} := \int_{t(s_2)}^T \tilde{q}_{1,\chi}(t)\bigl(\frac{T - t}{u}\bigr)^2 \dt > 0$, we obtain
+\[
+  I_{\mathrm{bound}} = I_- + I_{\mathrm{buf}} + I_{\mathrm{drop}}
+  \ge \frac{1}{2}\mu_1 \kappa_0^2\,e^H\bigl(1 + o(1)\bigr) \xrightarrow{H \to \infty} +\infty.
+\]
+
+\emph{Upper bound on~\eqref{eq:concave_nsc} for an explicit non-concave $f_0$.}
+Set $t_* := \varepsilon_1 t_1$ with $\varepsilon_1 := \frac{1}{20}$, and let $c := \frac{u}{T - t_*}$. Define $f_0 \in H_0^1(0, T)$ by
+\[
+  f_0(t) := \begin{cases}
+    t / t_*, & t \in [0, t_*], \\
+    (T - t)/(T - t_*), & t \in [t_*, t_1], \\
+    c\,\bigl(t(s_2) - t\bigr)/\Delta t_{\mathrm{buf}}, & t \in [t_1, t(s_2)], \\
+    0, & t \in [t(s_2), T].
+  \end{cases}
+\]
+Its least nonnegative concave majorant on $[0, T]$ is precisely the tent $\widehat{f_0}(t) = \min\!\bigl(t/t_*,\; (T - t)/(T - t_*)\bigr)$, which agrees with $f_0$ on $[0, t_1]$ and is linear from $(t_1, c)$ to $(T, 0)$ on $[t_1, T]$. A direct integration gives
+\[
+  \int_0^T |(\widehat{f_0} - f_0)'|^2 \dt
+  = c^2\!\left(\frac{1}{\Delta t_{\mathrm{buf}}} - \frac{1}{u}\right)
+  \le \frac{c^2}{\Delta t_{\mathrm{buf}}}, \qquad
+  \int_{t_1}^T \tilde{q}_{1,\chi}(t)\,f_0(t)^2 \dt
+  = \frac{B}{3}e^{2H} c^2 \Delta t_{\mathrm{buf}}.
+\]
+As $H \to \infty$, $t_1 \to 1/\beta$ and $T - t_* \to (1 - \varepsilon_1)/\beta$, so $c = \frac{\beta}{\gamma(1 - \varepsilon_1)}e^{-H/2}(1 + o(1)) = \frac{1}{\kappa_0(1 - \varepsilon_1)}e^{-H/2}(1 + o(1))$. Plugging in $\Delta = \frac{3\mu_1 \kappa_0^2}{2B}$ and $\kappa_0^4 = \frac{10B}{\mu_1^2}$ yields
+\[
+  \frac{c^2}{\Delta t_{\mathrm{buf}}} + \frac{B}{3}e^{2H} c^2 \Delta t_{\mathrm{buf}}
+  = \frac{1}{(1 - \varepsilon_1)^2}\!\left(\frac{1}{\kappa_0^2 \Delta} + \frac{B \Delta}{3\kappa_0^2}\right)\bigl(1 + o(1)\bigr)
+  = \frac{1}{(1 - \varepsilon_1)^2}\!\left(\frac{1}{15} + \frac{1}{2}\right)\mu_1\bigl(1 + o(1)\bigr).
+\]
+Since $\frac{1}{(1 - 1/20)^2}\bigl(\frac{1}{15} + \frac{1}{2}\bigr) = \frac{400}{361}\cdot\frac{17}{30} < 0.63$, the positive contribution is at most $0.64\,\mu_1$ for large $H$. Meanwhile, on $[0, t_1]$ we have $f_0(t(s)) \ge \frac{t_1 - t(s)}{t_1} = e^{-\beta s} + O(e^{-H})$ for $t(s) \ge t_*$ (i.e., $s \ge s_* := -\frac{1}{\beta}\ln(1 - \varepsilon_1)$), so
+\begin{align*}
+  \int_0^{t_1} \tilde{q}_{1,\chi}(t)\,f_0(t)^2 \dt
+  &\le -A \int_{s_*}^{H/\beta} e^{\beta s}\bigl(e^{-2\beta s} + O(e^{-H})\bigr)\ds \\
+  &= -\frac{A}{\beta}(1 - \varepsilon_1)\bigl(1 + o(1)\bigr)
+  \le -\frac{361}{400}\,\mu_1\bigl(1 + o(1)\bigr)
+  < -0.90\,\mu_1
+\end{align*}
+for large $H$. Hence $\int_0^T |(\widehat{f_0} - f_0)'|^2 \dt + \int_0^T \tilde{q}_{1,\chi} f_0^2 \dt \le -0.25\,\mu_1 < 0$.
+
+\emph{Smoothing $h_0$ to $h_\delta \in C^\infty([0, L])$ and $f_0$ to $f \in \Cc((0, T))$.}
+Fix $H$ large enough that $I_{\mathrm{bound}}(h_0) \ge 1$ and $\int_0^T |(\widehat{f_0} - f_0)'|^2 \dt + \int_0^T \tilde{q}_{1,\chi} f_0^2 \dt \le -\frac{1}{5}\mu_1$. For small $\delta > 0$, replace the two corners of $h_0'$ at $s_1$ and $s_2$ by smooth \emph{monotonically decreasing} transitions on $[s_1 - \delta, s_1 + \delta]$ (from $\beta$ down to $0$) and $[s_2 - \delta, s_2 + \delta]$ (from $0$ down to $-\gamma$). Because $h_\delta'$ decreases monotonically across $B/\mu_1$ inside $(s_1 - \delta, s_1 + \delta)$ and stays $\le 0$ on $[s_1 + \delta, L]$, the smooth potential $\tilde{q}_{1,\chi}^{(\delta)}$ still changes sign at a \emph{unique} point $t_0(\delta) \in (t_\delta(s_1 - \delta), t_\delta(s_1 + \delta))$, so~\eqref{eq:twosign_concave_lb} holds verbatim for $V_\delta(r) = r^{2 - d_k} e^{h_\delta(\ln r)} \in C^\infty([1, e^L])$. As $\delta \to 0^+$, $I_{\mathrm{bound}}(h_\delta) \to I_{\mathrm{bound}}(h_0) \ge 1$, so $I_{\mathrm{bound}}(h_\delta) > 0$ for small $\delta$, proving $\int_0^{T_\delta} \tilde{q}_{1,\chi}^{(\delta)} \varphi^2 \dt > 0$ for every nonzero nonnegative concave $\varphi \in H_0^1(0, T_\delta)$. Simultaneously, pulling $f_0$ to $[0, T_\delta]$ and approximating it in $H_0^1(0, T_\delta)$ by a nonnegative $f \in \Cc((0, T_\delta))$ (as in Part (2)) yields $\int_0^{T_\delta} |(\widehat{f} - f)'|^2 \dt + \int_0^{T_\delta} \tilde{q}_{1,\chi}^{(\delta)} f^2 \dt < 0$, completing the proof of Part (3)(c).
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:markov_threshold}}\label{subsec:proof_markov_threshold}
+
+\begin{proof}[Proof of Proposition~\ref{prop:markov_threshold}]
+\textbf{Part (1): Sufficiency.} Assume $rV'(r) \le V(r)$ on $(r_1, r_2)$. For every $x \in \Omega$ and $\alpha \in R^+$ with $\langle \alpha, x\rangle \neq 0$, Cauchy--Schwarz gives $|\langle \alpha, x\rangle| \le |\alpha|\,|x|$, hence
+\[
+  \frac{|\alpha|^2}{\langle \alpha, x\rangle^2} V(|x|) - \frac{V'(|x|)}{|x|}
+  \ge \frac{V(|x|) - |x|V'(|x|)}{|x|^2} \ge 0.
+\]
+For any real-valued $u \in \Lipc(\Omega; \RR)$ and any normal contraction $T : \RR \to \RR$ (in particular $T(t) = |t|$), we have $T \circ u \in \Lipc(\Omega; \RR)$, $|\nabla(T \circ u)| \le |\nabla u|$ a.e.\ on $\Omega$, and $|T(u(x)) - T(u(\sigma_\alpha x))| \le |u(x) - u(\sigma_\alpha x)|$. Applying Lemma~\ref{lem:weighted_identities}(2)--(3) immediately yields $\Eform(T \circ u) \le \Eform(u)$.
+
+\medskip
+\noindent\textbf{Part (1): Necessity.} Suppose there exists $r_0 \in (r_1, r_2)$ such that $r_0 V'(r_0) > V(r_0)$. Since $k \not\equiv 0$, pick an active root $\alpha \in R^+$ with $k(\alpha) > 0$, and set $x_0 := r_0 \frac{\alpha}{|\alpha|} \in \Omega$ (so $\sigma_\alpha(x_0) = -x_0$ and $\langle \alpha, x_0\rangle = r_0 |\alpha|$). Because $R$ is reduced, every $\beta \in R^+ \setminus \{\alpha\}$ is non-collinear with $\alpha$, and falls into one of two disjoint cases:
+\begin{itemize}
+  \item $\beta \perp \alpha$: then $\sigma_\beta(x_0) = x_0$ and $\sigma_\beta(-x_0) = -x_0$;
+  \item $\beta \not\perp \alpha$: then $\sigma_\beta(x_0) \notin \{x_0, -x_0\}$, so $\delta_\beta := \min\bigl(|\sigma_\beta(x_0) - x_0|,\; |\sigma_\beta(x_0) + x_0|\bigr) > 0$.
+\end{itemize}
+Set $\delta_* := \min\!\left(\frac{r_0 - r_1}{2}, \frac{r_2 - r_0}{2}, \frac{r_0}{2}, \min_{\beta \not\perp \alpha} \frac{\delta_\beta}{2}\right) > 0$. Choose a smooth radial bump $\phi \in \Cc([0, \varepsilon))$ with $\phi \ge 0$, $\phi \not\equiv 0$, and radius $0 < \varepsilon < \delta_*$ small enough that
+\[
+  \frac{|\alpha|^2}{\langle \alpha, x\rangle^2} V(|x|) - \frac{V'(|x|)}{|x|} < 0 \qquad \forall x \in B_\varepsilon(x_0) \cup B_\varepsilon(-x_0)
+\]
+(possible by continuity, since at $x = \pm x_0$ this expression equals $(V(r_0) - r_0 V'(r_0))/r_0^2 < 0$). Define
+\[
+  u(x) := \phi(|x - x_0|) - \phi(|x + x_0|) \in \Cc(\Omega; \RR).
+\]
+Because $B_\varepsilon(x_0)$ and $B_\varepsilon(-x_0)$ are disjoint, $|u(x)| = \phi(|x - x_0|) + \phi(|x + x_0|) \in \Cc(\Omega; \RR)$ satisfies $|\nabla |u|| = |\nabla u|$ everywhere, and $u(\sigma_\alpha x) = -u(x)$, $|u(\sigma_\alpha x)| = |u(x)|$. Thus:
+\begin{itemize}
+  \item For $\beta = \alpha$: $|u(x) - u(\sigma_\alpha x)|^2 = 4|u(x)|^2$, whereas $\bigl||u(x)| - |u(\sigma_\alpha x)|\bigr|^2 = 0$.
+  \item For every $\beta \in R^+ \setminus \{\alpha\}$ with $\beta \perp \alpha$: $\sigma_\beta$ fixes both $x_0$ and $-x_0$ and is orthogonal, so $|x - (\pm x_0)| = |\sigma_\beta x - (\pm x_0)|$, giving $u(\sigma_\beta x) = u(x)$ and $|u(\sigma_\beta x)| = |u(x)|$ identically (contribution $0$ to both energies).
+  \item For every $\beta \in R^+ \setminus \{\alpha\}$ with $\beta \not\perp \alpha$: by choice of $\varepsilon < \delta_\beta/2$, $\supp(u \circ \sigma_\beta) \cap \supp(u) = \emptyset$, so $|u(x) - u(\sigma_\beta x)|^2 = |u(x)|^2 + |u(\sigma_\beta x)|^2 = \bigl||u(x)| - |u(\sigma_\beta x)|\bigr|^2$ identically (contribution $0$ to the energy difference).
+\end{itemize}
+Consequently, Lemma~\ref{lem:weighted_identities}(2) yields
+\[
+  \Eform(u) - \Eform(|u|)
+  = 2k(\alpha)\int_{B_\varepsilon(x_0) \cup B_\varepsilon(-x_0)} \!\left(\frac{|\alpha|^2}{\langle \alpha, x\rangle^2}V(|x|) - \frac{V'(|x|)}{|x|}\right)|u(x)|^2 \dmu < 0,
+\]
+contradicting $\Eform(|u|) \le \Eform(u)$.
+
+\medskip
+\noindent\textbf{Part (2): Closed Dirichlet form on finite shells.}
+On $A_N(r_1, r_2)$ with $V \in C^1([r_1, r_2])$, $V > 0$, the condition $rV' \le V$ on $[r_1, r_2]$ is equivalent to $rV' \le V$ on $(r_1, r_2)$ by continuity. Necessity follows immediately from Part (1) since $\Cc(A_N; \RR) \subset H_{k,0}^1(A_N; \RR)$ and $T(t) = |t|$ is a normal contraction.
+
+For sufficiency, assume $rV' \le V$ on $[r_1, r_2]$, let $u \in H_{k,0}^1(A_N; \RR)$, and let $T : \RR \to \RR$ be any normal contraction. Pick $(u_m) \subset \Cc(A_N; \RR)$ with $u_m \to u$ in $H_{k,0}^1(A_N; \RR)$, and set $v_m := T \circ u_m \in \Lipc(A_N; \RR)$. By Lemma~\ref{lem:weighted_identities}(3), $v_m \in H_{k,0}^1(A_N; \RR)$, and by Part (1) (proved above for arbitrary normal contractions on $\Lipc$),
+\[
+  \Eform(v_m) \le \Eform(u_m) \qquad \text{and} \qquad \|v_m\|_{L^2(A_N, \dmu)} \le \|u_m\|_{L^2(A_N, \dmu)}.
+\]
+Since $V$ is bounded above and below by positive constants on $[r_1, r_2]$, the sequence $(v_m)$ is bounded in the Hilbert space $H_{k,0}^1(A_N; \RR)$ equipped with the equivalent norm $(\Eform(\cdot) + \|\cdot\|_{L^2(\dmu)}^2)^{1/2}$. Meanwhile, $|v_m - T \circ u| \le |u_m - u|$ implies $v_m \to T \circ u$ strongly in $L^2(A_N, \dmu)$. By weak compactness of bounded sets in a Hilbert space and uniqueness of the $L^2$-limit, a subsequence $(v_{m_j})$ converges weakly in $H_{k,0}^1(A_N; \RR)$ to $T \circ u$, showing $T \circ u \in H_{k,0}^1(A_N; \RR)$. By weak lower semicontinuity of the continuous Hilbert norm $\Eform(\cdot) + \|\cdot\|_{L^2(\dmu)}^2$ and strong convergence $\|v_{m_j}\|_{L^2(\dmu)}^2 \to \|T \circ u\|_{L^2(\dmu)}^2$,
+\[
+  \Eform(T \circ u) \le \liminf_{j \to \infty} \Eform(v_{m_j}) \le \lim_{j \to \infty} \Eform(u_{m_j}) = \Eform(u).
+\]
+By \cite[Theorem~1.4.1]{FukushimaOshimaTakeda2011}, $(\Eform, H_{k,0}^1(A_N; \RR))$ is a symmetric Dirichlet form on $L^2(A_N, \dmu)$.
+\end{proof}
+
+\subsection{Proofs of Corollaries~\ref{cor:bessel_defect} and~\ref{cor:power_weights}}\label{subsec:proof_corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bessel_defect}]
+Because $n = 0$ gives $\lambda_0 = 0, \mu_1 = 0$, we have $\Phi_V \le 0$. On any compact subinterval $K \subset (r_1, r_2)$, $V(r)/r^2 \ge c_1 > 0$ and $|V'(r)/r| \le C_1$. By Lemma~\ref{lem:spectral_threshold}(2), for every $n \ge 1$ and $d(n, \chi) > 0$,
+\[
+  \lambda_n \frac{V(r)}{r^2} - \mu_\chi \frac{V'(r)}{r}
+  \ge n\bigl((n + d_k - 2)c_1 - \opnorm{M_k} C_1\bigr),
+\]
+which is strictly positive on $K$ for all $n$ exceeding a finite threshold $n_0(K)$. Hence on $K$, $\Phi_V(r)$ is the minimum of finitely many continuous functions, so $\Phi_V$ is finite and continuous on $(r_1, r_2)$. Clearly $\Phi_V \equiv 0 \iff \lambda_n V/r^2 - \mu_\chi V'/r \ge 0$ for all $(n, \chi) \iff rV' \le \acrit(R, k)V$.
+
+For any $u \in \Cc(\Omega; \CC)$, Lemma~\ref{lem:weighted_identities}(1) and Parseval's identity give
+\[
+  \int_\Omega V|\nabla_k u|^2 \dmu - \int_\Omega \Phi_V |u|^2 \dmu
+  \ge \int_\Omega V|\Rad u|^2 \dmu.
+\]
+For each fixed $\xi \in \Sph^{N-1}$, the 1D Picone identity for the positive solution $\varphi \in C^1((r_1, r_2))$ of $(r^{d_k-1}V\varphi')' + r^{d_k-1}W\varphi = 0$ (justified by $r^{d_k-1}V\varphi' \in C^1$ and compact radial support of $u$) yields
+\[
+  \int_{r_1}^{r_2} V(r)\,|(\partial_r u)(r\xi)|^2 r^{d_k-1}\dr - \int_{r_1}^{r_2} W(r)\,|u(r\xi)|^2 r^{d_k-1}\dr
+  = \int_{r_1}^{r_2} V(r)\left|\varphi(r)\,\partial_r\!\left(\frac{u(r\xi)}{\varphi(r)}\right)\right|^2 r^{d_k-1}\dr.
+\]
+Integrating against $h_k(\xi)\,\mathrm{d}\sigma(\xi)$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power_weights}]
+The algebraic identity for $C_{n,\chi}(\alpha)$ follows by expanding both sides using $\lambda_n = n(n + d_k - 2)$. For $n = 0$ ($\mu_\chi = 0$), $C_{0,1}(\alpha) = \frac{(d_k - 2 + \alpha)^2}{4} \ge 0$; for $n \ge 1$, Lemma~\ref{lem:weighted_identities} gives $\mu_\chi \le 2\gamma_k = d_k - N \le d_k - 1 \le n + d_k - 2$, so $(n + \mu_\chi)(n + d_k - 2 - \mu_\chi) \ge 0$ and $C_{n,\chi}(\alpha) \ge 0$. Since $C_{n,\chi}(\alpha) \to +\infty$ as $n \to \infty$ (as $\lambda_n \sim n^2$ while $\mu_\chi \le 2\gamma_k$), the minimum $\CDunkl(\alpha)$ is attained by a finite non-empty set $\mathcal{M}(\alpha)$.
+
+\medskip
+\noindent\textbf{Part (2): Finite shells.}
+Let $u \in H_{k,0}^1(A_N(r_1, r_2))$ and set $L := \ln(r_2/r_1)$. Applying Lemma~\ref{lem:weighted_identities}(1) and (3) with $V(r) = r^\alpha$, and making the logarithmic conjugation $u_{n,\chi,j}(r) = r^{(2 - \alpha - d_k)/2} w_{n,\chi,j}(t)$ with $t := \ln(r/r_1) \in [0, L]$ ($w_{n,\chi,j} \in H_0^1(0, L)$), a standard integration by parts yields
+\begin{align*}
+  \int_{r_1}^{r_2} r^{\alpha + d_k - 1} |u'_{n,\chi,j}(r)|^2 \dr
+  &= \int_0^L \!\left(|w'_{n,\chi,j}(t)|^2 + \frac{(d_k - 2 + \alpha)^2}{4}|w_{n,\chi,j}(t)|^2\right)\dt,
+\end{align*}
+and therefore
+\begin{equation}\label{eq:shell_log_identity}
+  \int_{A_N} |x|^\alpha |\nabla_k u|^2 \dmu
+  = \sum_{n,\chi,j} \int_0^L \!\left(|w'_{n,\chi,j}(t)|^2 + C_{n,\chi}(\alpha)\,|w_{n,\chi,j}(t)|^2\right)\dt,
+\end{equation}
+while $\int_{A_N} |x|^{\alpha - 2} |u|^2 \dmu = \sum_{n,\chi,j} \int_0^L |w_{n,\chi,j}(t)|^2 \dt$. By the 1D Dirichlet Poincar\'e inequality on $(0, L)$, $\int_0^L |w'|^2 \dt \ge \frac{\pi^2}{L^2}\int_0^L |w|^2 \dt$ with equality iff $w(t) = c \sin(\pi t / L)$. Summing~\eqref{eq:shell_log_identity} gives the shell inequality and its exact equality characterization: $w_{n,\chi,j} \equiv 0$ for all $(n, \chi) \notin \mathcal{M}(\alpha)$, and $w_{n,\chi,j}(t) = c_{n,\chi,j}\sin(\pi t/L)$ for $(n, \chi) \in \mathcal{M}(\alpha)$, which lies in $H_{k,0}^1(A_N)$.
+
+For the symmetry-breaking classification when $d_k > 1$ and $k \not\equiv 0$, note that $C_{n,\chi}(\alpha) - C_{0,1}(\alpha) = \lambda_n - \alpha\mu_\chi$. Thus:
+\begin{itemize}
+  \item if $\alpha < \acrit(R, k)$, then $\lambda_n - \alpha\mu_\chi > 0$ for all $n \ge 1$, so $\mathcal{M}(\alpha) = \{(0, 1)\}$ and $\mathcal{Y}(\alpha) = \mathcal{P}_0$;
+  \item if $\alpha = \acrit(R, k)$, Lemma~\ref{lem:spectral_threshold}(3) gives $\lambda_n - \alpha\mu_\chi = 0$ precisely at $n = 0$ and on $E_{\max}(M_k) \subset \mathcal{P}_1$, so $\mathcal{Y}(\alpha) = \mathcal{P}_0 \oplus E_{\max}(M_k)$;
+  \item if $\alpha > \acrit(R, k)$, then any maximizing degree-one mode has $C_{1,\chi}(\alpha) < C_{0,1}(\alpha)$, while every mode with $\mu_\chi = 0$ and $n \ge 1$ has $C_{n,\chi}(\alpha) = C_{0,1}(\alpha) + \lambda_n > C_{0,1}(\alpha)$; hence every $(n, \chi) \in \mathcal{M}(\alpha)$ must satisfy $\mu_\chi > 0$ (and $n \ge 1$). In particular, every nonzero $Y \in \mathcal{Y}(\alpha)$ is orthogonal to $\mathcal{P}_0$ (constants) in $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma)$ and is not $G$-invariant (since $S_k Y \neq 0$); if $Y$ is real-valued, zero weighted spherical mean forces $Y$ to change sign.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (1): Whole punctured space $\RR^N \setminus \{0\}$.}
+Passing $r_1 \to 0^+$ and $r_2 \to \infty$ in Part (2) yields the inequality on $\Cc(\RR^N \setminus \{0\})$ with constant $\CDunkl(\alpha)$, and testing on shell extremizers $u_R \in H_{k,0}^1(A_N(R^{-1}, R))$ (approximated in $\Cc$) with $L = 2\ln R \to \infty$ shows sharpness of $\CDunkl(\alpha)$.
+
+From the completed-square formula, $C_{n,\chi}(\alpha) = 0$ requires both $\alpha + d_k - 2 - 2\mu_\chi = 0$ and $(n + \mu_\chi)(n + d_k - 2 - \mu_\chi) = 0$. When $n = 0$, this gives $\alpha = 2 - d_k$. When $n \ge 1$, $n + \mu_\chi > 0$, so vanishing requires $n + d_k - 2 - \mu_\chi = 0$; since $\mu_\chi \le 2\gamma_k = d_k - N$, this forces $n + N - 2 \le 0$, which holds for $n \ge 1$ only if $N = 1$, $n = 1$, $\mu_\chi = 2k$, and $\alpha = 2 - d_k + 4k = 1 + 2k$.
+
+Finally, suppose $u \in H_{k,\mathrm{loc}}^1(\RR^N \setminus \{0\})$ has finite energy $\int_{\RR^N} |x|^\alpha |\nabla_k u|^2 \dmu < \infty$ and $0 < \int_{\RR^N} |x|^{\alpha - 2}|u|^2 \dmu < \infty$. For each $R > 2$, choose a radial logarithmic cutoff $\chi_R(r) = \psi_R(\ln r) \in \Cc((0, \infty))$ such that $0 \le \psi_R \le 1$, $\psi_R(t) = 1$ for $|t| \le \ln R$, $\psi_R(t) = 0$ for $|t| \ge 2\ln R$, and $|\psi_R'(t)| \le \frac{2}{\ln R}$. By Definition~\ref{def:dunkl_sobolev}, $\chi_R u \in H_{k,0}^1(A_N(R^{-2}, R^2))$, and on $\supp(\chi_R') \subset \{\ln R \le |\ln r| \le 2\ln R\}$ we have $|\nabla_k(\chi_R u) - \chi_R \nabla_k u|^2 = |\chi_R'|^2 |u|^2 \le \frac{4}{(\ln R)^2} r^{-2}|u|^2$. Since $\int_{\RR^N} |x|^{\alpha - 2}|u|^2 \dmu < \infty$, it follows that
+\[
+  \int_{\RR^N} |x|^\alpha |\nabla_k(\chi_R u)|^2 \dmu \xrightarrow{R \to \infty} \int_{\RR^N} |x|^\alpha |\nabla_k u|^2 \dmu.
+\]
+Writing $w_{n,\chi,j}(t) := e^{(\alpha + d_k - 2)t/2} u_{n,\chi,j}(e^t)$ ($t \in \RR$), the identity~\eqref{eq:shell_log_identity} applied to $\chi_R u$ and passed to the limit $R \to \infty$ (via Fatou on the lower bound and convergence of the left-hand side) yields
+\begin{align*}
+  \int_{\RR^N} |x|^\alpha |\nabla_k u|^2 \dmu
+  &\ge \sum_{n,\chi,j} \int_{-\infty}^{\infty} \!\left(|w'_{n,\chi,j}(t)|^2 + C_{n,\chi}(\alpha)\,|w_{n,\chi,j}(t)|^2\right)\dt \\
+  &\ge \CDunkl(\alpha)\sum_{n,\chi,j} \int_{-\infty}^{\infty} |w_{n,\chi,j}(t)|^2 \dt.
+\end{align*}
+Equality therefore forces $w'_{n,\chi,j} \equiv 0$ a.e.\ on $\RR$ for every $(n, \chi, j)$, so every $w_{n,\chi,j}$ is constant on $\RR$. Since $\sum_{n,\chi,j} \int_{-\infty}^\infty |w_{n,\chi,j}(t)|^2 \dt = \int_{\RR^N} |x|^{\alpha - 2}|u|^2 \dmu < \infty$, every constant $w_{n,\chi,j}$ must be $0$, contradicting $\int_{\RR^N} |x|^{\alpha - 2}|u|^2 \dmu > 0$. Thus $\CDunkl(\alpha)$ is never attained.
+\end{proof}

@@ -1,0 +1,150 @@
+\section{Main Results}\label{sec:main_results}
+
+Let $\Omega = \{x \in \RR^N : r_1 < |x| < r_2\}$ ($0 \le r_1 < r_2 \le \infty$) and $V \in C^1((r_1, r_2))$ with $V > 0$. For any real-valued radial potential $W \in \Lloc((r_1, r_2))$ (or measurable $W : (r_1, r_2) \to [0, \infty]$ in Theorem~\ref{thm:concave_nsc}), consider the three inequalities:
+\begin{align}
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu &\ge \int_\Omega W(|x|)\,|u|^2 \dmu
+  \qquad \forall u \in \Cc(\Omega; \CC), \tag{A}\label{eq:ineqA} \\
+  \int_\Omega V(|x|)\,|\Rad u|^2 \dmu &\ge \int_\Omega W(|x|)\,|u|^2 \dmu
+  \qquad \forall u \in \Cc(\Omega; \CC), \tag{B}\label{eq:ineqB} \\
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu &\ge \int_\Omega W(|x|)\,|u|^2 \dmu
+  \qquad \forall \text{ radial } u \in \Cc(\Omega; \CC). \tag{C}\label{eq:ineqC}
+\end{align}
+(Since $V$ and $W$ are real-valued, each of~\eqref{eq:ineqA}--\eqref{eq:ineqC} holds for complex-valued test functions if and only if it holds for real-valued test functions, by applying the inequality separately to $\operatorname{Re} u$ and $\operatorname{Im} u$.)
+
+\begin{theorem}[Exact signed-potential Dunkl symmetrization threshold]\label{thm:signed_symmetrization}
+Let $N \ge 1$, $\Omega = \{r_1 < |x| < r_2\}$ with $0 \le r_1 < r_2 \le \infty$, and $V \in C^1((r_1, r_2))$ with $V > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item For every real-valued $W \in \Lloc((r_1, r_2))$, the implications \eqref{eq:ineqA} $\Rightarrow$ \eqref{eq:ineqC} and \eqref{eq:ineqB} $\Leftrightarrow$ \eqref{eq:ineqC} hold unconditionally.
+  \item The following three statements are equivalent:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+    \item $r V'(r) \le \acrit(R, k)\,V(r)$ for all $r \in (r_1, r_2)$ (vacuously satisfied when $k \equiv 0$, where $\acrit(R, 0) = +\infty$);
+    \item For every signed radial potential $W \in \Lloc((r_1, r_2))$, \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA} (equivalently, \eqref{eq:ineqA} $\Leftrightarrow$ \eqref{eq:ineqB} $\Leftrightarrow$ \eqref{eq:ineqC});
+    \item For every signed radial potential $W \in \Cc((r_1, r_2))$, \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA}.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope relative to~\cite{NguyenNguyenPham2025}, $N = 1$, and power weights]\label{rem:signed_scope}
+Theorem~\ref{thm:signed_symmetrization} sharpens \cite[Theorem~1.2]{NguyenNguyenPham2025}, which proved \eqref{eq:ineqA} $\Leftrightarrow$ \eqref{eq:ineqB} $\Leftrightarrow$ \eqref{eq:ineqC} on punctured balls $B_R \setminus \{0\}$ for smooth $V, W$ under $V' \le 0$. When $N = 1$ and $k > 0$, Lemma~\ref{lem:spectral_threshold}(3) gives $\acrit = 1$, so the sufficiency range $rV' \le V$ coincides with the jump-kernel positivity range of Proposition~\ref{prop:markov_threshold} and the intermediate spectral window $V < rV' \le \acrit V$ is empty (sharp necessity in $N = 1$ remains nontrivial). When $N \ge 2$ and $k \not\equiv 0$, $\acrit(R, k) > 1$ opens a strict spectral sufficiency window $V < rV' \le \acrit(R, k)V$. Note also that for pure power weights $V(r) = r^\alpha$, the condition $\alpha \le \acrit(R, k)$ coincides with the condition $C_{0,1}(\alpha) = \CDunkl(\alpha)$ in Corollary~\ref{cor:power_weights}; the full content of Theorem~\ref{thm:signed_symmetrization} lies in arbitrary non-power $C^1$ weights and universal signed potentials $W$.
+\end{remark}
+
+We next turn to nonnegative potentials $W \ge 0$, for which the pointwise condition $rV' \le \acrit(R, k)V$ is no longer necessary. To formulate the exact condition on an arbitrary radial domain $\Omega = \{r_1 < |x| < r_2\}$, set $\rho(r) := r^{d_k-1}$ and $p(r) := \rho(r)V(r)$, fix a base point $r_* \in (r_1, r_2)$, and pass to the natural scale coordinate
+\[
+  s(r) := \int_{r_*}^r \frac{\dt}{p(t)} \in (S_-, S_+), \qquad -\infty \le S_- < S_+ \le +\infty.
+\]
+For each mode $(n, \chi)$ with $d(n, \chi) > 0$, define the continuous transformed angular potential on $(S_-, S_+)$ by
+\begin{equation}\label{eq:qtilde_def}
+  \tilde{q}_{n,\chi}(s) := p(r(s))\,\rho(r(s))\!\left(\lambda_n \frac{V(r(s))}{r(s)^2} - \mu_\chi \frac{V'(r(s))}{r(s)}\right).
+\end{equation}
+For an open interval $I = (S_-, S_+) \subset \RR$, write $\dot{H}^1(I)$ for the space of locally absolutely continuous functions $g : I \to \RR$ whose weak derivative satisfies $g' \in L^2(I)$. Given $f \in \Cc(I; \CC)$, let $\widehat{|f|} : I \to [0, \infty)$ denote the \emph{least nonnegative concave majorant} of $|f|$ on $I$, defined as the pointwise infimum of all concave functions $\varphi : I \to [0, \infty)$ satisfying $\varphi \ge |f|$ on $I$.
+
+\begin{theorem}[Concave-envelope characterization for nonnegative potentials $W \ge 0$]\label{thm:concave_nsc}
+Let $N \ge 1$, $\Omega = \{r_1 < |x| < r_2\}$ ($0 \le r_1 < r_2 \le \infty$), and $V \in C^1((r_1, r_2))$ with $V > 0$, and let $I = (S_-, S_+)$ be the associated scale interval.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(One-dimensional concave-envelope duality).} For every $f \in \Cc(I; \CC)$, the least nonnegative concave majorant $\widehat{|f|}$ is concave on $I$, belongs to $\dot{H}^1(I)$, satisfies $\lim_{s \to S_\pm} \widehat{|f|}(s) = 0$ at each finite endpoint $S_\pm$, and is constant in a neighborhood of each infinite endpoint $S_\pm = \pm\infty$. For real-valued $f \in \Cc(I; \RR)$ with $f \ge 0$, one has the exact Pythagorean and Picone identities
+  \begin{equation}\label{eq:concave_pythagoras}
+    \int_{S_-}^{S_+} |f'|^2 \ds - \int_{S_-}^{S_+} |(\widehat{f})'|^2 \ds
+    = \int_{S_-}^{S_+} |(\widehat{f} - f)'|^2 \ds
+    = \int_{\{\widehat{f} > 0\}} \widehat{f}^2 \left|\left(\frac{f}{\widehat{f}}\right)'\right|^2 \ds,
+  \end{equation}
+  while for general $f \in \Cc(I; \CC)$ the same holds with $|f|$ in place of $f$ and $\int |f'|^2 \ds \ge \int |(|f|)'|^2 \ds$. Moreover, for every $f \in \Cc(I; \CC)$,
+  \begin{equation}\label{eq:concave_duality}
+  \begin{aligned}
+    &\sup\left\{\int_{S_-}^{S_+} w(s)\,|f(s)|^2 \ds : w \ge 0 \text{ measurable},\; \int_{S_-}^{S_+} |g'|^2 \ds \ge \int_{S_-}^{S_+} w|g|^2 \ds \;\;\forall g \in \Cc(I)\right\} \\
+    &\qquad = \int_{S_-}^{S_+} |(\widehat{|f|})'(s)|^2 \ds,
+  \end{aligned}
+  \end{equation}
+  and the same supremum is attained in the limit over smooth compactly supported potentials $w \in \Cc(I)$ with $w \ge 0$.
+  \item \emph{(Exact variational criterion for $W \ge 0$).} The following three conditions are equivalent:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+    \item For every measurable $W : (r_1, r_2) \to [0, \infty]$ (interpreting the right-hand side of~\eqref{eq:ineqA} and~\eqref{eq:ineqC} in $[0, \infty]$), \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA};
+    \item For every $W \in \Cc((r_1, r_2))$ with $W \ge 0$, \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA};
+    \item For every $(n, \chi)$ with $d(n, \chi) > 0$ and every real-valued $f \in \Cc(I)$ with $f \ge 0$,
+    \begin{equation}\label{eq:concave_nsc}
+      \int_{S_-}^{S_+} |(\widehat{f} - f)'(s)|^2 \ds + \int_{S_-}^{S_+} \tilde{q}_{n,\chi}(s)\,f(s)^2 \ds \ge 0.
+    \end{equation}
+  \end{enumerate}
+  \item \emph{(Everywhere crossing, narrow local crossing, and strict insufficiency of concave test functions).} Assume $k \not\equiv 0$.
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item \emph{(Everywhere crossing breaks symmetrization).} On any finite shell $A_N(r_1, r_2)$ ($0 < r_1 < r_2 < \infty$) with $V \in C^1([r_1, r_2])$, $V > 0$, if $r V'(r) > \acrit(R, k)\,V(r)$ for all $r \in [r_1, r_2]$, then \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA} fails already for the positive constant potential $W \equiv \Lambda_1 > 0$, where $\Lambda_1$ is the principal Dirichlet eigenvalue of $-(p\varphi')' = \Lambda \rho \varphi$ on $(r_1, r_2)$.
+    \item \emph{(Narrow local crossing preserves symmetrization on every radial domain).} On any radial domain $\Omega = \{r_1 < |x| < r_2\}$ ($0 \le r_1 < r_2 \le \infty$), there exists $V \in C^\infty((r_1, r_2))$ with $1 \le V \le 2$ and $\sup_{(r_1, r_2)} \frac{rV'(r)}{V(r)} > \acrit(R, k)$ satisfying~\eqref{eq:concave_nsc}, and hence \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA} for every measurable $W : (r_1, r_2) \to [0, \infty]$.
+    \item \emph{(Strict insufficiency of concave-only tests).} Criterion~\eqref{eq:concave_nsc} implies the necessary condition
+    \begin{equation}\label{eq:concave_only}
+      \int_{S_-}^{S_+} \tilde{q}_{n,\chi}(s)\,\varphi(s)^2 \ds \ge 0
+    \end{equation}
+    for every nonnegative concave $\varphi \in \dot{H}^1(I)$ vanishing at finite endpoints (in particular, on a finite shell $[0, S]$, $\int_0^S \tilde{q}_{1,\chi}(s)\,G_t(s)^2 \ds \ge 0$ for every Dirichlet Green's function $G_t(s) = \min(s, t) - st/S$, $t \in (0, S)$). However,~\eqref{eq:concave_only} is strictly weaker than~\eqref{eq:concave_nsc}: for every $N \ge 1$ and $k \not\equiv 0$, there exist a finite shell $A_N(r_1, r_2)$ and a smooth positive weight $V \in C^\infty([r_1, r_2])$ such that $\int_0^S \tilde{q}_{1,\chi}(s)\,\varphi(s)^2 \ds > 0$ for every nonzero nonnegative concave $\varphi \in H_0^1(0, S)$ and every maximizing degree-one character $\chi$, yet~\eqref{eq:concave_nsc} fails for an explicit non-concave $f \in \Cc((0, S))$, so \eqref{eq:ineqC} $\Rightarrow$ \eqref{eq:ineqA} fails for some $W \in \Cc((r_1, r_2))$, $W \ge 0$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to criticality theory]\label{rem:criticality}
+In the scale coordinate $s$, the radial operator is $-d^2/ds^2$. By Allegretto--Piepenbrink positivity and criticality theory~\cite{PinchoverTintarev2006, DevyverFraasPinchover2014}, the condition $-d^2/ds^2 \ge w$ for $w \ge 0$ is equivalent to the existence of a positive concave supersolution $\varphi > 0$ with $-\varphi'' \ge w\varphi$. Theorem~\ref{thm:concave_nsc}(1) makes this duality quantitative for a fixed test function $f$ by identifying the optimal supersolution as the least nonnegative concave majorant $\widehat{|f|}$. Note that when $S_- = -\infty$ and $S_+ = +\infty$, every nonnegative concave function on $\RR$ is constant, so $\widehat{|f|} \equiv \|f\|_\infty$ and both sides of~\eqref{eq:concave_duality} vanish—consistent with the fact that $w \equiv 0$ is the only admissible nonnegative potential on $\RR$.
+\end{remark}
+
+We next characterize the exact threshold governing positivity preservation and the Markov (Dirichlet form) property of the weighted Dunkl quadratic form $\Eform(u) := \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu$, in comparison with the local form $\Eloc(u) := \int_\Omega V(|x|)\,|\nabla u|^2 \dmu$. Recall that a map $T : \RR \to \RR$ is a \emph{normal contraction} if $T(0) = 0$ and $|T(a) - T(b)| \le |a - b|$ for all $a, b \in \RR$.
+
+\begin{proposition}[Exact positivity-preservation and Markovianity threshold]\label{prop:markov_threshold}
+Let $N \ge 1$, $k \not\equiv 0$, and $V \in C^1((r_1, r_2))$ with $V > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(First Beurling--Deny inequality on $\Lipc(\Omega)$).} The contraction inequality $\Eform(|u|) \le \Eform(u)$ holds for all real-valued $u \in \Lipc(\Omega; \RR)$ if and only if
+  \begin{equation}\label{eq:bd_threshold}
+    r V'(r) \le V(r) \qquad \forall r \in (r_1, r_2).
+  \end{equation}
+  \item \emph{(Closed Dirichlet form / Markovianity on finite shells).} On a finite shell $A_N(r_1, r_2)$ ($0 < r_1 < r_2 < \infty$) with $V \in C^1([r_1, r_2])$, $V > 0$, the closed symmetric form $(\Eform, H_{k,0}^1(A_N; \RR))$ on $L^2(A_N, \dmu)$ is a Dirichlet form—equivalently, $T \circ u \in H_{k,0}^1(A_N; \RR)$ and $\Eform(T \circ u) \le \Eform(u)$ for every $u \in H_{k,0}^1(A_N; \RR)$ and every normal contraction $T : \RR \to \RR$—if and only if $rV'(r) \le V(r)$ for all $r \in [r_1, r_2]$ (equivalently on $(r_1, r_2)$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Integrated dominance and threshold separation]\label{rem:threshold_separation}
+When~\eqref{eq:bd_threshold} holds, Lemma~\ref{lem:weighted_identities}(2) yields the \emph{integrated} dominance $\Eform(u) \ge \Eloc(u)$ (extending the unweighted $V \equiv 1$ case of~\cite{RoslerVoit1998, Velicu2020JFA}); pointwise dominance $|\nabla_k u(x)|^2 \ge |\nabla u(x)|^2$ fails already in $N = 1$, where $u(x) = (x - 1)^2 + \frac{4k}{1+2k}x$ has $Tu(1) = 0 < |u'(1)|$. For power weights $V(r) = r^\alpha$, Proposition~\ref{prop:markov_threshold} gives the universal Markov threshold $\aBD = 1$, whereas Lemma~\ref{lem:spectral_threshold}(3) gives $\acrit(R, k) > 1$ if and only if $N \ge 2$. Thus, for every $N \ge 2$ and $k \not\equiv 0$, the interval $1 < \alpha \le \acrit(R, k)$ forms a non-empty regime in which the weighted Dunkl form fails positivity preservation yet retains signed-potential radial symmetrization.
+\end{remark}
+
+We record two concrete consequences of Lemmas~\ref{lem:weighted_identities}--\ref{lem:spectral_threshold} and Theorem~\ref{thm:signed_symmetrization}.
+
+\begin{corollary}[Bessel-pair Dunkl Hardy inequality with angular defect]\label{cor:bessel_defect}
+Let $V \in C^1((r_1, r_2))$ with $V > 0$, and define the pointwise angular defect
+\[
+  \Phi_V(r) := \inf\left\{\lambda_n \frac{V(r)}{r^2} - \mu_\chi \frac{V'(r)}{r} : n \ge 0,\; d(n, \chi) > 0\right\} \le 0.
+\]
+Then $\Phi_V$ is finite and continuous on $(r_1, r_2)$ (uniformly a minimum of finitely many modes on every compact subinterval of $(r_1, r_2)$), and $\Phi_V \equiv 0$ if and only if $rV'(r) \le \acrit(R, k)\,V(r)$ on $(r_1, r_2)$. If $W \in C((r_1, r_2))$ is such that $(r^{d_k-1}V, r^{d_k-1}W)$ is a Bessel pair on $(r_1, r_2)$—meaning there exists a positive $\varphi \in C^1((r_1, r_2))$ with $r^{d_k-1}V\varphi' \in C^1((r_1, r_2))$ solving $(r^{d_k-1}V\varphi')' + r^{d_k-1}W\varphi = 0$—then every $u \in \Cc(\Omega; \CC)$ satisfies
+\[
+  \int_\Omega V(|x|)\,|\nabla_k u|^2 \dmu
+  - \int_\Omega \bigl(W(|x|) + \Phi_V(|x|)\bigr)|u|^2 \dmu
+  \ge \int_\Omega V(|x|)\left|\varphi(|x|)\,\Rad\!\left(\frac{u}{\varphi}\right)\right|^2 \dmu \ge 0.
+\]
+In particular, the unmodified Bessel-pair inequality ($\Phi_V \equiv 0$) holds whenever $rV' \le \acrit(R, k)\,V$, extending \cite[Theorem~1.1]{NguyenNguyenPham2025} from $V' \le 0$ to the sharp threshold.
+\end{corollary}
+
+\begin{corollary}[Sharp power-weighted Dunkl Hardy constants and shell extremizers]\label{cor:power_weights}
+For $\alpha \in \RR$ and each $(n, \chi)$ with $d(n, \chi) > 0$, set
+\[
+  C_{n,\chi}(\alpha)
+  := \frac{(d_k - 2 + \alpha)^2}{4} + \lambda_n - \alpha\mu_\chi
+  = \frac{(\alpha + d_k - 2 - 2\mu_\chi)^2}{4} + (n + \mu_\chi)(n + d_k - 2 - \mu_\chi) \ge 0,
+\]
+\begin{align*}
+  \CDunkl(\alpha) &:= \min\{C_{n,\chi}(\alpha) : n \ge 0,\; d(n, \chi) > 0\}, \\
+  \mathcal{M}(\alpha) &:= \{(n, \chi) : d(n, \chi) > 0,\; C_{n,\chi}(\alpha) = \CDunkl(\alpha)\}.
+\end{align*}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Whole punctured space $\RR^N \setminus \{0\}$).} For all $u \in \Cc(\RR^N \setminus \{0\}; \CC)$,
+  \[
+    \int_{\RR^N} |x|^\alpha |\nabla_k u|^2 \dmu \ge \CDunkl(\alpha) \int_{\RR^N} |x|^{\alpha - 2} |u|^2 \dmu,
+  \]
+  and the constant $\CDunkl(\alpha)$ is sharp. For $N \ge 2$, $\CDunkl(\alpha) = 0 \iff \alpha = 2 - d_k$; for $N = 1$ and $k > 0$, $\CDunkl(\alpha) = 0 \iff \alpha \in \{1 - 2k, 1 + 2k\}$ (where $u_0(x) = |x|^{-2k}\sgn(x)$ solves $T u_0 \equiv 0$ formally at $\alpha = 1 + 2k$, but fails weighted $L^2$-integrability by logarithmic divergence at $0$ and $\infty$). For every $\alpha \in \RR$, $\CDunkl(\alpha)$ is never attained by a nonzero $u \in H_{k,\mathrm{loc}}^1(\RR^N \setminus \{0\})$ with $\int_{\RR^N} |x|^\alpha |\nabla_k u|^2 \dmu < \infty$ and $0 < \int_{\RR^N} |x|^{\alpha - 2}|u|^2 \dmu < \infty$.
+  \item \emph{(Finite spherical shells $A_N(r_1, r_2)$, $0 < r_1 < r_2 < \infty$).} For all $u \in H_{k,0}^1(A_N(r_1, r_2))$ and every $\alpha \in \RR$,
+  \[
+    \int_{A_N(r_1, r_2)} |x|^\alpha |\nabla_k u|^2 \dmu
+    \ge \left(\CDunkl(\alpha) + \frac{\pi^2}{\ln^2(r_2/r_1)}\right)\int_{A_N(r_1, r_2)} |x|^{\alpha - 2} |u|^2 \dmu,
+  \]
+  with equality if and only if
+  \[
+    u(r\xi) = r^{(2 - \alpha - d_k)/2} \sin\!\left(\frac{\pi}{\ln(r_2/r_1)}\ln\frac{r}{r_1}\right) Y(\xi)
+  \]
+  for some $Y \in \mathcal{Y}(\alpha) := \bigoplus_{(n,\chi) \in \mathcal{M}(\alpha)} \mathcal{P}_{n,\chi}$. Whenever $d_k > 1$ and $k \not\equiv 0$:
+  \begin{itemize}
+    \item for $\alpha < \acrit(R, k)$, $\mathcal{Y}(\alpha) = \mathcal{P}_0$ is one-dimensional and every nonzero extremizer is a scalar multiple of the strictly positive radial function above;
+    \item at $\alpha = \acrit(R, k)$, $\mathcal{Y}(\alpha) = \mathcal{P}_0 \oplus E_{\max}(M_k)$ has dimension at least $2$;
+    \item for $\alpha > \acrit(R, k)$, every $(n, \chi) \in \mathcal{M}(\alpha)$ satisfies $\mu_\chi > 0$, so every nonzero extremizer is strictly non-radial, non-$G$-invariant, and orthogonal to constants in $L^2(\Sph^{N-1}, h_k\,\mathrm{d}\sigma)$ (in particular, every nonzero real-valued extremizer changes sign).
+  \end{itemize}
+\end{enumerate}
+\end{corollary}

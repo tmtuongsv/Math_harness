@@ -1,1317 +1,1013 @@
-<!-- blueprint-hash: d2d130725bee -->
-<!-- novelty-round: 1 -->
-<!-- novelty-models: editor=claude-sonnet-5-6, editor=GPT-6, editor=grok-4, blind=Claude Sonnet 5.6, blind=GPT-6, blind=grok-4.5 -->
-<!-- novelty-families: claude, grok, openai -->
-<!-- novelty-stamped-at: 2026-12-31T02:11:01+00:00 -->
+<!-- blueprint-hash: a7d103d275f7 -->
+<!-- novelty-round: 3 -->
+<!-- novelty-models: editor=GPT-6, editor=perplexity, blind=GPT-6, blind=Grok 4.5 (xAI) -->
+<!-- novelty-families: grok, openai, perplexity -->
+<!-- novelty-stamped-at: 2026-12-31T14:00:51+00:00 -->
 
 # Step-0 Idea Novelty Audit Report — `2026-dunkl-hardy-symmetry-breaking`
 
-- **Round:** 1
-- **Blueprint hash:** `d2d130725bee`
-- **Independent model families (3):** `claude, grok, openai`
+- **Round:** 3
+- **Blueprint hash:** `a7d103d275f7`
+- **Independent model families (3):** `grok, openai, perplexity`
 
 ## Reviewer Verdict Matrix
 
 | File | Role | Model | Family | Verdict | SHA-256 |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| `round1_novelty_editor_claude-sonnet-5-6_2026-dunkl-hardy-symmetry-breaking.md` | `editor` | `claude-sonnet-5-6` | `claude` | **GO WITH SCOPE REVISION** | `c80c8d9d33cf` |
-| `round1_novelty_editor_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` | `editor` | `GPT-6` | `openai` | **GO WITH SCOPE REVISION** | `74ecf98de556` |
-| `round1_novelty_editor_grok-4_2026-dunkl-hardy-symmetry-breaking.md` | `editor` | `grok-4` | `grok` | **GO WITH SCOPE REVISION** | `822d46fce10f` |
-| `round1_blind_novelty_claude-sonnet-5-6_2026-dunkl-hardy-symmetry-breaking.md` | `blind` | `Claude Sonnet 5.6` | `claude` | **PARTIALLY KNOWN** | `dfcae19b98da` |
-| `round1_blind_novelty_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` | `blind` | `GPT-6` | `openai` | **PARTIALLY KNOWN** | `19db89ad00e6` |
-| `round1_blind_novelty_grok-4.5_2026-dunkl-hardy-symmetry-breaking.md` | `blind` | `grok-4.5` | `grok` | **PARTIALLY KNOWN** | `6f11666a9f8a` |
+| `round3_novelty_editor_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` | `editor` | `GPT-6` | `openai` | **KILL** | `6d213b4a539e` |
+| `round3_novelty_editor_perplexity_2026-dunkl-hardy-symmetry-breaking.md` | `editor` | `perplexity` | `perplexity` | **GO WITH SCOPE REVISION** | `f7bc8352a990` |
+| `round3_blind_novelty_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` | `blind` | `GPT-6` | `openai` | **PARTIALLY KNOWN** | `e15b73ef6945` |
+| `round3_blind_novelty_grok-4-5_2026-dunkl-hardy-symmetry-breaking.md` | `blind` | `Grok 4.5 (xAI)` | `grok` | **PARTIALLY KNOWN** | `975fd121b7a0` |
 
 ## Full Archived Reviews
 
-Verbatim files and merged bundle archived under `novelty_raw/round1/`.
+Verbatim files and merged bundle archived under `novelty_raw/round3/`.
 
-# Merged Idea Novelty Reviews — `2026-dunkl-hardy-symmetry-breaking` (Round 1)
+# Merged Idea Novelty Reviews — `2026-dunkl-hardy-symmetry-breaking` (Round 3)
 
-- **Blueprint hash:** `d2d130725bee`
-- **Imported at:** `2026-12-31T02:11:01+00:00`
-- **Model families (3):** `claude, grok, openai`
-
----
-## Source: `round1_novelty_editor_claude-sonnet-5-6_2026-dunkl-hardy-symmetry-breaking.md` (`editor` | `claude-sonnet-5-6` | family `claude` | verdict `GO WITH SCOPE REVISION`)
-
-<!-- idea-pack-slug: 2026-dunkl-hardy-symmetry-breaking -->
-<!-- idea-round: 1 -->
-<!-- idea-pack-hash: d2d130725bee -->
-<!-- reviewer-role: novelty_editor -->
-<!-- reviewer-model: claude-sonnet-5-6 -->
-
-# Step-0 Novelty and Rigor Audit, Round 1
-
-**Scope of checks.** I ran a few web searches and read the full text of Nguyen–Nguyen–Pham (ANS 2025). I had no MathSciNet or zbMATH access, and one further fetch failed. Mathematical checks below are by hand. I did not run the blueprint's scripts.
-
-## 1. Overall Verdict
-
-**`GO WITH SCOPE REVISION`**
-
-I found no false theorem, and I found no prior statement of the sharp threshold α_crit. But the advertised machinery (tensor Loewner inequality, cross-root cancellation, perturbed potentials, FEM evidence) dresses up arguments of a few lines each, so this is a clean short paper, not a JFA or Calc. Var. paper.
-
-## 2. Overlap, Folklore & Hidden Prior-Art Audit
-
-| Result | Closest prior art | Class |
-|---|---|---|
-| Lemma 1(1), diagonalization | Nguyen–Nguyen–Pham (NNP), *ANS* 25 (2025), Thm 1.1, Lemma 2.1 and eq. (2.1): same h-harmonic expansion, with the reflection term bounded by sign instead of diagonalized | `CLOSE PRECEDENT` |
-| Lemma 1(2), jump kernel | Velicu, arXiv:1811.11118, Lemma 3.1 (carré du champ) gives it for V = 1 and implies it for radial V (Section 3 below) | `CLOSE PRECEDENT` |
-| Theorem 1, α_crit | None found. The scalars μ_χ are standard central-element eigenvalues (compare the h_c(χ) function of rational Cherednik theory) `[UNVERIFIED — CHECK]` | `VERIFIED GAP` (limited search) |
-| Theorem 2, V′ ≤ 0 | NNP Thm 1.1 | `EXACT OVERLAP` |
-| Theorem 2, 0 < rV′ ≤ α_crit V | None found | `VERIFIED GAP` |
-| Theorem 3(1–2), V′ ≤ 0 | NNP Thm 1.2 | `EXACT OVERLAP` |
-| Theorem 3, k = 0 | Duy–Lam–Lu, *J. Geom. Anal.* 32 (2022), as quoted in NNP Theorem F | `EXACT OVERLAP` |
-| Theorem 3(3), W ≥ 0 | None found | `VERIFIED GAP` |
-| Theorem 4(1), Beurling–Deny | Velicu, same paper: Γ(\|f\|) ≤ Γ(f) at V = 1 | `CLOSE PRECEDENT` |
-| Theorem 4(2), power weights with α ≤ 0 | NNP Cor. 1.1 (α = −2ε); Velicu, arXiv:1901.08866 (α = 0) | `EXACT OVERLAP` |
-| Theorem 4(2), odd or antisymmetric sectors | Hoffmann-Ostenhof–Laptev line; arXiv:2612.43311 (27 Dec 2026), sharp weighted inequalities on cones and for antisymmetric functions (seen in search excerpts only) | `CLOSE PRECEDENT` |
-| Theorem 4(2), shell remainder π²/ln² | Classical one-dimensional log substitution; Gesztesy–Pang for Euclidean annuli `[UNVERIFIED — CHECK]` | `CLOSE PRECEDENT` |
-
-Two of the blueprint's criticisms of NNP check out against the text. Theorem 1.1 assumes C¹ weights but its proof uses V″. The (C)⇒(B) step uses the square root of a spherical average without addressing its smoothness. Describe these as repairable gaps, not errors.
-
-NNP also cites Do–Lam–Lu, *J. Geom. Anal.* 34 (2024), on symmetrization and symmetry breaking for Hardy–Rellich. Add it to the related work. arXiv:2612.43311 is four days old and must be read before submission.
-
-## 3. Triviality & Collapse Test (Theorem-by-Theorem)
-
-### Lemma 1(1): `TRIVIAL`
-Integrate by parts once, use x·∇ₖu = r∂ᵣu + Sₖu, and cancel ∫V′ū∂ᵣu before expanding. This is correct and tidier than NNP, but it is a computation.
-
-### Lemma 1(2): `TRIVIAL`
-The blueprint's main technical risk does not exist. Take u real, V smooth and radial, and Γ = ½(Δₖ(u²) − 2uΔₖu). Then ΔₖV = V″ + (d_k−1)V′/r, and symmetry of Δₖ gives
-
-∫VΓ(u) dμ = −∫V u Δₖu dμ − ∫V′ u ∂ᵣu dμ.
-
-Comparing with the first integration by parts,
-
-∫V|∇ₖu|² dμ = ∫VΓ(u) dμ − ∫(V′/r) u Sₖu dμ.
-
-By G-invariance, ∫(V′/r) u Sₖu dμ = ½ Σ k(α) ∫(V′/r) |u − u∘σ_α|² dμ. Inserting Velicu's formula for Γ gives the identity. No cross-root terms need to be handled. Mollify for V ∈ AC_loc.
-
-### Theorem 1: `TRIVIAL` as a proof, useful as a statement
-P_n embeds G-equivariantly in V^{⊗n}. The reflections acting in separate tensor slots commute and have eigenvalues ±1, so I − σ^{⊗n} ≤ Σ_m (I − σ^{(m)}). Summing with weights k(α) gives Sₖ ≤ Σ_m Mₖ^{(m)} ≤ n‖Mₖ‖. Then for n ≥ 2,
-
-λ_n/μ_χ ≥ (n+d_k−2)/‖Mₖ‖ > (d_k−1)/‖Mₖ‖.
-
-Schur's lemma and the trace give ‖Mₖ‖ = max 2γ_ℓ/N_ℓ. The whole theorem fits in half a page. Do not sell a "Tensor Loewner inequality": it is a union bound on signs.
-
-### Theorem 2: `TRIVIAL`
-Lemma 1(1), then one-dimensional Picone on each mode, then Φ_V as a lower bound for the angular terms. The increment over NNP is the range 0 < rV′ ≤ α_crit V.
-
-### Theorem 3(1–2): `INCREMENTAL`
-This is the best headline. Sufficiency is mode-by-mode. Necessity is short: with ψ ≥ 0 supported where the first-mode potential c is negative, P = r^{d_k−1}V, and W_ε = −(Pψ′)′/(r^{d_k−1}(ψ+ε)), condition (C) holds with ground state ψ+ε, while (A) tested on the mode ψ tends to ∫cψ² r^{d_k−1}dr < 0.
-
-### Theorem 3(3): `INCREMENTAL`
-True, with a short analytic proof (Section 4, item 1).
-
-### Theorem 4(1): `INCREMENTAL`
-Sufficiency is immediate from the kernel sign, since ⟨α,x⟩² ≤ |α|²|x|². Necessity is a two-bump test. I checked that for small bumps only the root ±α changes under u ↦ |u|, apart from orthogonal roots, under which a suitably chosen bump does not change sign. The threshold α_BD = 1 is Cauchy–Schwarz.
-
-### Theorem 4(2): `INCREMENTAL` on ℝᴺ∖{0}, `TRIVIAL` on shells
-Completing the square plus the classical one-dimensional inequality. "Symmetry-breaking extremizers" means that the angular minimum moves from mode 0 to mode 1 in a separable linear problem. Nothing nonlinear bifurcates.
-
-### Theorem 4(3): `TRIVIAL`
-With K_m = k₁+…+k_m, compare f(m) = m(m+d_k−2) − 2αK_m. The difference f(m+1) − f(m) = 2m+d_k−1−2αk_{m+1} gives the thresholds at once. Demote to an example. As a check, k = (1.2, 0.7, 0.3) reproduces the blueprint's thresholds 8/3, 6, 52/3.
-
-**Package as a whole:** `INCREMENTAL`.
-
-## 4. Fatal Flaw, Counterexample & Hypothesis-Gap Hunt
-
-No fatal flaw found. The following need repair.
-
-1. **Theorem 3(3) is underspecified and unproved as written.** "A₂(1,3)" reads both as the annulus A_N with N = 2 and as the root system A₂, and R and k are not stated. A single discretized Green matrix for mode 1 is not a proof, and all modes (n,χ) must be handled. A proof that works on a shell:
-   - Take V = 1 + w·η((r−r₀)/w), with η compactly supported and r₀·max η′ > α_crit. Then max rV′/V > α_crit for small w, while V → 1 uniformly and V′ → 0 in L¹.
-   - Modes with λ_n/μ_χ ≥ sup rV′/V have nonnegative potential, so G_{n,χ} ≤ G₀ by the maximum principle. Finitely many modes remain.
-   - For each of these, G₀ − G_{n,χ} = ∫G₀ c_{n,χ} G_{n,χ} (measure r^{d_k−1}dr). The positive part of c_{n,χ} is bounded below by a multiple of λ_n V/r², and the V′ part contributes O(w) relative to boundary distances. So G_{n,χ} ≤ G₀ for small w.
-   - For W ≥ 0, the top eigenvalue of W^{1/2}G W^{1/2} is monotone in the positive kernel G, so (C) implies (A).
-
-   This would give the statement for every (R,k) with k ≢ 0 and every shell. Verify it, including approximation of general measurable W, and drop the FEM evidence.
-
-2. **"Universal thresholds" is wrong for α_crit.** It depends on N and k through (d_k−1)/‖Mₖ‖. Only α_BD = 1 is independent of them.
-
-3. **Theorem 4(1) evaluates the form at |u|,** which is not in C_c^∞. State the form domain (Lipschitz with compact support is enough). "Markovian" needs a closed form, so prove closability or say "normal contraction property on Lipschitz functions".
-
-4. **Function spaces in Theorem 4(2).** "Never attained in the finite-RHS class" does not define the class. State the completion. For N = 1, show which zero-mode functions belong to it.
-
-5. **Regularity in Theorem 2.** Say in what sense φ solves the ODE when V ∈ C¹ and W ∈ C. In Theorem 3, W_ε is only continuous when V is C¹, so prove the downward smoothing needed for the C_c^∞ quantifier.
-
-6. **Sharpness wording.** α_crit is sharp for the principle quantified over all signed W. It is not sharp for W ≥ 0, and for a single given weight pair symmetry may persist beyond it. Say this next to the headline claim.
-
-Checked and found consistent: the completed-square form of C_{n,χ}; its zero set for N = 1 and N ≥ 2; T(|x|^{−2k} sgn x) = 0; α_crit = 1 exactly when N = 1 and k > 0; the lower bound 1 + (N−1)/(2γ_k); and the guard d_k > 1 for uniqueness.
-
-## 5. Honest Significance & Venue Calibration
-
-| Level | Venues |
-|---|---|
-| Reach | *J. Geom. Anal.* |
-| Target | *Advanced Nonlinear Studies*, *J. Math. Anal. Appl.* |
-| Safe | *Archiv der Mathematik* or *Proc. AMS*, if cut to Theorems 1 and 3 |
-
-I expect a desk rejection from *J. Funct. Anal.* and *Calc. Var. PDE*: the problem separates completely into one-dimensional inequalities, and the one new spectral fact has a three-line proof. *J. Differential Equations* is a poor fit because there is no differential-equation theory here beyond Sturm–Liouville.
-
-The positive case is real. A sharp, explicit threshold extending a 2025 symmetrization principle from V′ ≤ 0 to rV′ ≤ α_crit V, with necessity, is a clear and quotable theorem.
-
-**The single upgrade worth a tier:** obtain the sharp symmetrization threshold for the second-order Dunkl Hardy–Rellich inequality (your Direction C). There the radial and angular parts interact, so the mode-by-mode collapse is no longer automatic. I have not checked that it is feasible.
-
-## 6. Mandatory Conditions Before Writing LaTeX
-
-1. Retitle and lead with one theorem: the necessary and sufficient condition rV′ ≤ α_crit V, stating that it concerns signed W.
-2. State NNP Theorems 1.1 and 1.2 explicitly and mark V′ ≤ 0 as known.
-3. Replace the tensor inequality framing with a short spectral lemma.
-4. Replace the planned cross-root proof of Lemma 1(2) with the carré du champ derivation, and credit Velicu.
-5. Restate Theorem 3(3) with explicit N, R, k and domain, then prove it analytically.
-6. Move the shell inequality and the ℤ₂ᴺ cascade to corollaries or examples. Remove them from the novelty claims.
-7. Drop "universal" for α_crit, and drop "bifurcation" unless you say it means an eigenvalue crossing.
-8. Fix the form domain, closability and completion issues in items 3 and 4 of Section 4.
-9. Read arXiv:2612.43311 and Do–Lam–Lu (2024) in full. Search MathSciNet and zbMATH for the bound μ_χ ≤ n‖Mₖ‖ in Cherednik-algebra language.
-10. Re-verify every DOI and theorem number in the blueprint's literature list. I checked the NNP statements directly, not the whole list.
-11. Cut the Lean plan to the spectral lemma and the necessity argument. Formalizing completed squares adds no credibility.
+- **Blueprint hash:** `a7d103d275f7`
+- **Imported at:** `2026-12-31T14:00:51+00:00`
+- **Model families (3):** `grok, openai, perplexity`
 
 ---
-## Source: `round1_novelty_editor_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` (`editor` | `GPT-6` | family `openai` | verdict `GO WITH SCOPE REVISION`)
+## Source: `round3_novelty_editor_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` (`editor` | `GPT-6` | family `openai` | verdict `KILL`)
 
 <!-- idea-pack-slug: 2026-dunkl-hardy-symmetry-breaking -->
-<!-- idea-round: 1 -->
-<!-- idea-pack-hash: d2d130725bee -->
+<!-- idea-round: 3 -->
+<!-- idea-pack-hash: a7d103d275f7 -->
 <!-- reviewer-role: novelty_editor -->
 <!-- reviewer-model: GPT-6 -->
 
-# Round-1 Hostile Novelty & Rigor Audit
-## Symmetry Breaking, Sharp Symmetrization Thresholds, and Extremizers for Weighted Dunkl Hardy Inequalities
+# ROUND 3 — HOSTILE NOVELTY & RIGOR AUDIT
+## 2026-dunkl-hardy-symmetry-breaking
 
-**Audit date:** 2026-12-31  
-**Source audited:** `01_hostile_novelty_editor.md` (blueprint embedded in the source pack)  
-**Scope:** Literature-level screening plus internal mathematical consistency review. This is not a substitute for a complete proof verification or a MathSciNet/zbMATH institutional search.  
-**Evidence labels:** `VERIFIED` means directly checked against an accessible primary source or an elementary derivation; `PROVISIONAL` means plausible but not fully established in this audit; `UNVERIFIED — CHECK` means the claim needs independent checking before submission.
+**Reviewer:** GPT-6  
+**Role:** Hostile novelty editor / pre-manuscript gate  
+**Audit basis:** The complete 31 December 2026 blueprint supplied in `01_hostile_novelty_editor.md`, including theorem statements, proof architecture, numerical-check claims, and bibliography claims. External literature checks were performed against publisher pages and indexed records available during this audit. This is not a claim of exhaustive MathSciNet/zbMATH coverage.
 
 ---
 
 ## 1. Overall Verdict
 
-GO WITH SCOPE REVISION
+KILL
 
-There is a plausible and potentially publishable gap in extending the Dunkl symmetrization principle from nonincreasing radial weights to increasing weights, with a sharp threshold governed by angular reflection data. But the blueprint currently packages several results of very different significance, treats a collection of elementary reductions as a single major theorem, and makes exactness/necessity claims whose proof obligations are substantially larger than the stated strategy suggests. Do not promote the current blueprint unchanged.
+The blueprint is not ready for promotion to `papers/`: its two headline theorems are not presently supported by a complete, auditable proof, and the advertised Main Theorem 2 is being sold as a structural breakthrough before its one-dimensional duality and its passage back to the Dunkl problem have been established at the stated level of generality. The signed-potential threshold is the strongest salvageable component, but the current package overclaims its novelty, bundles several independent papers' worth of material, and contains unverified or internally unsupported assertions that cannot be repaired by numerical checks.
 
-**Editorial disposition:** retain the project, but narrow the first paper around (i) a rigorously established spectral threshold and (ii) the necessary-and-sufficient symmetrization theorem; make the Markov/Beurling–Deny criterion and the full shell/cascade classification conditional appendices or separate follow-up work until their proofs are complete.
-
-### Executive assessment
-
-| Component | Preliminary assessment | Editorial action |
-|---|---|---|
-| Exact weighted energy decomposition | Potentially central; must be proved without relying on numerical cancellation | Prove first, independently |
-| First-mode spectral threshold | Likely correct; much of the argument is representation-theoretic and short once the setup is correct | Keep, but do not oversell depth |
-| Bessel-pair remainder | Mostly a one-dimensional ground-state transform after the angular decomposition | Keep as a corollary/application |
-| Necessary-and-sufficient symmetrization | Strongest candidate contribution | Make this the paper's main theorem |
-| Beurling–Deny threshold | Interesting and plausibly exact; requires a careful form-domain statement | Keep only after full necessity proof |
-| Shell constants/extremizers | Largely a logarithmic-coordinate Wirtinger calculation once separation is established | Application, not independent headline |
-| Full \(\mathbb Z_2^N\) cascade | Explicit but specialized; appears combinatorial after the spectral formula | Move to a focused section or sequel |
-| Nonnegative-\(W\) counterexample | Potentially valuable, but the asserted Green-kernel comparison is not a proof | Do not claim until analytic construction is complete |
+**Decision meaning:** KILL the present blueprint as a submission-ready project. This is not a claim that every mathematical statement is false. A narrowed replacement project centred on the signed-potential threshold may be reconsidered after the mandatory proof and literature work below.
 
 ---
 
 ## 2. Overlap, Folklore & Hidden Prior-Art Audit
 
-### 2.1 Directly overlapping Dunkl literature
+### 2.1 Direct predecessors that materially constrain the novelty claim
 
-#### A. Nguyen, Nguyen & Pham (2025), *Hardy inequalities with Bessel pair for Dunkl operator*
+1. **Duy Tuan Nguyen, Phong Van Nguyen, Hien Thi Thu Pham (2025), “Hardy inequalities with Bessel pair for Dunkl operator,” Advanced Nonlinear Studies 25(4), 1127–1141, DOI 10.1515/ans-2023-0198. — CLOSE PRECEDENT, and EXACT OVERLAP for the basic symmetrization architecture.**  
+   The publisher's primary page confirms the bibliographic record and states that the paper establishes a general symmetrization principle for weighted Hardy inequalities with the Dunkl operator. Its Theorem 1.2 compares the full Dunkl-gradient inequality, the radial-derivative inequality, and the radial-function inequality under the hypothesis \(V'\leq0\). Its Theorem 1.1 provides the Dunkl Bessel-pair identity and uses spherical \(h\)-harmonic expansion. Consequently:
+   - The use of Bessel pairs, radial derivative, spherical \(h\)-harmonics, and a full-versus-radial symmetrization implication is not new.
+   - The monotone-weight case is already covered.
+   - The proposed weighted energy decomposition and its immediate use to enlarge the sufficient range must be presented as an extension of this exact predecessor, not as a new framework.
+   - The proposed exact threshold for arbitrary signed \(W\) is not established by that paper as far as the inspected primary text shows; it is the plausible novelty candidate, but requires a theorem-by-theorem comparison of assumptions, domains, and function classes.
 
-- **Reference:** Duy Tuan Nguyen, Phong Van Nguyen, Hien Thi Thu Pham, *Advanced Nonlinear Studies* 25 (2025), 1127–1141. DOI: [10.1515/ans-2023-0198](https://doi.org/10.1515/ans-2023-0198).
-- **Verified content:** The paper proves Bessel-pair Hardy inequalities for Dunkl operators and a general symmetrization principle. Its Theorem 1.2 assumes \(V'\leq 0\) and states equivalence between the full Dunkl-gradient inequality, the radial-derivative inequality, and the radial-function inequality. The proof uses a sign estimate for the reflection contribution under \(V'\leq0\).
-- **Classification:** `EXACT OVERLAP` for the decreasing-weight symmetrization theorem and Bessel-pair framework; `CLOSE PRECEDENT` for the proposed extension to increasing weights.
-- **Implication:** The paper cannot be presented as discovering Dunkl symmetrization, Bessel-pair identities, or the equivalence of the three formulations. The defensible novelty is the sharp extension beyond \(V'\leq0\), if the claimed threshold is correct.
-- **Technical note:** The published proof differentiates \(V'\) and uses \(V''\) in its derivation while the theorem's stated regularity should be checked carefully against the actual proof. This is a legitimate point to discuss, but it is not itself a novelty result.
+   Primary source: https://doi.org/10.1515/ans-2023-0198  
+   Publisher page: https://www.degruyterbrill.com/document/doi/10.1515/ans-2023-0198/html
 
-#### B. Wang (2022), *Lp Hardy's identities and inequalities for Dunkl operators*
+2. **Nguyen Tuan Duy, Nguyen Lam, Guozhen Lu (2022), “\(p\)-Bessel Pairs, Hardy’s Identities and Inequalities and Hardy–Sobolev Inequalities with Monomial Weights,” Journal of Geometric Analysis 32(4), Article 109, DOI 10.1007/s12220-021-00847-2. — CLOSE PRECEDENT.**  
+   The paper establishes a general symmetrization principle for Hardy inequalities with monomial weights and the Euclidean gradient, and develops \(p\)-Bessel-pair identities. It is not a theorem for the full Dunkl gradient, but it already supplies the weighted radial reduction and the monomial-weight mechanism invoked in the blueprint. The claimed contrast “Euclidean gradient has no restriction on radial \(V\), whereas the Dunkl gradient has a sharp threshold” is potentially meaningful, but must be stated as a comparison rather than as a wholly new symmetrization principle.  
+   DOI: https://doi.org/10.1007/s12220-021-00847-2
 
-- **Reference:** J. Wang, *Advanced Nonlinear Studies* 22 (2022), 416–435. DOI: [10.1515/ans-2022-0020](https://doi.org/10.1515/ans-2022-0020).
-- **Verified content:** Establishes \(p\)-Bessel-pair Hardy identities and inequalities in the Dunkl setting, with the principal identity stated for \(G\)-invariant functions.
-- **Classification:** `EXACT OVERLAP` for the Bessel-pair/ground-state-transform framework on invariant functions; `CLOSE PRECEDENT` for weighted Dunkl Hardy inequalities.
-- **Implication:** The manuscript must distinguish its general-function angular decomposition from the invariant-function identity. Merely writing a new Bessel-pair remainder is not enough.
+3. **Dao Nguyen Anh, Nguyen Tuan Duy, Lam Hoang Nguyen, Nguyen Van Phong (2023), “Hardy-Sobolev Inequalities with Dunkl Weights,” Acta Mathematica Vietnamica 48, 133–149, DOI 10.1007/s40306-022-00494-x. — CLOSE PRECEDENT.**  
+   This work establishes Hardy identities and inequalities with Dunkl weights and is cited in the 2025 paper as a source for Euclidean-gradient/radial-derivative identities with Dunkl measure. The present blueprint must isolate what is genuinely new in using the full \(\nabla_k\), rather than relying on the effective dimension \(d_k\) and the already-known radial ODE.  
+   DOI: https://doi.org/10.1007/s40306-022-00494-x
 
-#### C. Tang, Chen, Shen & Jin (2022); Lyu, Jin, Shen & Tang (2023)
+4. **Andrei Velicu (2020), “Sobolev-type inequalities for Dunkl operators,” Journal of Functional Analysis 279(7), Article 108695, DOI 10.1016/j.jfa.2020.108695. — CLOSE PRECEDENT for the carré-du-champ input; exact identity must be checked against the paper.**  
+   The blueprint attributes a Dunkl carré-du-champ formula and the unweighted contraction estimate to this paper. The publisher record confirms the article and its subject, but the inspected public abstract alone does not verify the exact formula quoted in the blueprint. Do not cite the formula as verified until the relevant lemma in the primary text has been checked. More importantly, the weighted identity with a nonconstant radial \(V\) is an additional calculation; it is not automatically covered by an unweighted contraction statement.  
+   DOI: https://doi.org/10.1016/j.jfa.2020.108695
 
-- **References:**  
-  - *Hardy-Rellich Type Inequalities Associated with Dunkl Operators*, *Chinese Annals of Mathematics, Series B* 43 (2022), 281–294. DOI: [10.1007/s11401-022-0317-6](https://doi.org/10.1007/s11401-022-0317-6).  
-  - *Weighted Hardy–Rellich Inequality for Dunkl Operators*, *Mathematics* 11 (2023), 1487. DOI: [10.3390/math11061487](https://doi.org/10.3390/math11061487).
-- **Verified content:** These works concern weighted Hardy–Rellich inequalities and spherical \(h\)-harmonic methods. They are not the same first-order theorem, but they overlap in the Dunkl angular decomposition and weighted inequality setting.
-- **Classification:** `CLOSE PRECEDENT`.
-- **Implication:** The paper must explain precisely what the first-order reflection-spectrum calculation adds beyond the angular decomposition already standard in this literature. Do not characterize the prior works as having “no spectral information” unless their full proofs have been checked, not just their abstracts.
+5. **J. Wang (2022), “\(L^p\) Hardy's identities and inequalities for Dunkl operators,” Advanced Nonlinear Studies 22(1), 416–435, DOI 10.1515/ans-2022-0020. — CLOSE PRECEDENT.**  
+   This supplies \(L^p\) Hardy identities in the Dunkl setting, including identities restricted to \(G\)-invariant functions. It does not by itself settle the present signed-potential threshold, but it further reduces the novelty of the Bessel-pair and invariant-function parts.  
+   DOI: https://doi.org/10.1515/ans-2022-0020
 
-### 2.2 Euclidean Hardy and annulus precedents
+### 2.2 Adjacent symmetry-breaking literature
 
-#### D. Duy, Lam & Lu — Euclidean first-order symmetrization
+6. **Anh Xuan Do, Nguyen Lam, Guozhen Lu (2024), “A New Approach to Weighted Hardy-Rellich Inequalities: Improvements, Symmetrization Principle and Symmetry Breaking,” Journal of Geometric Analysis 34(12), Article 363, DOI 10.1007/s12220-024-01812-5. — CLOSE PRECEDENT, but not an exact first-order Dunkl overlap.**  
+   The paper studies necessary and sufficient weight conditions for Hardy–Rellich inequalities and symmetry/symmetry breaking. It concerns higher-order Euclidean inequalities, not the first-order Dunkl reflection form. It is relevant to venue positioning and the language of symmetry breaking, but should not be represented as an earlier proof of the proposed Dunkl theorem.  
+   DOI: https://doi.org/10.1007/s12220-024-01812-5
 
-- **Reference:** Theorem F is quoted and discussed in Nguyen–Nguyen–Pham (2025); the exact original bibliographic record should be recovered from that paper's reference list before submission. **[UNVERIFIED — CHECK full bibliographic details.]**
-- **Verified content:** In the Euclidean first-order setting, the full-gradient Hardy inequality with radial \(V\) and arbitrary-sign radial \(W\) is equivalent to its radial-function restriction. The Dunkl paper explicitly contrasts its own result with this Euclidean theorem.
-- **Classification:** `CLOSE PRECEDENT`.
-- **Implication:** The proposed phenomenon is specifically caused by the reflection/difference part of the Dunkl gradient. The manuscript should make that mechanism explicit rather than merely say “unlike Euclidean Hardy.”
+7. **Cristian Cazacu, Irina Fidel (2024), “Weighted Hardy–Rellich Type Inequalities: Improved Best Constants and Symmetry Breaking,” Revue Roumaine de Mathématiques Pures et Appliquées 69 (3–4), 397–413, DOI 10.59277/RRMPA.2024.397.413. — CLOSE PRECEDENT for symmetry-breaking methodology, not exact overlap.**  
+   This paper compares full-gradient and radial-derivative constants and identifies nonradial extremals in a weighted Hardy–Rellich setting. The proposed first-order Dunkl result is structurally different, but the blueprint should explain the precise distinction rather than claim that weighted symmetry-breaking thresholds are a new theme.  
+   DOI: https://doi.org/10.59277/RRMPA.2024.397.413
 
-#### E. Gesztesy & Pang (2025), power-weighted Hardy inequalities on intervals and annuli
+8. **L. Tang, H. Chen, S. Shen, Y. Jin (2022), “Weighted Hardy–Rellich Inequality for Dunkl Operators,” and J. Lyu, Y. Jin, S. Shen, L. Tang (2023), Mathematics 11(6), 1487. — CLOSE PRECEDENT for Dunkl angular-mode estimates.**  
+   These papers concern second-order weighted Dunkl Hardy–Rellich inequalities and spherical \(h\)-harmonics. They do not settle the first-order threshold, but they make the general use of Dunkl spherical harmonics and coarse reflection estimates established technology. The proposed paper must not count “using \(h\)-harmonics” itself as a novelty claim.  
+   2023 article: https://www.mdpi.com/2227-7390/11/6/1487
 
-- **Reference:** Fritz Gesztesy and Michael M. H. Pang, *Optimal power-weighted Birman–Hardy–Rellich-type Inequalities on Finite Intervals and Annuli*, *Bulletin of the London Mathematical Society* 57 (2025), 1819–1840. DOI: [10.1112/blms.70063](https://doi.org/10.1112/blms.70063); preprint [arXiv:2408.01884](https://arxiv.org/abs/2408.01884).
-- **Verified content:** Establishes optimal power-weighted Hardy inequalities on finite intervals and Euclidean annuli, including differential-form inequalities and higher-order iterations.
-- **Classification:** `CLOSE PRECEDENT`.
-- **Implication:** The one-dimensional radial interval problem and annulus improvement are not new. The novelty, if any, is the Dunkl angular-mode minimization and the resulting nonradial extremizers, not the logarithmic annulus sine profile by itself.
+### 2.3 General one-dimensional and Dirichlet-form theory
 
-### 2.3 Foundational Dunkl and \(h\)-harmonic theory
+9. **Ghoussoub–Moradifam Bessel-pair/Hardy theory and standard Sturm–Liouville ground-state transforms. — CLOSE PRECEDENT.**  
+   The radial part of the blueprint is a one-dimensional Sturm–Liouville form after the substitution \(p(r)=r^{d_k-1}V(r)\). Ground-state representations, Picone identities, and Bessel-pair criteria are standard tools. Any contribution must lie in the exact optimization over admissible nonnegative potentials and the coupling to the Dunkl angular modes, not in the change of variables or Picone identity alone.
 
-#### F. Dunkl theory and spherical \(h\)-harmonics
+10. **Fukushima–Oshima–Takeda, *Dirichlet Forms and Symmetric Markov Processes*, 2nd ed. (2011), and classical Beurling–Deny theory. — EXACT OVERLAP for the abstract normal-contraction criterion; potentially new only for the explicit Dunkl-weighted threshold.**  
+    The abstract statement that a closed symmetric form is Markovian exactly when it is stable under normal contractions is foundational. The new content, if correct, is the explicit computation of the threshold \(rV'\leq V\) for this particular weighted Dunkl form. The manuscript must not advertise “Markovianity characterization” as a new general principle.
 
-- **Reference:** C. F. Dunkl, “Dunkl Operators and Related Special Functions,” in *Encyclopedia of Special Functions: The Askey–Bateman Project* (2020), pp. 187–216. DOI: [10.1017/9780511777165.008](https://doi.org/10.1017/9780511777165.008).
-- **Verified content:** Standard construction of Dunkl operators, reflection groups, Dunkl Laplacian, harmonic polynomials, spherical \(h\)-harmonics, and the associated orthogonal decomposition.
-- **Classification:** `EXACT OVERLAP` for the foundational harmonic-analysis machinery; `CLOSE PRECEDENT` for any use of the decomposition in a new weighted quadratic-form identity.
-- **Implication:** Completeness of spherical \(h\)-harmonics and the polar decomposition are established tools, not new theorems of this project.
+11. **Optimal Hardy-weight and criticality theory for Sturm–Liouville/Schrödinger operators. — CLOSE PRECEDENT for the potential-optimization viewpoint.**  
+    The proposed supremum over all nonnegative \(w\) satisfying \(-d^2/ds^2\geq w\) is related to the general theory of optimal Hardy weights and quadratic-form domination. A literature section must compare the claimed concave-envelope formula with one-dimensional Hardy-weight/criticality theory, not only with Dunkl papers. The searches performed here did not identify an exact prior statement of the particular least-concave-majorant formula; that absence is **not** enough to certify a verified gap.
 
-#### G. Xu (2000), harmonic polynomials associated with reflection groups
+### 2.4 Audit of the claimed “verified literature gap”
 
-- **Reference:** Yuan Xu, “Harmonic Polynomials Associated With Reflection Groups,” *Canadian Mathematical Bulletin* 43 (2000), 496–507.
-- **Classification:** `CLOSE PRECEDENT`.
-- **Implication:** The embedding/polarization of \(h\)-harmonic polynomial spaces into homogeneous polynomial representations must be cited as established structure. The manuscript should not imply that the representation-theoretic realization itself is new.
+The blueprint says the literature was verified through Crossref, OpenAlex, arXiv, zbMATH Open, and primary PDFs through December 2026. That statement is not auditable from the supplied pack: no search log, database export, exact query set, or comparison table is included. One listed item, `arXiv:2612.43311`, was not independently located in the searches available for this review and must be marked **[UNVERIFIED — CHECK]** until its existence, title, authors, version, and relevance are confirmed. Do not reproduce its alleged result as established prior art before verification.
 
-### 2.4 What remains a plausible gap
+**Overlap classification summary**
 
-1. A full general-function energy decomposition in which the radial derivative of \(V\) couples to the central reflection element \(S_k\), with a rigorous domain statement: `VERIFIED GAP` only provisionally.
-2. A sharp threshold for symmetrization determined by the minimum ratio \(\lambda_n/\mu_\chi\), and a proof that this minimum is attained in degree one: `VERIFIED GAP` only provisionally.
-3. An exact Beurling–Deny/Markov property threshold for the weighted Dunkl quadratic form: `VERIFIED GAP` only provisionally.
-4. Exact shell extremizers whose angular mode changes as the power weight varies: `CLOSE PRECEDENT` for the radial annulus part, potentially `VERIFIED GAP` for the Dunkl angular selection.
-5. A multi-step cascade for unequal coordinate multiplicities in \(\mathbb Z_2^N\): potentially new as an explicit classification, but likely a direct consequence of the mode formula and a finite lower-envelope calculation.
-
-**Important limitation:** A web search does not establish a global literature gap. Before submission, search MathSciNet, zbMATH Open, Crossref, arXiv, and citation chains under variants such as “Dunkl Dirichlet form,” “reflection jump form,” “radial weight Dunkl gradient,” “symmetry breaking Hardy,” and “spherical h-harmonic spectrum.” The phrase “15 papers checked” in the blueprint is not independently reproducible from the uploaded pack.
+| Candidate contribution | Classification | Editorial assessment |
+|---|---|---|
+| Dunkl Bessel-pair identities / radial ODE | EXACT OVERLAP in framework; CLOSE PRECEDENT in stated generality | Already present in the 2023/2025 Dunkl literature. |
+| Symmetrization for \(V'\leq0\) | EXACT OVERLAP | Theorem 1.2 of Nguyen–Nguyen–Pham (2025). |
+| Sufficiency for \(rV'\leq V\) | CLOSE PRECEDENT / near-immediate extension | Follows from the proposed weighted jump identity plus the Euclidean-gradient/radial comparison; not a headline theorem. |
+| Exact signed-\(W\) threshold \(\alpha_{\rm crit}\) | VERIFIED GAP **not yet established**; plausible new result | No exact overlap identified in the checked sources, but the proof and exhaustive search are incomplete. |
+| First-degree spectral optimization via \(M_k\) | CLOSE PRECEDENT in representation-theoretic method; possibly new computation | The tensor involution bound is elementary; the exact equality/attainment statement needs proof. |
+| Concave-envelope duality | VERIFIED GAP **not certified**; plausible 1D lemma | No exact matching formula found in the searched sources. Must be compared with optimal Hardy-weight and obstacle/concave-envelope theory. |
+| Green-function test is strictly insufficient | VERIFIED GAP **not certified** | A computational claim is not a proof of a strict separation example. |
+| Markov threshold \(rV'\leq V\) | CLOSE PRECEDENT | Abstract Beurling–Deny theory is classical; explicit Dunkl computation may be new. |
+| Power-weight constants / shell extremizers | CLOSE PRECEDENT / largely calculational | Must be separated from the genuinely new threshold results. |
+| Coxeter table and \(\mathbb Z_2^N\) cascade | INCREMENTAL | Mostly finite-dimensional representation and affine-line comparison calculations. |
 
 ---
 
 ## 3. Triviality & Collapse Test (Theorem-by-Theorem)
 
-### Candidate Lemma 1 — Exact joint diagonalization and pointwise jump-kernel identity
+### 3.1 Lemma 1 — weighted energy identities and \(H_{k,0}^1\) extension
 
-**Rating: SOLID if correct; otherwise KILL for the current paper's architecture.**
+**Rating: INCREMENTAL** for the identities; **KILL pending proof** for the asserted full-domain extension.
 
-**What is standard/reducible**
-- The polar decomposition of \(\Delta_k\), the eigenvalues \(\lambda_n=n(n+d_k-2)\), and Parseval decomposition into spherical \(h\)-harmonics are standard.
-- Once the quadratic form is diagonal in angular modes, the radial coefficient
+- The identity for \(V\equiv1\) is the Dunkl carré-du-champ / reflection-jump decomposition. The radial \(V\) correction follows from weighted integration by parts and the radial derivative of \(V\). This is a short calculation once the correct carré-du-champ formula is available.
+- The mode decomposition follows from polar \(\Delta_k\), the eigenvalue \(\lambda_n=n(n+d_k-2)\), and diagonalization of the central group-algebra element \(S_k\). It is not a deep independent theorem.
+- The claim that \(S_k\) is central is plausible because the multiplicity is \(G\)-invariant and reflections are conjugated by \(G\). The scalar on an isotypic component follows from Schur's lemma. These steps should be written with the correct real/complex representation conventions.
+- The absolute convergence claim for the three mode sums is plausible for smooth compactly supported \(u\), but the proof must account for the angular \(h\)-Sobolev scale and the \(V'\)-term. “Repeated integration by parts” is not a substitute for a quantified summability argument.
+- The `Lip_c` mollification argument has a geometric gap as written: the segment from \(x\) to \(\sigma_\alpha x\) need not remain in the annulus. It can be repaired by extending a compactly supported Lipschitz function by zero to all of \(\mathbb R^N\), but this extension and its Lipschitz constant must be stated. A naive local-domain mollification does not justify the claimed global estimate.
+- The \(H_{k,0}^1\) extension is not fully proved merely by showing that \(\nabla u_m\) is Cauchy away from the reflection hyperplanes. One must identify the limiting weak gradient globally in the weighted space, identify the difference-quotient limits across reflection orbits, and prove that the identity has no hidden contribution concentrated on the hyperplanes. Since those hyperplanes have \(\mu_k\)-measure zero, this is likely manageable, but the supplied paragraph is not a complete proof for arbitrary \(k(\alpha)>1/2\).
+- The blueprint's claim that the weighted form is closed on finite shells is straightforward from equivalence of weighted and unweighted form norms when \(V\) is bounded above and below. It does not, by itself, establish every asserted representation identity on the completed domain.
+
+**Collapse test:** the smooth-core identities are essentially a few integrations by parts plus spectral expansion. They cannot carry the novelty claim.
+
+### 3.2 Lemma 2 — first-mode spectral threshold
+
+**Rating: INCREMENTAL**, with a potentially useful sharp equality statement.
+
+- The identity
   \[
-  \lambda_n V(r)/r^2-\mu_\chi V'(r)/r
+  M_k|_{W_\ell}=\frac{2\gamma_\ell}{N_\ell}I
   \]
-  is the natural outcome of the weighted integration-by-parts calculation.
-- The centrality of \(\sum_{\alpha\in R^+}k(\alpha)(1-\sigma_\alpha)\) follows from conjugacy invariance of the multiplicity function. Its scalar on an irreducible representation is the standard character formula.
+  follows from invariance and trace on an irreducible active block. This is standard Schur-lemma bookkeeping.
+- The tensor inequality
+  \[
+  I-\sigma_\alpha^{\otimes n}
+  \preceq \sum_{m=1}^n (I-\sigma_\alpha)^{(m)}
+  \]
+  is an elementary eigenvalue inequality for commuting involutions. Summing over roots gives \(\mu_\chi\leq n\|M_k\|_{\rm op}\). This is not a breakthrough.
+- The strict ratio for \(n\geq2\) follows from
+  \[
+  \frac{\lambda_n}{\mu_\chi}
+  \geq \frac{n+d_k-2}{\|M_k\|_{\rm op}}
+  >\frac{d_k-1}{\|M_k\|_{\rm op}}.
+  \]
+  The algebra is short once the operator bound is established.
+- The “attained exclusively in degree one” assertion requires care. The equality case in the tensor inequality and the passage from \(\mathcal P_n\) into \(\operatorname{Sym}^n(\mathbb C^N)\) must be shown to exclude all degree-\(n\geq2\) equality cases. The displayed strict lower bound does this if the operator inequality is correct and \(\mu_\chi>0\), but the representation embedding and invariant inner product must be stated precisely.
+- The formula \(\mu_\chi=\sum_\alpha k(\alpha)(1-\chi(\sigma_\alpha)/\chi(1))\) is valid only after fixing the convention for irreducible complex characters and the central group-algebra element. It is real because each reflection is an involution, but this should be explained.
+- The bound \(\alpha_{\rm crit}\geq1+(N-1)/(2\gamma_k)\) is an immediate estimate from \(\|M_k\|_{\rm op}\leq2\gamma_k\), not a separate result.
 
-**What is not allowed to be hand-waved**
-- The equality between the harmonic-mode expression and the pointwise jump-kernel identity is the technical hinge of the project. “Cross terms cancel numerically” is not a proof.
-- The claimed identity must be checked with the exact normalization of the Dunkl operators, root lengths, positive roots, and the measure \(h_k(x)\,dx\).
-- The pointwise factor \(|\alpha|^2/\langle\alpha,x\rangle^2\) is singular on reflection hyperplanes. The quotient multiplied by \(|u(x)-u(\sigma_\alpha x)|^2\) should be shown locally integrable for smooth \(u\), and the extension to the completed form domain must be justified.
-- The \(AC_{\mathrm{loc}}\) regularity claim needs an approximation argument that controls the weighted integrals and does not silently require \(V''\).
-- “All three series converge absolutely” needs an explicit estimate, not just formal Parseval.
+**Collapse test:** a representation-theoretic lemma with a short proof. Useful as a technical input, not as a stand-alone headline contribution.
 
-**Collapse test:** The harmonic diagonalization is not a standalone breakthrough if it follows from a correct integration-by-parts identity and the standard \(h\)-harmonic expansion. The jump-kernel formula is the potentially substantive lemma.
+### 3.3 Main Theorem 1 — exact signed-potential threshold
 
-**Mandatory proof check:** Derive the formula first for a single reflection in one dimension, then for a general root system with all cross terms written explicitly. Do not cite \([T_i,T_j]=0\) as a substitute for an algebraic cancellation unless the implication is actually shown.
+**Rating: SOLID if fully proved; otherwise KILL. This is the best candidate for the paper's central theorem.**
 
-### Candidate Theorem 1 — Universal first-mode spectral theorem
+- Sufficiency is immediate from Lemma 1 and the spectral inequality \(\lambda_n V/r^2-\mu_\chi V'/r\geq0\). This is a short corollary once the exact mode formula is rigorously established.
+- The equivalence (B)\(\Leftrightarrow\)(C) is radial slicing and Fubini. It is elementary, although the admissible test-function class must be checked carefully.
+- The nontrivial part is necessity from the assumption that radial tests pass for every smooth compactly supported signed \(W\). The exponential localization construction is plausible: a negative angular coefficient in a first mode is amplified relative to the radial cutoff cost. But the current proof sketch has a serious unclosed step.
+- In particular, \(W_T=-(p\varphi_T')'/(\rho\varphi_T)\) is only as regular as \(p\), hence generally only continuous when \(V\in C^1\). The assertion that one can replace it by a smooth compactly supported **downward minorant** while keeping the weighted error negligible relative to the exponentially large test is not justified. A uniform approximation error \(\delta_T\) must be chosen after tracking the factor \(\varphi_T^2\rho\), and the support/size of the correction bump must be controlled. This is repairable but not automatic.
+- The test function \(u_T=\theta(\psi)\varphi_TY_1\) is compactly supported because \(\theta(0)=0\), but the transition region must be explicitly chosen so that all radial cutoff energy is indeed confined to the region where the exponential factor is sufficiently small. The claimed \(O(T^2e^T)\) versus \(e^{3T/2}\) comparison requires uniform bounds on \(p,\rho,q_1,\psi'\), and the cutoff derivative. These constants are not supplied.
+- The construction uses a degree-one eigenvector in the top eigenspace of \(M_k\). It must be verified that the selected \(Y_1\) is a valid real-valued spherical \(h\)-harmonic with the desired \(\mu_\chi=\|M_k\|_{\rm op}\) in reducible systems, not merely in the irreducible case.
+- The result's scope is wider than the cited predecessor: arbitrary radial annuli/shells, \(V\in C^1\), and exact signed-potential necessity. This is the credible novelty. It is not yet “proved” by the proof architecture as written.
 
-**Rating: INCREMENTAL.**
+**Collapse test:** sufficiency collapses to a corollary; necessity does not. The novelty is the exact necessity construction, not the mode decomposition itself.
 
-**Likely proof in a few steps**
-1. Since \(M_k\) is symmetric and commutes with the orthogonal \(G\)-action, it is scalar on each irreducible real reflection block.
-2. Taking traces on \(W_\ell\) gives \(M_k|_{W_\ell}=(2\gamma_\ell/N_\ell)I\).
-3. On the degree-\(n\) homogeneous polynomial representation, each reflection acts as a tensor power of its action on \(V\).
-4. For commuting tensor factors, the elementary inequality
-   \[
-   I-U^{\otimes n}\preceq \sum_{j=1}^n
-   I^{\otimes(j-1)}\otimes(I-U)\otimes I^{\otimes(n-j)}
-   \]
-   gives the bound \(\mu_\chi\le n\|M_k\|_{\mathrm{op}}\).
-5. Since \(\lambda_n=n(n+d_k-2)\), the ratio is bounded below by \((n+d_k-2)/\|M_k\|_{\mathrm{op}}\), which is strictly larger for \(n\ge2\) when \(N\ge2\).
+### 3.4 Main Theorem 2, Part 1 — concave-envelope Pythagoras/Picone/duality
 
-**Why it is not a major theorem by itself**
-- The tensor Loewner inequality is elementary for orthogonal involutions.
-- The scalar form of \(M_k\) is a standard application of Schur's lemma plus a trace.
-- The degree-one minimizer then follows from the quadratic growth of \(\lambda_n\) versus the linear upper bound on \(\mu_\chi\).
+**Rating: KILL pending a complete independent proof; potentially SOLID if repaired.**
 
-**Issues to settle**
-- State carefully the \(G\)-equivariant realization of \(\mathcal P_n\) inside \(\operatorname{Sym}^n(V)\). A dimension count or an unexplained “canonical polarization” is not enough.
-- Confirm that the relevant representation is orthogonal with the chosen inner product and that the tensor inequality survives restriction to the harmonic subspace.
-- Treat reducible root systems, zero multiplicities on components, and the trivial representation explicitly.
-- The statement “\(\alpha_{\rm crit}=1\) iff \(N=1\)” assumes \(k\not\equiv0\); keep that qualification adjacent to the assertion.
-- For \(k\equiv0\), the infimum defining the threshold has an empty admissible set; defining it as \(+\infty\) is a convention and should be stated as such.
+The underlying one-dimensional statement is plausible, but it is the most ambitious and least audited part of the blueprint.
 
-**Editorial judgment:** This is a useful technical engine, not a BREAKTHROUGH. Its value is that it gives an explicit sharp threshold for the main symmetrization theorem.
+- The Pythagorean identity is plausible for the least concave majorant: on the contact set the derivatives agree almost everywhere, and on each noncontact component the majorant is affine. The orthogonality argument must handle infinitely many components and finite/infinite endpoints, not just a finite union of gaps.
+- The Picone identity requires careful treatment of points where \(f=0\), where \(\widehat f=0\), and where the ratio \(f/\widehat f\) is not classically defined. A regularized formulation or an almost-everywhere statement with a limiting argument is required.
+- The duality
+  \[
+  \sup_{w\geq0,\ -d^2/ds^2\geq w}
+  \int w f^2
+  =\int |(\widehat{|f|})'|^2
+  \]
+  is the actual mathematical engine. The upper bound via approximation of the concave majorant and Fatou is not enough unless the approximants lie in the operator form domain and the Hardy domination passes to them.
+- The lower bound via \(w_\eta=-\varphi_\eta''/\varphi_\eta\) needs proof that \(\varphi_\eta>0\) on the support of its curvature, that \(w_\eta\) is smooth and compactly supported, that it is nonnegative, and that the Picone inequality proves the operator domination for every compactly supported test function. These assertions are plausible but are not “immediate”.
+- The claimed compact support of \(\mu=-\widehat f''\) and the claim that its support lies where \(\widehat f\geq m_0>0\) need a careful endpoint analysis on finite, half-infinite, and whole-line scale intervals.
+- The blueprint states equality for real nonnegative \(f\) and an inequality for complex \(f\). This distinction should be formalized; it is not merely a parenthetical detail.
+- The term “exact Pythagorean and Picone identities” should not be used until all endpoint and zero-set cases have been proved.
 
-### Candidate Theorem 2 — Sharp Bessel-pair inequality with modified remainder
+**Collapse test:** if the 1D lemma is established, the application to each Dunkl mode is mostly a change of variables and a supremum argument. Thus the genuine difficulty is concentrated in a self-contained one-dimensional theorem, which must be isolated and proved before claiming the Dunkl characterization.
 
-**Rating: TRIVIAL once Lemma 1 and the one-dimensional ground-state identity are established.**
+### 3.5 Main Theorem 2, Part 2 — exact NSC criterion for \(W\geq0\)
 
-The Bessel-pair identity is a standard ground-state transform in one radial variable. The only Dunkl-specific contribution is the angular defect. If
-\[
-\Phi_V(r)=\inf_{n,\chi}\left(\lambda_n V(r)/r^2-\mu_\chi V'(r)/r\right),
-\]
-then every angular coefficient is at least \(\Phi_V(r)\). Subtracting \(\Phi_V\) and applying the one-dimensional Bessel-pair identity gives the displayed inequality.
+**Rating: INCREMENTAL conditional on Part 1; KILL until the regularity transfer is repaired.**
 
-**Necessary checks**
-- Prove the infimum is finite and locally attained. The growth \(\lambda_n\sim n^2\) and a linear bound on \(\mu_\chi\) should imply local finiteness when \(V>0\), but write this down.
-- Establish continuity of \(\Phi_V\); an infimum of continuous functions is not automatically continuous without the local finite-reduction argument.
-- Clarify the Bessel-pair convention for \(W\) of arbitrary sign and the exact regularity required of its positive solution \(\varphi\).
-- The “if and only if” \(\Phi_V\equiv0\) versus \(rV'\le\alpha_{\rm crit}V\) relies on the threshold being attained by an admissible degree-one mode. Cite Theorem 1 and prove both directions.
+- The scale change \(ds=dr/p(r)\) correctly transforms the radial energy to \(\int|f'|^2ds\), and the angular term to \(\int\widetilde q_{n,\chi}|f|^2ds\), provided the Jacobian factors are exactly as stated.
+- The claimed criterion is a natural consequence of the 1D duality: for each mode, the worst admissible nonnegative radial potential is measured by the concave-envelope energy. This is a valid proof strategy, not an independent breakthrough beyond the duality.
+- The passage from measurable \(w\) to smooth compactly supported \(W\) is not a one-line approximation. The product \(p\rho\) has only \(C^1\) regularity under the stated assumptions, and \(W=w/(p\rho)\) need not be smooth. The “smooth upper bound” device must preserve nonnegativity, compact support, the required domination direction, and convergence of the tested integral. It must be written with quantitative inequalities.
+- The theorem's quantifier “every measurable \(W:(r_1,r_2)\to[0,\infty]\)” needs a precise convention for integrals with infinite values and for potentials defined only almost everywhere. The equivalence with smooth compactly supported \(W\) is not formal without a truncation/approximation argument.
+- The mode-by-mode condition must include all nonzero \(\mathcal P_{n,\chi}\), including the \(n=0\) mode, and explain why complex-valued modes reduce to real nonnegative tests by diamagnetism.
 
-**Editorial judgment:** Keep this theorem as a corollary, not as a separate novelty headline.
-
-### Candidate Theorem 3 — Necessary-and-sufficient symmetrization and nonnegative-\(W\) counterexample
-
-**Rating: SOLID if all quantifiers and the counterexample are proved; presently INCREMENTAL-to-SOLID.**
-
-This is the strongest candidate theorem. The 2025 paper proves the analogous equivalence under \(V'\le0\). A sharp criterion for general \(V\), particularly for increasing \(V\), would be a real extension.
-
-**Collapse test**
-- Sufficiency follows immediately from the mode decomposition if every angular coefficient is nonnegative.
-- Necessity should follow by selecting a degree-one angular mode and a radial test function supported near a radius where the angular coefficient is negative.
-- Thus the equivalence itself may reduce to a short spectral argument after Lemma 1 and Theorem 1. Its significance is the exact sharp criterion, not proof length.
-
-**Quantifier and formulation problems**
-- The theorem says “for every \(W\in L^1_{\rm loc}\)” and then calls this “equivalently every \(W\in C\)” and “equivalently every \(W\in C_c^\infty\).” These are not literally the same quantified class. State three separate versions and prove the approximation/regularization implications needed.
-- The potential \(W\) must be interpreted so that the right-hand integral is well-defined for the test functions under consideration.
-- The radial class in (C) must be specified consistently on a shell and on a punctured ball.
-- The equivalence should be stated as: for each admissible \(W\), (A), (B), and (C) are equivalent under the threshold condition. Do not let the wording suggest that (A), (B), and (C) are themselves universal statements independent of \(W\).
-
-**Nonnegative-\(W\) counterexample**
-- This is not established by a numerical Green-matrix comparison. A finite-dimensional discretization or sampled kernel inequality is evidence for a conjecture, not proof of an entrywise continuum Green-function comparison.
-- Specify the boundary conditions, the Sturm–Liouville operators, the Green kernels, the measure, and the exact comparison theorem.
-- Prove the claimed implication for every measurable \(W\ge0\), including the integrability assumptions. As written, “every measurable \(W\ge0\)” is too broad unless the inequality is interpreted in the extended-real sense and the admissible class is specified.
-- If the result only holds for smooth compactly supported \(W\ge0\), say so. Do not claim a stronger measurable-potential result.
-
-### Candidate Theorem 4.1 — Beurling–Deny/Markovianity threshold
-
-**Rating: SOLID if the quadratic-form domain is corrected and necessity is rigorous.**
-
-The sufficiency is a direct consequence of the jump-kernel representation and
-\[
-\bigl||a|-|b|\bigr|\le |a-b|.
-\]
-The coefficient is nonnegative if \(rV'(r)\le V(r)\), because
-\[
-\frac{|\alpha|^2}{\langle\alpha,x\rangle^2}\ge \frac1{|x|^2}.
-\]
-
-**Critical formulation defect**
-- \(|u|\) is generally not in \(C_c^\infty(\Omega)\), even when \(u\in C_c^\infty(\Omega)\). Therefore the displayed assertion \(\mathcal E(|u|)\le\mathcal E(u)\) is not literally an assertion within the stated smooth test-function class.
-- Define the quadratic form on a lattice-stable form domain, or state the inequality for \(u\) whose absolute value belongs to the form domain, and prove the required closure property.
-- Distinguish the Markov property of a Dirichlet form from the Beurling–Deny criterion unless the form is shown to satisfy the relevant hypotheses.
-
-**Necessity**
-- The proposed localized odd-bump construction is plausible but must isolate one reflection without introducing uncontrolled contributions from other reflections.
-- A point \(x_0\parallel\alpha\) makes the geometric coefficient attain its lower bound, but the support and reflected support must be chosen so all other reflection pairs are handled.
-- Prove the \(O(\varepsilon^2)\) estimate uniformly on the support and control the radial variation of \(V\).
-
-**Editorial judgment:** This is an interesting second result, but it should not be called a “Markovianity characterization” until the form-theoretic statement is precise.
-
-### Candidate Theorem 4.2 — Power-weighted constants and shell extremizers
+### 3.6 Main Theorem 2, Part 3(a) — everywhere crossing and constant-potential failure
 
 **Rating: INCREMENTAL.**
 
-The radial one-dimensional calculation is standard after logarithmic substitution. On a finite shell, the transformed radial interval has length \(\log(r_2/r_1)\), and the first Dirichlet eigenvalue contributes \(\pi^2/\log^2(r_2/r_1)\). The sine profile is the expected equality case.
+On a finite regular shell, the first radial Dirichlet eigenvalue gives the radial inequality for \(W=\Lambda_1\). If the first angular mode has strictly negative added angular potential throughout the shell, the nonradial test lowers the full energy. This is a standard Sturm–Liouville/eigenfunction argument. It is a useful corollary of the exact mode decomposition, not a separate major theorem. The proof must use approximation of the Dirichlet eigenfunction by compactly supported smooth functions in the correct form norm.
 
-**What may be new**
-- The angular minimum over \((n,\chi)\) and the mode changes as \(\alpha\) varies.
-- Nonradial and sign-changing minimizers after the first angular threshold.
-- The exact one-dimensional exceptional zero modes.
+### 3.7 Main Theorem 2, Part 3(b) — narrow local crossing on arbitrary radial domains
 
-**Required checks**
-- Verify the displayed factorization of \(C_{n,\chi}(\alpha)\) algebraically for all \(N\), including \(N=1\), and state separately the cases where \(\mathcal P_n=\{0\}\).
-- Prove \(C_{n,\chi}(\alpha)\ge0\) in the claimed dimensions from a proved bound on \(\mu_\chi\). Do not rely on numerical scans.
-- Distinguish “sharp constant on \(C_c^\infty(\mathbb R^N\setminus\{0\})\)” from “attained on the shell form domain.” These are different variational problems.
-- Establish that the proposed equality functions belong to \(H_{k,0}^1(A_N)\), including the behavior near reflection hyperplanes.
-- Prove the equality characterization, not merely that the displayed functions attain equality.
-- The claim that the nonradial minimizer is non-\(G\)-invariant requires the selected representation to have no trivial component; establish this for every minimizing angular mode.
-- “Unique up to scaling” should be qualified by the dimension of the minimizing angular eigenspace. A radial minimizer is unique up to scalar, but the full equality space at a mode crossing is not.
+**Rating: KILL pending proof.**
 
-**Potential overstatement:** The annulus sine extremizer is not itself a new Hardy phenomenon. The new content would be the exact Dunkl mode selection and the resulting symmetry change.
+This is a highly nontrivial uniform statement, not a routine bump construction.
 
-### Candidate Theorem 4.3 — Exact \(\mathbb Z_2^N\) cascade
+- The proposed bump \(V_\varepsilon=1+(A\varepsilon/r_0)\eta((r-r_0)/\varepsilon)\) can indeed have small amplitude and a large derivative. But that observation alone does not prove the universal inequality for every test \(f\), every mode, and every radial domain.
+- The claimed universal Harnack estimate for every nonnegative concave majorant must be proved with exact dependence on the chosen nested intervals and the scale map \(s(r)\). The blueprint's displayed \(\kappa\) depends on \(c_p,C_p\) and interval geometry; the claim of independence from \(\varepsilon,r_1,r_2\) must be stated with the fixed compact subinterval data held explicit.
+- The FTC/Cauchy–Schwarz absorption is only sketched. It must show that the negative contribution from the narrow crossing is controlled uniformly for all modes. The estimate \(\mu_\chi\leq2\gamma_k\) alone does not automatically control the full \(\widetilde q_{n,\chi}\) term or its positive compensation away from the bump.
+- The proof must distinguish a local negative well in the angular coefficient from the transformed scale-coordinate measure, since the bump also changes \(p\), \(s\), and \(\widetilde q\).
+- The quantifier “on any radial domain” includes finite shells, punctured balls, half-infinite intervals, and the whole punctured space. A construction localized in a compact subinterval may work, but the uniform estimates must not silently depend on endpoint behavior.
 
-**Rating: INCREMENTAL.**
+Do not retain Part 3(b) as a theorem until a complete proof with constants is available.
 
-For sign-change groups, square-free monomials indexed by subsets are natural joint eigenvectors. Their degrees and reflection eigenvalues make the thresholds
-\[
-\alpha_m=\frac{d_k+2m-3}{2k_m}
-\]
-a direct comparison of adjacent candidate modes, assuming the proposed mode list actually exhausts the minimizers.
+### 3.8 Main Theorem 2, Part 3(c) — strict insufficiency of the Green/concave-only test
 
-**Required checks**
-- Prove the square-free monomials are \(h\)-harmonic for the stated multiplicity vector.
-- Prove no other degree-\(m\) harmonic representation has a smaller value of \(C_{n,\chi}(\alpha)\).
-- Prove the lower envelope is exactly the sequence \(m=0,1,\ldots,r\); checking adjacent crossings alone does not rule out a nonadjacent mode undercutting the envelope.
-- Strict increase of the thresholds follows from \(k_1\ge\cdots\ge k_r>0\) and the increasing numerator, but state the argument.
-- Handle equal multiplicities: several modes may cross with multiplicity at the same threshold; “exact \(r\)-step” should not imply a simple one-dimensional eigenspace.
+**Rating: KILL in its present form.**
 
-**Editorial judgment:** This is a nice explicit classification, but it is a specialized corollary of the general spectral formula, not a separate breakthrough.
+The blueprint gives a qualitative “well plus wall” construction and reports numerical eigenvalue checks, but it does not provide an explicit analytic \(V\), exact parameters, or rigorous inequalities proving both sides of the claimed separation.
+
+- A finite grid showing \(\min K_{ij}>0\) is not a proof that the integral is positive for every nonzero nonnegative concave \(\varphi\in H_0^1(0,S)\).
+- The numerical assertion `best_NC > 0` must be connected to a mathematically valid compactness/coercivity argument over an infinite-dimensional cone. Discretizing concave functions does not automatically certify the continuum infimum.
+- The reported `best_NSC < 0` must be accompanied by an explicit smooth compactly supported \(f\), a rigorously bounded defect term, and a rigorous negative upper bound for the total expression.
+- The text says “there exist smooth weights” and lists several root systems, but no formula, parameter values, interval bounds, or proof certificate appears in the supplied blueprint. The construction paragraph is not enough to reproduce the example.
+- The condition in the claim uses strict positivity for every nonzero concave \(\varphi\). Strict positivity pointwise in \(\varphi\) does not imply a positive uniform lower bound on the unit sphere of the concave cone. The proof needs coercivity or a compactness argument that excludes a sequence with integral tending to zero.
+
+This is one of the most eye-catching claims and currently one of the least defensible. Delete it from the headline until a human-checkable analytic example is supplied.
+
+### 3.9 Proposition 1 — Beurling–Deny / Markovianity threshold
+
+**Rating: SOLID if the localized necessity proof and form-domain argument are completed; not a high-tier novelty by itself.**
+
+- Sufficiency for \(rV'\leq V\) follows from the weighted jump identity, the geometric inequality
+  \[
+  \frac{|\alpha|^2}{\langle\alpha,x\rangle^2}\geq\frac1{|x|^2},
+  \]
+  and the contraction property of \(T\). This is a short consequence.
+- The abstract equivalence between normal-contraction stability and the Dirichlet-form property is classical Beurling–Deny theory.
+- The potentially new point is necessity of the exact coefficient threshold for every reduced root system. The localization near \(x_0=r_0\alpha/|\alpha|\) is plausible, but the asserted exact cancellation of all other roots must be checked for the full support geometry and every root orbit. The construction should explicitly verify that the chosen bump and its reflected supports have the claimed disjointness/invariance properties.
+- The closed-form part requires the normal-contraction map to preserve the form domain and the lower-semicontinuity argument to be applied to the closed weighted form. The current argument is plausible, but the proof must not conflate a bounded sequence in the form norm with strong convergence in the form norm.
+- The phrase “positivity preservation” is potentially imprecise: the inequality \(E(|u|)\leq E(u)\) is the first Beurling–Deny criterion; positivity preservation of the associated semigroup/resolvent is a consequence under the usual closed-form hypotheses. State which notion is being characterized.
+
+### 3.10 Corollary 1 — angular-defect Bessel pairs
+
+**Rating: TRIVIAL / INCREMENTAL.**
+
+Once the mode identity is known, defining \(\Phi_V\) as the infimum of the angular coefficients and applying the one-dimensional Bessel-pair identity is a standard bookkeeping consequence. The local finiteness argument is routine because \(\lambda_n\) grows quadratically and \(\mu_\chi\) at most linearly. This belongs in applications, not among the main contributions.
+
+### 3.11 Corollary 2 — exact power-weighted constants and shell extremizers
+
+**Rating: INCREMENTAL; several assertions need separate checks.**
+
+- The formula for \(C_{n,\chi}(\alpha)\) is an algebraic completion of the square after the logarithmic radial substitution. It is not a deep new inequality.
+- The shell correction \(\pi^2/\ln^2(r_2/r_1)\) is the first Dirichlet eigenvalue on the logarithmic interval. This is standard one-dimensional spectral theory.
+- The equality characterization must specify real versus complex extremizers and the multiplicity of the minimizing isotypic components.
+- The assertion that every minimizer for \(\alpha>\alpha_{\rm crit}\) is non-\(G\)-invariant needs an explicit proof that no \(\mu_\chi=0\) mode can minimize in that regime. It is plausible from the affine dependence on \(\alpha\), but the blueprint merely asserts it.
+- The whole-space nonattainment proof invokes radial logarithmic cutoffs. The claimed cutoff energy tending to zero must be checked in every borderline exponent and for each mode; a formal ground-state equation is not enough to justify equality in the original inequality.
+- In \(N=1\), the odd formal zero mode and its logarithmic divergence are special cases that should be isolated, not buried in a parenthesis.
+
+### 3.12 Coxeter thresholds and \(\mathbb Z_2^N\) cascade
+
+**Rating: TRIVIAL / INCREMENTAL.**
+
+The listed matrix norms follow from root counts, symmetry, and traces. The \(\mathbb Z_2^N\) cascade follows by minimizing finitely many affine functions indexed by subsets. These are useful explicit examples, but they do not independently support a high-tier novelty claim. Every entry should be checked against the chosen normalization of positive roots and multiplicities; in particular, the ambient versus essential representation for \(A_{N-1}\) must be clearly distinguished.
+
+### 3.13 Overall collapse table
+
+| Item | Rating | Reason |
+|---|---|---|
+| Lemma 1(1)–(2) | INCREMENTAL | Weighted integration by parts and known carré-du-champ structure. |
+| Lemma 1(3) | KILL pending proof | Density/weak-gradient identification across reflection hyperplanes is not fully closed. |
+| Lemma 2 | INCREMENTAL | Schur's lemma plus elementary tensor involution inequality. |
+| Main Theorem 1 sufficiency | TRIVIAL | Immediate from the mode decomposition and spectral bound. |
+| Main Theorem 1 necessity | SOLID candidate | The only genuinely hard part of the signed-\(W\) theorem; current approximation/localization estimates incomplete. |
+| Main Theorem 2 Part 1 | KILL pending proof | Central 1D duality needs a fully rigorous endpoint/zero-set/form-domain treatment. |
+| Main Theorem 2 Part 2 | INCREMENTAL conditional on Part 1 | Change of variables and modewise application; regularity transfer unresolved. |
+| Main Theorem 2 Part 3(a) | INCREMENTAL | First Dirichlet eigenfunction argument. |
+| Main Theorem 2 Part 3(b) | KILL pending proof | Uniform all-test/all-mode absorption is only sketched. |
+| Main Theorem 2 Part 3(c) | KILL | Numerical/discretized evidence is not an analytic strict-separation proof. |
+| Proposition 1 | SOLID candidate | Explicit weighted Dunkl jump-form threshold may be new; abstract framework is classical. |
+| Corollary 1 | TRIVIAL | Direct angular-defect/Bessel-pair consequence. |
+| Corollary 2 | INCREMENTAL | Logarithmic 1D spectral calculation; several equality/nonattainment details remain. |
+| Coxeter table / cascade | TRIVIAL | Finite-dimensional calculation and affine-line minimization. |
 
 ---
 
 ## 4. Fatal Flaw, Counterexample & Hypothesis-Gap Hunt
 
-### 4.1 Issues that must be fixed before any LaTeX drafting
+### 4.1 The headline “exact concave-envelope characterization” is not yet a theorem at the advertised level
 
-1. **Form-domain error in the Markov statement.** The energy inequality is written for \(u\in C_c^\infty\), but \(|u|\notin C_c^\infty\) in general. Define the closed form domain and prove stability under normal contractions, or state the claim on a suitable Lipschitz/Sobolev core.
+The blueprint moves too quickly from a plausible one-dimensional variational identity to an exact equivalence for all measurable nonnegative potentials on every radial domain. The following points must be settled in the proof, not delegated to “standard approximation”:
 
-2. **Theorem 3's “equivalently” quantifiers are not justified.** \(L^1_{\rm loc}\), continuous, and compactly supported smooth potentials are different classes. A density/approximation lemma with control of the quadratic forms is required.
+1. **Finite, half-infinite, and whole-line scale intervals.** The scale interval \((S_-,S_+)\) can have any of these forms. The least nonnegative concave majorant has different endpoint behavior in each case. The proof must explicitly establish its existence, local absolute continuity, finite Dirichlet energy, and the stated endpoint limits/constant tails.
+2. **Zero sets of the obstacle and majorant.** The ratio \(f/\widehat f\) is undefined where \(\widehat f=0\). A Picone identity involving this ratio requires a regularization and a limit argument.
+3. **Infinitely many noncontact components.** The proof sketch treats the open set \(\{f<\widehat f\}\) componentwise. It must justify summing the orthogonality identities over countably many components and controlling endpoint terms.
+4. **Admissibility of the majorant in the form inequality.** The majorant need not be compactly supported or smooth. Approximation by compactly supported smooth functions must preserve the required energy convergence and allow Fatou without silently assuming integrability of \(w\widehat f^2\).
+5. **Attainment by smooth \(w\).** The mollification construction must establish \(w_\eta\in C_c^\infty\), \(w_\eta\geq0\), and \(-d^2/ds^2\geq w_\eta\) on the exact test domain. It must also prove convergence of \(\int w_\eta f^2\), not just convergence of the measures.
+6. **Pullback regularity.** Since \(V\in C^1\), the coefficient \(p\rho\) is generally \(C^1\), not smooth. The approximation used to create a smooth radial \(W\) must preserve the inequality in the correct direction.
+7. **Measurable potentials with infinite values.** The theorem needs a precise extended-integral formulation and a proof that the measurable class and smooth compactly supported class give the same implication.
 
-3. **The pointwise jump-kernel identity is the central unproved bottleneck.** The blueprint itself admits that cancellation of cross-root terms was checked numerically and still needs a clean algebraic proof. Until this is proved, Theorems 2–4 are not established.
+Any one of these may be repairable. Collectively, they mean the claimed exact characterization has not yet been established.
 
-4. **The nonnegative-potential counterexample is only numerical at present.** The claimed exact Green-function comparison must be proved analytically. A matrix comparison from a discretization is not a continuum theorem.
+### 4.2 Main Theorem 1: missing quantitative details in the necessity construction
 
-5. **The domain statements are inconsistent.** The opening problem permits \(r_1=0\) and \(r_2=\infty\), but the defined completed space \(H_{k,0}^1\) is only introduced for finite shells \(0<r_1<r_2<\infty\). Keep the shell theorem on finite shells unless the other domains receive precise form-domain definitions.
+The exponential test is the right kind of idea, but the proof is not complete as written.
 
-### 4.2 Boundary and degeneracy checks
+- The smooth minorant \(\widetilde W_T\) must be constructed with an error small relative to the exponentially weighted integral. “Mollify and subtract a small bump” does not prove this.
+- The cutoff \(\theta(\psi)\) must be chosen with an explicit transition interval, and all terms involving \(\theta'\), \(\psi'\), \(p\), and \(\rho\) must be estimated uniformly in \(T\).
+- The negative angular contribution must be bounded below in magnitude on a set of positive measure where \(\psi\) is bounded away from its transition region.
+- If \(V'\) is only continuous, every occurrence of \(W_T\) and its approximation must be interpreted at that regularity.
+- The construction must work for the top eigenspace in reducible root systems and for the one-dimensional \(A_1\) case. The statement that the new sufficiency window is empty in \(N=1\) does not remove the need to prove sharp necessity there.
 
-- **\(N=1\):** The sphere is \(\mathbb S^0\), and only degrees 0 and 1 occur. Treat it separately throughout; do not use arguments that assume an infinite sequence of nonzero harmonic spaces.
-- **\(N=1,k=0\):** There is no reflection contribution and no finite critical ratio. The convention \(\alpha_{\rm crit}=+\infty\) must be used consistently.
-- **\(N\ge2,k=0\):** The Dunkl problem reduces to the Euclidean problem. The claimed formula must recover no symmetry breaking and the usual radial symmetrization behavior.
-- **Reducible groups:** The largest block value \(2\gamma_\ell/N_\ell\) controls the operator norm. Verify all statements when some components have zero multiplicity.
-- **Nonessential root systems:** If \(\operatorname{span}R\ne\mathbb R^N\), the orthogonal complement contributes zero to \(M_k\). Make sure the degree-one maximizing subspace is correctly identified.
-- **Multiplicity zero on selected root orbits:** The central element and all thresholds must depend only on active reflections, not on inactive roots.
-- **Root normalization:** The formula for \(M_k\) is scale-invariant in each root, but every jump-kernel formula must preserve the same normalization.
-- **Reflection hyperplanes:** Show that the difference quotient is integrable and that no hidden boundary term appears across a mirror.
-- **Complex-valued functions:** If complex functions are retained in Lemma 1, use conjugates in every integration-by-parts calculation. The Markov statement is real-valued and should be separated.
-- **Sign of \(V'\):** The sign is unrestricted in the proposed main theorem. All inequalities involving \(\Phi_V\), local minima, and the Markov property must preserve this distinction.
-- **Sign of \(W\):** The all-sign \(W\) theorem and the nonnegative-\(W\) counterexample are different assertions. Do not conflate them.
-- **Shell boundary conditions:** The sine profile vanishes at both radii, but the weighted form closure and trace interpretation must be established for the Dunkl measure.
-- **Sharpness versus attainment:** The whole-space sharp constant is expected to be nonattained, while the finite-shell improved constant is attained. State the admissible class for each claim.
-- **Extremizer uniqueness:** At threshold crossings, the minimizing eigenspace can have dimension greater than one. Avoid unqualified uniqueness language.
-- **Power-weighted zero constants:** Re-derive the \(N=1\) exceptional exponents directly from the factorization. Do not infer them by continuity from \(N\ge2\).
+### 4.3 Function spaces, boundaries, and singular weights
 
-### 4.3 A specific logical danger in the claimed phase diagram
+- **\(r_1=0\):** The annulus is punctured at the origin. The test space is compactly supported away from zero, so local arguments are available, but no conclusion about a completed space at \(r=0\) follows without a separate closure argument.
+- **\(r_2=\infty\):** Scale coordinates may have finite or infinite endpoints depending on \(p\). Do not assume a whole-line scale interval.
+- **Finite shell:** The regular Sturm–Liouville eigenvalue argument requires \(p,\rho\) to be bounded and uniformly positive on the closed shell. This is satisfied when \(r_1>0\) and \(V\in C^1([r_1,r_2])\), but not on arbitrary domains without additional endpoint hypotheses.
+- **\(N=1\):** The sphere is \(\mathbb S^0\), and the two components of the punctured line must be handled consistently. The degree-one sign mode is real and nontrivial, but the angular decomposition should be written explicitly.
+- **\(k\equiv0\):** The group/reflection contribution vanishes. The convention \(\alpha_{\rm crit}=+\infty\) is reasonable, but statements involving a “top eigenspace” or a minimizing reflection character must be excluded in this case.
+- **Inactive roots:** Roots with \(k(\alpha)=0\) must be omitted from all quotient and localization arguments. Do not divide by their multiplicities.
+- **High multiplicity \(k(\alpha)>1/2\):** The completion argument must not rely on unweighted traces across the reflection hyperplanes. The proposed weighted \(L^2\) difference-quotient argument may work, but it must explicitly identify the limiting quotient.
+- **Potential sign:** Main Theorem 1 is for arbitrary signed \(W\), whereas Main Theorem 2 is for \(W\geq0\). These are genuinely different quantifier classes; no conclusion should be transferred between them without proof.
+- **Boundary terms:** All integration-by-parts identities are initially on compactly supported smooth functions. Any extension to \(H_{k,0}^1\), Lipschitz functions, or noncompact domains must state the relevant density and trace facts.
+- **Complex-valued functions:** The quadratic forms are naturally Hermitian. The proof of positivity contraction uses real-valued functions; the signed and nonnegative potential statements allow complex tests. The real/complex reductions need to be explicit.
 
-The three-regime picture is plausible for power weights:
-- \(0<\alpha\le1\): the jump form is Markovian and the angular defect is nonnegative;
-- \(1<\alpha\le\alpha_{\rm crit}\): the Markov property fails while the angular defect remains nonnegative;
-- \(\alpha>\alpha_{\rm crit}\): a degree-one angular mode has negative defect.
+### 4.4 Check of the numerical evidence
 
-But the last bullet establishes failure of the full-vs-radial inequality only after constructing a radial test profile supported where the coefficient is negative. The Markov threshold and symmetrization threshold are logically different tests. Prove each independently; do not infer one from the other.
+The supplied blueprint reports:
+- `ALL ROUND 2 CHECKS PASSED`;
+- `ALL ROUND 3 UPGRADE CHECKS PASSED`;
+- `ALL ROUND 4 CONCAVE-ENVELOPE & EDGE-CASE CHECKS PASSED`;
+- floating-point residuals, sampled matrix minima, and discretized eigenvalue signs.
 
-Also, the phrase “both Markovianity and radial symmetrization fail” should be read as failure of the corresponding universal properties, not failure for every individual test function or every potential \(W\).
+None of the scripts or data files named in the blueprint were supplied for this audit. Therefore the numerical claims are **not independently reproducible here**. Even if every numerical computation is correct, it cannot prove:
+- positivity for every concave function in an infinite-dimensional cone;
+- the exact all-domain narrow-crossing assertion;
+- the exact supremum identity over all admissible measurable potentials;
+- the absence of counterexamples between grid points;
+- a theorem for all reduced Coxeter systems and all nonnegative multiplicities.
 
-### 4.4 What the toy experiments do and do not establish
+Numerics can discover examples and test formulas. They cannot replace the analytic certificates required for Parts 3(b) and 3(c).
 
-The reported SymPy and numerical checks are useful for detecting sign and normalization errors. They do **not** establish:
-- the pointwise identity for every root system;
-- convergence of the harmonic series;
-- the operator-norm bound for all degrees;
-- the exact lower envelope over all modes;
-- the continuum Green-function comparison;
-- the form-domain Markov property.
+### 4.5 Claims that should be removed or downgraded immediately
 
-Keep the experiments as supplementary verification. Do not use “ALL ROUND 2 CHECKS PASSED” as mathematical evidence in the proof.
+1. “Main structural breakthrough” for the concave-envelope theorem: premature until the 1D lemma and pullback are fully proved.
+2. “All Round-2 bottlenecks closed analytically”: unsupported by the supplied proof sketches; replace with a precise list of proved lemmas and remaining gaps.
+3. “Verified literature gap”: not demonstrated without a reproducible search log and exact prior-art comparison.
+4. “Strict insufficiency” of the Green-function condition: remove until an explicit analytic counterexample is provided.
+5. “On any radial domain” for the narrow-crossing result: remove until uniform constants and endpoint cases are rigorously handled.
+6. “Exact positivity-preservation/Markovianity threshold”: distinguish the explicit Dunkl computation from the classical abstract Beurling–Deny theorem.
 
 ---
 
 ## 5. Honest Significance & Venue Calibration
 
-### Reach
+### Verdict on significance
 
-- *Journal of Functional Analysis*
-- *Calculus of Variations and Partial Differential Equations*
+The project currently contains one plausible substantial theorem (the exact signed-potential threshold), one potentially interesting but unverified one-dimensional variational theorem (the concave-envelope duality), one useful explicit Markovianity computation, and a large amount of routine spectral and Hardy-inequality bookkeeping.
 
-**Current assessment:** Not realistic in the present bundled form. These venues would expect a genuinely strong theorem with a clean conceptual mechanism, complete functional-analytic treatment, and a substantial advance beyond the existing Dunkl Hardy/symmetrization literature. A degree-one tensor estimate plus one-dimensional ground-state transforms will not carry the paper by themselves.
+The blueprint tries to sell all of these as a single high-impact structural package. That is not credible at present. The most likely referee response is that the manuscript has one real theorem hidden inside an overgrown collection of consequences, with the headline nonnegative-potential theorem insufficiently justified.
 
-### Target
+### Venue calibration
 
-- *Journal of Geometric Analysis*
-- *Journal of Differential Equations*
+| Level | Venue | Current assessment |
+|---|---|---|
+| Reach | *Journal of Functional Analysis* | Desk-reject risk is high. The current package does not yet establish a sufficiently deep, fully rigorous functional-analytic advance, and the key concave-envelope theorem is not proved at the stated generality. |
+| Reach | *Calculus of Variations and PDE* | Desk-reject risk is high. The paper needs a complete variational theorem and robust analysis of the form domain; numerical separation is not enough. |
+| Target | *Journal of Geometric Analysis* | Possible only after substantial narrowing and rigorous proof of the exact signed threshold, with a clear geometric/representation-theoretic payoff. |
+| Target | *Communications in Contemporary Mathematics* | Possible for a coherent, fully proved first-order Dunkl theorem; the present multi-claim blueprint is too diffuse. |
+| Target | *Journal of Mathematical Analysis and Applications* | Realistic if the signed threshold and one additional solid result are proved cleanly and the literature comparison is honest. |
+| Target | *Advances in Nonlinear Studies* | Plausible, especially given the direct predecessor, but the manuscript must explain precisely what is beyond the 2025 result. |
+| Safe | *Proceedings of the AMS* | Only if reduced to a concise, self-contained theorem with a sharp proof and no speculative add-ons. |
+| Safe | *Archiv der Mathematik* | Possible for a narrower result after proof completion; not a safe destination for the current overclaimed package. |
+| Unpublishable | Current blueprint as submitted | The present document is not a manuscript and several headline claims remain proof sketches or numerical assertions. |
 
-**Current assessment:** Plausible only if the sharp symmetrization threshold is proved in full generality, the jump-kernel identity is correct, and the paper gives a coherent theorem rather than a catalogue of consequences. The Markov criterion could strengthen the paper if handled as a genuine closed-form result.
+### What would raise the project by a full tier?
 
-### Safe
+**Prove a genuinely sharp signed-\(W\) threshold theorem with a complete necessity argument under the weakest natural regularity, and establish that the threshold is attained only in degree one for every reduced finite Coxeter system, including reducible systems and all degenerate multiplicity patterns.**
 
-- *Advanced Nonlinear Studies*
-- A specialist inequalities/analysis journal of comparable scope
-
-**Current assessment:** More realistic for a technically correct paper centered on the extension of the 2025 Dunkl symmetrization theorem, with explicit power-weighted consequences. This is not a guarantee of acceptance; novelty and proof quality still matter.
-
-### Unpublishable in current form
-
-The blueprint itself is not publishable. It contains proposed results, proof sketches, numerical checks, and unverified claims, not complete proofs. The following claims would be particularly vulnerable to desk rejection:
-- “new pointwise jump-kernel identity” while the cross-root cancellation remains unproved;
-- “exact necessary-and-sufficient” statements with unqualified potential classes;
-- “Markovianity characterization” stated on a smooth core not stable under absolute value;
-- “explicit Perron–Frobenius counterexample” supported only by a Green-matrix computation;
-- “breakthrough” framing for a theorem whose core spectral inequality is elementary once the representation embedding is established.
-
-### Single upgrade that could raise the paper by a full tier
-
-Prove a **closed, exact quadratic-form decomposition** for arbitrary radial \(V\) on the natural Dunkl Sobolev form domain, with the reflection operator \(S_k\) diagonalized simultaneously with the spherical Dunkl Laplacian. Then derive, from that one theorem, the sharp necessary-and-sufficient symmetrization threshold and the exact Markov criterion as distinct corollaries.
-
-That would turn the project from a list of Hardy inequalities into a structural theorem about weighted Dunkl quadratic forms. It is the most valuable possible upgrade because it makes the main result conceptually unified and removes the current dependence on a collection of formal calculations.
+That would create a clean, distinctive theorem beyond the monotone-\(V\) predecessor. A complete, elegant proof of the concave-envelope duality could then be a separate paper or a second main theorem, but it should not be used to inflate the current novelty claim before it is independently secure.
 
 ---
 
 ## 6. Mandatory Conditions Before Writing LaTeX
 
-1. **Freeze the main claim.** Make the first paper about the exact general-function energy decomposition and the sharp symmetrization threshold. Move the \(\mathbb Z_2^N\) cascade and the nonnegative-\(W\) counterexample out of the abstract until proved.
-
-2. **Prove the jump-kernel identity on paper.** Expand the Dunkl gradient, perform the weighted integration by parts, and display every cross-root term. A numerical check is not sufficient.
-
-3. **Prove the mode decomposition independently.** Establish the polar Dunkl Laplacian, the \(h\)-harmonic Parseval identity, and the action of \(S_k\) on every isotypic component with precise normalization.
-
-4. **Write a standalone representation-theory lemma.** Prove the equivariant embedding of degree-\(n\) \(h\)-harmonics into \(\operatorname{Sym}^n(V)\), then prove the tensor Loewner inequality and its restriction to the harmonic subspace.
-
-5. **Check all equality cases in Theorem 1.** In particular, prove degree-one attainment, strictness for \(n\ge2\), and the reducible-group maximizing-subspace statement.
-
-6. **Repair Theorem 3's quantifiers.** State separate versions for \(W\in L^1_{\rm loc}\), \(W\in C\), and \(W\in C_c^\infty\), or choose one natural class and prove the extension to the others.
-
-7. **Construct the necessity test explicitly.** If \(rV'(r)>\alpha_{\rm crit}V(r)\) at \(r=r_0\), choose a maximizing degree-one angular mode and a radial bump supported in a sufficiently small neighborhood of \(r_0\). Calculate the resulting negative angular contribution and show the radial contribution does not erase it.
-
-8. **Define the function spaces for every domain.** Separate finite shells, punctured balls, and the punctured whole space. State the closures, traces, and admissible weights for each.
-
-9. **Reformulate the Beurling–Deny theorem.** Define the closed quadratic form and its domain. Prove \(|u|\) belongs to that domain and that the contraction inequality holds. Then prove necessity with a fully controlled localized construction.
-
-10. **Do not use “Perron–Frobenius” as a label for numerical evidence.** Supply an analytic Green-kernel comparison with exact boundary conditions and estimates, or remove the counterexample from Round 1.
-
-11. **Re-derive the whole-space sharp constants.** Check the factorization, the nonattainment claim, and all zero-constant cases, particularly \(N=1\).
-
-12. **Prove the shell equality classification.** Show the equality profile belongs to the form domain and that equality forces the angular component to lie in the minimizing eigenspace.
-
-13. **Prove the \(\mathbb Z_2^N\) lower-envelope claim.** Checking adjacent crossings is insufficient unless you also rule out every other mode and every nonadjacent crossing.
-
-14. **Replace the novelty table's self-scores.** The existing 5/5 novelty and feasibility scores are author assessments, not evidence. Re-score only after the theorem statements and proofs have been independently checked.
-
-15. **Complete a reproducible literature audit.** Record search terms, databases, dates, and exact references. Recover the original full bibliographic details for the Duy–Lam–Lu Euclidean theorem from the 2025 paper's reference list.
-
-16. **Separate theorem from application.** The Bessel-pair remainder, shell sine profile, and coordinate cascade should be presented as consequences of the structural decomposition, not as three unrelated headline discoveries.
-
-17. **Run a final edge-case checklist.** Include \(k=0\), \(N=1\), reducible \(G\), nonessential \(R\), zero multiplicities, root rescaling, complex-valued \(u\), reflection-hyperplane behavior, and threshold equality.
-
-18. **Only then promote to `papers/`.** The current status “ready for Round 3b” is premature until the exact identity, form-domain statement, and counterexample status are resolved.
+1. **Freeze the claim set.** Split the project into (A) signed-potential exact threshold, (B) nonnegative-potential concave-envelope characterization, and (C) Markovianity/power-weight applications. Do not treat every corollary as a main contribution.
+2. **Build a reproducible prior-art table.** For each theorem, record exact theorem numbers, hypotheses, domains, function classes, and the precise statement not covered by the predecessor. Include the full text of Nguyen–Nguyen–Pham (2025) Theorem 1.2 and the relevant results of Duy–Lam–Lu (2022), Dao et al. (2023), Wang (2022), and Velicu (2020).
+3. **Verify every bibliographic item.** In particular, independently verify `arXiv:2612.43311`; until then mark it `[UNVERIFIED — CHECK]` and do not rely on it. Check author names, title, publication status, DOI, and whether each cited result is actually relevant.
+4. **Write Lemma 1 from scratch.** Derive the weighted reflection-jump identity with all constants and signs. Then derive the mode decomposition. Do not cite an unverified carré-du-champ formula as a black box.
+5. **Close the Lipschitz approximation.** Extend compactly supported Lipschitz functions by zero to the ambient space before mollification; prove the reflection-difference quotient bound; state the compact-support and domain-distance conditions.
+6. **Close the \(H_{k,0}^1\) extension.** Prove the weak-gradient identification off the hyperplanes, identify each difference-quotient limit, and justify that no singular contribution on the hyperplanes is missed. Treat arbitrary multiplicities explicitly.
+7. **Prove Lemma 2 with equality cases.** Give a complete proof of the tensor involution inequality, the equivariant embedding of \(h\)-harmonics, the central-character scalar, and strictness for every degree \(n\geq2\). Handle reducible active subsystems and \(N=1\) separately.
+8. **Repair Main Theorem 1 necessity quantitatively.** Construct \(\widetilde W_T\in C_c^\infty\) as a true downward minorant of \(W_T\); quantify its weighted error; quantify the cutoff energy; and prove the negative angular term dominates with explicit constants. The proof must work for every allowed radial interval and every reduced root system.
+9. **Prove the one-dimensional concave-envelope theorem as a stand-alone proposition.** State the function space, endpoint conditions, definition and existence of the least concave majorant, zero-set conventions, countably many noncontact components, Pythagorean identity, Picone identity, and the exact supremum over admissible potentials.
+10. **Do not assume smooth attainment.** Prove that the mollified curvature construction produces admissible \(w_\eta\in C_c^\infty\), with \(w_\eta\geq0\), and that the quadratic-form domination and objective converge.
+11. **Repair the pullback from scale space.** Since \(p\rho\) is only \(C^1\), give a rigorous approximation that yields smooth nonnegative compactly supported \(W\) while preserving the direction of the radial inequality.
+12. **Clarify measurable-potential quantifiers.** Define extended integrals for \(W\in[0,\infty]\), specify almost-everywhere equivalence, and prove equivalence with the smooth compactly supported class.
+13. **Delete Part 3(b) unless the uniform absorption proof is complete.** Supply the exact Harnack constant, its dependence on the fixed compact intervals, and estimates uniform in all angular modes and in \(\varepsilon\).
+14. **Delete Part 3(c) unless an analytic counterexample is supplied.** Give an explicit smooth \(V\), explicit parameters, a proof of strict positivity for every nonzero nonnegative concave test, and an explicit nonconcave test with a rigorous negative bound. A grid search is not sufficient.
+15. **Separate classical Dirichlet-form theory from the new computation.** State the abstract Beurling–Deny criterion as known and prove only the explicit Dunkl weighted coefficient threshold as the new proposition.
+16. **Recheck every power-weight formula independently.** Verify \(C_{n,\chi}(\alpha)\), the minimizing-mode transitions, the shell eigenvalue correction, the equality cases, and nonattainment on the whole punctured space. Include separate treatments of \(N=1\) and \(k\equiv0\).
+17. **Demote routine applications.** Keep the Coxeter table, \(\mathbb Z_2^N\) cascade, angular-defect Bessel pair, and shell extremizers in a compact applications section after the main proofs. Do not count them as independent novelty.
+18. **Make all computational claims reproducible.** Supply the actual scripts, parameter files, exact rational/interval certificates where possible, and a clear statement of which computations are exploratory versus rigorous.
+19. **Remove promotional language.** Replace “breakthrough,” “all bottlenecks closed,” and “verified gap” with precise theorem statements and proof status.
+20. **Only then promote to `papers/`.** Until items 1–19 are satisfied, the current blueprint should remain out of the manuscript pipeline.
 
 ---
 
-## References checked in this audit
+## Sources checked during this audit
 
-1. Nguyen, D. T., Nguyen, P. V., & Pham, H. T. T. (2025). “Hardy inequalities with Bessel pair for Dunkl operator.” *Advanced Nonlinear Studies*, 25(4), 1127–1141. https://doi.org/10.1515/ans-2023-0198
-2. Wang, J. (2022). “Lp Hardy's identities and inequalities for Dunkl operators.” *Advanced Nonlinear Studies*, 22(1), 416–435. https://doi.org/10.1515/ans-2022-0020
-3. Tang, L., Chen, H., Shen, S., & Jin, Y. (2022). “Hardy-Rellich Type Inequalities Associated with Dunkl Operators.” *Chinese Annals of Mathematics, Series B*, 43, 281–294. https://doi.org/10.1007/s11401-022-0317-6
-4. Lyu, J., Jin, Y., Shen, S., & Tang, L. (2023). “Weighted Hardy–Rellich Inequality for Dunkl Operators.” *Mathematics*, 11(6), 1487. https://doi.org/10.3390/math11061487
-5. Gesztesy, F., & Pang, M. M. H. (2025). “Optimal Power-Weighted Birman–Hardy–Rellich-type Inequalities on Finite Intervals and Annuli.” *Bulletin of the London Mathematical Society*, 57(6), 1819–1840. https://doi.org/10.1112/blms.70063
-6. Dunkl, C. F. (2020). “Dunkl Operators and Related Special Functions.” In *Encyclopedia of Special Functions: The Askey–Bateman Project*, 187–216. https://doi.org/10.1017/9780511777165.008
-7. Xu, Y. (2000). “Harmonic Polynomials Associated With Reflection Groups.” *Canadian Mathematical Bulletin*, 43(4), 496–507.
-8. Cazacu, C., & Fidel, I. (2024). “Weighted Hardy-Rellich type inequalities: improved best constants and symmetry breaking.” arXiv:2406.15792. https://arxiv.org/abs/2406.15792
+- Nguyen, D. T., Nguyen, P. V., Pham, H. T. T. (2025), *Hardy inequalities with Bessel pair for Dunkl operator*, Advanced Nonlinear Studies 25(4), 1127–1141. https://doi.org/10.1515/ans-2023-0198
+- Duy, N. T., Lam, N., Lu, G. (2022), *\(p\)-Bessel Pairs, Hardy’s Identities and Inequalities and Hardy–Sobolev Inequalities with Monomial Weights*, Journal of Geometric Analysis 32, Article 109. https://doi.org/10.1007/s12220-021-00847-2
+- Dao, N. A., Duy, N. T., Lam, N., Phong, N. V. (2023), *Hardy-Sobolev Inequalities with Dunkl Weights*, Acta Mathematica Vietnamica 48, 133–149. https://doi.org/10.1007/s40306-022-00494-x
+- Velicu, A. (2020), *Sobolev-type inequalities for Dunkl operators*, Journal of Functional Analysis 279(7), Article 108695. https://doi.org/10.1016/j.jfa.2020.108695
+- Wang, J. (2022), *\(L^p\) Hardy's identities and inequalities for Dunkl operators*, Advanced Nonlinear Studies 22(1), 416–435. https://doi.org/10.1515/ans-2022-0020
+- Do, A. X., Lam, N., Lu, G. (2024), *A New Approach to Weighted Hardy-Rellich Inequalities: Improvements, Symmetrization Principle and Symmetry Breaking*, Journal of Geometric Analysis 34, Article 363. https://doi.org/10.1007/s12220-024-01812-5
+- Cazacu, C., Fidel, I. (2024), *Weighted Hardy–Rellich Type Inequalities: Improved Best Constants and Symmetry Breaking*, Revue Roumaine de Mathématiques Pures et Appliquées 69(3–4), 397–413. https://doi.org/10.59277/RRMPA.2024.397.413
+- Fukushima, M., Oshima, Y., Takeda, M. (2011), *Dirichlet Forms and Symmetric Markov Processes*, 2nd ed., de Gruyter.
 
-**Final editorial note:** The project should proceed, but the paper should be built around one structural theorem. At present the most defensible contribution is a sharp increasing-weight extension of Dunkl symmetrization, conditional on the exact quadratic-form identity. The broader phase diagram is a consequence package, not yet a demonstrated collection of independent breakthroughs.
+**Final editorial instruction:** Do not write the manuscript from the current blueprint. First extract and prove the signed-potential threshold as a self-contained theorem. Treat the concave-envelope programme as a separate research project until its one-dimensional duality and strict-separation examples have survived an independent proof audit.
 
 ---
-## Source: `round1_novelty_editor_grok-4_2026-dunkl-hardy-symmetry-breaking.md` (`editor` | `grok-4` | family `grok` | verdict `GO WITH SCOPE REVISION`)
+## Source: `round3_novelty_editor_perplexity_2026-dunkl-hardy-symmetry-breaking.md` (`editor` | `perplexity` | family `perplexity` | verdict `GO WITH SCOPE REVISION`)
 
 <!-- idea-pack-slug: 2026-dunkl-hardy-symmetry-breaking -->
-<!-- idea-round: 1 -->
-<!-- idea-pack-hash: d2d130725bee -->
+<!-- idea-round: 3 -->
+<!-- idea-pack-hash: a7d103d275f7 -->
 <!-- reviewer-role: novelty_editor -->
-<!-- reviewer-model: grok-4 -->
+<!-- reviewer-model: perplexity -->
 
-# RUTHLESS STEP-0 IDEA NOVELTY & RIGOR AUDIT — ROUND 1
+# Round 3 Novelty & Rigor Audit: Weighted Dunkl Hardy Symmetrization Thresholds
+
+Scope: the blueprint `ideas/2026-dunkl-hardy-symmetry-breaking/blueprint.md`. Prior-art checks were run on 2026-12-31 with live web search. Only a few items could be confirmed from abstracts or reference lists. Everything else is marked `[UNVERIFIED — CHECK]`. I checked the algebra of every displayed formula by hand. I did not re-run the author's Python scripts.
 
 ## 1. Overall Verdict
 
 **GO WITH SCOPE REVISION**
 
-The core claim—that weighted first-order L² Dunkl Hardy inequalities exhibit a genuine three-regime phase diagram (Markovian / non-Markovian-but-symmetric / symmetry-breaking) controlled by the sharp thresholds α_BD = 1 and α_crit(R,k) = (d_k-1)/‖M_k‖_op when V is increasing—is not folklore and is not covered by the 2025 Nguyen–Nguyen–Pham paper (which forces V' ≤ 0) nor by Wang 2022 (G-invariant only) nor by Velicu 2021 (non-sharp, no spectrum of S_k). The jump-kernel identity, the first-mode spectral theorem via Tensor Loewner, the shell extremizers, and the Z₂^N cascade are non-trivial and appear new. However, several statements over-claim uniqueness/attainment, the nonnegative-W counter-example is only sketched, and the technical bottleneck on cross-terms for non-orthogonal roots must be written out cleanly or the whole jump-kernel identity collapses. With the listed cuts and verifications the paper is publishable in a strong analysis journal; without them it is incremental at best.
+The one defensible contribution is Main Theorem 1 with Lemma 2. They give the sharp slope threshold $rV' \le \alpha_{\mathrm{crit}}(R,k)V$ for signed-$W$ symmetrization, including the necessity direction. Main Theorem 2 is a re-expression of the Allegretto–Piepenbrink/Picone principle in one dimension. It is billed as a "structural breakthrough" and is not one. Its only non-routine part, the strict separation from the Green's-function test (3c), is argued numerically and by a verbal sketch. Proposition 1 and Corollary 1 are routine once the weighted carré du champ identity is written down. The paper must be re-scoped as a short, honest threshold paper. The "breakthrough" framing, the venue claims and the "verified gap" claims must go.
 
 ## 2. Overlap, Folklore & Hidden Prior-Art Audit
 
-- **Nguyen–Nguyen–Pham, Adv. Nonlinear Stud. 25(4) (2025), 1127–1141 (DOI 10.1515/ans-2023-0198)**  
-  Exact setting of Bessel-pair Dunkl Hardy + symmetrization principle, but **strictly under the hypothesis V' ≤ 0**. Their Theorem 1.2 is the precise analogue of Candidate Theorem 3 restricted to the decreasing case. Classification: **CLOSE PRECEDENT** (the V' > 0 regime and the phase diagram are the claimed gap).
+**Confirmed by search today**
+- Nguyen–Nguyen–Pham, *Hardy inequalities with Bessel pair for Dunkl operator*, Adv. Nonlinear Stud. 25(4), 1127–1141 (published Sept 2025, DOI 10.1515/ans-2023-0198) [Walter de Gruyter page](https://www.degruyterbrill.com/document/doi/10.1515/ans-2023-0198/pdf). The abstract promises Bessel-pair Hardy inequalities and a "general symmetrization principle ... in the situation that the standard Schwarz symmetrization is not applicable". The blueprint states the hypotheses as $V\in C^1$, $V'\le 0$. I only saw the abstract, so that detail is `[UNVERIFIED — CHECK]`. If it is right, Main Theorem 1 is a direct extension and is `CLOSE PRECEDENT` for the method.
+- Velicu, *Hardy-type inequalities for Dunkl operators with applications to many-particle Hardy inequalities*, arXiv:1901.08866. The page confirms the Dunkl weight $w_k$ and a weighted 1D Hardy lemma. The carré du champ formula (Lemma 3.1) is in a different Velicu paper (J. Funct. Anal. 2020), which I did not retrieve `[UNVERIFIED — CHECK]`.
+- Wang, *$L^p$ Hardy's identities and inequalities for Dunkl operators*, Adv. Nonlinear Stud. 22 (2022), DOI 10.1515/ans-2022-0020. The abstract mentions the Duy–Lam–Lu symmetrization principle.
+- Do–Lam–Lu, *A new approach to weighted Hardy–Rellich inequalities: improvements, symmetrization principle and symmetry breaking*, arXiv:2310.06637. This is the Euclidean template.
+- A neighbouring arXiv paper, 2603.02381 ("Sharp remainder formulae for general weighted Hardy and Rellich type inequalities for $1<p<\infty$"), cites Nguyen–Nguyen–Pham. It may contain remainder or Picone identities that overlap Corollary 1 for Dunkl-type weights. `[UNVERIFIED — CHECK]`: read it before claiming a gap.
+- arXiv:2612.43311 exists and is titled "Sharp Hardy–Rellich inequalities with remainder terms on ...". The blueprint's author attribution (Dao–Do–Duy) and its description as "no Dunkl operator" are `[UNVERIFIED — CHECK]`.
 
-- **Wang, Adv. Nonlinear Stud. 22(1) (2022), 416–435 (DOI 10.1515/ans-2022-0020)**  
-  p-Bessel-pair identities for Dunkl, but **only for G-invariant functions**. No symmetry breaking possible by construction. Classification: **CLOSE PRECEDENT** (radial reduction only).
+**Overlap classification per result**
 
-- **Velicu, Commun. Contemp. Math. 23(6) (2021), 2050024 (arXiv:1901.08866)**  
-  Sharp unweighted Dunkl Hardy + non-sharp weighted Dunkl–CKN via Young. No reflection-operator spectrum, no α_crit, no symmetry breaking. Classification: **CLOSE PRECEDENT** (baseline unweighted constants recovered as special cases).
+| Result | Closest prior art | Class |
+|---|---|---|
+| Lemma 1(1)–(2) weighted mode and jump-kernel identities | Velicu's $\Gamma_k$ formula, $V\equiv1$ `[UNVERIFIED — CHECK]`. Nguyen–Nguyen–Pham's mode computation. Weighting by radial $V$ is a one-step integration by parts. | CLOSE PRECEDENT |
+| Lemma 2, $\alpha_{\mathrm{crit}}=(d_k-1)/\lVert M_k\rVert$ | No match found. Related: Dunkl harmonic and spectral analysis (Dunkl 1989, Rösler 2003, Dai–Xu 2015). I know of no earlier eigenvalue bound $\mu_\chi\le n\lVert M_k\rVert$ for the central element $\sum k_\alpha(1-\sigma_\alpha)$. | VERIFIED GAP (modest) |
+| Main Thm 1 sufficiency ($rV'\le\alpha_{\mathrm{crit}}V$) | Nguyen–Nguyen–Pham, same mode-by-mode argument with $V'\le0$ replaced by a spectral bound. | CLOSE PRECEDENT |
+| Main Thm 1 necessity | No match found. Euclidean analogue: Catrina–Wang and Felli–Schneider symmetry breaking for weighted Hardy and CKN inequalities (I am confident these exist). | VERIFIED GAP (modest) |
+| MT2 Part 1 duality identity | Allegretto–Piepenbrink/Agmon positivity (a positive supersolution exists iff the form is nonnegative). In 1D this makes admissible nonnegative $w$ exactly those with $w\le -\varphi''/\varphi$ for some positive concave $\varphi$. Related: Pinchover–Tintarev criticality theory, Devyver–Pinchover optimal Hardy weights, Muckenhoupt/Maz'ya 1D weight characterizations `[UNVERIFIED — CHECK]` for exact references. | CLOSE PRECEDENT, folklore in content |
+| MT2 Part 2 criterion (iii) | Part 1 substituted into Lemma 1(1). No independent content. | CLOSE PRECEDENT (self-derived) |
+| Prop 1 Beurling–Deny threshold | Positivity of the Dunkl heat semigroup (Rösler 1998; Rösler–Voit 1998) and Velicu's $\Gamma_k(|u|)\le\Gamma_k(u)$ at $V\equiv1$. | CLOSE PRECEDENT |
+| Cor 2 power-weight constants | 1D weighted Hardy constant plus mode minimization. Unweighted Dunkl Hardy: Anoop–Parui, Velicu. Euclidean monomial-weight versions: Duy–Lam–Lu. | CLOSE PRECEDENT |
+| Coxeter table, $\mathbb Z_2^N$ cascade | Arithmetic on Lemma 2 (checked below). | EXACT OVERLAP with Lemma 2 |
 
-- **Duy–Lam–Lu, J. Geom. Anal. 32(4) (2022), 109**  
-  Classical Euclidean gradient: first-order weighted Hardy **never** breaks radial symmetry. Classification: **VERIFIED GAP** (the Dunkl reflection terms are precisely what create the new thresholds).
-
-- **Tang–Chen–Shen–Jin / Lyu–Jin–Shen–Tang (2022–2023)**  
-  Second-order Dunkl Hardy–Rellich with crude 2γ_k bound on the reflection defect; never compute the exact spectrum of S_k on P_n and never treat first-order lower bounds for α > 0. Classification: **CLOSE PRECEDENT** (second-order only).
-
-- **Gesztesy–Pang, Bull. London Math. Soc. 57(6) (2025)**  
-  Sharp power-weighted Hardy/Birman–Hardy–Rellich on Euclidean annuli (k ≡ 0). Classification: **VERIFIED GAP** (zero Dunkl content).
-
-- **Folklore / classical radial Hardy + Bessel pairs (Ghoussoub–Moradifam and subsequent works)**  
-  The 1-D Bessel-pair identity and the log-substitution + Wirtinger argument for shells are standard once the angular defect is controlled. Classification: **CLOSE PRECEDENT** (the novelty is the control of the angular defect via μ_χ and α_crit).
-
-No earlier paper computes the operator norm of M_k, proves the first-mode minimizer property via Tensor Loewner, or exhibits the three-regime diagram with explicit α_BD = 1 < α_crit. The gap is real.
+**Citation hygiene.** The blueprint says "verified via Crossref, OpenAlex, arXiv, zbMATH through Dec 2026", but I could confirm only some of those items from abstracts or reference lists. Zbl numbers, Gesztesy–Pang (BLMS 57(6)), the Chin. Ann. Math. and *Mathematics* items, and the Dao–Do–Duy authorship all remain `[UNVERIFIED — CHECK]`. Remove the word "verified" from the blueprint wherever the full text was not read.
 
 ## 3. Triviality & Collapse Test (Theorem-by-Theorem)
 
-- **Lemma 1 (joint diagonalization + pointwise jump-kernel)**  
-  The diagonalization is a routine spherical h-harmonic expansion once one knows S_k acts by scalars μ_χ on isotypics (standard representation theory of Coxeter groups). The jump-kernel identity requires a non-trivial cancellation of cross-terms for non-orthogonal roots; if that cancellation is clean it is **SOLID**, otherwise the whole lemma collapses. Rate: **SOLID** (conditional on the algebraic identity).
+I re-derived the load-bearing formulas independently.
+- Lemma 1(1) follows from $T_j(Vu)=VT_ju+\partial_jV\,u$ and $x_jT_ju=r\partial_ru+S_ku$. The $-\mu_\chi V'/r$ term is correct.
+- Lemma 2 passes: $S_k$ acts on linear forms as $M_k$, and the tensor-involution bound $1-\prod\varepsilon_m\le\sum(1-\varepsilon_m)$ is valid. Eigenvalues of $S_k$ do not depend on the choice of $G$-invariant inner product.
+- The table values for $A_{N-1}$, $B_N$, $D_N$, $I_2(m)$ and $\mathbb Z_2^N$ reproduce from $\alpha_{\mathrm{crit}}=(d_k-1)/\lVert M_k\rVert$.
+- The identity $C_{n,\chi}(\alpha)=\tfrac{(\alpha+d_k-2-2\mu)^2}{4}+(n+\mu)(n+d_k-2-\mu)$ is correct.
+- The cascade thresholds $\alpha_m=(d_k+2m-3)/(2k_m)$ come from $\lambda_m-\lambda_{m-1}=2m+d_k-3$, and convexity in $m$ gives sequential crossing.
 
-- **Theorem 1 (Universal First-Mode Spectral Theorem)**  
-  ‖M_k‖_op via Schur on irreducible blocks is elementary. The Tensor Loewner inequality on V^{\otimes n} and the transfer to P_n via polarization is the only non-trivial step; once written it is a clean linear-algebra argument. The strict attainment at n=1 is new. Rate: **SOLID**.
+| Item | Rating | Why |
+|---|---|---|
+| Lemma 1(1)–(2) | INCREMENTAL | About 10 lines given Velicu's formula and the $x_jT_j$ identity. |
+| Lemma 1(3) ($\mathrm{Lip}_c$, $H^1_{k,0}$ closure) | INCREMENTAL | Technical hygiene. Needed, not a result. |
+| Lemma 2 | SOLID | The only genuinely new algebraic input. Small but correct. |
+| MT1: (A)⇒(C), (B)⇔(C) | TRIVIAL | Radial slicing and $\nabla_kv=\nabla v$ for radial $v$. The author admits "3 lines". |
+| MT1: (i)⇒(ii) | TRIVIAL | $\mu_\chi V'/r\le n\lVert M\rVert\alpha_{\mathrm{crit}}V/r^2=n(d_k-1)V/r^2\le\lambda_nV/r^2$ for $V'>0$. Three lines from Lemmas 1 and 2. |
+| MT1: (iii)⇒(i) | INCREMENTAL | Exponential ground-state test $e^{T\psi}$ is standard. The energy bookkeeping ($T^2e^T$ against $e^{3T/2}$) is correct. |
+| MT2 Part 1 | TRIVIAL | Picone plus the elementary fact that the least concave majorant has a measure $-\hat f''$ supported on the contact set. About one page. |
+| MT2 Part 2 | TRIVIAL | Part 1 inserted into Lemma 1(1). Criterion (iii) is just $\int|f'|^2+\int\tilde q f^2\ge\sup_w\int wf^2$. |
+| MT2 Part 3(a) | TRIVIAL | If $rV'>\alpha_{\mathrm{crit}}V$ everywhere then $q_1<0$ pointwise, so $\varphi_1Y_1$ is a counterexample. This is the same mechanism as MT1 necessity. |
+| MT2 Part 3(b) | INCREMENTAL | Existence statement only. The proof is a sketch (see §4). |
+| MT2 Part 3(c) | KILL as written | No proof, only a verbal recipe and floating-point evidence. Reinstate only with a proof. |
+| Prop 1 sufficiency | TRIVIAL | Coefficient $|\alpha|^2V/\langle\alpha,x\rangle^2-V'/r\ge(V-rV')/r^2\ge0$. |
+| Prop 1 necessity | INCREMENTAL | Antisymmetric bump at $x_0=r_0\alpha/|\alpha|$. The argument is correct for reduced systems. |
+| Cor 1 | TRIVIAL | Bessel-pair Picone plus the pointwise infimum over modes. |
+| Cor 2 | INCREMENTAL | 1D Hardy constant plus mode minimization. Part (2) adds $\pi^2/\ln^2(r_2/r_1)$ via $t=\ln r$. |
+| Coxeter table, cascade | TRIVIAL | Arithmetic. |
 
-- **Theorem 2 (Sharp Bessel-pair + modified remainder Φ_V)**  
-  Once Lemma 1 is available this is a 1-D Bessel-pair identity plus the definition of Φ_V. Rate: **INCREMENTAL**.
-
-- **Theorem 3 (Necessary & sufficient symmetrization + nonnegative-W counter-example)**  
-  Equivalence (1)⇔(2) is the natural extension of Nguyen et al. 2025 to V'>0; the necessity argument via smooth perturbation is standard. The nonnegative-W counter-example (explicit bump + Sturm–Liouville comparison) is the only genuinely new piece and is currently only numerically verified. Rate: **SOLID** if the analytic comparison is completed; otherwise **INCREMENTAL**.
-
-- **Theorem 4 (Three-regime phase diagram, constants, shell extremizers, Z₂^N cascade)**  
-  Beurling–Deny characterization from the jump-kernel is immediate. Power-weighted constants on R^N\{0} recover known formulae; the shell constants + explicit extremizers via log-substitution + Wirtinger are standard once the angular spectrum is known. The Z₂^N cascade via square-free monomials is clean and new. Rate: **SOLID** (the phase diagram itself is the main contribution).
-
-Overall the package does not collapse to a 5-line corollary of existing work.
+For power weights $V=r^\alpha$, Main Theorem 1 collapses onto Corollary 2. The statement "radial $\Leftrightarrow$ $C_{0}(\alpha)\le C_{n,\chi}(\alpha)$ for all modes" is exactly $\alpha\le\alpha_{\mathrm{crit}}$. Generalizing to non-power $V$ is the only added value.
 
 ## 4. Fatal Flaw, Counterexample & Hypothesis-Gap Hunt
 
-1. **Cross-term cancellation in jump-kernel (Lemma 1(2))**  
-   For non-orthogonal roots (A₂, B₂, \ldots) the expansion of |E_k u|^{2} produces cross terms ∑_{α≠β}. These must cancel identically against the integration-by-parts contributions coming from 2∇u·E_k u. The blueprint claims numerical verification to 10^{-14} but no algebraic identity is written. If the cancellation fails even for one pair of roots the pointwise identity is false and the Beurling–Deny characterization collapses. **Fatal if not proved cleanly.**
+I found no fatal counterexample to Lemma 2, MT1 or Prop 1. The weak points:
 
-2. **Boundary terms for AC_loc weights and for infinite intervals**  
-   The radial Euler cancellation is claimed to remove ±∫V'ū∂_r u before expansion, but for V only AC_loc the product V|u|^{2} may not have classical derivatives. Density of C_c^\infty in H_{k,0}^1 on shells is fine, but the passage to the whole space or to punctured balls requires careful cut-offs near 0 and ∞; the blueprint is silent on the precise function-space completion when r_1=0 or r_2=\infty.
+1. **MT2 is a quantifier swap.** (C)⇒(A) for all $W\ge0$ is converted into a condition quantified over all $f\ge0$ and all modes $(n,\chi)$, and it involves the nonlocal operator $f\mapsto\hat f$. For a given $V$ this is no easier to check than the original statement. The word "exact" is accurate, but "characterization" is oversold. There is no explicit criterion on $V$.
+2. **MT2 3(b) proof does not close as written.** The Harnack constant $\kappa$ is stated in terms of $M$, but concavity of $\hat f$ is only used on $[s(a),s(b)]$, so $M$ must be the maximum of $\hat f$ over that subinterval, not the global maximum. The absorption argument needs $\int|(\hat f-f)'|^2\gtrsim M^2$ whenever $f$ is small on $[a',b']$. That is a Poincaré inequality on gaps $(a_j,b_j)$ of the contact set, and it degenerates when a gap reaches an infinite endpoint ($\hat f$ constant there, so $\hat f-f$ need not vanish). The text claims uniformity "independent of $r_1,r_2$" for unbounded $\Omega$. That needs an explicit lemma.
+3. **MT2 3(c) is unproven and the numerics are fragile.** The reported margins are $\min K=+3.1\times10^{-7}$, $+3.4\times10^{-6}$ and $+6.6\times10^{-6}$. Their $K$ matrix comes from a discretization of the author's Green-function condition. Margins at that scale are within plausible discretization and conditioning error. The $A_1$ case reports $\texttt{eig\_A}=-889.5$ against NSC defect $-0.013$. Those scales are not comparable and suggest the test potential is extremely stiff. A computer-assisted proof with interval arithmetic would be needed.
+4. **The "Green's-function condition" is a strawman.** The author invented it as a necessary condition and then proves it is not sufficient. Nobody has claimed it is. Also, positivity on the individual Green functions $G_t$ does not even give the condition on convex combinations, because $\varphi^2$ introduces cross terms. The blueprint's formulation, "for every concave $\varphi$", is correct but is not a Green-function test.
+5. **No dichotomy in MT2 3.** Part (a) (crossing everywhere) and (b) (some narrow crossing, existence only) leave all intermediate crossing lengths undescribed. Calling this a "complete $W\ge0$ dichotomy" is false.
+6. **Reduction to Lipschitz modes in MT2 (ii)⇒(iii).** The argument uses $|u_{n,\chi,j}|$, which is only Lipschitz, while (iii) is stated for $C_c^\infty$ $f$. The extension by density is valid because the lower semicontinuity runs in the right direction ($\int|\hat f'|^2\le\liminf$), but it must be written down.
+7. **Regularity of $p\rho$.** $V\in C^1$ gives $p\rho\in C^1$ only. The replacement by "an arbitrarily close smooth upper bound" to get $W\in C_c^\infty$ needs a stated approximation lemma, with the direction of the inequality tracked.
+8. **$N=1$ and degenerate multiplicities.** For $N=1$, $\alpha_{\mathrm{crit}}=1$ and the new sufficiency window is empty. MT1 therefore reduces to Prop 1's threshold, and the abstract must say so up front. For $k(\alpha)=0$ on some roots the active-subsystem reduction is correct, but MT1 (i) is vacuous if $k\equiv0$. State both explicitly.
+9. **Over-broad hypotheses.** MT1 allows $W\in L^1_{\mathrm{loc}}$ and complex $u$, while (C) is stated for real radial test functions. State once that the real and imaginary parts of a complex mode satisfy the 1D inequality separately.
+10. **Corollary 2(1) non-attainment on $\mathbb R^N\setminus\{0\}$.** Equality forces each mode to be $c\,r^{(2-\alpha-d_k)/2}$, but $L^2$-integrability fails logarithmically at both ends. The cutoff argument is standard. Check that $\mathcal M(\alpha)$ may have several elements, so the Euler–Lagrange argument is mode by mode and a finite-energy sum of modes cannot cancel the divergence.
 
-3. **Sign of V and of W**  
-   Lemma 1 allows arbitrary real V, but Theorems 2–4 force V>0. The phase diagram is stated only for power weights r^\alpha. For general increasing V the threshold α_crit is replaced by the pointwise condition rV'/V ≤ α_crit; the blueprint correctly identifies this but does not discuss whether the extremizers remain the same.
-
-4. **N=1 zero-mode**  
-   The odd function |x|^{-2k}sgn(x) is correctly identified as a zero mode of T when α=1+2k. The statement “C_Dunkl(α)=0 iff α\in{1-2k,1+2k}” is sharp, but the corresponding statement for shells needs the log-substitution to be checked carefully because the weight r^{d_k-1}=r^{2k} becomes singular.
-
-5. **Nonnegative-W counter-example**  
-   Currently only a numerical Green’s-function comparison on A_2(1,3). An analytic proof (explicit piecewise-constant or elementary comparison) is required; otherwise the claim that the sign-changing quantifier is sharp remains incomplete.
-
-6. **Over-claimed uniqueness of extremizers**  
-   On shells the extremizers are unique up to scaling only inside each isotypic component; the blueprint correctly writes the direct sum over M(α), but the language “unique and strictly positive radial for α<α_crit” must be qualified by the multiplicity of the ground state.
-
-No outright false statement was found, but the algebraic gap in the jump-kernel and the incomplete analytic counter-example are the two places where the paper can still die.
+Minor points: the title and slug advertise "symmetry breaking", but the paper proves threshold statements only. The phrase "all Round-2 bottlenecks closed analytically" is not accurate for MT2 3(b)–(c).
 
 ## 5. Honest Significance & Venue Calibration
 
-- **Reach**: J. Funct. Anal., Calc. Var. PDE — possible only if the jump-kernel identity is written with full algebraic transparency and the nonnegative-W counter-example is analytic.  
-- **Target**: J. Geom. Anal., Adv. Nonlinear Stud., J. Differential Equations, Comm. Contemp. Math. — realistic once the two gaps above are closed.  
-- **Safe**: lower-tier nonlinear-analysis journals.  
-- **Unpublishable**: if the cross-term cancellation is left as “numerically verified” or if the phase diagram is stated without the precise operator-norm formula for M_k.
-
-Single upgrade that raises the paper a full tier: a clean, self-contained algebraic proof of the cross-term cancellation that works for arbitrary finite Coxeter systems (not just orthogonal or rank-2). That identity, once written, becomes a useful lemma in its own right.
+- **Lemma 2 plus MT1 plus Cor 2 (the real paper): Target (modest).** This is a clean, correct, short result: a Coxeter-dependent sharp threshold that is strictly larger than the Markov threshold, with explicit constants for all Coxeter types. The proofs are essentially algebraic once Lemma 1 is available.
+- **Realistic venues:** *J. Math. Anal. Appl.*, *Adv. Nonlinear Stud.*, *Commun. Contemp. Math.*, *Collect. Math.*, *Potential Anal.*, *Integral Transforms Spec. Funct.*, *Proc. AMS* (only if shortened to MT1 plus Lemma 2). *Proc. AMS* or *Arch. Math.* is the safest home for a trimmed paper.
+- **Desk-reject:** *J. Funct. Anal.*, *J. Geom. Anal.* and *Calc. Var. PDE* would desk-reject on novelty and depth. The blueprint's "Reach" claim for *J. Geom. Anal.* and *Calc. Var.* is overoptimistic. MT2 is a 1D reformulation, Prop 1 and Cor 1 are routine, and the core is a mode-wise argument already present in Nguyen–Nguyen–Pham. *Annals of Probability* is irrelevant.
+- **One upgrade that would move it a tier:** an explicit, checkable criterion on $V$ for the $W\ge0$ problem, for example a Muckenhoupt/Maz'ya-type condition on $(p,\tilde q_{1,\chi})$ equivalent to criterion (iii). Another route is a genuinely new application, such as stability or existence of extremizers for $W\ge0$ below the threshold. The reformulation as stated does not do this.
 
 ## 6. Mandatory Conditions Before Writing LaTeX
 
-1. Write the complete algebraic identity that shows the cross-terms ∑_{α≠β} vanish identically in the expansion of |∇_k u|^{2} - |∇u|^{2} - (1/2)∑_\alpha k(\alpha)(|α|^{2}/⟨α,x⟩^{2})|u-u(σ_\alpha x)|^{2}. Do not rely on numerical checks.
-2. Convert the nonnegative-W counter-example from FEM/Green-matrix numerics into a purely analytic Sturm–Liouville comparison (or an explicit piecewise-constant V).
-3. Add precise statements of the function spaces (completion of C_c^\infty under the full H_k^{1}-norm, density, and the treatment of the singular endpoints 0 and ∞).
-4. Qualify all uniqueness claims for extremizers by the multiplicity of the minimizing eigenspace M(α).
-5. Insert the explicit formula for ‖M_k‖_op on every classical irreducible root system (A_{N-1}, B_N, D_N, \ldots) so that α_crit is concrete.
-6. Cut any language that claims “first”, “sharp”, or “surprising” without an immediate citation or a one-line comparison to Nguyen–Nguyen–Pham 2025 and Velicu 2021.
-7. Keep the Z₂^N cascade and the three-regime diagram; they are the strongest parts of the blueprint.
-8. After the above, re-run the full numerical verification suite on A₂ and B₂ with the algebraic identity in hand; only then promote to papers/.
-
-Once these eight items are satisfied the manuscript is ready for a strong target journal. Until then it remains a promising but incomplete blueprint.
-
----
-## Source: `round1_blind_novelty_claude-sonnet-5-6_2026-dunkl-hardy-symmetry-breaking.md` (`blind` | `Claude Sonnet 5.6` | family `claude` | verdict `PARTIALLY KNOWN`)
-
-<!-- idea-pack-slug: 2026-dunkl-hardy-symmetry-breaking -->
-<!-- idea-round: 1 -->
-<!-- idea-pack-hash: d2d130725bee -->
-<!-- reviewer-role: blind_novelty -->
-<!-- reviewer-model: Claude Sonnet 5.6 -->
-
-## 1. Blind Verdict
-
-**`PARTIALLY KNOWN`**
-
-I found no false theorem, but Theorem 2 and the equivalence in Theorem 3 are already published under the stronger hypothesis $V'\le 0$, and most of the rest follows in a few lines from standard $h$-harmonic analysis. The apparently new content is the threshold $rV'\le\alpha_{\rm crit}V$ with $\alpha_{\rm crit}=(d_k-1)/\|M_k\|_{\rm op}$, its separation from the positivity threshold $rV'\le V$, and possibly Theorem 3(3); these are neat, but not deep.
-
-*Method note:* the author's bibliography was not shown to me. The prior art below comes from memory and from a few web searches of my own. "Not located" means only that those searches did not find it.
-
-## 2. Independent Prior-Art Recognition
-
-### 2.1 The closest paper (read in full)
-
-D. T. Nguyen, P. V. Nguyen, H. T. T. Pham, *Hardy inequalities with Bessel pair for Dunkl operator*, Adv. Nonlinear Stud. **25** (2025), 1127–1141, doi:10.1515/ans-2023-0198 (open access).
-
-| Their result | Candidate counterpart | What the candidate adds |
-|---|---|---|
-| Theorem 1.1: Bessel pair $(r^{d_k-1}V,r^{d_k-1}W)$ gives $\int V\lvert\nabla_k u\rvert^2-\int W\lvert u\rvert^2\ge\int V\lvert\varphi\,\mathcal R(u/\varphi)\rvert^2$ on $B_R\setminus\{0\}$ if $V'\le0$ | Theorem 2 | Allows $rV'\le\alpha_{\rm crit}V$; adds the defect term $\Phi_V$; shells |
-| Theorem 1.2: (A) $\Leftrightarrow$ (B) $\Leftrightarrow$ (C) if $V'\le0$, with $W$ of either sign | Theorem 3(1)⇒(2) | Weakens $V'\le0$ to $rV'\le\alpha_{\rm crit}V$ and proves the converse |
-| Inequality (2.1) and Lemma 2.1 in the proofs | Lemma 1 | Exact identity instead of a one-sided bound |
-
-This paper must be cited and compared line by line. Any presentation of the Bessel-pair inequality or of the symmetrization principle as new would be rejected. The honest claim is: *"we replace $V'\le0$ by the optimal condition $rV'\le\alpha_{\rm crit}V$."*
-
-### 2.2 Other prior art
-
-- **A. Velicu**, *Hardy-type inequalities for Dunkl operators…*, arXiv:1901.08866 (Commun. Contemp. Math.). Sharp unweighted Dunkl–Hardy inequality and $h$-harmonic improvements. Covers $\alpha=0$ in Theorem 4(2).
-- **J. Wang**, *$L^p$ Hardy's identities and inequalities for Dunkl operators*, Adv. Nonlinear Stud. **22** (2022), 416–435. Bessel-pair identities for $G$-invariant $u$ (as reported in the 2025 paper above).
-- **Dao, Duy, Lam, Nguyen**, *Hardy–Sobolev inequalities with Dunkl weights*, Acta Math. Vietnam. **48** (2023). Identities for $\nabla$ and $\mathcal R$ with weight $h_k$ (same source).
-- **Duy, Lam, Lu**, J. Geom. Anal. **32** (2022), on $p$-Bessel pairs. Symmetrization principle for the ordinary gradient with monomial weights.
-- **Ghoussoub–Moradifam**, Math. Ann. **349** (2011). Bessel pairs.
-- **Anoop–Parui**, Collect. Math. **70** (2019). Hardy inequality for the Dunkl gradient.
-- *Sharp Hardy–Rellich type inequalities associated with Dunkl operators*, arXiv:2001.00857. Uses the same spherical decomposition.
-- **Dai–Xu**, *Analysis on h-harmonics and Dunkl transforms*; **Dunkl** (1989); **Rösler**'s lecture notes on Dunkl operators. Polar form of $\Delta_k$ and $\lambda_n=n(n+d_k-2)$.
-- The $V\equiv1$ identity $\int\lvert\nabla_k u\rvert^2=\int\lvert\nabla u\rvert^2+\text{(nonnegative reflection jumps)}$ and the Markov property of the Dunkl heat semigroup are classical (Rösler–Voit on Dunkl–Markov processes; Velicu on Dunkl Sobolev inequalities) `[UNVERIFIED — CHECK exact statements]`.
-
-### 2.3 Statement by statement
-
-| Statement | Status |
-|---|---|
-| Lemma 1 | Standard computation; a sharpening of (2.1) in the 2025 paper |
-| Theorem 1 | Not located as stated; elementary representation theory |
-| Theorem 2 | Known for $V'\le0$; the extension is immediate from Lemma 1 |
-| Theorem 3(1)–(2) | Sufficiency known for $V'\le0$; sharp condition and converse not located |
-| Theorem 3(3) | Not located |
-| Theorem 4(1) | Not located for general $V$; elementary |
-| Theorem 4(2) | $\alpha=0$ known; general $\alpha$ is separation of variables plus 1D Hardy/Poincaré |
-| Theorem 4(3) | Explicit computation for the product group |
-
-## 3. Theorem-by-Theorem Triviality & Counterexample Audit
-
-### Lemma 1: correct; a three-line proof exists
-
-For $G$-invariant $V$ one has $T_j(Vf)=VT_jf+(\partial_jV)f$. The Euler identity is $\sum_j x_jT_j=r\partial_r+S_k$. Integrating by parts,
-$$\int V\lvert\nabla_ku\rvert^2d\mu_k=-\int V\bar u\,\Delta_ku\,d\mu_k-\int\frac{V'}{r}\,\bar u\,(r\partial_r+S_k)u\,d\mu_k .$$
-The polar form of $\Delta_k$ and one radial integration by parts give the joint diagonalization. The jump formula is the same identity written with $\langle(1-\sigma_\alpha)u,u\rangle=\tfrac12\lVert u-u\circ\sigma_\alpha\rVert^2$. A referee who sees this will not accept Lemma 1 as a main result.
-
-I checked the $N=1$ odd mode by hand: the angular coefficient is $2k(V/r^2-V'/r)$, as predicted.
-
-Side conditions:
-- For $k_\alpha>\tfrac12$, elements of $H^1_{k,0}$ may jump across the mirror $\alpha^\perp$. Define $\nabla u$ there as the gradient off the mirrors and say why the splitting survives completion. It does, since both pieces are controlled by the Dunkl norm.
-- For $V\in AC_{\rm loc}$, justify absolute convergence by the uniform bound in $r$ on $\sum\lambda_n\lvert u_{n,\chi,j}(r)\rvert^2$.
-
-### Theorem 1: correct; essentially trivial
-
-- Part 1 is Schur's lemma plus a trace.
-- Part 2 has a very short proof. $\mathcal P_n$ sits inside the degree-$n$ polynomials, hence inside the $G$-module $(\mathbb R^N)^{\otimes n}$. For commuting signs, $1-\prod_i\varepsilon_i\le\sum_i(1-\varepsilon_i)$. So
-$$1-\sigma_\alpha^{\otimes n}\le\sum_{i=1}^n(1-\sigma_\alpha)^{(i)},\qquad S_k\big|_{(\mathbb R^N)^{\otimes n}}\le\sum_{i=1}^n M_k^{(i)}\le n\lVert M_k\rVert_{\rm op}.$$
-- Part 3 follows from $\lambda_n/n=n+d_k-2$, which is strictly increasing, with equality attained on linear functions.
-
-No counterexample. The edge cases $N=1$, $V_0\ne\{0\}$ and reducible $R$ are consistent. Irreducibility is not needed for the main formula. This is a good proposition, not a "Universal Spectral Theorem".
-
-### Theorem 2: correct; incremental
-
-- $\Phi_V\equiv0\iff rV'\le\alpha_{\rm crit}V$ is the definition of $\alpha_{\rm crit}$ rewritten.
-- State the Bessel-pair convention, i.e. $(r^{d_k-1}V\varphi')'+r^{d_k-1}W\varphi=0$.
-- **"Sharp" is not supported.** No optimality is asserted. $\Phi_V$ takes the worst mode separately at each $r$, so when the minimizing mode changes with $r$ the bound need not be optimal. The sharp criterion is the family of mode-wise 1D inequalities.
-
-### Theorem 3(1)–(2): correct, including the $C_c^\infty$ quantifier
-
-(B) $\Leftrightarrow$ (C) always holds, mode by mode. The only content is (C) $\Rightarrow$ (A). For necessity, the paper needs an explicit $W$. One construction: let $p=r^{d_k-1}V$, let $g\ge0$ be smooth, with a single nondegenerate zero at a bad point $r_0$ and $g\equiv1$ outside a compact set, and put $\varphi_n=e^{-ng}$. Then
-$$W_n=-\frac{(p\varphi_n')'}{p\,\varphi_n}=\frac{n(pg')'}{p}-n^2g'^2\in C_c((r_1,r_2)).$$
-The radial inequality holds by Picone. A cut-off of $\varphi_n$ violates the bad-mode inequality for large $n$. Since $V$ is only $C^1$, replace $W_n$ by a $C_c^\infty$ minorant that is uniformly close to it.
-
-A compactly supported $W$ is not automatic here, so do not leave this step to "choose a suitable $W$".
-
-### Theorem 3(3): true by my argument, but badly stated
-
-**Defects.**
-1. $R$ and $k$ are not quantified. For $k\equiv0$ no weight can violate (1).
-2. "violating $\max(rV'/V)>\alpha_{\rm crit}$" says the opposite of what is meant. Read literally it means $\max\le\alpha_{\rm crit}$, and the claim becomes vacuous. Write "violating (1), that is, $\max rV'/V>\alpha_{\rm crit}$".
-
-**Proof sketch** (works for any $R$, $k\not\equiv0$, $N\ge2$ and any shell).
-- Take $rV'/V=\eta$, a smooth bump of height $A>\alpha_{\rm crit}$ and width $\varepsilon$. Then $V\to1$ uniformly as $\varepsilon\to0$.
-- Only finitely many modes have $Q_{n,\chi}=V(\lambda_n-\mu_\chi\eta)/r^2$ negative anywhere, and $\int(Q_{n,\chi})_-=O(\varepsilon)$.
-- If $W\ge0$ satisfies (C), there is a positive supersolution $\varphi$. Because $(p\varphi')'\le-pW\varphi\le0$, $\varphi$ is concave in $s=\int dr/p$. It therefore has a Harnack constant on compact sets that does not depend on $W$.
-- Write $f=\varphi g$. The radial deficit is at least $\int p\,\varphi^2\lvert g'\rvert^2$. A 1D Sobolev estimate, using $Q>0$ on a fixed set outside the bump, absorbs $\int Q_-r^{d_k-1}f^2$ when $\varepsilon$ is small.
-
-This is the least routine point in the package. It also shows that for $W\ge0$ the exact condition on $V$ is **not identified**. The claim is only an existence statement and should not be called "sharpness" of anything beyond the quantifier.
-
-### Theorem 4(1): correct; elementary
-
-Sufficiency: the jump kernel is nonnegative because $\lvert\alpha\rvert^2/\langle\alpha,x\rangle^2\ge r^{-2}$. Necessity: take $k_\alpha>0$, $x_0=r_0\alpha/\lvert\alpha\rvert$, and bumps of opposite sign near $\pm x_0$. Only $\sigma_{\pm\alpha}$ couples the two bumps with opposite signs, so the other roots contribute nothing to $\mathcal E(\lvert u\rvert)-\mathcal E(u)$. The paper should say this explicitly.
-
-Side conditions:
-- $\lvert u\rvert\notin C_c^\infty$, so define $\mathcal E$ on Lipschitz functions or on the closure.
-- $\mathcal E(\lvert u\rvert)\le\mathcal E(u)$ is the first Beurling–Deny criterion (positivity preservation). "Markovian" also needs the unit contraction and a specified closed form. Both follow from a nonnegative kernel, but must be stated.
-- In Regime I, $\mathcal E_{r^\alpha,0}$ reads as Lebesgue measure with $k=0$. Presumably the local part $\int r^\alpha\lvert\nabla u\rvert^2d\mu_k$ is meant. Rename it.
-- "Regime III" symmetry breaking is genuine at the level of sharp constants, by comparing the $n=0$ and $n=1$ modes.
-
-### Theorem 4(2): correct; routine
-
-I checked the second expression for $C_{n,\chi}$, the nonnegativity ($\mu_\chi\le 2\gamma_k\le n+d_k-2$ for $N\ge2$; direct for $N=1$), the zero set of $C_{\rm Dunkl}$, the zero mode $\lvert x\rvert^{-2k}\operatorname{sgn}x$, and the shell reduction via $f=r^{-(d_k-2+\alpha)/2}g$, $t=\ln r$. The extremizer claims hold: for $\alpha>\alpha_{\rm crit}$ all minimizing modes are non-trivial isotypic types, so $Y$ has zero $h_k$-mean and changes sign.
-
-Missing:
-- "finite-RHS class" is undefined. Specify the function space, since non-attainment depends on it.
-- At $C_{\rm Dunkl}=0$ with $d_k-2+\alpha=0$, the homogeneous completion is not a function space. Avoid phrasing that presumes it is.
-
-### Theorem 4(3): correct; an exercise
-
-The minimal degree carrying a parity set $E$ is $\lvert E\rvert$, realized by $\prod_{i\in E}x_i$. Hence
-$$C_m(\alpha)-C_{m-1}(\alpha)=d_k+2m-3-2\alpha k_m,$$
-and the thresholds follow. At each $\alpha_m$ two degrees tie, and equal $k_i$ give several minimizing sets. Say so.
-
-## 4. Most Surprising vs. Weakest Claim
-
-### (a) Most valuable
-
-**The gap between positivity and symmetry: Theorem 4(1) together with Theorem 1.** Positivity preservation fails exactly past $rV'=V$. Radial reduction survives up to $rV'=\alpha_{\rm crit}V$, which is strictly larger for $N\ge2$. So symmetrization persists where pointwise and rearrangement-type arguments are unavailable. The closed formula $\alpha_{\rm crit}=(d_k-1)/\lVert M_k\rVert_{\rm op}$, attained only on linear modes, makes this clean for every reflection group.
-
-I do **not** think it carries top-journal value: each half has a proof of a few lines. It could support a tidy specialist article whose stated advance over the 2025 paper is the optimal weight condition.
-
-### (b) Weakest
-
-- **Most exposed:** Theorem 2, because a published version covers $V'\le0$ with the same method. The word "Sharp" adds risk.
-- **Most incremental:** Theorem 4(3), and Theorem 4(2) as a headline result.
-- **Most likely to draw a correction:** the wording of Theorem 3(3).
-
-### What I would change
-
-1. Lead with one theorem: for $V\in C^1$, $V>0$, the symmetrization principle holds for all signed $W$ **iff** $rV'\le\alpha_{\rm crit}V$. Theorem 1 becomes its key lemma.
-2. Demote Lemma 1, Theorem 2 and Theorem 4(2)–(3) to lemmas, corollaries and examples.
-3. State openly that Theorems 1.1 and 1.2 of Nguyen–Nguyen–Pham are the $V'\le0$ case.
-4. To raise the level, attack something separation of variables does not give: a necessary and sufficient condition for $W\ge0$; $G$-invariant non-radial weights; or the $L^p$, Rellich or Caffarelli–Kohn–Nirenberg analogues with $p\ne2$. I have not checked that any of these is open.
+1. Rewrite the claimed novelty. Main Theorem 1 is an extension of Nguyen–Nguyen–Pham beyond $V'\le0$ with a sharp spectral threshold. Drop "main structural breakthrough" and the "exact characterization" framing for MT2.
+2. Demote MT2 to a proposition titled as a reformulation (Allegretto–Piepenbrink in the scale coordinate), or cut it. Cite the criticality-theory literature properly after verifying exact references.
+3. Remove MT2 3(c) unless a rigorous proof is supplied (an explicit $V$, analytic bounds, or interval arithmetic). The numerical margins of order $10^{-6}$ are not evidence.
+4. Either write a full proof of MT2 3(b), including the Harnack constant, the gap Poincaré inequality, unbounded gaps, and uniformity in $n$, or delete the "persists on every domain" claim.
+5. Delete the "complete $W\ge0$ dichotomy" and "strict insufficiency of the Green's-function condition" phrases. Do not present a self-invented necessary condition as a competing literature criterion.
+6. Fetch and read Nguyen–Nguyen–Pham in full. Record the exact hypotheses of its Theorems 1.1 and 1.2 and compare them with Lemma 1(1). Also read arXiv:2603.02381 and arXiv:2612.43311 for overlap with Corollary 1 and the remainder identities.
+7. Verify every `[UNVERIFIED — CHECK]` reference (Zbl numbers, journal volumes and pages, authorship of 2612.43311, Velicu's Lemma 3.1) before the bibliography is frozen. Delete the word "verified" where the text was not read.
+8. State the $N=1$ collapse ($\alpha_{\mathrm{crit}}=1$, empty sufficiency window) and the $k\equiv0$ vacuity in the abstract and in Theorem 1.
+9. Add the approximation lemmas that the proofs use silently: $C^1$ weights give $p\rho\in C^1$, extension of criterion (iii) to Lipschitz $f$, and complex versus real modes.
+10. Add a remark that for $V=r^\alpha$ Main Theorem 1 and Corollary 2 coincide. Present MT1 as the extension to non-power weights.
+11. Replace the Lean plan by a minimal one (Lemma 2 inequality and the Coxeter table only), or drop Lean for this paper. Analytic claims stay in LaTeX.
+12. Cut Corollary 1 and the $\mathbb Z_2^N$ cascade to short remarks. Keep the Coxeter table because it is checkable and useful.
 
 ---
-## Source: `round1_blind_novelty_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` (`blind` | `GPT-6` | family `openai` | verdict `PARTIALLY KNOWN`)
+## Source: `round3_blind_novelty_gpt-6_2026-dunkl-hardy-symmetry-breaking.md` (`blind` | `GPT-6` | family `openai` | verdict `PARTIALLY KNOWN`)
 
 <!-- idea-pack-slug: 2026-dunkl-hardy-symmetry-breaking -->
-<!-- idea-round: 1 -->
-<!-- idea-pack-hash: d2d130725bee -->
+<!-- idea-round: 3 -->
+<!-- idea-pack-hash: a7d103d275f7 -->
 <!-- reviewer-role: blind_novelty -->
 <!-- reviewer-model: GPT-6 -->
 
-# Round 1 Blind Novelty & Counterexample Probe
-## 2026-dunkl-hardy-symmetry-breaking
-
-**Scope.** Independent web-based prior-art search and mathematical audit of the four candidate results in the supplied blind pack. The author's bibliography and novelty framing were not used. This is a preliminary referee-style assessment, not a substitute for checking the complete proofs and the full reference lists of the cited papers.
-
----
+# Round 3 — Blind novelty and counterexample audit
 
 ## 1. Blind Verdict
 
 PARTIALLY KNOWN
 
-The broad Hardy/Bessel-pair framework, spherical \(h\)-harmonic separation, and a Dunkl symmetrization principle are already present in the literature, including a directly relevant 2025 paper. The potentially distinctive contribution is the proposed representation-sensitive angular threshold \(\alpha_{\mathrm{crit}}\), together with the exact weighted-energy defect, the Markov threshold, and the shell/power-weight phase diagram; these claims are not established as new by this search and require careful proof-level scrutiny.
-
----
+The broad programme—weighted Hardy inequalities for Dunkl operators, spherical \(h\)-harmonic separation, Bessel-pair identities, and radial/nonradial symmetrization—is already established, including a directly relevant 2025 paper whose Theorem 1.2 proves a Dunkl symmetrization principle for nonincreasing radial weights. The proposed work is not therefore new at the level of its headline theme; its plausible novelty lies in the sharper signed-potential threshold governed by the first angular mode, the representation-theoretic formula for that threshold, and the much more ambitious concave-envelope criterion. Those sharper claims are potentially substantial, but the supplied statements alone do not establish them: several require nontrivial proofs, and the concave-envelope duality and the global “every radial domain” dichotomy are the most vulnerable parts.
 
 ## 2. Independent Prior-Art Recognition
 
-### 2.1. Candidate Lemma 1: angular decomposition and jump-kernel identity
+### 2.1 Immediate and close prior art
 
-**Immediate prior art**
+1. **Nguyen, Nguyen and Pham, “Hardy inequalities with Bessel pair for Dunkl operator,” *Advanced Nonlinear Studies* 25 (2025), no. 4, 1127–1141, DOI: [10.1515/ans-2023-0198](https://doi.org/10.1515/ans-2023-0198).**  
+   This is the closest prior-art hit. Its abstract explicitly announces both Bessel-pair Hardy inequalities in the Dunkl setting and a “general symmetrization principle” for weighted Hardy inequalities. Its Theorem 1.1 uses spherical \(h\)-harmonic expansion to treat general functions; its Theorem 1.2 states equivalence between the full Dunkl-gradient inequality, the radial-derivative inequality, and the radial-test inequality under \(V'\leq0\). This overlaps directly with the *form* of Main Theorem 1 and with Corollary 1. The proposed statement is stronger if correct: it replaces the sufficient monotonicity condition \(V'\leq0\) by the mode-dependent pointwise condition \(rV'\leq\alpha_{\rm crit}V\), and claims a necessary-and-sufficient universal criterion. The earlier theorem does not, from the displayed statement, contain that sharp threshold. It must be cited and explicitly compared, not presented as though Dunkl symmetrization were being introduced here.
 
-1. **Spherical \(h\)-harmonic decomposition is standard Dunkl theory.** The polar decomposition of the Dunkl Laplacian and the eigenvalue
+2. **Nguyen, Nguyen and Pham (2025), same paper, Theorem 1.1 and its proof.**  
+   The paper already uses the polar decomposition
    \[
-   \lambda_n=n(n+N+2\gamma_k-2)
+   \Delta_k=\partial_r^2+\frac{d_k-1}{r}\partial_r+\frac1{r^2}\Delta_{k,0},
+   \qquad -\Delta_{k,0}Y=\lambda_nY,
    \]
-   are standard. The literature gives the orthogonal decomposition into spherical \(h\)-harmonics and the polar-coordinate formula for \(\Delta_k\). See Margit Rösler's lecture notes, *Dunkl Operators: Theory and Applications*, and the monograph *Analysis on \(h\)-Harmonics and Dunkl Transforms* by Dai and Xu.
+   and the \(h\)-harmonic expansion to obtain weighted Dunkl Hardy inequalities. It also gives Bessel-pair identities and examples of weighted Hardy inequalities. Thus the use of \(d_k=N+2\gamma_k\), \(\lambda_n=n(n+d_k-2)\), radial ODEs, and Bessel-pair ground-state identities is established machinery, not novelty by itself.
 
-2. **The group-algebra scalar is a standard representation-theoretic consequence.** Since \(k\) is \(G\)-invariant, the weighted sum of reflections is invariant under conjugation. Consequently the corresponding element of \(\mathbb C[G]\) is central, and acts by a scalar on each irreducible representation by Schur's lemma. The displayed scalar
-   \[
-   \mu_\chi=\sum_{\alpha\in R^+}k(\alpha)
-   \left(1-\frac{\chi(\sigma_\alpha)}{\chi(1)}\right)
-   \]
-   is therefore natural and, by itself, is not a deep new theorem. The bounds \(0\leq\mu_\chi\leq2\gamma_k\) follow from the fact that each reflection has eigenvalues \(+1,-1\) in a real representation.
+3. **Lyu, Jin, Shen and Tang, “Weighted Hardy–Rellich Inequality for Dunkl Operators,” *Mathematics* 11 (2023), 1487, DOI: [10.3390/math11061487](https://doi.org/10.3390/math11061487).**  
+   The paper explicitly derives weighted Dunkl inequalities using spherical \(h\)-harmonic decomposition and sharp constants in some cases. It is relevant prior art for the weighted homogeneous inequalities and mode-by-mode constant optimization in Corollary 2. It is not, on the evidence inspected, the same theorem as the proposed exact shell-extremizer and symmetry-breaking classification.
 
-3. **The weighted jump identity appears to be an integration-by-parts refinement of the standard Dunkl energy identity.** The unweighted identity is consistent with the usual difference-term representation of the Dunkl quadratic form. The radial \(V'\)-term is also consistent with differentiating the radial weight in the integration by parts. I did not locate this exact weighted pointwise-kernel formula in the searched sources; its novelty should be claimed narrowly, if it survives a full reference check.
+4. **Duy, Lam and Lu, “\(L^p\) Hardy’s identities and inequalities for Dunkl operators,” *Analysis and Mathematical Physics* (2022), DOI: [10.1515/ans-2022-0020](https://doi.org/10.1515/ans-2022-0020).**  
+   This is part of the established Dunkl Hardy-identity literature. The later 2025 paper identifies earlier Dunkl Bessel-pair identities and distinguishes results for \(G\)-invariant functions from results for general functions. It reinforces that a Bessel-pair formulation or a ground-state identity is not, alone, a new contribution.
 
-**Relevant sources**
+5. **Duy, Lam and Lu, “A new approach to weighted Hardy–Rellich inequalities: improvements, symmetrization principle and symmetry breaking,” *Journal of Geometric Analysis* 34 (2024), DOI: [10.1007/s12220-024-01812-5](https://doi.org/10.1007/s12220-024-01812-5).**  
+   This is relevant for the broader symmetry-breaking vocabulary and for the distinction between sufficient criteria and sharp criteria. It concerns weighted Hardy–Rellich inequalities, not the exact first-order Dunkl statement here.
 
-- Margit Rösler, *Dunkl Operators: Theory and Applications* (lecture notes): [PDF](https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG_Harmonische_Analysis/Publications_Roesler/opsf_leuven.pdf).
-- C. F. Dunkl, *Dunkl Operators and Related Special Functions*, in *Encyclopedia of Special Functions: The Askey-Bateman Project* (2020), pp. 187–216, [DOI: 10.1017/9780511777165.008](https://doi.org/10.1017/9780511777165.008).
-- C. F. Dunkl, M. F. E. de Jeu and E. M. Opdam, “Singular polynomials for finite reflection groups,” *Transactions of the AMS* 346 (1994), 237–256. (Useful background on the representation theory of polynomial spaces; not a direct source for the proposed theorem.)
+6. **Classical Beurling–Deny theory.**  
+   The characterization of symmetric Dirichlet forms by contraction properties is standard. The general principle that a closed symmetric form is Markovian precisely when it decreases under normal contractions is not a new abstract theorem. Any novelty in Proposition 1 must be in the exact coefficient condition \(rV'\leq V\) for this particular Dunkl form, including the sharp necessity argument.
 
-**Assessment.** The harmonic expansion and centrality are standard machinery. The genuinely checkable lemma-level contribution is the exact weighted energy identity and the precise way the central operator enters the radial mode energy. Avoid presenting the whole lemma as novel without distinguishing these components.
+### 2.2 Recognition by statement
 
-### 2.2. Candidate Theorem 1: universal first-mode spectral threshold
+| Proposed result | Immediate recognition | Novelty assessment |
+|---|---|---|
+| Lemma 1: polar/mode energy identity | Standard Dunkl polar decomposition and \(h\)-harmonic expansion; compare the 2025 Nguyen–Nguyen–Pham paper, Theorem 1.1 and proof | The exact \(-\mu_\chi V'/r\) correction, central-character diagonalization, jump-kernel identity and full \(H^1_{k,0}\) extension may be useful refinements. The underlying separation of variables is known. |
+| Lemma 2: \(\alpha_{\rm crit}\) | Schur's lemma for a central group-algebra element; isotropy of a quadratic tensor on irreducible reflection modules; elementary degree comparison | The representation-theoretic packaging and exact degree-one attainment may be new as a collected theorem, but much of the proof appears short once the correct operator estimate is established. |
+| Main Theorem 1 | Direct extension of the 2025 Dunkl symmetrization theorem, which assumes \(V'\leq0\) | Potentially the central new result: sharp signed-\(W\) criterion with threshold \(\alpha_{\rm crit}\), including necessity. |
+| Main Theorem 2(1) | One-dimensional obstacle/concave-envelope theory and optimal Hardy-weight duality | Potentially interesting, but it needs a careful functional-analytic proof and precise conventions for \(\dot H^1\), endpoints and measurable weights. |
+| Main Theorem 2(2) | Mode decomposition plus the one-dimensional optimal Hardy-weight problem | A natural exact reformulation if (1) is valid. It may be a powerful theorem, but it is structurally downstream of (1) and Lemma 1. |
+| Main Theorem 2(3) | Localized perturbation and separation between a cone test and a full variational test | The claimed examples are potentially surprising and need explicit constructions, not merely an existence assertion. |
+| Proposition 1 | Beurling–Deny / normal-contraction characterization for a jump-plus-local form | The abstract principle is standard; the exact threshold and its sharpness are the contribution. |
+| Corollaries 1–2 and tables | Bessel-pair ground-state identity; logarithmic radial change of variables; finite-dimensional minimization | Mostly consequences and explicit bookkeeping once the main mode identity is proved. |
 
-**Immediate prior art**
+### 2.3 The three-line reductions a referee will demand
 
-- The eigenvalue formula for spherical \(h\)-harmonics is standard.
-- The scalar action of a central element on irreducibles is standard finite-group representation theory.
-- The matrix \(M_k=2\sum_{\alpha\in R^+}k(\alpha)\alpha\otimes\alpha/|\alpha|^2\) is a natural reflection-covariant second-moment matrix. Its scalar form on each irreducible real Coxeter component follows from invariance and irreducibility.
-
-I did not find, in the searched sources, the exact inequality
-\[
-\mu_\chi\leq n\|M_k\|_{\mathrm{op}}
-\]
-or the claimed universal minimization of \(\lambda_n/\mu_\chi\) at degree one. These are plausible candidates for the central new spectral statement, but the proof must establish the inequality for every nonzero \(h\)-harmonic isotypic component, not merely for arbitrary homogeneous polynomials.
-
-**Potential proof route.** On degree one, the action of \(S_k\) is exactly the matrix \(M_k\). The claimed degree-\(n\) estimate should be proved by a precise operator/representation argument, perhaps by controlling the action of the reflection sum on the degree-\(n\) harmonic subspace. Do not infer it solely from the fact that a degree-\(n\) polynomial has \(n\) factors: the harmonic projection and the representation decomposition must be respected.
-
-### 2.3. Candidate Theorem 2: Bessel-pair Hardy inequalities with angular defect
-
-**Very close prior art — this is the most important overlap**
-
-Duy Tuan Nguyen, Phong Van Nguyen and Hien Thi Thu Pham, “Hardy inequalities with Bessel pair for Dunkl operator,” *Advanced Nonlinear Studies* 25 (2025), no. 4, 1127–1141, DOI [10.1515/ans-2023-0198](https://doi.org/10.1515/ans-2023-0198).
-
-The paper explicitly:
-- develops Bessel-pair Hardy inequalities in the Dunkl setting;
-- uses spherical \(h\)-harmonic expansions to handle general, not only \(G\)-invariant, functions;
-- proves a general symmetrization principle for weighted Dunkl Hardy inequalities;
-- gives a theorem under \(V\geq0\) and \(V'\leq0\) relating the full Dunkl-gradient inequality to radial-derivative and radial-function inequalities.
-
-This makes the general Bessel-pair method and the general goal of Dunkl symmetrization known. The candidate's proposed \(\Phi_V\) is potentially a sharper mode-by-mode correction: it appears to retain the lowest angular defect rather than imposing the sufficient monotonicity condition \(V'\leq0\). That refinement may be new, but must be compared line-by-line with the 2025 theorem and its proof.
-
-A related earlier paper is “\(L^p\) Hardy's identities and inequalities for Dunkl operators,” *Analysis and Mathematical Physics* (2022), DOI [10.1515/ans-2022-0020](https://doi.org/10.1515/ans-2022-0020). It develops \(p\)-Bessel pairs and Hardy identities in the Dunkl setting and reduces the radial Bessel-pair condition to the effective dimension \(d_k=N+2\gamma_k\).
-
-**Assessment.** Theorem 2's Bessel-pair ground-state mechanism is substantially known. The possible novelty is the sharp angular-defect term \(\Phi_V\), its exact characterization by \(\alpha_{\mathrm{crit}}\), and its use for general non-\(G\)-invariant functions.
-
-### 2.4. Candidate Theorem 3: necessary-and-sufficient symmetrization
-
-The 2025 Nguyen–Nguyen–Pham paper already proves a Dunkl symmetrization principle under \(V'\leq0\). The candidate condition
-\[
-rV'(r)\leq\alpha_{\mathrm{crit}}V(r)
-\]
-would extend that sufficient condition because \(\alpha_{\mathrm{crit}}>0\) when \(k\not\equiv0\). The extension is plausible as a sharper threshold, but it is not simply the same theorem.
-
-There is also classical non-Dunkl prior art: weighted Hardy symmetrization principles compare full-gradient inequalities with radial inequalities. The 2025 Dunkl paper itself cites the corresponding classical results.
-
-The claimed distinction between arbitrary-sign \(W\) and \(W\geq0\) is mathematically meaningful. For sign-changing or unrestricted potentials, a local negative angular defect can potentially be detected by a suitably chosen test function and a potential adapted to that test. For nonnegative \(W\), the quantifier is weaker, and a localized negative angular defect need not by itself force failure of every such implication because radial kinetic energy can offset it.
-
-**Assessment.** The broad symmetrization principle is known. The exact necessary-and-sufficient threshold and the nonnegative-potential counterexample are the potentially new parts. The latter must be stated with its precise quantifiers: “for every measurable \(W\geq0\)” is a strong assertion and should not be conflated with a single selected potential.
-
-### 2.5. Candidate Theorem 4: Markov threshold, sharp constants, shell extremizers, and cascade
-
-This theorem combines several distinct subjects.
-
-1. **Beurling–Deny / Markov property.** The general principle that a Dirichlet form decreases under normal contractions is classical. For a jump form, the sign of the jump kernel is central. See the Beurling–Deny criteria and standard Dirichlet-form references such as Fukushima, Oshima and Takeda, *Dirichlet Forms and Symmetric Markov Processes*. A threshold derived from the exact Dunkl jump kernel could be a useful application, but it should be framed as a Dunkl-specific characterization, not as a new Beurling–Deny principle.
-
-2. **Weighted Hardy constants in Dunkl settings.** Weighted Hardy and Hardy–Rellich inequalities for Dunkl operators already exist. For example, Jielin Lyu, Yongyang Jin, Shoufeng Shen and Li Tang, “Weighted Hardy–Rellich Inequality for Dunkl Operators,” *Mathematics* 11 (2023), 1487, [DOI: 10.3390/math11061487](https://doi.org/10.3390/math11061487), uses spherical \(h\)-harmonic decomposition and obtains explicit constants, optimal in some cases.
-
-3. **Logarithmic radial transformation.** The appearance of \(\pi^2/\ln^2(r_2/r_1)\) on a shell is the ordinary first Dirichlet eigenvalue on the interval \((\ln r_1,\ln r_2)\) after the standard ground-state/conjugation transformation. This part is structurally classical. The new content, if correct, is the angular-mode minimization that selects the relevant \(n,\chi\), the equality classification, and its transition as \(\alpha\) varies.
-
-4. **The \(\mathbb Z_2^N\) cascade.** The reduction to subsets of coordinates and the ordering of the \(k_i\) makes an exact finite sequence of crossings plausible. The threshold formula should be checked directly from the minimization over subsets and degrees; it is not established by the generic Dunkl Hardy literature found in this search.
-
-**Assessment.** The individual ingredients are mostly classical or already present in Dunkl analysis. The strongest possible novelty is the combined exact phase diagram, especially the representation-sensitive mode selection and the \(\mathbb Z_2^N\) cascade.
-
----
+- **Lemma 2(1):** \(M_k\) commutes with the reflection representation. On each irreducible active real summand, a symmetric commuting operator is scalar. Taking the trace gives \(2\gamma_\ell/N_\ell\). This is Schur's lemma plus trace, not a deep new theorem.
+- **Lemma 2(3):** Given \(\mu_\chi\leq n\|M_k\|_{\rm op}\),
+  \[
+  \frac{\lambda_n}{\mu_\chi}
+  \geq \frac{n(n+d_k-2)}{n\|M_k\|_{\rm op}}
+  =\frac{n+d_k-2}{\|M_k\|_{\rm op}}.
+  \]
+  For \(n\geq2\) and \(d_k>1\), this is strictly larger than the degree-one lower bound. The delicate part is equality and attainability in degree one, not the degree comparison.
+- **Corollary 2 shell constant:** Set \(t=\log r\), then conjugate away the first-order radial term. The interval in \(t\) has length \(\log(r_2/r_1)\), so the Dirichlet spectral gap contributes \(\pi^2/\log^2(r_2/r_1)\). This is the ordinary one-dimensional Dirichlet Poincaré constant after a ground-state transform. The new content is the Dunkl angular minimum and its mode-crossing interpretation, not the \(\pi^2/L^2\) term.
 
 ## 3. Theorem-by-Theorem Triviality & Counterexample Audit
 
-### 3.1. Candidate Lemma 1
+### 3.1 Standing assumptions and notation
 
-#### (a) Centrality and scalar \(\mu_\chi\)
+**(a) Root-system conventions need tightening.**  
+The text says “a reduced finite Coxeter root system” and “one root per reflection hyperplane.” A standard reduced root system contains both \(\alpha\) and \(-\alpha\); the positive subsystem contains one representative from each pair. The definition is understandable, but the paper should say explicitly that \(R\) is the full \(\pm\)-stable root system and \(R^+\) contains one representative from each pair. Otherwise “one root per reflection hyperplane” can be read as a nonstandard definition of \(R\).
 
-- **Likely correct under the stated assumptions.** Conjugation by \(g\in G\) permutes the reflection hyperplanes, and \(G\)-invariance of \(k\) preserves the coefficients. Thus \(\sum_{\alpha\in R^+}k(\alpha)\sigma_\alpha\) is central.
-- **Check root conventions.** The sum is over positive roots, one representative per reflection hyperplane. This is harmless for a reduced root system. If the definition of “root system” permits non-reduced systems or multiple root lengths on the same line, clarify whether each reflection is counted once or with multiplicity.
-- **Reality and bounds.** For real reflection representations, \(\chi(\sigma)/\chi(1)\) is real and lies in \([-1,1]\), so each summand lies in \([0,2k(\alpha)]\). State explicitly that \(\chi\) ranges over complex irreducibles and that the central element is self-adjoint in the relevant unitary representation.
+**(b) Isotypic notation is not fully precise.**  
+For a complex irreducible character \(\chi\), \(\mathcal P_{n,\chi}\) is an isotypic component, not generally an irreducible subspace. This is harmless if stated. Also, the scalar formula for \(\mu_\chi\) uses the fact that the weighted reflection sum is central. The proof should show that \(k\) is constant on conjugacy classes of reflections and that the sum is independent of the choice of positive roots.
 
-#### (b) Joint diagonalization formula
+**(c) \(H^1_{k,\mathrm{loc}}\) is defined in a nonstandard, potentially circular way.**  
+The definition mixes a weak gradient off the reflection hyperplanes, reflection difference quotients, and a radial-cutoff condition involving \(H^1_{k,0}\) on shells. The meaning of “for every radial \(\chi\)” and the quantification over shells \(A_N(a,b)\Subset U\) should be made exact. This matters because Corollary 2 uses this space to state a nonattainment result. A standard completion/local-form definition would be safer.
 
-- **Main issue: normalization of the angular basis.** The formula is correct only if the \(Y_{n,\chi,j}\) are orthonormal with respect to the spherical \(h_k\)-measure and the radial coefficients \(u_{n,\chi,j}\) use that normalization. State this explicitly.
-- **Multiplicity notation.** Define \(m(n,\chi)\) precisely. Is it the dimension of the \(\chi\)-isotypic subspace, the multiplicity of \(\chi\), or the number of basis vectors? These are not interchangeable when \(\dim\chi>1\).
-- **Complex-valued functions.** Specify the Hermitian inner product convention and whether \(|\nabla_k u|^2=\sum_j|T_ju|^2\). The formula should then use absolute squares and real \(\mu_\chi\).
-- **Absolute convergence.** For \(u\in C_c^\infty(\Omega)\), absolute convergence is plausible from smooth angular spectral decay, but it needs a stated spectral estimate. For \(H_{k,0}^1\), the energy identity should first be proved on smooth functions and extended by density; do not claim pointwise coefficient identities without explaining the limiting argument.
-- **Boundary regularity.** The extension assumes \(V\in C^1([r_1,r_2])\). Clarify the meaning when the shell is open and how the trace/approximation works.
+**(d) Complex versus real form conventions.**  
+The form is written with \(|\nabla_k u|^2\), while Proposition 1 is real-valued and uses normal contractions. The paper should consistently distinguish the real Dirichlet form from its complexification.
 
-#### (c) Pointwise jump-kernel identity
+### 3.2 Lemma 1 — weighted energy identities and extension
 
-- The formula is an **integral identity**, not a pointwise identity. Rename it “integrated jump-kernel identity” to avoid a misleading claim.
-- The coefficient
-  \[
-  \frac{|\alpha|^2}{\langle\alpha,x\rangle^2}V(r)-\frac{V'(r)}r
-  \]
-  is consistent with a one-dimensional check for \(R=\{\pm1\}\): for an odd test function, the difference between the Dunkl and ordinary gradient energies produces exactly the factor \(k(V/x^2-V'/|x|)\) after accounting for the squared reflection jump.
-- **Hyperplane singularities.** The formula contains \(\langle\alpha,x\rangle^{-2}\), while the measure contains \(|\langle\alpha,x\rangle|^{2k(\alpha)}\). For small \(k(\alpha)\), the individual integral need not be absolutely integrable for arbitrary smooth \(u\) unless the jump vanishes to suitable order. But \(u(x)-u(\sigma_\alpha x)\) vanishes linearly in the normal coordinate, so its square cancels the denominator. State this cancellation and justify integrability.
-- **Complex functions.** Use \(|u(x)-u(\sigma_\alpha x)|^2\), as in the candidate, and ensure the integration-by-parts proof takes real parts of cross terms.
-- **No immediate counterexample found** to the displayed identity under the stated compact-support and regularity assumptions.
+**Joint mode diagonalization.**  
+The formula is plausible and has the correct structural origin: the radial derivative contributes \(V|u'|^2\), the angular eigenvalue contributes \(\lambda_nV/r^2\), and integration by parts in the radial weight creates the reflection correction \(-\mu_\chi V'/r\). It is a natural refinement of the known \(h\)-harmonic expansion. But the proof must not simply assume that the full Dunkl gradient is diagonal in the spherical \(h\)-harmonic basis; it must derive the weighted energy identity first and then use the central operator \(S_k\).
 
-### 3.2. Candidate Theorem 1
+**Specific checks:**
 
-#### (a) Matrix identity
+1. The scalar \(\mu_\chi\) is real and nonnegative only after using that each reflection is an involution and the relevant finite Coxeter representations have real character values. State or prove this.
+2. The term involving \(V'\) is not pointwise nonnegative. Absolute convergence must be justified using compact radial support, \(V'\in L^1_{\rm loc}\), and boundedness of the angular operator \(S_k\) on the finite-measure sphere.
+3. The formula should specify whether the angular \(L^2\) basis is normalized with \(h_k(\xi)d\sigma\) and whether the radial polar constant is suppressed on both sides. It appears consistently suppressed, but say so.
 
+**Integrated jump-kernel identity.**  
+This is consistent with the usual Dunkl integration-by-parts formula and the reflection change of variables. The coefficient
+\[
+\frac12 k(\alpha)\left(\frac{|\alpha|^2V}{\langle\alpha,x\rangle^2}-\frac{V'}r\right)
+\]
+is the key structural term. It is not a pointwise comparison between \(|\nabla_k u|^2\) and \(|\nabla u|^2\); it is an integrated identity. The paper must emphasize that the coefficient can have either sign when \(V\) grows rapidly.
+
+**Lipschitz and \(H^1_{k,0}\) extension.**  
+This is a technically important claim, especially for arbitrary multiplicities \(k\geq0\). The assertion that every compactly supported Lipschitz function belongs to the completion \(H^1_{k,0}\), and that both the ordinary weak gradient and all reflection quotients are square-integrable, needs a real approximation proof. A plausible route is:
+- first establish the identity for Lipschitz functions by truncating away from reflection hyperplanes and using \(|u(x)-u(\sigma_\alpha x)|\leq C|\langle\alpha,x\rangle|\);
+- approximate Lipschitz functions by smooth functions in the weighted local Sobolev norm;
+- use the \(V=1\) identity and completeness to identify the limiting weak gradient and jump quotients.
+
+Do not invoke an unweighted \(H^1\) density theorem without checking the degenerating weight \(h_k\) along the reflecting hyperplanes. The stated conclusion may be true, but it is not automatic from ordinary Sobolev density.
+
+**Verdict on Lemma 1:** mathematically plausible and foundational, but largely an identity/regularity lemma. It is not, by itself, a top-journal novelty claim. The full extension for all \(k\), particularly \(k(\alpha)>1/2\), is the part requiring the most careful functional-analytic proof.
+
+### 3.3 Lemma 2 — first-mode threshold
+
+**Part (1): tensor isotropy.**  
 The formula
 \[
-M_k|_{W_\ell}=\frac{2\gamma_\ell}{N_\ell}I_{W_\ell}
+M_k|_{W_\ell}=\frac{2\gamma_\ell}{N_\ell}I
 \]
-is plausible and follows from the fact that \(M_k\) is symmetric and commutes with the irreducible orthogonal action on \(W_\ell\). A clean proof is: \(M_k\) commutes with \(G_\ell\); each eigenspace is \(G_\ell\)-invariant; irreducibility forces a single eigenvalue; take the trace, which is \(2\gamma_\ell\).
+follows from invariance and irreducibility, followed by taking traces. Check that the active root set really is a root subsystem and that its irreducible components are mutually orthogonal under the stated assumptions. Because \(k\) is \(G\)-invariant, the active set is a union of reflection conjugacy classes; this should be the argument.
 
-Check the decomposition if the root system is non-essential: the orthogonal complement \(V_0=(\operatorname{span}R)^\perp\) is correctly in the kernel. If \(k\) vanishes on some irreducible components, those components also have zero eigenvalue; the formula still works.
+**Part (2): the estimate \(\mu_\chi\leq n\|M_k\|\).**  
+This is the key algebraic estimate. It is not proved by merely observing that \(S_k\) is central. One needs a degree-\(n\) representation estimate for the sum of reflections on homogeneous polynomials, or a suitable tensor-power argument. The paper should identify the exact space on which the operator norm is estimated and explain why restriction to the \(h\)-harmonic subspace does not worsen the bound.
 
-#### (b) Bound \(\mu_\chi\leq n\|M_k\|_{\mathrm{op}}\)
-
-This is the crucial nontrivial estimate. Do not treat it as automatic from centrality. It requires a proof on each \(h\)-harmonic isotypic component. A proof based on the full homogeneous polynomial representation must explain why restriction to the harmonic subspace preserves the estimate.
-
-#### (c) Critical ratio and strict first-mode attainment
-
-Assuming the preceding estimate, the conclusion is algebraically plausible:
+**Part (3): attainment and strictness.**  
+Once part (2) holds, the strict degree comparison for \(n\geq2\) is straightforward when \(N\geq2\), since \(d_k>1\). The degree-one identification is also transparent:
 \[
-\frac{\lambda_n}{\mu_\chi}
-\geq \frac{n+d_k-2}{\|M_k\|_{\mathrm{op}}}.
+S_k(a\cdot x)=(M_ka)\cdot x.
 \]
-For \(n\geq2\), this is strictly larger than \((d_k-1)/\|M_k\|_{\mathrm{op}}\) whenever \(d_k>1\). Degree one realizes equality on a component attaining the largest eigenvalue of \(M_k\).
+Thus the minimum is attained on the top eigenspace of \(M_k\) in \(\mathcal P_1\). The lower bound \(\alpha_{\rm crit}\geq1+(N-1)/(2\gamma_k)\) follows from \(\|M_k\|\leq2\gamma_k\). In the irreducible case, \(\|M_k\|=2\gamma_k/N\), giving the stated formula.
 
-- **Edge case \(N=1\).** The separate statement \(\alpha_{\mathrm{crit}}=1\) for \(k>0\) is consistent with the \(A_1\) reflection representation: the odd degree-one mode has \(\mu=2k\), while \(\lambda_1=2k\).
-- **Edge case \(k\equiv0\).** The infimum is over no positive \(\mu_\chi\), so defining \(\alpha_{\mathrm{crit}}(R,0)=+\infty\) is a convention and should be separated from the formula.
-- **Lower bound.** The stated estimate
-  \[
-  \alpha_{\mathrm{crit}}\geq1+\frac{N-1}{2\gamma_k}
-  \]
-  follows if \(\|M_k\|_{\mathrm{op}}\leq2\gamma_k\). This is valid but not generally sharp. Do not replace \(\|M_k\|_{\mathrm{op}}\) by \(2\gamma_k/N\) for reducible systems with unequal component multiplicities.
-- **Irreducible case.** If \(M_k=(2\gamma_k/N)I\), then the displayed closed form follows. This includes irreducible \(G\)-actions with \(G\)-invariant multiplicity.
+**Potential edge cases:**
 
-**Potential counterexample search.** I did not find a counterexample to Theorem 1 from the stated assumptions. The estimate \(\mu_\chi\leq n\|M_k\|\) is the principal proof bottleneck.
+- \(k\equiv0\): the infimum defining \(\alpha_{\rm crit}\) is over an empty set; the convention \(+\infty\) is appropriate, but it must be kept separate from formulas with division by \(\|M_k\|\).
+- \(N=1\): only degrees 0 and 1 occur, so the “strict for \(n\geq2\)” clause must explicitly be omitted, as the statement does.
+- If the active system has a nontrivial fixed space \(V_0\), its eigenvalue is zero and it cannot contribute to the positive minimum. The wording “top eigenspace” should mean the eigenspace for the largest positive eigenvalue, not the entire degree-one space.
 
-### 3.3. Candidate Theorem 2
+**Verdict on Lemma 2:** likely correct if the operator estimate in part (2) is supplied. The claimed exact threshold is a useful organizing invariant, but the proof seems to reduce to finite-group representation theory and a degree estimate. Do not oversell it as a deep independent theorem without a stronger consequence.
 
-#### (a) Definition and continuity of \(\Phi_V\)
+### 3.4 Main Theorem 1 — exact signed-potential symmetrization
 
-The assertion that \(\Phi_V\leq0\) is immediate from the degree-zero trivial representation, for which \(\lambda_0=\mu_{\mathrm{triv}}=0\). Continuity is plausible but should be proved: locally, if \(V>0\), the positive \(n^2V/r^2\) growth dominates the at-most-linear \(nV'/r\) term, so only finitely many angular degrees can minimize on a compact radial subinterval. The infimum is then locally a minimum of finitely many continuous functions.
+This is the strongest candidate for a genuinely new theorem.
 
-The definition should explicitly exclude zero isotypic spaces, as the candidate does.
+The unconditional implications are straightforward:
+- (A) implies (C) by restriction to radial test functions;
+- for radial \(u\), \(u\circ\sigma_\alpha=u\), so \(\nabla_ku=\nabla u=\mathcal Ru\,x/r\);
+- (B) and (C) are equivalent because (B) is a one-dimensional radial inequality applied independently to the radial profile along each ray.
 
-#### (b) Characterization \(\Phi_V\equiv0\)
+The nontrivial statement is the equivalence between the pointwise slope bound and the universal implication from radial tests to all tests.
 
-Assuming Theorem 1, the equivalence
+**Why the proposed threshold is structurally right.**  
+For a mode \((n,\chi)\), the extra angular potential is
 \[
-\Phi_V(r)=0
-\quad\Longleftrightarrow\quad
-rV'(r)\leq\alpha_{\mathrm{crit}}V(r)
+q_{n,\chi}(r)=\lambda_n\frac{V(r)}{r^2}
+-\mu_\chi\frac{V'(r)}r.
 \]
-is plausible. When \(V'\leq0\), every angular term is nonnegative and the trivial degree-zero mode gives zero. When \(V'>0\), the threshold is the infimum of \(\lambda_n/\mu_\chi\).
-
-Be precise: this is a pointwise-in-\(r\) equivalence, and “\(\Phi_V\equiv0\)” means on the entire interval.
-
-#### (c) Bessel-pair inequality
-
-The ground-state identity for the radial one-dimensional Bessel pair is classical. The new step is inserting the lowest angular defect:
+It is nonnegative for every nonconstant mode exactly when
 \[
-\lambda_nV/r^2-\mu_\chi V'/r\geq\Phi_V(r).
+\frac{rV'}V\leq\inf_{\mu_\chi>0}\frac{\lambda_n}{\mu_\chi}
+=\alpha_{\rm crit}.
 \]
-If Lemma 1 is correct, this gives the claimed inequality.
+This gives sufficiency by mode decomposition. Necessity should be obtained by selecting a degree-one top-eigenspace mode and localizing its radial profile near a point where the strict reverse inequality holds. This is a clean and convincing mechanism.
 
-- The Bessel pair requires a positive solution \(\varphi\) of the corresponding one-dimensional equation. State the exact regularity and whether \(\varphi\) is \(C^2\), positive on the open interval, and unique only up to scaling.
-- The displayed remainder involves \(\mathcal R(u/\varphi)\), the ordinary radial derivative. This is consistent because \(\varphi\) is radial.
-- The assumptions \(W\in C\) and \(V\in C^1\) may be insufficient for a classical Bessel ODE unless the equation is understood weakly or \(W,V\) have additional regularity. Spell this out.
+**Referee-level gaps:**
 
-**Prior-art warning.** The general Dunkl Bessel-pair Hardy inequality is already in Nguyen–Nguyen–Pham (2025) and in the earlier \(L^p\) Dunkl Hardy-identity literature. Novelty must be attached to the sharp angular correction, not to the ground-state transform itself.
+1. The theorem assumes only \(V\in C^1\), not \(C^2\). The proof should use the integrated energy identity, not a formal second-order integration by parts requiring \(V''\).
+2. The universal quantifier over every \(W\in L^1_{\rm loc}\) is stronger than needed for the local counterexample. To establish necessity from (iii), one must construct a smooth compactly supported nonnegative or signed \(W\) as appropriate and verify the radial inequality for *all* radial tests, not just for the selected profile.
+3. The phrase “for every \(W\in C_c^\infty\)” in (iii) is ambiguous about sign. The theorem says arbitrary \(W\in L^1_{\rm loc}\) in (ii), but does not explicitly say whether the smooth test class in (iii) is signed. This matters: the statement is designed for signed potentials, and the quantifier must say so.
+4. If the failure point is only a strict inequality at one radius, continuity gives an interval of strict failure. The localized mode construction should be written out with support inside that interval.
+5. At \(k=0\), \(\alpha_{\rm crit}=+\infty\) and the angular correction vanishes. The theorem is then classical and should be stated as a separate trivial case.
 
-### 3.4. Candidate Theorem 3
+**Prior-art comparison.**  
+The 2025 Nguyen–Nguyen–Pham Theorem 1.2 already proves the same three-way symmetrization equivalence under \(V'\leq0\). The proposed theorem's meaningful advance is the sharp enlarged range \(rV'\leq\alpha_{\rm crit}V\), including some increasing weights. This comparison is mandatory. The result should be positioned as a sharp refinement of that theorem, not as the first Dunkl symmetrization principle.
 
-#### (a) Equivalence for arbitrary-sign \(W\)
+**Verdict on Main Theorem 1:** potentially new and strong, conditional on a complete necessity proof and a precise signed-\(W\) quantifier.
 
-This is a strong assertion and needs a careful quantifier statement. The theorem appears to say that, under the threshold condition on \(V\), for each admissible \(W\), the full inequality (A), radial-derivative inequality (B), and radial-function inequality (C) are equivalent.
+### 3.5 Main Theorem 2(1) — concave-envelope duality
 
-- The implication (A) \(\Rightarrow\) (C) is immediate by restriction to radial functions.
-- For radial \(u\), \(\nabla_k u\) is not generally just the ordinary radial derivative pointwise, but the integrated radial energy relation should reduce to the radial derivative energy because reflection differences vanish.
-- (B) \(\Rightarrow\) (A) follows if the angular part of the energy is nonnegative under \(rV'\leq\alpha_{\mathrm{crit}}V\).
-- The difficult direction is the claimed necessity when the threshold fails. A negative angular defect at one radius must be converted into a compactly supported test function and then into a potential \(W\) for which (C) holds but (A) fails. Give this construction explicitly; a pointwise negative coefficient alone is not yet a counterexample to an integrated inequality.
+This is the most delicate analytical assertion in the package.
 
-The claimed equivalence among \(W\in L^1_{\mathrm{loc}}\), continuous \(W\), and smooth compactly supported \(W\) should be justified by local approximation while preserving the inequality tests. These classes are not literally equivalent as sets; the statement must mean that the universal implication holds for each of the three test classes.
-
-#### (b) Nonnegative-\(W\) counterexample
-
-This is plausible in principle but is the most delicate part of Theorem 3. The failure of a pointwise angular comparison does not automatically imply failure of the implication for all nonnegative potentials. On a bounded shell, radial kinetic energy can control a localized negative angular defect.
-
-To make the counterexample convincing:
-1. Specify \(R\), \(k\), and the exact smooth \(V\) on \(A_2(1,3)\).
-2. Verify \(\max rV'/V>\alpha_{\mathrm{crit}}\) explicitly.
-3. Prove for **every measurable \(W\geq0\)** that radial validity implies full validity. Do not demonstrate this only for one selected \(W\).
-4. Clarify whether “measurable” means locally integrable and whether the integrals are allowed to take \(+\infty\).
-
-No explicit counterexample or proof was supplied in the stripped statement, so this part remains unverified.
-
-### 3.5. Candidate Theorem 4
-
-#### (a) Beurling–Deny threshold \(\alpha_{\mathrm{BD}}=1\)
-
-The integrated jump identity gives the coefficient
+The expected mechanism is an obstacle problem: the least concave majorant \(g=\widehat{|f|}\) is the energy-minimizing concave majorant, and the variational inequality gives
 \[
-V(r)\frac{|\alpha|^2}{\langle\alpha,x\rangle^2}-\frac{V'(r)}r.
+\int |f'|^2-\int |g'|^2
+=\int |(g-|f|)'|^2
 \]
-Since \(|\langle\alpha,x\rangle|\leq|\alpha|r\), the coefficient is nonnegative whenever \(rV'\leq V\). This proves sufficiency for the pointwise jump-kernel comparison and strongly suggests the Markov contraction property.
+for real nonnegative \(f\), with the corresponding inequality for complex \(f\) because \(|(|f|)'|\leq|f'|\). The Picone expression is a ground-state rewriting on \(\{g>0\}\).
 
-Necessity is subtler. If \(rV'>V\) somewhere, the coefficient for a root \(\alpha\) becomes negative in a conical neighborhood of the \(\alpha\)-axis. To prove failure of \(\mathcal E(|u|)\leq\mathcal E(u)\), construct a smooth test function with opposite signs on a small pair of reflected neighborhoods and control the other reflection edges. Merely observing one negative coefficient is not by itself a complete proof, because the total form sums over all roots.
+**But the statement needs substantial precision.**
 
-Also:
-- \(|u|\) need not be \(C_c^\infty\), so state the form domain in which \(\mathcal E(|u|)\) is evaluated.
-- Distinguish the Markov property \(\mathcal E(|u|)\leq\mathcal E(u)\) from the full normal-contraction property of a Dirichlet form. For a closed quadratic form, the latter is the standard Dirichlet-form condition; the absolute-value inequality alone may require an additional argument.
-- The \(k\not\equiv0\) condition matters. For \(k=0\), the form is the local weighted gradient form, and the absolute-value contraction holds for every positive \(V\), with no \(rV'\leq V\) restriction.
+1. **Define \(\dot H^1\).** On intervals with infinite endpoints, \(g\) is asserted to be constant near an infinite endpoint. Such a function need not be in ordinary \(L^2\). The notation \(\dot H^1\) must specify whether it means locally absolutely continuous functions with derivative in \(L^2\), or a completion modulo constants. These are not interchangeable without an endpoint convention.
+2. **Prove existence of a least nonnegative concave majorant.** The pointwise infimum of concave functions is not generally concave. The concave envelope is a standard construction, but the proof must identify the correct envelope with the nonnegative constraint and establish the asserted endpoint behavior.
+3. **State the endpoint conditions.** On a finite interval, the claim that the envelope tends to zero at both endpoints is plausible for compactly supported \(f\), but it is a substantive property of the least nonnegative majorant. On a half-line or the whole line, the constant-tail statement should be proved.
+4. **Justify the Picone identity at contact points and free boundaries.** The quotient \(f/g\) is only defined on \(\{g>0\}\), and \(g\) may have corners. A weak-derivative argument is required.
+5. **The dual supremum is not an elementary corollary.** It is a constrained optimization over all measurable \(w\geq0\) for which multiplication by \(w\) is form-bounded by the Dirichlet energy. The equality with \(\int|g'|^2\) requires a duality/separation theorem and an approximation argument. The assertion that the same supremum is obtained using smooth compactly supported \(w\) requires an additional regularization argument preserving the Hardy constraint.
+6. **The class of test functions in the Hardy constraint should be explicit.** Is the inequality required for real \(g\), complex \(g\), or both? Is \(w\) locally integrable? If \(w\) is merely measurable, \(\int wg^2\) is an extended integral. These choices should be fixed.
 
-#### (b) Three regimes
+**A useful sanity check, not a counterexample:** On the whole line, every globally concave nonnegative function is constant. Thus the least majorant of a compactly supported nonnegative \(f\) is the constant \(\|f\|_\infty\), and the claimed supremum is zero. This is consistent with the fact that no nonzero nonnegative potential on all of \(\mathbb R\) can be dominated by the homogeneous one-dimensional Dirichlet energy for every compactly supported test function: arbitrarily long plateaus make the energy arbitrarily small. This check supports the proposed endpoint convention but also shows why the definition of \(\dot H^1\) cannot be left implicit.
 
-The proposed separation is algebraically coherent if Theorems 1 and 4.1 hold:
-- \(\alpha\leq1\): the jump-kernel coefficients are nonnegative;
-- \(1<\alpha\leq\alpha_{\mathrm{crit}}\): the form is not Markovian, but the angular defect remains nonnegative;
-- \(\alpha>\alpha_{\mathrm{crit}}\): some nontrivial angular mode has negative defect.
+**Verdict on Main Theorem 2(1):** potentially original and conceptually attractive, but not safe to accept without a complete obstacle-problem and duality proof. It is the most technically exposed statement.
 
-This is a useful conceptual distinction: pointwise Markovianity is governed by the universal geometric threshold \(1\), while radial symmetrization is governed by the representation-dependent threshold \(\alpha_{\mathrm{crit}}\).
+### 3.6 Main Theorem 2(2) — exact criterion for nonnegative \(W\)
 
-Be careful at endpoints. At \(\alpha=\alpha_{\mathrm{crit}}\), the lowest angular defect vanishes in degree one; this is not symmetry-breaking. At \(\alpha=1\), the Markov condition is non-strict.
-
-#### (c) Power-weighted constants
-
-The expression
+The mode reduction is natural. After the scale change
 \[
-C_{n,\chi}(\alpha)=
-\frac{(d_k-2+\alpha)^2}{4}+\lambda_n-\alpha\mu_\chi
+s'(r)=\frac1{p(r)},\qquad p(r)=r^{d_k-1}V(r),
 \]
-is consistent with the logarithmic radial conjugation and the angular energy decomposition. The second expression is an algebraic completion of the square:
+the radial energy becomes \(\int|f'|^2ds\), and the angular correction becomes \(\int\widetilde q_{n,\chi}f^2ds\). If the duality in part (1) is correct, the criterion in (iii) is exactly the condition that every admissible radial Hardy potential remains controlled after adding the angular mode term.
+
+**Checks and gaps:**
+
+- Verify the Jacobian carefully: \(dr=p(r)\,ds\), so the transformed potential must be \(p(r)\rho(r)q_{n,\chi}(r)\). The displayed definition has this factor and is dimensionally consistent.
+- The scale interval \((S_-,S_+)\) can be finite, half-infinite, or all of \(\mathbb R\). The proof must cover all three endpoint types, not just a finite shell.
+- The quantifier “every measurable \(W:(r_1,r_2)\to[0,\infty]\)” includes functions taking \(+\infty\). The extended-integral convention makes the implication vacuous whenever the radial inequality cannot hold, but the paper should spell this out or restrict to finite a.e. \(W\).
+- The passage from smooth compactly supported \(W\) to arbitrary measurable \(W\) requires monotone approximation or a form-theoretic argument. It does not follow merely from density of smooth functions.
+- The radial inequality is the same for every angular direction because the radial measure factor is constant on the sphere; this should be used explicitly in the equivalence.
+
+**Verdict on Main Theorem 2(2):** plausible as a theorem conditional on part (1), but it is not independent novelty if it is obtained by a standard mode decomposition plus the duality lemma.
+
+### 3.7 Main Theorem 2(3) — dichotomy and insufficiency of concave-only tests
+
+This section contains the boldest claims and the ones most likely to attract a hostile referee.
+
+**(a) Everywhere-crossing failure on a finite shell.**  
+If \(rV'>\alpha_{\rm crit}V\) throughout the closed shell, a degree-one top mode has strictly negative angular correction. The radial first Dirichlet eigenfunction supplies the radial test at \(\Lambda_1\), while the same radial profile multiplied by the angular mode lowers the full energy. This is a credible construction. However:
+- \(V\in C^1([r_1,r_2])\) and strict inequality on the closed interval give a uniform margin, which should be used;
+- the first radial eigenfunction is generally not compactly supported in the open interval, so one must approximate it by \(C_c^\infty\) functions while preserving the strict energy gap;
+- the normalization of \(\Lambda_1\) must specify the weighted Sturm–Liouville problem and its Dirichlet domain.
+
+**(b) Narrow local crossing on every radial domain.**  
+This is a highly nontrivial construction. It claims a smooth \(V\), globally between 1 and 2, whose logarithmic derivative exceeds the critical threshold somewhere, yet for which the full criterion (iii) holds for every mode and every nonnegative compactly supported \(f\).
+
+A narrow high-slope bump is intuitively possible: the amplitude of \(V\) can remain small while \(V'/V\) is large on a tiny interval. But that intuition is not a proof. The perturbation enters \(\widetilde q\) through \(V'\), and the criterion is tested against arbitrary \(f\), including profiles concentrated on the bump. The proof needs a uniform estimate controlling the negative contribution by the obstacle penalty and/or the positive baseline angular term, uniformly over all modes and over the possibly unbounded scale interval. The statement “on any radial domain” includes domains with very different scale geometry, including \(r_1=0\), \(r_2=\infty\), and finite annuli. One construction cannot be asserted to work uniformly without addressing these cases.
+
+**(c) Strict insufficiency of concave-only tests.**  
+The logical direction is right: (iii) tested on concave \(f\) gives the concave-only necessary condition because \(\widehat f=f\). The strict separation claim is much stronger. To prove it, one needs:
+- a concrete smooth \(q\) (or a concrete smooth \(V\) producing it);
+- a uniform positive lower bound for \(\int q\varphi^2\) over all nonzero nonnegative concave \(\varphi\in H_0^1\), after fixing a normalization such as \(\|\varphi'\|_2=1\);
+- a nonconcave \(f\) for which the obstacle-gap penalty plus \(\int qf^2\) is negative;
+- a verification that the resulting \(q\) is actually generated by the Dunkl radial data \(V\), rather than chosen freely.
+
+The phrase “strictly positive for every nonzero concave \(\varphi\)” is not a uniform positivity statement unless a normalization is imposed. Compactness of a normalized cone may help on a finite interval, but the topology and normalization must be specified.
+
+**Verdict on Main Theorem 2(3):** (a) looks credible; (b) and (c) are high-risk and need explicit constructions. They are not consequences of the earlier mode calculations.
+
+### 3.8 Proposition 1 — positivity preservation and Markovianity
+
+The jump-kernel identity makes the threshold transparent. For real \(u\), the local gradient contribution is unchanged by \(u\mapsto|u|\) almost everywhere, while
 \[
-C_{n,\chi}(\alpha)=
-\frac{(\alpha+d_k-2-2\mu_\chi)^2}{4}
-+(n+\mu_\chi)(n+d_k-2-\mu_\chi).
+\bigl||u(x)|-|u(\sigma_\alpha x)|\bigr|
+\leq |u(x)-u(\sigma_\alpha x)|.
 \]
-
-- For \(N\geq2\), the second factor is nonnegative because \(\mu_\chi\leq2\gamma_k\), so
-  \(n+d_k-2-\mu_\chi\geq n+N-2\geq0\).
-- For \(N=1\), only the degree-zero trivial mode and degree-one sign mode occur under the stated convention. The two zero-constant exponents \(1-2k\) and \(1+2k\) are consistent with those two modes.
-- The odd zero mode \(u_0(x)=|x|^{-2k}\operatorname{sgn}(x)\) satisfies \(Tu_0=0\) formally. It is not in the finite-RHS class on the whole punctured line at the stated critical exponents; the logarithmic divergence must be mentioned to reconcile it with “sharp but never attained.”
-- The claim that the best constant is never attained on \(\mathbb R^N\setminus\{0\}\) is consistent with the logarithmic radial variable: the one-dimensional extremal profile is not compactly supported and cannot be in the finite-energy class on the full line. A proof should explicitly treat the zero-constant exceptional cases.
-
-#### (d) Shell constant and equality cases
-
-The additive term
+Thus the energy decreases if every jump coefficient is nonnegative. Since
 \[
-\frac{\pi^2}{\ln^2(r_2/r_1)}
+\frac{|\alpha|^2}{\langle\alpha,x\rangle^2}\geq\frac1{|x|^2},
 \]
-is exactly the first Dirichlet eigenvalue of the logarithmic radial interval. This is a standard one-dimensional spectral contribution, not an independent novel constant.
+the condition \(rV'\leq V\) is sufficient.
 
-The equality profile is consistent with the ground-state transform:
+**Necessity is the key point.**  
+If \(r_0V'(r_0)>V(r_0)\), choose \(x_0\) on the line spanned by an active root \(\alpha\), with \(|x_0|=r_0\). Then the coefficient for that reflection is negative at \(x_0\). A test function supported in small neighborhoods of \(x_0\) and \(\sigma_\alpha x_0\), with opposite signs on the two neighborhoods, should isolate the negative jump contribution. For every other reflection, choose the neighborhoods so that its reflected image misses the support; those terms then have identical squared differences before and after absolute value and do not affect the energy difference. This gives a plausible sharp necessity argument. The construction must handle possible stabilizers and coincident orbit points; choosing a generic point on the \(\alpha\)-axis may not be generic for the full group, so the geometry needs checking.
+
+**Part 2.**  
+The abstract equivalence between normal-contraction stability and a symmetric Dirichlet form is standard Beurling–Deny theory. The novelty is the exact coefficient threshold for this form. The extension from \(\operatorname{Lip}_c\) to \(H^1_{k,0}\) depends on the density/extension result in Lemma 1 and should be stated as such.
+
+**Potential issue:** A “normal contraction” is usually required to satisfy \(T(0)=0\) and \(|T(a)-T(b)|\leq|a-b|\). The text says “1-Lipschitz normal contraction,” which is fine, but the exact definition should be included. If only \(T(0)=0\) and a Lipschitz bound are assumed, the energy inequality follows from the local and jump representations once the jump coefficients are nonnegative.
+
+**Verdict on Proposition 1:** likely correct and clean once Lemma 1 is established. The abstract Markovianity conclusion is classical; the sharp \(rV'\leq V\) criterion is the specific result.
+
+### 3.9 Corollary 1 — Bessel-pair inequality with angular defect
+
+The basic ground-state identity is standard Bessel-pair technology. The genuinely Dunkl-specific part is the defect
 \[
-u(r,\xi)=r^{(2-\alpha-d_k)/2}
-\sin\!\left(\frac{\pi}{\ln(r_2/r_1)}\ln\frac r{r_1}\right)Y(\xi).
+\Phi_V(r)=\inf_{n,\chi}\left(\lambda_n\frac{V}{r^2}-\mu_\chi\frac{V'}r\right).
 \]
-However, verify the following:
-- \(Y\) is a finite linear combination of minimizing angular modes;
-- the equality statement is in the stated \(H_{k,0}^1\) space, with traces zero at both radial boundaries;
-- all minimizing \((n,\chi)\) are included, including multiplicities;
-- “unique up to scaling” is asserted only when the minimizing angular space is one-dimensional. The degree-zero radial mode is one-dimensional, but at a crossing or in a higher-dimensional minimizing isotypic space equality is not unique.
+The finiteness/continuity assertion is plausible because \(\lambda_n\) grows quadratically while \(\mu_\chi\) grows at most linearly in \(n\), so only finitely many degrees can minimize on a compact radial interval.
 
-The claims “strictly non-radial, non-\(G\)-invariant, and sign-changing” above the threshold are plausible if every minimizing mode has \(\mu_\chi>0\). Such a mode is nontrivial under \(G\), and a positive-degree spherical \(h\)-harmonic is orthogonal to constants, hence changes sign. State this argument; do not infer sign change merely from non-radiality.
+**Checks:**
+- The definition includes the constant mode, so \(\Phi_V\leq0\).
+- \(\Phi_V\equiv0\) is equivalent to nonnegativity of every angular correction, hence to \(rV'\leq\alpha_{\rm crit}V\), provided \(k\not\equiv0\). If \(k=0\), the statement should be checked separately; then all \(\mu_\chi=0\) and \(\Phi_V=0\) regardless of \(V'\).
+- The displayed statement does not explicitly exclude \(k=0\), while the equivalence \(\Phi_V\equiv0\iff rV'\leq\alpha_{\rm crit}V\) uses \(\alpha_{\rm crit}=+\infty\), so it is formally vacuous and consistent if the extended-real convention is accepted.
+- The Bessel-pair assumptions and regularity of the positive solution should be matched to the exact ground-state identity; the stated \(C^1\) plus \(p\varphi'\in C^1\) is a reasonable weak-ODE formulation.
 
-#### (e) \(\mathbb Z_2^N\) cascade
+**Verdict:** useful corollary, but largely an application of the established Dunkl Bessel-pair literature plus the new angular defect.
 
-For \(G=\mathbb Z_2^N\), the irreducibles are parity characters indexed by subsets \(S\subset\{1,\ldots,N\}\), and
+### 3.10 Corollary 2 — power weights and shell extremizers
+
+The power-weight constant is consistent with the one-dimensional logarithmic transform:
 \[
-\mu_S=2\sum_{i\in S}k_i.
+C_{n,\chi}(\alpha)
+=\frac{(d_k-2+\alpha)^2}{4}+\lambda_n-\alpha\mu_\chi.
 \]
-The least degree supporting that character is \(|S|\), represented by the product of the corresponding coordinates. If the \(k_i\) are ordered decreasingly, the minimizing subset of size \(m\) consists of the first \(m\) coordinates. The competing affine functions are therefore
+The completed-square expression is an algebraic identity. The shell correction \(\pi^2/\log^2(r_2/r_1)\) is the first Dirichlet eigenvalue on the logarithmic interval.
+
+**Checks:**
+
+1. **Nonnegativity of the completed-square term.** For \(n\geq1\), the factor \(n+d_k-2-\mu_\chi\) is nonnegative under the stated bound \(\mu_\chi\leq2\gamma_k=d_k-N\). For \(n=0\), \(\mu=0\), so the formula is also nonnegative.
+2. **Sharpness on the punctured space.** The infimum is the bottom of a constant-coefficient one-dimensional operator on the full logarithmic line. It is generally not attained because the minimizing profile is constant in the transformed coordinate and is not square-integrable. The nonattainment statement is plausible, but the exact assumptions on the weighted \(L^2\) integral and on the weak mode decomposition must be used.
+3. **The \(N=1\) zero cases.** The two formal zero values \(\alpha=1-2k\) and \(1+2k\) should be checked separately against the even and odd modes. The odd formal zero-mode \(r^{-2k}\operatorname{sgn}x\) is not admissible at both ends because of logarithmic divergence; this is a good and necessary caveat.
+4. **Shell equality.** The radial sine in \(\log r\) is the first Dirichlet eigenfunction. Equality requires that the angular component lie entirely in the minimizing eigenspaces. The claim that equality holds “iff” this form should specify complex-valued \(Y\) or real-valued \(Y\), and allow arbitrary linear combinations within the minimizing angular eigenspace.
+5. **Symmetry-breaking classification.** For \(\alpha>\alpha_{\rm crit}\), the radial mode is no longer minimizing. Any minimizing mode has \(\mu_\chi>0\), hence is orthogonal to the trivial representation under the spherical measure. A nonzero real-valued continuous function orthogonal to constants changes sign. This reasoning is sound provided the minimizing set is nonempty and the minimum is attained; the quadratic growth in \(n\) gives attainment.
+
+**Verdict:** mathematically plausible and attractive as an explicit application, but much of the radial spectral calculation is standard. The mode-crossing classification is the more interesting part.
+
+### 3.11 Coxeter tables and the \(\mathbb Z_2^N\) cascade
+
+The displayed formulas pass the elementary trace checks:
+
+- \(A_{N-1}\) in the ambient \(\mathbb R^N\): \(M_k=k(NI-J)\), so \(\|M_k\|=Nk\).
+- \(B_N\): symmetry forces \(M_k\) to be scalar, with scalar \(2k_s+2(N-1)k_\ell\).
+- \(D_N\): scalar \(2(N-1)k\).
+- \(I_2(m)\): the scalar is \(\gamma_k\), with the two conjugacy classes distinguished when \(m\) is even.
+- \(\mathbb Z_2^N\): \(M_k=\operatorname{diag}(2k_1,\ldots,2k_N)\).
+
+For \(\mathbb Z_2^N\), the parity character indexed by \(S\) has \(\mu_S=2\sum_{j\in S}k_j\), and its first possible polynomial degree is \(|S|\), realized by \(\prod_{j\in S}x_j\). The difference between the degree-\((m-1)\) and degree-\(m\) candidate constants gives
 \[
-m(m+d_k-2)-2\alpha\sum_{i=1}^m k_i.
+\alpha_m=\frac{d_k+2m-3}{2k_m}.
 \]
-The crossing between \(m-1\) and \(m\) occurs at
-\[
-\alpha_m=\frac{d_k+2m-3}{2k_m},
-\]
-which matches the proposed formula.
+Since \(k_m\) is nonincreasing and the numerator strictly increases, the thresholds are strictly increasing. This part looks like a correct finite-dimensional minimization, not a deep independent theorem.
 
-This is a clean derivation, conditional on proving that no higher-degree harmonic in the same parity character can beat the minimal degree. Since \(\lambda_n\) increases with \(n\), that final step should be straightforward for \(d_k\geq1\), but write it explicitly.
-
-**Potential edge cases**
-- \(r=0\) (all multiplicities zero) is excluded by the positive \(k_1,\ldots,k_r\) convention; say so.
-- If some \(k_i\) are equal, thresholds remain strictly increasing because the numerator increases by \(2\). At a threshold, two adjacent mode families tie.
-- At \(\alpha=\alpha_m\), the minimizing angular space is the direct sum of the two adjacent subset-mode families; include this degeneracy in the equality classification.
-
----
+**Potential edge cases:**
+- For \(A_{N-1}\), distinguish \(N=2\) and the essential one-dimensional representation; the ambient fixed line changes \(d_k\) and the interpretation of the threshold.
+- For \(D_N\), \(D_3\cong A_3\); the formula is still consistent but the low-rank coincidence should be noted.
+- For \(B_N\), if one multiplicity vanishes, the active subsystem changes type. The matrix formula remains valid, but the text should not call the active subsystem irreducible unless it is.
+- For \(\mathbb Z_2^N\), equal \(k_j\)'s produce degeneracy within a degree, while the degree-crossing thresholds remain distinct. The text says this correctly.
 
 ## 4. Most Surprising vs. Weakest Claim
 
-### (a) Most surprising / potentially highest-value result
+### (a) Single result with the highest potential value
 
-**Theorem 1, especially the universal degree-one minimization of \(\lambda_n/\mu_\chi\), together with its use in the exact symmetry-breaking threshold.**
-
-If the estimate
+**Main Theorem 1: the exact signed-potential Dunkl symmetrization threshold**
 \[
-\mu_\chi\leq n\|M_k\|_{\mathrm{op}}
+rV'(r)\leq\alpha_{\rm crit}(R,k)V(r),
+\qquad
+\alpha_{\rm crit}(R,k)=\inf_{n,\chi:\,\mu_\chi>0}\frac{\lambda_n}{\mu_\chi}.
 \]
-is correct for every spherical \(h\)-harmonic isotypic component, it gives a compact and representation-sensitive spectral principle. It explains why the first angular mode controls the transition for every finite Coxeter system, including reducible systems with unequal multiplicities. This is the most conceptually distinctive statement in the pack and the key input that could make the subsequent phase diagram more than a collection of special-case inequalities.
 
-The strongest paper would make this theorem the centerpiece, prove it in a self-contained representation-theoretic way, and then derive the Hardy and shell results as consequences.
+This is the most compelling theorem because it identifies the exact obstruction to radial symmetrization through the first angular mode and a computable Coxeter-representation invariant. It improves the known 2025 result under \(V'\leq0\), and it predicts a genuine interval of increasing weights for which signed-potential symmetrization persists when \(N\geq2\). If the necessity direction is proved at the stated \(C^1\) regularity, this is a clean, sharp theorem with a credible audience in analysis and Dunkl harmonic analysis.
 
 ### (b) Weakest / most vulnerable claim
 
-**Theorem 4.1's “if and only if” Beurling–Deny characterization, followed closely by Theorem 3's nonnegative-\(W\) counterexample.**
+**Main Theorem 2(3)(b): the “narrow local crossing persists on every domain” assertion.**
 
-The sufficient direction \(rV'\leq V\) is strongly suggested by the jump-kernel identity. The necessity direction is more delicate because the energy is a sum over all reflections; one negative root coefficient does not, without a localization argument, automatically produce a test function for which the total contraction inequality fails. The proof must isolate a reflected pair while controlling all other reflection contributions.
+It is the least supported by the surrounding structure. A narrow interval of large \(V'/V\) is not automatically harmless: the test function in the criterion can concentrate on precisely that interval, and the transformed potential contains the derivative \(V'\) itself. The claim must control all such concentrating profiles, every angular mode, and all possible scale-interval geometries while keeping \(1\leq V\leq2\). Without an explicit construction and a uniform estimate, this reads as a speculative existence statement rather than a theorem. The related strict-separation assertion in 2(3)(c) is almost as vulnerable because it requires a carefully engineered potential and a uniform positivity estimate over an entire cone of concave functions.
 
-The nonnegative-\(W\) counterexample is also highly exposed to a referee challenge: the statement quantifies over every measurable nonnegative potential. A concrete \(V\), plus a rigorous spectral or variational comparison on the whole shell, is required. A numerical plot or one selected \(W\) would not prove it.
+## Overall referee recommendation
 
-### Overall publication strategy
+**Do not submit this package as a single undifferentiated novelty claim.** Separate it into a sharp symmetrization paper and a one-dimensional variational/concave-envelope paper, unless the latter is genuinely the conceptual engine and can be proved at a level that makes the combined story coherent.
 
-1. **Do not sell the paper as a new Dunkl Hardy/Bessel-pair theory.** That area and a Dunkl symmetrization theorem already exist.
-2. **Lead with the spectral threshold theorem.** Make the degree-one principle and the matrix \(M_k\) the main novelty claim.
-3. **Present the weighted jump identity as the mechanism** connecting the spectral threshold to both radial symmetrization and Markovianity.
-4. **Separate the two thresholds clearly:** \(\alpha_{\mathrm{BD}}=1\) is geometric/jump-kernel based; \(\alpha_{\mathrm{crit}}\) is representation- and multiplicity-dependent.
-5. **Treat the shell extremizers and \(\mathbb Z_2^N\) cascade as exact consequences**, while acknowledging that the logarithmic Poincaré contribution itself is classical.
-6. **Before submission, verify all regularity and domain statements.** In particular, justify the \(H_{k,0}^1\) extension, the singular hyperplane integrals, the Bessel ODE regularity, and the form-domain meaning of \(\mathcal E(|u|)\).
+Minimum requirements before a serious submission:
 
----
+1. State and prove the degree estimate \(\mu_\chi\leq n\|M_k\|_{\rm op}\) in full.
+2. Give a complete \(H^1_{k,0}\) density/extension proof for Lemma 1, including arbitrary multiplicities.
+3. Compare explicitly with Nguyen–Nguyen–Pham (2025), Theorem 1.2, and explain that the new threshold sharpens their \(V'\leq0\) hypothesis.
+4. Give a rigorous localized-mode proof of necessity in Main Theorem 1, including the signed-\(W\) quantifier.
+5. State the precise definition of \(\dot H^1\) on finite, half-infinite and infinite intervals, and prove the concave-envelope duality rather than citing it informally.
+6. Supply explicit constructions for Main Theorem 2(3)(b) and (c). These are not acceptable as bare existence claims.
+7. Treat \(k=0\), \(N=1\), active reducible systems, and finite versus infinite radial endpoints as separate cases wherever the proof changes.
 
-## Web sources checked
-
-1. Nguyen, Duy Tuan; Nguyen, Phong Van; Pham, Hien Thi, “Hardy inequalities with Bessel pair for Dunkl operator,” *Advanced Nonlinear Studies* 25 (2025), no. 4, 1127–1141. DOI: [10.1515/ans-2023-0198](https://doi.org/10.1515/ans-2023-0198). This is the closest direct prior art for Bessel-pair inequalities and Dunkl symmetrization.
-2. “\(L^p\) Hardy's identities and inequalities for Dunkl operators,” *Analysis and Mathematical Physics* (2022). DOI: [10.1515/ans-2022-0020](https://doi.org/10.1515/ans-2022-0020). Prior art for Dunkl \(p\)-Bessel pairs and Hardy identities.
-3. Lyu, Jielin; Jin, Yongyang; Shen, Shoufeng; Tang, Li, “Weighted Hardy–Rellich Inequality for Dunkl Operators,” *Mathematics* 11 (2023), 1487. DOI: [10.3390/math11061487](https://doi.org/10.3390/math11061487). Prior art for weighted Dunkl inequalities using spherical \(h\)-harmonics and explicit constants.
-4. Rösler, Margit, *Dunkl Operators: Theory and Applications*, lecture notes. [PDF](https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG_Harmonische_Analysis/Publications_Roesler/opsf_leuven.pdf). Background on root systems, Dunkl operators, harmonic analysis and related structures.
-5. Dunkl, C. F., “Dunkl Operators and Related Special Functions,” in *Encyclopedia of Special Functions: The Askey-Bateman Project* (2020), pp. 187–216. DOI: [10.1017/9780511777165.008](https://doi.org/10.1017/9780511777165.008). Standard background on finite reflection groups, Dunkl operators and \(h\)-harmonics.
-6. Keller, Matthias; Lenz, Daniel; Wojciechowski, (book/lecture text), *Graphs and Discrete Dirichlet Spaces*, Appendix C, “Dirichlet Forms and Beurling–Deny Criteria.” [PDF](https://www.math.uni-potsdam.de/fileadmin/user_upload/Prof-GraphTh/Keller/KellerLenzWojciechowski_GraphsAndDiscreteDirichletSpaces_wu_version.pdf). General background for Markov/Dirichlet-form criteria.
-
-**Search limitation.** This was a targeted web search, not an exhaustive MathSciNet, zbMATH, Zentralblatt, or citation-network review. The absence of an exact match for the matrix bound, weighted jump identity, or cascade is not proof of novelty. Before making a novelty claim, search the cited 2025 article's full bibliography and references citing it, then search the exact formulas and terminology independently.
+**Final assessment:** there is a plausible publishable core, but the novelty is concentrated in Main Theorem 1 and the genuinely proved parts of Main Theorem 2. Lemma 1, most of Lemma 2, the Bessel-pair corollary, the power-weight calculation, and the Coxeter tables are mostly established machinery or transparent consequences. The strongest claim is promising; the most ambitious concave-envelope assertions are not yet referee-proof on the information supplied.
 
 ---
-## Source: `round1_blind_novelty_grok-4.5_2026-dunkl-hardy-symmetry-breaking.md` (`blind` | `grok-4.5` | family `grok` | verdict `PARTIALLY KNOWN`)
+
+## References checked
+
+1. D. T. Nguyen, P. V. Nguyen and H. T. T. Pham, “Hardy inequalities with Bessel pair for Dunkl operator,” *Advanced Nonlinear Studies* 25 (2025), no. 4, 1127–1141. DOI: [10.1515/ans-2023-0198](https://doi.org/10.1515/ans-2023-0198).  
+   Particularly Theorems 1.1 and 1.2.
+
+2. J. Lyu, Y. Jin, S. Shen and L. Tang, “Weighted Hardy–Rellich Inequality for Dunkl Operators,” *Mathematics* 11 (2023), 1487. DOI: [10.3390/math11061487](https://doi.org/10.3390/math11061487).
+
+3. D. T. Nguyen, P. V. Nguyen and H. T. T. Pham, “\(L^p\) Hardy’s identities and inequalities for Dunkl operators,” *Analysis and Mathematical Physics* (2022). DOI: [10.1515/ans-2022-0020](https://doi.org/10.1515/ans-2022-0020).
+
+4. A. X. Do, N. Lam and G. Lu, “A new approach to weighted Hardy–Rellich inequalities: improvements, symmetrization principle and symmetry breaking,” *Journal of Geometric Analysis* 34 (2024). DOI: [10.1007/s12220-024-01812-5](https://doi.org/10.1007/s12220-024-01812-5).
+
+5. Beurling–Deny theory of Dirichlet forms and normal contractions; see, for example, the standard account in the theory of symmetric Dirichlet forms. The abstract Markovianity criterion is classical and should not be claimed as new.
+
+*Scope note:* The prior-art check above is targeted, not an exhaustive MathSciNet/zbMATH/Google Scholar search. No unverified theorem numbers or DOIs have been supplied. A final novelty claim should include a systematic search of the references and citing papers of the 2025 Dunkl symmetrization article.
+
+---
+## Source: `round3_blind_novelty_grok-4-5_2026-dunkl-hardy-symmetry-breaking.md` (`blind` | `Grok 4.5 (xAI)` | family `grok` | verdict `PARTIALLY KNOWN`)
 
 <!-- idea-pack-slug: 2026-dunkl-hardy-symmetry-breaking -->
-<!-- idea-round: 1 -->
-<!-- idea-pack-hash: d2d130725bee -->
+<!-- idea-round: 3 -->
+<!-- idea-pack-hash: a7d103d275f7 -->
 <!-- reviewer-role: blind_novelty -->
-<!-- reviewer-model: grok-4.5 -->
+<!-- reviewer-model: Grok 4.5 (xAI) -->
 
-# BLIND NOVELTY & COUNTEREXAMPLE PROBE — ROUND 1 REVIEW
+# Blind Novelty & Counterexample Probe — Round 3
 
 ## 1. Blind Verdict
 
 **PARTIALLY KNOWN**
 
-Core technical ingredients (joint diagonalization via spherical $h$-harmonics, Bessel-pair identities for Dunkl gradients, and basic radial symmetrization under a sign condition on $V'$) are already present in the Dunkl–Hardy literature (Velicu 2019/2020, Anh–Duy–Nguyen et al., and especially the 2025 Advanced Nonlinear Studies paper of Nguyen–Nguyen–Pham on Bessel pairs). The genuinely distinctive contribution is the precise first-mode critical exponent $\alpha_{\mathrm{crit}}(R,k)$, the three-regime phase diagram separating Markovianity ($\alpha_{\mathrm{BD}}=1$) from radial symmetry from full symmetry breaking, the exact shell extremizers that bifurcate at $\alpha_{\mathrm{crit}}$, and the $\mathbb{Z}_2^N$ cascade. These appear new and of independent interest, but several quantifiers and boundary statements need tightening before they can be claimed as sharp.
+The core energy identities (Lemma 1), the classical Dunkl-Hardy constants for pure powers, and the Bessel-pair improvements are largely standard or recent folklore in the Dunkl literature (Velicu, Anoop–Parui, and especially the 2025 De Gruyter paper on Bessel pairs for Dunkl). The precise critical threshold \(\alpha_{\mathrm{crit}}(R,k)\) governing signed-potential radial symmetrization, the separation from the Beurling–Deny/Markov threshold, the concave-envelope characterization for nonnegative \(W\), and the explicit mode-crossing cascade for \(\mathbb{Z}_2^N\) appear genuinely new and non-trivial; they go substantially beyond existing symmetrization principles.
 
 ## 2. Independent Prior-Art Recognition
 
-- **Spherical $h$-harmonics, eigenvalues $\lambda_n=n(n+d_k-2)$, Dunkl Laplacian $\Delta_k$, weight $h_k$, measure $\mu_k$**: Standard (Dunkl’s original papers, Rösler, Dunkl–Xu monographs, and every subsequent paper on Dunkl analysis). The central reflection operator $S_k$ and the matrix $M_k$ are natural and appear (often implicitly) when one expands $|\nabla_k u|^2$ via the reflection terms.
-- **Classical Hardy inequality for $\nabla_k$**:
-  $$
-  \int_{\mathbb{R}^N}|\nabla_k u|^2\,d\mu_k\ge\Bigl(\frac{d_k-2}{2}\Bigr)^2\int\frac{|u|^2}{|x|^2}\,d\mu_k
-  $$
-  (sharp, never attained) is Theorem 3.1 of Velicu (arXiv:1901.08866, 2019; published 2020). Improved versions via spherical $h$-harmonics, $L^p$ variants, Rellich, and Caffarelli–Kohn–Nirenberg analogues are also in that paper and in subsequent works (Anoop–Parui, Tang–Chen–Shen–Jin, etc.).
-- **Bessel-pair approach for Dunkl Hardy**: Explicitly developed in Wang (ANS 2022) and, more completely, in Nguyen–Nguyen–Pham (ANS 2025, “Hardy inequalities with Bessel pair for Dunkl operator”). The latter already contains a general symmetrization principle and the equivalence of the full, radial, and pure-radial inequalities under the hypothesis $V'\le0$. The candidate Lemma 1 (joint diagonalization + jump-kernel identity) and Theorem 2 are therefore close relatives of results already in the literature; the novelty lies in the precise angular defect $\Phi_V$ controlled by $\alpha_{\mathrm{crit}}$.
-- **Beurling–Deny / Markovianity for weighted Dunkl forms**: The first Beurling–Deny criterion $\mathcal{E}(|u|)\le\mathcal{E}(u)$ is classical for Dirichlet forms; its precise characterisation for the weighted Dunkl energy $\int V(|x|)|\nabla_k u|^2\,d\mu_k$ appears to be new in this form. Related criticality theory for forms satisfying Beurling–Deny appears in Schmidt (arXiv:2108.11681).
-- **Symmetry breaking for Hardy-type inequalities**: Known for higher-order (Rellich) inequalities in the Euclidean setting (Ghoussoub–Moradifam and later works); the 2025 Dunkl Bessel-pair paper already notes that symmetry breaking does *not* occur for the first-order Dunkl gradient under $V'\le0$. The three-regime diagram and the explicit bifurcation of shell extremizers at $\alpha_{\mathrm{crit}}$ therefore go beyond the existing literature.
-- **$\mathbb{Z}_2^N$ multiplicity cascade**: Specific to the product group; I am not aware of an exact $r$-step cascade statement of this form, though the underlying representation theory of $\mathbb{Z}_2^N$ is elementary.
+- **Dunkl operators, \(h\)-harmonics, measure \(\mu_k\)**: Completely standard (Dunkl 1989–1991; Rösler monographs; Dunkl–Xu). The spherical \(h\)-harmonic expansion and eigenvalues \(\lambda_n = n(n+d_k-2)\) are textbook.
+- **Basic Dunkl-Hardy inequalities**: Sharp \(L^2\) Hardy
+  \[
+  \int|\nabla_k u|^2\,d\mu_k\ge\Bigl(\frac{d_k-2}{2}\Bigr)^2\int\frac{|u|^2}{|x|^2}\,d\mu_k
+  \]
+  (and \(L^p\) analogues under restrictions on \(k\)) is classical; see Velicu (arXiv:1901.08866, 2019/2020), Anoop–Parui (Israel J. Math. 2020), and earlier works of Gallardo–Trimeche type. Power-weighted variants and Rellich-type statements also appear in the same circle.
+- **Bessel-pair approach to weighted Hardy**: The idea that \((p,q)\) forms a Bessel pair if a positive solution of the associated Sturm–Liouville equation exists is classical (Ghoussoub–Moradifam, and subsequent Euclidean refinements). Its Dunkl adaptation, together with a partial symmetrization principle under the extra assumption \(V'\le0\), is precisely the content of the 2025 paper “Hardy inequalities with Bessel pair for Dunkl operator” (Nguyen–Duy et al., Adv. Nonlinear Stud.). Corollary 1 of the present text is therefore a direct descendant (or simultaneous rediscovery) of that work.
+- **Symmetrization vs. symmetry breaking**: In the pure Euclidean setting the equivalence “Hardy for all \(u\) \(\Leftrightarrow\) Hardy for radial \(u\)” holds unconditionally for first-order gradients (Ghoussoub–Moradifam and later works). For Dunkl the same paper already notes that the situation is more subtle and imposes \(V'\le0\) to recover equivalence. The present Main Theorem 1 removes that restriction and replaces it by the sharp differential inequality \(rV'\le\alpha_{\mathrm{crit}}V\).
+- **Beurling–Deny / Dirichlet forms**: The criterion that a quadratic form is a Dirichlet form iff it is contracted by normal contractions is classical. Its concrete realization for the weighted Dunkl energy \(\mathcal{E}_{V,k}\) and the precise threshold \(rV'\le V\) (independent of the root system) seems new; ordinary Dunkl theory treats only the unweighted case \(V\equiv1\).
+- **Concave majorants and 1-D duality**: The least concave majorant of a compactly supported function and the associated Pythagorean/Picone identities are standard tools in 1-D weighted Hardy theory and in the theory of Dirichlet forms on intervals. Their systematic use to characterize the full range of nonnegative potentials for which radial symmetrization holds is, to the best of my knowledge, original in the Dunkl setting.
+- **Explicit Coxeter table and \(\mathbb{Z}_2^N\) cascade**: Computation of \(\|M_k\|_{\mathrm{op}}\) for the classical series \(A_n,B_n,D_n,I_2(m)\) is elementary once the matrix \(M_k\) is introduced; the stepwise mode-crossing cascade for the reducible group \(\mathbb{Z}_2^N\) is a concrete illustration that does not appear in the literature I am aware of.
 
-In short: the basic Hardy inequality, the spherical-harmonic expansion, and the Bessel-pair formalism are known; the critical exponent $\alpha_{\mathrm{crit}}$, the Beurling–Deny threshold $\alpha_{\mathrm{BD}}=1$, the three-regime phase portrait, and the precise description of symmetry-breaking extremizers on shells appear to be new.
+In short: the foundational analytic machinery and the pure-power constants are known; the sharp critical exponent \(\alpha_{\mathrm{crit}}\), the signed-potential threshold, the Markov/Beurling–Deny threshold, and the concave-envelope dichotomy constitute the novel core.
 
 ## 3. Theorem-by-Theorem Triviality & Counterexample Audit
 
-**Candidate Lemma 1 (joint diagonalization + jump-kernel identity).**  
-The expansion in spherical $h$-harmonics is standard and the series converge absolutely for $C_c^\infty$ test functions. The identity involving $V(|x|)$ and the first-order term $V'$ is a natural integration-by-parts / product-rule consequence of the definition of $T_j$. Potential issues:
-- When $r_1=0$ or $r_2=\infty$ the boundary terms at $0$ and $\infty$ must be controlled; the statement restricts the $H_{k,0}^1$ claim to finite shells, which is prudent.
-- The scalar $\mu_\chi$ is correctly the eigenvalue of $S_k$ on the isotypic component; the range $[0,2\gamma_k]$ is immediate.
-- For $N=1$ the only non-trivial harmonics are degree $0$ and $1$; the formulae reduce to elementary one-dimensional calculations and remain valid.
-No counter-example is apparent; the lemma looks correct and only moderately novel (the precise form with $V$ is useful but not deep).
+**Lemma 1 (energy identities).**  
+(1) is the standard expansion in spherical \(h\)-harmonics plus an elementary integration-by-parts in the radial variable; the appearance of the character values \(\mu_\chi\) is the only mildly non-obvious step and follows at once from the fact that the central element \(S_k\) acts by scalars on irreps.  
+(2) is a standard polarization of the Dunkl gradient (the “jump-kernel” representation).  
+(3) (density of Lipschitz functions in \(H_{k,0}^1\)) is true for all \(k\ge0\) because the reflection difference quotients are controlled by the \(L^2(\mu_k)\) norm of \(\nabla_k u\); the argument is routine once one knows that the Dunkl gradient is a closed operator. No counter-example; the statement is correct and only moderately non-trivial.
 
-**Candidate Theorem 1 (universal first-mode spectral theorem).**  
-The claim that $M_k$ acts as $\frac{2\gamma_\ell}{N_\ell}I$ on each irreducible component is standard representation theory of Coxeter groups (the operator is $G$-equivariant and the only invariants are multiples of the identity on irreducibles). The inequality $\mu_\chi\le n\|M_k\|_{\mathrm{op}}$ for degree-$n$ harmonics follows from the fact that the linear polynomials realise the maximal ratio. The resulting $\alpha_{\mathrm{crit}}=(d_k-1)/\|M_k\|_{\mathrm{op}}$ and the strict attainment only at degree $1$ appear correct.  
-Possible gaps:
-- When some $\gamma_\ell=0$ the corresponding component contributes nothing; the definition with $\max\emptyset=0$ is fine.
-- For reducible systems the formula is correctly the maximum over the irreducible summands.
-- Edge case $k\equiv0$: $\alpha_{\mathrm{crit}}=+\infty$ is conventional and consistent.
-No counter-example found; the result is clean and useful.
+**Lemma 2 (\(\alpha_{\mathrm{crit}}\)).**  
+The operator-norm computation for \(M_k\) on the irreducible components is elementary linear algebra. The claim that the infimum of \(\lambda_n/\mu_\chi\) is attained exclusively in degree 1 on the top eigenspace of \(M_k\) is the key geometric fact; it follows from the representation theory of finite reflection groups (the linear representation is the unique lowest non-trivial degree that can carry a non-zero \(\mu_\chi\)). The lower bound \(\alpha_{\mathrm{crit}}\ge1+(N-1)/(2\gamma_k)>1\) for \(N\ge2\) is sharp and correctly stated. No counter-example; the lemma is solid.
 
-**Candidate Theorem 2 (Bessel-pair inequalities with angular defect).**  
-This is a direct consequence of Lemma 1 once $\Phi_V$ is defined as the infimum of the angular terms. The condition $\Phi_V\equiv0$ iff $rV'\le\alpha_{\mathrm{crit}}V$ is tautological given Theorem 1. The remainder term with $\varphi\,\mathcal{R}(u/\varphi)$ is the standard Bessel-pair remainder.  
-Potential weakness: the definition of $\Phi_V$ takes the infimum over *all* modes; for a fixed $V$ one might obtain a better (less negative) defect by restricting to the modes that actually appear. The statement is nevertheless correct as written. When $rV'\le\alpha_{\mathrm{crit}}V$ one recovers the unmodified Bessel-pair inequality, recovering the known results under the stronger hypothesis $V'\le0$.
+**Main Theorem 1 (signed-potential threshold).**  
+The equivalence (B)\(\Leftrightarrow\)(C) is immediate (radial functions see only the radial derivative). The implication (A)\(\Rightarrow\)(C) is free. The non-trivial direction is that \(rV'\le\alpha_{\mathrm{crit}}V\) restores (C)\(\Rightarrow\)(A).  
+Potential gap: the proof must carefully justify that the angular modes with \(\mu_\chi>0\) cannot produce a lower Rayleigh quotient when the differential inequality holds. The claim that the condition is also necessary (by testing on the top linear modes) is correct and gives a clean counter-example when the inequality is violated on a set of positive measure: one can construct a test function concentrated on those modes whose energy falls below the radial threshold. The statement appears free of counter-examples under the stated regularity (\(V\in C^1\), \(W\in L^1_{\mathrm{loc}}\)).
 
-**Candidate Theorem 3 (necessary & sufficient symmetrization).**  
-The equivalence (1) $\Leftrightarrow$ (2) under the full class of (possibly sign-changing) $W$ is the natural counterpart of the classical Ghoussoub–Moradifam symmetrization principle, adapted to the Dunkl setting via the critical ratio $\alpha_{\mathrm{crit}}$. The claim that non-negativity of $W$ destroys necessity is plausible: one can construct $V$ that violate the differential inequality on a small set while still dominating all non-negative potentials via a large positive contribution elsewhere. The concrete counter-example on $A_2(1,3)$ is asserted but not exhibited; a referee will demand an explicit $V$. No immediate counter-example to the equivalence itself appears.
+**Main Theorem 2 (concave-envelope characterization).**  
+Part 1 is pure 1-D analysis and is classical.  
+Part 2 gives a necessary and sufficient condition for nonnegative potentials; the formulation in terms of the transformed potentials \(\tilde q_{n,\chi}\) is natural once the change of independent variable \(s=\int dr/p\) is performed.  
+Part 3 (dichotomy) is the most interesting and potentially delicate claim.  
+- (a) “Everywhere crossing breaks” is plausible: if \(rV'>\alpha_{\mathrm{crit}}V\) uniformly, the first angular mode becomes negative and the constant potential equal to the first radial Dirichlet eigenvalue already fails.  
+- (b) “Narrow local crossing persists” asserts that a sufficiently localized violation of the critical inequality can be compensated by the positive contribution of higher modes or by the concave majorant; this requires a careful quantitative estimate and is the place where a counter-example is most likely if the localization is not small enough.  
+- (c) The strict insufficiency of the pure concave test is credible: the least concave majorant of a non-concave test function can have a strictly smaller energy, so positivity on all concave functions need not imply positivity on all \(C_c^\infty\) functions. A concrete counter-example can be manufactured by taking a tent function plus a small high-frequency oscillation.  
+Overall the theorem looks correct, but the quantitative size of the “narrow” region in (b) is not controlled; a referee will demand an explicit example.
 
-**Candidate Theorem 4 (three-regime phase diagram).**  
-1. Beurling–Deny characterisation $\mathcal{E}_{V,k}(|u|)\le\mathcal{E}_{V,k}(u)$ iff $rV'\le V$ is the most elegant single statement. For pure powers it yields the universal threshold $\alpha_{\mathrm{BD}}=1$ independent of the root system and of $k$. The three regimes are then a clean organising principle.  
-2. The constants $C_{n,\chi}(\alpha)$ are the exact eigenvalues of the radial ODE after the $h$-harmonic expansion; the minimum $C_{\mathrm{Dunkl}}(\alpha)$ is therefore sharp. Non-attainment on $\mathbb{R}^N\setminus\{0\}$ is classical. On finite shells the extra $\pi^2/\ln^2(r_2/r_1)$ term and the explicit sinusoidal extremizers are standard one-dimensional Sturm–Liouville facts. The bifurcation statement (radial for $\alpha<\alpha_{\mathrm{crit}}$, non-radial for $\alpha>\alpha_{\mathrm{crit}}$) follows at once from the location of the minimising mode.  
-3. The $\mathbb{Z}_2^N$ cascade with thresholds $\alpha_m=(d_k+2m-3)/(2k_m)$ is a concrete illustration of the general theory and appears new.  
+**Proposition 1 (Beurling–Deny threshold).**  
+The necessity of \(rV'\le V\) follows by testing on functions that are odd with respect to a single reflection hyperplane (or by the jump-kernel identity of Lemma 1(2)). Sufficiency is a direct computation with the chain rule for the Dunkl gradient under a normal contraction. The separation \(\alpha_{\mathrm{BD}}=1<\alpha_{\mathrm{crit}}\) for \(N\ge2\) is correctly observed and is one of the nicest qualitative features of the paper. No counter-example.
 
-Possible technical issues:
-- When $d_k\le1$ some constants vanish or change sign; the statements correctly isolate the cases $N=1$ and $d_k>1$.
-- Attainment on shells requires the precise function space $H_{k,0}^1$; the claim is carefully formulated.
-- For $\alpha=\alpha_{\mathrm{crit}}$ the minimising space may be larger than a single isotypic component; uniqueness “up to scaling” needs a short justification.
-
-Overall the theorems are free of obvious counter-examples, but several statements (especially the concrete counter-example in Theorem 3 and the precise uniqueness claims in Theorem 4) will require additional verification or explicit constructions under a tough referee.
+**Corollaries 1–2 and the Coxeter table.**  
+Corollary 1 is the standard Bessel-pair remainder once the angular defect \(\Phi_V\) is introduced; it is essentially contained in the 2025 Bessel-pair paper.  
+Corollary 2 recovers the classical pure-power constants and adds the sharp shell correction \(\pi^2/(\ln(r_2/r_1))^2\) together with a precise description of the extremizers; the latter is new and useful. The mode-crossing cascade for \(\mathbb{Z}_2^N\) is a clean, explicit illustration that has not appeared before. All constants check out against the known Euclidean and Dunkl literature.
 
 ## 4. Most Surprising vs. Weakest Claim
 
 **(a) Highest-value claim.**  
-The three-regime phase diagram of Theorem 4 together with the exact first-mode critical exponent $\alpha_{\mathrm{crit}}(R,k)$ of Theorem 1. The clean separation  
-- Markovian ($\alpha\le1$),  
-- non-Markovian yet radially symmetric ($1<\alpha\le\alpha_{\mathrm{crit}}$),  
-- fully symmetry-breaking ($\alpha>\alpha_{\mathrm{crit}}$)  
-with explicit shell extremizers that bifurcate at $\alpha_{\mathrm{crit}}$ is a genuinely new organising principle for weighted Dunkl–Hardy inequalities. If the proofs are solid, this is top-journal material (or at least strong specialty-journal material).
+Main Theorem 1 together with the sharp definition of \(\alpha_{\mathrm{crit}}(R,k)\) (Lemma 2). The fact that a single, explicitly computable critical exponent completely governs the passage from radial to full symmetrization for *signed* potentials, and that this exponent is strictly larger than the Beurling–Deny threshold when \(N\ge2\), is a genuinely new structural result in Dunkl analysis. It elevates the paper from a technical improvement of known Hardy inequalities to a contribution that clarifies the interaction between the reflection group and the radial weights.
 
 **(b) Weakest / most incremental claim.**  
-The bulk of Theorem 2 and the “if” direction of the symmetrization principle in Theorem 3 are essentially the Bessel-pair technology already developed for Dunkl operators in 2022–2025, only re-packaged with the sharper angular defect $\Phi_V$. The concrete non-negative-$W$ counter-example asserted in Theorem 3 is also the weakest point: it is claimed without an explicit formula, and a referee can reasonably demand a fully written example (or a general construction). If that example fails, the necessity statement loses its sharpness and the paper becomes more incremental.
-
----
-
-**Summary recommendation.**  
-The paper contains a solid core of new results (critical exponent, Beurling–Deny threshold, three-regime diagram, shell bifurcation, $\mathbb{Z}_2^N$ cascade) built on a known technical foundation. After cleaning the boundary cases, supplying the missing counter-example, and carefully comparing with the 2025 Bessel-pair paper, the work should be publishable; the phase-diagram insight is the part that most clearly elevates it above existing Dunkl–Hardy literature.
+Corollary 1 (Bessel-pair remainder with angular defect \(\Phi_V\)). Once Lemma 1 is granted, the statement is a routine transcription of the classical Ghoussoub–Moradifam argument into the Dunkl setting; the 2025 paper already contains essentially the same result under a slightly stronger hypothesis on \(V\). A tough referee will view it as incremental.
