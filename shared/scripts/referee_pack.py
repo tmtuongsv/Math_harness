@@ -376,6 +376,20 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False, *, round
     out_filename = f"round{round_num}_full_review_<model-slug>_{paper_dir.name}.md"
     ex_filename = f"round{round_num}_full_review_claude-sonnet-5-6_{paper_dir.name}.md"
 
+    round_bandaid_instruction = ""
+    round_bandaid_template = ""
+    if round_num >= 2:
+        round_bandaid_instruction = (
+            f"5. **Round {round_num} Anti-Band-Aid Audit (MANDATORY for Round >= 2):** "
+            f"Inspect whether revisions from Round {round_num - 1} merely bandaged flaws by adding "
+            f"unrealistic/artificial hypotheses, silently weakening headline theorems, moving gaps into "
+            f"unverified remarks, or introducing new contradictions elsewhere in the manuscript.\n"
+        )
+        round_bandaid_template = (
+            f"# Round {round_num} Anti-Band-Aid Audit\n"
+            f"<Check whether Round {round_num - 1} fixes introduced artificial hypotheses, silent weakenings, or new contradictions>\n\n"
+        )
+
     parts = [
         f"<!-- referee-pack-paper: {paper_dir.name} -->",
         f"<!-- referee-round: {round_num} -->",
@@ -385,22 +399,33 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False, *, round
         "",
         f"# External Adversarial Referee Pack (Round {round_num}) — `{paper_dir.name}`",
         "",
-        "## Instructions for the External Referee",
+        "## Instructions for the External Referee (Zero-Sycophancy / Iron-Tight Charter)",
         "",
         f"This is **External Review Round {round_num}** for manuscript `{paper_dir.name}`.",
-        "You are an independent, adversarial journal referee for a pure probability / mathematical statistics manuscript.",
-        "Audit the manuscript below rigorously from four perspectives:",
-        "1. **Proof Rigor (Referee A):** Check every step line-by-line for logical leaps, quantifier errors, missing measurability/integrability/tightness/positivity conditions, unjustified limit-integral swaps (MCT/Fatou/DCT/Fubini-Tonelli), and wrong constants or bound directions.",
-        "2. **Assumptions & Counterexamples (Referee B):** Test whether any hypothesis is missing, contradictory, or redundant; construct explicit edge-case counterexamples (degenerate, heavy-tailed, atomic mixtures, boundary parameters) if any inequality or lemma can be broken.",
-        "3. **Notation, Citations & Ledger Sync (Referee C):** Cross-check `docs/notation.md`, `docs/proof_map.md`, `docs/lit_matrix.md`, `literature/references.bib`, and the manuscript for notation drift, unverified theorem attributions, or overclaimed statuses.",
-        "4. **Editor Assessment:** Judge novelty relative to `docs/lit_matrix.md` (and independently known literature — flag any missing prior work!), check whether the main result is a trivial corollary of known theorems via rescaling, flag any overclaiming in the abstract/introduction, and assess venue fit.",
+        "You are an independent, uncompromising, adversarial journal referee for a pure mathematics manuscript (probability theory, functional inequalities, PDEs, or mathematical statistics).",
+        "",
+        "### Non-Negotiable Operating Rules (Guilty Until Proven Innocent)",
+        "- **Default prior is REJECT.** Zero flattery, zero diplomatic softening, zero opening praise. The manuscript must prove every single claim deserves to survive.",
+        '- **Zero tolerance for hand-waving:** Never accept phrases such as `"standard"`, `"straightforward"`, `"easily seen"`, `"similarly"`, `"by density"`, or `"integration by parts"` on trust. Any logical leap or omitted convergence/boundary/regularity justification that you cannot verify line-by-line is a **GAP (Major Issue)**, never `"Future work"`.',
+        "- **Evidence-Locked Harshness & Quantifier Self-Check:** Every Major issue or Kill-Shot MUST specify (a) exact coordinates (`file:line`, equation, theorem label), (b) the exact failure mechanism, and (c) the minimal concrete fix. **Before declaring any claim `BROKEN` or alleging a counterexample, write out the exact quantifier order (`∀` vs. `∃`) and explicitly test on a concrete instance that your counterexample satisfies EVERY hypothesis of the theorem.**",
+        "- **Zero fabricated citations:** Tag every prior-art / overlap reference as `[Verified DOI/arXiv/URL]` (if checked via search/metadata) or `[From Memory — Needs API Check]`. Never invent papers, DOIs, or theorem numbers.",
+        "- **Active Falsification (Pure Mathematics):** Do NOT read passively. Actively construct at least 1–2 extreme test cases / boundary probes (e.g., for probability: degenerate/atomic/heavy-tailed/lattice/extreme Bernoulli `p → 0`; for functional inequalities & PDEs: boundary dimensions `N = 1, 2`, degenerate multiplicity `k ≡ 0` or reducible groups, critical exponents `p = N` or `d_k = 2`, boundary/singularity tent/bump/bubble cutoffs, signed vs. nonnegative weights `W ≥ 0`). Independently hand-verify at least one explicit constant or critical integration-by-parts / limit-interchange step in the proofs.",
+        "- **100% Coverage Anti-Skimming Rule:** You MUST audit EVERY labelled theorem, proposition, lemma, and corollary in the Claim-by-Claim Audit Table below using one of four statuses: `VERIFIED` / `GAP` / `BROKEN` / `UNVERIFIED`. Honestly mark anything you did not verify line-by-line as `UNVERIFIED`; never rubber-stamp `OK`.",
+        "- **Lean Scope Fidelity (if Lean files/claims are present):** Explicitly check whether the manuscript overclaims machine verification (e.g., phrasing Tier 2 finite-dimensional algebraic/spectral cores as if infinite-dimensional analytic theorems were formalized).",
+        "",
+        "Audit the manuscript below ruthlessly from all perspectives:",
+        "1. **Proof Rigor (Referee A):** Check every step line-by-line for logical leaps, quantifier errors, missing measurability/integrability/tightness/positivity/domain-regularity/density/boundary-vanishing conditions, unjustified limit-integral swaps (MCT/Fatou/DCT/Vitali/Fubini-Tonelli/Brezis-Lieb), and wrong constants or bound directions.",
+        "2. **Assumptions & Counterexamples (Referee B):** Test whether any hypothesis is missing, contradictory, vacuous, or redundant; actively attempt to break inequalities/lemmas via explicit extreme-regime counterexamples.",
+        "3. **Notation, Citations & Ledger Sync (Referee C):** Cross-check `docs/notation.md`, `docs/proof_map.md`, `docs/lit_matrix.md`, `literature/references.bib`, Lean sources (if included), and the manuscript for notation drift, unverified theorem attributions, or overclaimed statuses.",
+        "4. **Editor Assessment (Rename/Folklore & Venue Calibration):** Judge novelty relative to `docs/lit_matrix.md` and independently known literature (strip author terminology and run a Rename/Folklore check under neighboring fields' names), test whether main results collapse to 3–5 line corollaries via rescaling/conjugation, flag any overclaiming in abstract/intro, and give brutally honest venue calibration.",
+        round_bandaid_instruction.rstrip("\n") if round_bandaid_instruction else "",
         "",
         "### Mandatory File Deliverable & Output Format",
         "",
-        f"- **Always save/export your full report as a `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
+        f"- **Always save/export your full report as a single `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
         f"  `{out_filename}`",
         f"  (example: `{ex_filename}`).",
-        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (do not modify the round or hash; replace `<YOUR_MODEL_NAME>` with your exact model name, e.g. `claude-sonnet-5-6` or `gpt-6` — do not leave angle brackets):",
+        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (do not modify the round or hash; replace `<YOUR_MODEL_NAME>` with your exact model name, e.g. `claude-opus-4-6` or `gpt-6` — do not leave angle brackets or write `inherit`):",
         "",
         "```markdown",
         f"<!-- referee-round: {round_num} -->",
@@ -410,15 +435,27 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False, *, round
         f"# External Referee Report — Round {round_num} (`<YOUR_MODEL_NAME>`)",
         "",
         "# Overall Verdict",
-        "<One of: Accept / Minor Revision / Major Revision / Reject, plus 2-3 sentence rationale>",
+        "<One of: Accept / Minor Revision / Major Revision / Reject, plus blunt 2-3 sentence rationale (zero flattery)>",
+        "",
+        "# Top 3 Kill-Shots",
+        "<!-- Required even under Minor Revision: the 3 sharpest weaknesses an Annals / JFA / Calc. Var. PDE referee would use to reject -->",
+        "1. **KS1** (`file:line` / Claim): <Exact fatal weakness, mechanism, and minimal fix>",
+        "2. **KS2** (`file:line` / Claim): <Exact fatal weakness, mechanism, and minimal fix>",
+        "3. **KS3** (`file:line` / Claim): <Exact fatal weakness, mechanism, and minimal fix>",
         "",
         "# Editor Assessment",
-        "<Novelty vs. prior work, triviality check, overclaiming check, venue fit>",
+        "<Novelty vs. prior work (tag every external ref `[Verified DOI/arXiv/URL]` or `[From Memory — Needs API Check]`), Rename/Folklore test, triviality/collapse check, overclaiming & Lean-scope check, honest venue calibration>",
         "",
         "# Major Issues",
-        "- **M1** (`file:line` / Theorem X): <Exact logical gap or error, why it breaks, and concrete fix>",
+        "- **M1** (`file:line` / Theorem X): <Exact logical gap or error, quantifier/hypothesis self-check, failure mechanism, and minimal concrete fix>",
         "(Write `None found.` only if genuinely no major issue exists.)",
         "",
+        "# Claim-by-Claim Audit Table",
+        "| Label | Status (`VERIFIED`/`GAP`/`BROKEN`/`UNVERIFIED`) | What Was Actually Checked / Exact Gap |",
+        "| :--- | :---: | :--- |",
+        "| `<label>` | `VERIFIED` / `GAP` / `BROKEN` / `UNVERIFIED` | <1-line verification note, extreme case tested, or exact gap> |",
+        "",
+        round_bandaid_template.rstrip("\n") if round_bandaid_template else "",
         "# Minor Issues & Notation Discrepancies",
         "- **m1** (`file:line`): <Issue and suggested improvement>",
         "",
@@ -426,7 +463,7 @@ def build_full_review_pack(paper_dir: Path, include_lean: bool = False, *, round
         "- **T1** (`file:line`): <Typo>",
         "",
         "# Verification Summary",
-        "<Summary of what was checked, including any spot-checks of constants, citations, or Lean alignment>",
+        "<Active falsification test cases executed, constants/IBP steps independently hand-verified, citation/attribution spot-checks, and Lean scope/alignment audit>",
         "```",
         "",
         "---",
@@ -515,22 +552,23 @@ def build_blind_pack(
         "",
         f"# Blind Proof Reconstruction Pack (Round {round_num} — {tier_label}) — `{paper_dir.name}`",
         "",
-        "## Instructions for the Blind Prover",
+        "## Instructions for the Blind Prover (Zero-Sycophancy & Active Falsification)",
         "",
         f"This is **External Review Round {round_num}** (Blind Tier {tier}) for manuscript `{paper_dir.name}`.",
         "All proofs (and LaTeX comments / `\\iffalse` blocks) have been stripped from the manuscript below.",
         "You are given **only** the definitions, standing assumptions, notation, and statements.",
+        "**Operating rules (STRICT):** Default prior is skeptical — zero flattery, never assume a statement holds without checking extreme regimes (`N = 1`, `k ≡ 0`, boundary/degenerate parameters, critical exponents, sign flips). **Before marking `Suspected false / too strong: yes`, explicitly verify the exact quantifier order (`∀` vs. `∃`) and check on a concrete instance that your counterexample satisfies EVERY hypothesis.**",
         "For **every** labelled theorem/lemma/proposition/corollary present below:",
-        "1. Reconstruct a proof strategy from scratch.",
+        '1. Reconstruct a proof strategy from scratch (no hand-waving `"standard"` steps).',
         "2. Explicitly list every **hidden hypothesis, side condition, or non-trivial technical step** required.",
-        "3. Flag any statement that looks **false, too strong, reversed, or missing a hypothesis**.",
+        "3. Actively probe extreme cases and flag any statement that looks **false, vacuous, too strong, reversed, or missing a hypothesis**.",
         "",
         "### Mandatory File Deliverable & Output Format (include every `\\label{...}`)",
         "",
-        f"- **Always save/export your complete notes as a `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
+        f"- **Always save/export your complete notes as a single `.md` file** (if your environment supports file creation/download, create the file directly; otherwise output one clean, self-contained Markdown document ready to save verbatim) named:",
         f"  `{out_filename}`",
         f"  (example: `{ex_filename}`).",
-        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (replace `<YOUR_MODEL_NAME>` — do not leave angle brackets):",
+        f"- **Must include the exact review round (`Round {round_num}`) and your exact model name** in both the filename, the top metadata comments, and the document title (replace `<YOUR_MODEL_NAME>` — do not leave angle brackets or write `inherit`):",
         "",
         "```markdown",
         f"<!-- referee-round: {round_num} -->",
@@ -539,12 +577,20 @@ def build_blind_pack(
         "<!-- blind-model: <YOUR_MODEL_NAME> -->",
         "",
         f"# Blind Proof Reconstruction Notes — Round {round_num} (`<YOUR_MODEL_NAME>`)",
+        "",
+        "## Top 3 Kill-Shots (Blind)",
+        "1. `<label>`: <Hardest bottleneck, suspected missing hypothesis, or potential counterexample>",
+        "2. `<label>`: <...>",
+        "3. `<label>`: <...>",
+        "",
+        "## Claim-by-Claim Blind Reconstruction",
         "- **Theorem/Lemma `<label>`:**",
+        "  - Status: `RECONSTRUCTED` / `GAP` / `BROKEN` / `UNVERIFIED`",
         "  - Strategy: <outline>",
         "  - Hidden assumptions: <H1, H2, ... or none>",
         "  - Stuck at: <exact step or none>",
         "  - Confidence: low / medium / high",
-        "  - Suspected false / too strong: yes/no + reason",
+        "  - Suspected false / too strong: yes/no + quantifier self-check & concrete test instance",
         "```",
         "",
         "---",
@@ -601,13 +647,15 @@ def build_lean_blind_pack(paper_dir: Path, *, round_num: int = 1) -> str | None:
         "",
         f"# Blind Lean-to-English Back-Translation Pack (Round {round_num}) — `{paper_dir.name}`",
         "",
-        "## Instructions",
+        "## Instructions (Zero-Sycophancy Lean Fidelity Audit)",
         "",
         f"This is **External Review Round {round_num}** (Blind Lean Back-Translation) for `{paper_dir.name}`.",
         "Do NOT read any `.tex` file. Translate each public Lean declaration below back into precise",
         "mathematical English strictly from its **formal type signature and definitions** (ignore suggestive names).",
-        "Watch specifically for coercions (`ℕ → ℝ`), junk values (`x / 0 = 0`), hidden typeclass hypotheses,",
-        "filter semantics (`∀ᶠ`), finite vs. σ-finite measures, and `sorry` / non-standard axioms.",
+        "Be ruthlessly literal: flag whether each theorem is a genuine domain theorem or a self-contained scalar/algebraic lemma",
+        "unlinked to analytic objects, and watch specifically for coercions (`ℕ → ℝ`), junk values (`x / 0 = 0`, `Real.sqrt` on negatives),",
+        "hidden typeclass hypotheses, unused or redundant hypotheses, vacuous hypotheses, filter semantics (`∀ᶠ`),",
+        "finite vs. σ-finite measures, and `sorry` / non-standard axioms.",
         "",
         "### Mandatory File Deliverable & Output Format",
         "",
@@ -724,8 +772,8 @@ def build_send_guide(
         "",
         "## 2. Quy trình 3 bước nhanh cho mỗi đợt gửi",
         "",
-        "1. **Gửi phản biện (1 phiên = 1 tệp `.md`):**",
-        "   - Mở phiên chat mới trên model ngoài (ví dụ Claude, GPT, Grok, Perplexity…), đính kèm **đúng 1 tệp `.md`** theo bảng trên và gõ ngắn: *\"Hãy thực hiện đầy đủ theo hướng dẫn trong tệp đính kèm và xuất kết quả thành tệp Markdown đúng tên quy định.\"*",
+        "1. **Gửi phản biện (1 phiên = 1 tệp `.md` — chuẩn đóng đinh chặt sắt):**",
+        "   - Mở phiên chat mới trên model ngoài (ví dụ Claude, GPT, Grok, Perplexity…), đính kèm **đúng 1 tệp `.md`** theo bảng trên và gõ ngắn: *\"Hãy phản biện thật gay gắt theo đúng tinh thần đóng đinh chặt sắt trong tệp đính kèm (cấm khen xã giao, bắt buộc đủ Top 3 Kill-Shots, Bảng kiểm phủ 100% định lý và tự kiểm lượng từ trước khi cáo buộc lỗi), rồi xuất kết quả thành đúng 1 tệp Markdown đúng tên quy định ghi rõ số vòng và tên mô hình thật.\"*",
         "   - Nếu muốn phản biện mù thật sự, **bắt buộc mở phiên chat hoàn toàn mới** (không chung hội thoại với Full Review).",
         "2. **Lưu tệp kết quả trả về:**",
         f"   - Tải/lưu tất cả các tệp `.md` phản biện nhận được vào ngay thư mục `docs/referee_pack/round{round_num}/` này (đúng quy ước `round{round_num}_<role>_<model>_{slug}.md`).",
@@ -1005,8 +1053,8 @@ def import_reports(
         if sv:
             strip_versions.append(sv)
         models = _extract_model_headers(txt)
-        if not models or any("YOUR_MODEL_NAME" in m or "<" in m for m in models):
-            problems.append(f"{p.name}: missing or placeholder referee-model/blind-model header")
+        if not models or any("YOUR_MODEL_NAME" in m or "<" in m or m.strip().lower() == "inherit" for m in models):
+            problems.append(f"{p.name}: missing or placeholder referee-model/blind-model header (use exact model ID, never `inherit`)")
         else:
             all_models.extend(models)
         return txt.strip()
@@ -1076,6 +1124,19 @@ def import_reports(
 
     merged = merged.rstrip() + "\n"
     rubric_probs = referee_report_problems(merged)
+
+    # Soft rigor warnings (v3.2 iron-tight charter; loud WARNING without breaking legacy/variant headers)
+    rigor_warnings: list[str] = []
+    for p, txt in reviews:
+        if not re.search(r"^#{1,6}\s+.*kill[\s-]*shots?", txt, re.I | re.M):
+            rigor_warnings.append(f"{p.name}: missing `# Top 3 Kill-Shots` section (v3.2 iron-tight rubric)")
+        if not re.search(r"\b(VERIFIED|GAP|BROKEN|UNVERIFIED)\b", txt):
+            rigor_warnings.append(f"{p.name}: missing Claim-by-Claim Audit Table statuses (`VERIFIED`/`GAP`/`BROKEN`/`UNVERIFIED`)")
+        if effective_round is not None and effective_round >= 2:
+            if not re.search(r"anti[\s-]*band[\s-]*aid", txt, re.I):
+                rigor_warnings.append(f"{p.name}: Round {effective_round} review missing Anti-Band-Aid Audit section")
+    for w in rigor_warnings:
+        print(f"WARNING (v3.2 rigor): {w}", file=sys.stderr)
 
     if rubric_probs and not force:
         print("Import BLOCKED: merged report does not satisfy docs/referee_report.md rubric:", file=sys.stderr)

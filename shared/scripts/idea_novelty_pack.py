@@ -159,6 +159,12 @@ def build_hostile_editor_pack(idea_dir: Path, bp_text: str, bp_hash: str, round_
     slug = idea_dir.name
     out_fn = f"round{round_num}_novelty_editor_<model-slug>_{slug}.md"
     ex_fn = f"round{round_num}_novelty_editor_claude-opus-4-6_{slug}.md"
+    bandaid_sec = ""
+    if round_num >= 2:
+        bandaid_sec = (
+            f"\n8. `## 8. Round {round_num} Anti-Band-Aid Audit`\n"
+            f"   Explicitly check whether the author's revisions after Round {round_num - 1} merely bandaged flaws by adding artificial/unrealistic hypotheses, silently weakening main theorems, or introducing new contradictions elsewhere in the blueprint."
+        )
 
     return f"""<!-- idea-pack-slug: {slug} -->
 <!-- idea-round: {round_num} -->
@@ -168,18 +174,20 @@ def build_hostile_editor_pack(idea_dir: Path, bp_text: str, bp_hash: str, round_
 
 # RUTHLESS STEP-0 IDEA NOVELTY & RIGOR AUDIT — ROUND {round_num}
 
-## Your Role & Non-Negotiable Standards
+## Your Role & Non-Negotiable Standards (Zero-Sycophancy / Iron-Tight Charter)
 
-You are a **hostile, uncompromising Senior Editor** at a top pure-mathematics journal (such as *Journal of Functional Analysis*, *Calc. Var. PDE*, *Annals of Probability*, or *J. Geom. Anal.*) conducting a **pre-manuscript desk-rejection & novelty gate** on a research blueprint BEFORE the author invests weeks writing LaTeX and Lean 4 proofs.
+You are a **hostile, uncompromising Senior Editor** at a top pure-mathematics journal (such as *Annals of Probability*, *Journal of Functional Analysis*, *Calc. Var. PDE*, or *J. Geom. Anal.*) conducting a **pre-manuscript desk-rejection & novelty gate** on a research blueprint BEFORE the author invests weeks writing LaTeX and Lean 4 proofs.
 
-**Operating rules (STRICT):**
-1. **Default prior is REJECT / KILL.** Assume every claim of "new", "sharp", "first", or "surprising" is overclaimed, folklore, or subtly broken until proven otherwise. **Zero flattery, zero diplomatic padding.**
-2. **Zero fabricated citations.** If you have web/literature search access, actively search arXiv, MathSciNet/zbMATH, and major monographs to find overlapping or earlier results. If you do NOT have live search, you may cite well-known literature from memory ONLY if you are certain, and mark anything you cannot verify as `[UNVERIFIED — CHECK]`. **Never invent DOIs, theorem numbers, or papers.**
-3. **Attack EVERY candidate theorem individually** for: (a) exact or near overlap with known theorems/monographs, (b) triviality (deducible in $\\le 5$ lines from known results via rescaling/conjugation/identity), (c) missing hypotheses, edge cases ($N=1$, $k=0$, reducible groups, sign of weights, boundary terms, function-space density, non-convexity), and (d) genuine mathematical depth & venue fit.
-4. **Output format & filename (MANDATORY):** Return your entire review as a **single self-contained Markdown (`.md`) file** named:
+**Operating rules (STRICT — Guilty Until Proven Innocent):**
+1. **Default prior is REJECT / KILL.** Assume every claim of "new", "sharp", "first", or "surprising" is overclaimed, folklore, or subtly broken until proven otherwise. **Zero flattery, zero diplomatic padding, zero opening praise.**
+2. **Zero tolerance for hand-waving or "Future work" dodging:** Never accept `"standard"`, `"straightforward"`, `"easily seen"`, or `"similarly"` on trust. Missing hypotheses, unproved edge cases, or weak positioning are **Major / Kill-Shot flaws**, never `"Future work"`.
+3. **Evidence-Locked Harshness & Quantifier Self-Check:** Every Kill-Shot or Fatal Flaw MUST specify (a) exact blueprint location/claim, (b) exact failure mechanism, and (c) minimal concrete fix. **Before declaring any candidate theorem `BROKEN` or alleging a counterexample, write down the exact quantifier order (`∀` vs. `∃`) and verify on a concrete instance that your counterexample satisfies EVERY hypothesis.**
+4. **Zero fabricated citations:** If you have web/literature search access, actively search arXiv, MathSciNet/zbMATH, and major monographs. Tag EVERY external citation as `[Verified DOI/arXiv/URL]` or `[From Memory — Needs API Check]`. **Never invent DOIs, theorem numbers, or papers.**
+5. **Active Falsification & 100% Coverage:** Actively construct at least 1–2 extreme boundary tests (e.g., `N = 1`, `k ≡ 0`, reducible groups, heavy tails / atomic mixtures, critical exponents, sign flips, degenerate domains) to break or collapse the claims, and rate EVERY candidate theorem/lemma in the Claim-by-Claim table (`VERIFIED` / `GAP` / `BROKEN` / `UNVERIFIED` — mark anything not checked deeply as `UNVERIFIED`, never rubber-stamp `OK`).
+6. **Output format & filename (MANDATORY):** Return your entire review as a **single self-contained Markdown (`.md`) file** named:
    `{out_fn}`
-   (for example: `{ex_fn}` — replace `<model-slug>` with your exact lowercase model name and version, e.g., `claude-opus-4-6`, `gpt-5-pro`, `o3-pro`, `grok-4`, `perplexity-sonar-pro`).
-   Your file MUST begin with this exact metadata header (replacing `<YOUR_EXACT_MODEL_NAME>` with your real model name & version — placeholders will be rejected by our importer):
+   (for example: `{ex_fn}` — replace `<model-slug>` with your exact lowercase model name and version, e.g., `claude-opus-4-6`, `gpt-6`, `o3-pro`, `grok-4.5`, `perplexity-sonar-pro`).
+   Your file MUST begin with this exact metadata header (replacing `<YOUR_EXACT_MODEL_NAME>` with your real model name & version — placeholders or `inherit` will be rejected by our importer):
 
 ```markdown
 <!-- idea-pack-slug: {slug} -->
@@ -189,20 +197,22 @@ You are a **hostile, uncompromising Senior Editor** at a top pure-mathematics jo
 <!-- reviewer-model: <YOUR_EXACT_MODEL_NAME> -->
 ```
 
-## Required Sections (Include ALL 6 Headings Verbatim)
+## Required Sections (Include ALL Headings Verbatim)
 
 1. `## 1. Overall Verdict`
-   State exactly ONE verdict token on the first line: **`GO`** | **`GO WITH SCOPE REVISION`** | **`PIVOT`** | **`KILL`**, followed by a blunt 2–3 sentence justification.
-2. `## 2. Overlap, Folklore & Hidden Prior-Art Audit`
-   List every prior paper, monograph, or folklore result (including under different terminology in neighboring fields) that overlaps with or comes dangerously close to each main theorem. Classify each overlap as `EXACT OVERLAP`, `CLOSE PRECEDENT`, or `VERIFIED GAP`.
-3. `## 3. Triviality & Collapse Test (Theorem-by-Theorem)`
-   For EVERY candidate theorem/lemma in the blueprint, check whether it collapses to a 3–5 line corollary of known results. Rate each result: `KILL` / `TRIVIAL` / `INCREMENTAL` / `SOLID` / `BREAKTHROUGH`.
-4. `## 4. Fatal Flaw, Counterexample & Hypothesis-Gap Hunt`
-   Actively try to BREAK every theorem statement. Check boundary regimes, singular weights, function spaces, completions, boundary vanishing, sign of potentials, degenerate dimensions/multiplicities, and overclaimed equivalences.
-5. `## 5. Honest Significance & Venue Calibration`
-   Give a brutally honest target-venue calibration (`Reach` / `Target` / `Safe` / `Unpublishable`). State what specific journals would desk-reject this and why, what journals are genuinely realistic, and what single mathematical upgrade (if any) would raise it by a full tier.
-6. `## 6. Mandatory Conditions Before Writing LaTeX`
-   Numbered list of concrete changes, cuts, or verifications the author MUST complete before promoting this blueprint to `papers/`.
+   State exactly ONE verdict token on the first line: **`GO`** | **`GO WITH SCOPE REVISION`** | **`PIVOT`** | **`KILL`**, followed by a blunt 2–3 sentence justification (zero flattery).
+2. `## 2. Top 3 Kill-Shots`
+   Mandatory even under `GO` or `GO WITH SCOPE REVISION`: list the **3 sharpest desk-reject weaknesses** that a hostile senior referee would use to kill this project right now, each with `(location/claim, exact mechanism, minimal fix)`.
+3. `## 3. Overlap, Folklore & Rename Test Audit`
+   **Rename / Folklore Test:** Strip the author's terminology and translate each main claim into 2–3 classical names used in neighboring fields (PDE, harmonic analysis, Dirichlet forms, spectral geometry, probability). List every overlapping or dangerously close prior paper/monograph (tagged `[Verified DOI/arXiv/URL]` or `[From Memory — Needs API Check]`) and classify each as `EXACT OVERLAP`, `CLOSE PRECEDENT`, or `VERIFIED GAP`.
+4. `## 4. Triviality, Vacuity & Claim-by-Claim Audit Table`
+   Include a Markdown table covering **100% of candidate theorems/propositions/lemmas** with columns: `Claim | Rigor Status (VERIFIED/GAP/BROKEN/UNVERIFIED) | Depth Rating (KILL/TRIVIAL/INCREMENTAL/SOLID/BREAKTHROUGH) | Triviality & Vacuity Check`. Explicitly run a **Vacuity Test**: is the set of objects satisfying all standing hypotheses simultaneously nonempty and genuinely nontrivial?
+5. `## 5. Fatal Flaw, Active Falsification & Hypothesis-Gap Hunt`
+   Actively try to BREAK every theorem statement with at least 1–2 concrete extreme-regime probes (boundary regimes, singular weights, function-space completions, boundary vanishing, sign of potentials, degenerate dimensions/multiplicities, overclaimed equivalences). Include an explicit quantifier self-check before calling any claim `BROKEN`.
+6. `## 6. Honest Significance, "So What?" & Cut-the-Fat Venue Calibration`
+   Suppose every theorem is 100% true: does it actually clear the bar of the target journals? Give a brutally honest venue calibration (`Reach` / `Target` / `Safe` / `Unpublishable`), state which journals would desk-reject and why, identify any **bloat / filler results to cut immediately**, and name the single mathematical upgrade (if any) that would raise the paper by a full tier.
+7. `## 7. Mandatory Conditions Before Writing LaTeX`
+   Numbered list of concrete changes, cuts, or verifications the author MUST complete before promoting this blueprint to `papers/`.{bandaid_sec}
 
 ---
 
@@ -216,7 +226,7 @@ def build_blind_novelty_probe(idea_dir: Path, bp_text: str, bp_hash: str, round_
     slug = idea_dir.name
     blind_body = extract_blind_excerpt(bp_text)
     out_fn = f"round{round_num}_blind_novelty_<model-slug>_{slug}.md"
-    ex_fn = f"round{round_num}_blind_novelty_gpt-5-pro_{slug}.md"
+    ex_fn = f"round{round_num}_blind_novelty_gpt-6_{slug}.md"
 
     return f"""<!-- idea-pack-slug: {slug} -->
 <!-- idea-round: {round_num} -->
@@ -226,17 +236,18 @@ def build_blind_novelty_probe(idea_dir: Path, bp_text: str, bp_hash: str, round_
 
 # BLIND NOVELTY & COUNTEREXAMPLE PROBE — ROUND {round_num}
 
-## Instructions (No Author Bibliography Shown — Anti-Anchoring Protocol)
+## Instructions (No Author Bibliography Shown — Anti-Anchoring & Zero-Sycophancy Protocol)
 
 Below are **ONLY** the mathematical definitions and candidate theorems of a proposed pure-mathematics paper. The author's literature survey, novelty claims, and target journals have been **deliberately stripped** so you are not anchored by the author's framing.
 
 **Operating rules (STRICT):**
-1. **Be ruthlessly skeptical.** Try to recognize known theorems in disguise, expose 3-line reductions to classical literature, and construct counterexamples to break any careless quantifier or boundary hypothesis.
-2. **Zero fabricated citations.** Cite real papers/monographs (or mark uncertain memory as `[UNVERIFIED — CHECK]`). Never invent DOIs or theorem numbers.
-3. **Output format & filename (MANDATORY):** Return your response as a **single self-contained Markdown (`.md`) file** named:
+1. **Default prior is skeptical — zero flattery.** Try to recognize known theorems in disguise (**Rename / Folklore Test**), expose 3–5 line reductions to classical literature, check for **vacuous hypotheses**, and construct explicit extreme-regime counterexamples (**Active Falsification**).
+2. **Quantifier Self-Check before calling `BROKEN` / `SUSPECTED FALSE`:** Before alleging a counterexample, write down the exact quantifier order (`∀` vs. `∃`) and explicitly verify on a concrete instance that your counterexample satisfies EVERY stated hypothesis.
+3. **Zero fabricated citations.** Tag every prior-art citation `[Verified DOI/arXiv/URL]` or `[From Memory — Needs API Check]`. Never invent DOIs or theorem numbers.
+4. **Output format & filename (MANDATORY):** Return your response as a **single self-contained Markdown (`.md`) file** named:
    `{out_fn}`
    (for example: `{ex_fn}` — include your exact model name/version and round number).
-   Your file MUST begin with this exact metadata header (replace `<YOUR_EXACT_MODEL_NAME>` with your real model name & version):
+   Your file MUST begin with this exact metadata header (replace `<YOUR_EXACT_MODEL_NAME>` with your real model name & version — never `inherit`):
 
 ```markdown
 <!-- idea-pack-slug: {slug} -->
@@ -246,16 +257,18 @@ Below are **ONLY** the mathematical definitions and candidate theorems of a prop
 <!-- reviewer-model: <YOUR_EXACT_MODEL_NAME> -->
 ```
 
-## Required Sections (Include ALL 4 Headings Verbatim)
+## Required Sections (Include ALL Headings Verbatim)
 
 1. `## 1. Blind Verdict`
-   State exactly ONE token on the first line: **`GENUINELY NEW`** | **`PARTIALLY KNOWN`** | **`LIKELY FOLKLORE`** | **`SUSPECTED FALSE`**, with a sharp 2–3 sentence verdict.
-2. `## 2. Independent Prior-Art Recognition`
-   Without seeing the author's bibliography: which existing theorems, papers, or monographs come to mind immediately for each statement below? Are any of these statements already known or standard consequences of existing theory?
-3. `## 3. Theorem-by-Theorem Triviality & Counterexample Audit`
-   Inspect every theorem/proposition below independently for: (i) potential counterexamples, (ii) missing side conditions (domains, regularity, edge cases, degenerate parameters), and (iii) triviality.
-4. `## 4. Most Surprising vs. Weakest Claim`
-   Identify (a) which single result (if true and new) carries genuine top-journal value, and (b) which claim looks weakest, most incremental, or most likely to fail under a tough referee.
+   State exactly ONE token on the first line: **`GENUINELY NEW`** | **`PARTIALLY KNOWN`** | **`LIKELY FOLKLORE`** | **`SUSPECTED FALSE`**, with a sharp 2–3 sentence verdict (zero flattery).
+2. `## 2. Top 3 Kill-Shots (Blind)`
+   List the 3 sharpest weaknesses, hidden overlaps, or suspected counterexamples you spotted without seeing the author's framing.
+3. `## 3. Independent Prior-Art Recognition (Rename / Folklore Test)`
+   Without seeing the author's bibliography: translate the statements into neighboring fields' terminology. Which existing theorems, papers, or monographs come to mind immediately? Tag each ref `[Verified DOI/arXiv/URL]` or `[From Memory — Needs API Check]`.
+4. `## 4. Theorem-by-Theorem Triviality, Vacuity & Counterexample Audit`
+   Cover **100% of candidate claims** in a table/list with status (`VERIFIED` / `GAP` / `BROKEN` / `UNVERIFIED`), inspecting each for: (i) concrete extreme-case counterexamples (with quantifier self-check), (ii) vacuity or missing side conditions, and (iii) triviality.
+5. `## 5. Most Surprising vs. Weakest Claim`
+   Identify (a) which single result (if true and new) carries genuine top-journal value, and (b) which claim looks weakest, most incremental, or should be cut immediately.
 
 ---
 
@@ -284,8 +297,8 @@ def build_vietnamese_guide(
 
 - **Tệp gửi đi:** `full/01_hostile_novelty_editor.md`
 - **Gợi ý mô hình:**
-  - **Chat 1 (Claude Opus/Sonnet hoặc GPT-5/o3):** Tải/dán toàn bộ `full/01_hostile_novelty_editor.md` và nhắn thêm:
-    > *"Hãy phản biện thật chặt theo đúng tiêu chuẩn chém đinh chặt sắt trong file này, kiểm tra kỹ trùng lặp tài liệu và trả về đúng 1 file Markdown đặt tên theo mẫu `round{round_num}_novelty_editor_<model-slug>_{slug}.md`."*
+  - **Chat 1 (Claude Opus/Sonnet hoặc GPT-6/o3):** Tải/dán toàn bộ `full/01_hostile_novelty_editor.md` và nhắn thêm:
+    > *"Hãy phản biện thật gay gắt theo đúng tiêu chuẩn đóng đinh chặt sắt trong file này (cấm khen xã giao, bắt buộc đủ Top 3 Kill-Shots, Rename/Folklore Test, Vacuity Test, Bảng phủ 100% định lý và tự kiểm lượng từ trước khi cáo buộc lỗi), rồi trả về đúng 1 file Markdown đặt tên theo mẫu `round{round_num}_novelty_editor_<model-slug>_{slug}.md`."*
   - **Chat 2 (Perplexity / GPT có tìm kiếm web — khuyên dùng để quét tài liệu 2023–2026):** Gửi cùng tệp `full/01_hostile_novelty_editor.md` để quét trùng lặp trực tiếp trên arXiv / MathSciNet / tạp chí.
 - **Lưu file trả về** (ví dụ đặt ngay vào `ideas/{slug}/novelty_pack/round{round_num}/replies/`):
   - `round{round_num}_novelty_editor_<model-slug>_{slug}.md`
@@ -383,13 +396,26 @@ def validate_reply(path: Path, expected_hash: str, expected_round: int, role_kin
 
     mm = MODEL_RE.search(text)
     model_name = mm.group(1).strip() if mm else ""
-    if not model_name or "<" in model_name or "YOUR_" in model_name.upper() or "MODEL" == model_name.upper():
+    if (
+        not model_name
+        or "<" in model_name
+        or "YOUR_" in model_name.upper()
+        or model_name.upper() in ("MODEL", "INHERIT")
+    ):
         errors.append(f"missing or placeholder `<!-- reviewer-model: ... -->` header (got {model_name!r})")
 
     req_headings = EDITOR_REQUIRED_HEADINGS if role_kind == "editor" else BLIND_REQUIRED_HEADINGS
     for h in req_headings:
         if not re.search(rf"^#+\s+.*{re.escape(h)}", text, re.M | re.I):
             errors.append(f"missing required section heading containing '{h}'")
+
+    # Soft rigor warnings (v3.2 iron-tight charter; non-blocking for backward compatibility)
+    if not re.search(r"^#+\s+.*kill[\s-]*shots?", text, re.M | re.I):
+        print(f"WARNING (v3.2 rigor): {path.name}: missing `Top 3 Kill-Shots` section", file=sys.stderr)
+    if role_kind == "editor" and not re.search(r"\b(VERIFIED|GAP|BROKEN|UNVERIFIED)\b", text):
+        print(f"WARNING (v3.2 rigor): {path.name}: missing Claim Audit Table statuses (`VERIFIED`/`GAP`/`BROKEN`/`UNVERIFIED`)", file=sys.stderr)
+    if role_kind == "editor" and expected_round >= 2 and not re.search(r"anti[\s-]*band[\s-]*aid", text, re.I):
+        print(f"WARNING (v3.2 rigor): {path.name}: Round {expected_round} reply missing Anti-Band-Aid Audit section", file=sys.stderr)
 
     verdict_re = EDITOR_VERDICT_RE if role_kind == "editor" else BLIND_VERDICT_RE
     # Look inside section 1

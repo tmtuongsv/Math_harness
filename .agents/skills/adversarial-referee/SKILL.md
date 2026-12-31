@@ -10,7 +10,19 @@ description: >-
 
 # Adversarial Peer Review
 
-Evaluate the manuscript with strict journal-referee standards using isolated context so reviewers do not inherit author confirmation bias.
+Evaluate the manuscript with **uncompromising, iron-tight journal-referee standards** (Zero-Sycophancy Charter: *guilty until proven innocent*) using isolated context so reviewers do not inherit author confirmation bias. **Both internal subagent rounds and external cross-model rounds MUST obey the exact same rigor charter and standalone `.md` deliverable format.**
+
+## Zero-Sycophancy / Iron-Tight Charter (Applies to ALL Internal & External Roles)
+
+Embed these mandatory rules in every subagent prompt (Referee A/B/C, Editor, Blind, LeanBlind):
+- **Default prior is REJECT.** Zero flattery, zero diplomatic softening, zero opening praise.
+- **Zero hand-waving or "Future work" dodging:** Never accept `"standard"`, `"straightforward"`, `"easily seen"`, `"similarly"`, `"by density"`, or `"integration by parts"` on trust. Any unverified jump or missing convergence/boundary/regularity justification is a **GAP (Major Issue)**, never `"Future work"`.
+- **Mandatory `# Top 3 Kill-Shots`:** Every full review (and Editor / Referee A / Blind pass) MUST name the 3 sharpest desk-reject weaknesses an *Annals of Probability* / *JFA* / *Calc. Var. PDE* referee would use to reject, even under `Minor Revision`.
+- **Evidence-Locked Harshness & Quantifier Self-Check:** Every Major issue / Kill-Shot MUST give `(file:line / label, failure mechanism, minimal concrete fix)`. **Before calling any claim `BROKEN` or alleging a counterexample, explicitly verify the quantifier order (`∀` vs. `∃`) and test on a concrete instance that your counterexample satisfies EVERY hypothesis.** Tag prior-art citations `[Verified DOI/arXiv/URL]` or `[From Memory — Needs API Check]` — never fabricate references.
+- **Active Falsification (Pure Mathematics):** Actively attack extreme regimes (probability: degenerate/atomic/heavy-tailed/lattice/Bernoulli `p → 0`; inequalities & PDEs: `N = 1, 2`, `k ≡ 0`, reducible groups, critical exponents `p = N` or `d_k = 2`, boundary/singularity cutoffs, `W ≥ 0` vs. signed `W`) and hand-verify at least one explicit constant or critical IBP/limit-swap step.
+- **100% Claim-by-Claim Audit Table (Anti-Skimming):** Every Referee A / full review MUST output a table covering EVERY `\label{thm:|lem:|prop:|cor:...}` with status `VERIFIED` / `GAP` / `BROKEN` / `UNVERIFIED` (honestly mark uninspected proofs `UNVERIFIED`; never rubber-stamp `OK`).
+- **Round 2+ Anti-Band-Aid Audit:** On Round `N >= 2`, explicitly check whether Round `N - 1` fixes hid flaws behind artificial hypotheses, silently weakened main theorems, or created new contradictions elsewhere.
+- **Standalone `.md` Deliverable with Real Model Name (Internal & External):** Every internal subagent MUST return/save a standalone `.md` file archived verbatim in `docs/referee_raw/round<N>/round<N>_internal_<role>_<exact-model-id>_<slug>.md` with top metadata headers `<!-- referee-round: N -->`, `<!-- referee-pack-hash: <hash> -->`, and `<!-- referee-model: <exact-model-id> -->` (or `<!-- blind-model: <exact-model-id> -->`). **Never write `inherit` or a placeholder as the model name.**
 
 ## Execution
 
@@ -23,7 +35,7 @@ Evaluate the manuscript with strict journal-referee standards using isolated con
    - First run `~/.venv/bin/python shared/scripts/referee_pack.py --paper "<slug>" --export [--with-canary]` so all blind inputs are stripped consistently (comments, `\iffalse`, nested/`proof*`/custom proof envs removed; `leak_scan` warnings checked; `strip_version` stamped).
    - **Blind Proof Prover (two separate isolated sessions, zero `.tex` workspace access):** Run **Tier 0** (`blind/02_blind_tier0_pack.md`, definitions + headline theorems only) in its own fresh session first, save its output, and **then** run **Tier 1** (`blind/02_blind_reconstruction_pack.md`) in a second fresh session so Tier 1 is not anchored by Tier 0. Require structured 5-field output (`Strategy`, `Hidden assumptions`, `Stuck at`, `Confidence`, `Suspected false / too strong`) for **every** `\label{...}` present in that pack. Comparing Tier 0 vs. Tier 1 isolates the genuinely creative lemmas. Prefer an independent model family for Blind (and ideally Referee A); avoid the cheapest tier (`flash`) for Referee C's Lean comparison.
    - **Blind Lean Back-Translator (isolated session, Lean-only):** For every `lean-t*` claim, give **only** `docs/referee_pack/blind/03_lean_backtranslation_pack.md` (docstrings and comments stripped, zero `.tex`). Require structured output (`Quantifiers & domains`, `Hypotheses`, `Conclusion`, `Coercions / junk-value risks`, `Vacuity witness`, `Axioms / sorry`). Pass that output to Referee C for comparison against `.tex`.
-3. **Log internal sessions & keep raw outputs:** Archive each role's unmodified reply in `docs/referee_raw/` and log every internal session to `docs/referee_events.jsonl`:
+3. **Archive EVERY internal role's standalone `.md` & log sessions:** Save each internal subagent's unmodified `.md` reply verbatim in `docs/referee_raw/round<N>/round<N>_internal_<role>_<exact-model-id>_<slug>.md` (stamped with `<!-- referee-round: N -->`, `<!-- referee-pack-hash: <hash> -->`, and the exact real model ID — never `inherit`) and log every internal session to `docs/referee_events.jsonl`:
    ```bash
    ~/.venv/bin/python shared/scripts/paper_state.py --paper "<slug>" --record-event \
      --role <A|B|C|Editor|Blind|LeanBlind> --model-id <exact-model-id> [--session-id <id>] [--canary hit|miss|none]
